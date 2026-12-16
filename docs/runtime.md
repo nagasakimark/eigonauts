@@ -1,6 +1,6 @@
 # Simulation guide
 
-This is the current implementation record. The original CSV files are the planning baseline. There are **205 nouns and 87 adjectives**, plus aliases. The expanded school includes 18 star requests and two activity badges. See [School solutions](school-solutions.md) for the room guide, vocabulary rules and test coverage.
+This is the current implementation record. The original CSV files are the planning baseline. There are **301 nouns and 87 adjectives**, plus aliases. The expanded school includes 18 star requests and two activity badges. See [School solutions](school-solutions.md) for the room guide, vocabulary rules and test coverage.
 
 ## Try it in the notebook
 

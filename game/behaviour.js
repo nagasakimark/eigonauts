@@ -34,13 +34,15 @@ function closest(o,list,test,radius){
  return best
 }
 function planActors(list){
- const reserved=new Set(list.filter(o=>o.intent?.kind==='return'&&o.intent.item.fetchable).map(o=>o.intent.item))
+ const reserved=new Set(list.filter(o=>o.intent?.kind==='steal').map(o=>o.intent.item))
+ for(const o of list)if(o.intent?.kind==='return'&&o.intent.item.fetchable)reserved.add(o.intent.item)
  // Quest actors are first in creation order. Replan from scratch to release stale claims.
  for(const o of list){
   if(o.intent?.kind==='return'&&objects.includes(o.intent.item)&&here(o.intent.item)&&
    o.intent.item.fetchable&&o!==drag?.o&&!equipped(o)&&!has(o,'sleepy')){
    reserved.add(o.intent.item);continue
   }
+  if(o.intent?.kind==='steal'&&has(o,'bad')&&objects.includes(o.intent.item)&&o!==drag?.o&&!equipped(o))continue
   o.intent=null
   if(o.flight&&!o.flight.roam||!facts(o).has('alive')||o===player||o===gear.ride||o===drag?.o||o.bag||o.chew>0)continue
   if(o.id!=null&&(!o.met||o.done||goalOf(o).action!=='eat'))continue
@@ -55,6 +57,12 @@ function planActors(list){
   if(o.afraid&&o.threat){
    o.intent={kind:'flee',item:o.threat}
    continue
+  }
+  // A bad character grabs something small, runs off with it and laughs.
+  if(has(o,'bad')){
+   o.rest=(o.rest||0)-1
+   const item=o.rest<=0&&closest(o,list,a=>!reserved.has(a)&&!facts(a).has('alive')&&mass(a)<=20&&!airborne(a),520)
+   if(item){reserved.add(item);o.intent={kind:'sneak',item};continue}
   }
   if(facts(o).has('friendly')||facts(o).has('helper')){
    const item=closest(o,list,a=>facts(a).has('alive')&&(has(a,'sad')||has(a,'sick')&&facts(o).has('helper')),410)
@@ -86,11 +94,21 @@ function act(o,dt){
    if(near){item.fetchable=false;o.intent=null;o.joy=2}
    return
   }
+  if(kind==='steal'){
+   o.intent.left-=dt
+   const far=clamp(o.x+o.intent.way*100,55,widths[room]-55)
+   if(Math.abs(far-o.x)<9)o.intent.way*=-1
+   walkTo(o,far,dt);walkTo(o,far,dt*.6)
+   item.x=clamp(o.x-o.dir*26,55,widths[room]-55);item.y=o.y-34;item.vy=0
+   if(o.intent.left<=0){o.intent=null;o.joy=2;o.rest=35}
+   return
+  }
   if(kind==='flee'){
    walkTo(o,clamp(o.x+(o.x<item.x?-100:100),55,widths[room]-55),dt);return
   }
   const feeding=kind==='hungry'||kind==='thirsty'
   if(airborne(item)?Math.abs(o.x-item.x)>=68:!closeTo(o,item,feeding?45:68)){walkTo(o,item.x,dt);return}
+  if(kind==='sneak')o.intent={kind:'steal',item,left:2.2,way:item.x<o.x?-1:1}
   if(kind==='fetch'&&item.fetchable)o.intent={kind:'return',item}
   if(feeding&&want(o)===kind)consume(o,item,kind)
   if(kind==='comfort'){

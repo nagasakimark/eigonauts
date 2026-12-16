@@ -7,7 +7,7 @@ function hitAt(x,y,exclude=null){
  const lift=gear.ride?seatHeight(gear.ride):0
  function hit(a){
   const relY=y+((a===player||a===gear.hat||a===gear.hand)?lift:0)
-  const scale=size(a)*(a===gear.hat?.46:1)
+  const scale=size(a)*(a===gear.hat?wornAt(a)[1]:1)
   return a!==exclude&&here(a)&&Math.abs(a.x-x)<widthOf(a)*scale&&
    relY<a.y+9&&relY>(a.id!=null&&!exclude?marker(a)-31:a.y-rigHeight(a)*scale)
  }

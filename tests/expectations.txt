@@ -216,3 +216,45 @@ hungry boy + delicious rock -> delicious rock gets eaten
 hungry boy + spicy pizza -> hungry boy gets hot
 hungry boy + sweet cake -> hungry boy gets happy
 hungry boy + salty egg -> hungry boy gets thirsty
+
+# Mischief
+bad monkey + ball -> ball moves away
+bad monkey + refrigerator -> refrigerator does not move away
+monkey + ball -> ball does not move away
+
+# Second textbook batch
+player can stand on a wall
+player can ride a taxi
+player can ride a subway
+player can ride a shark
+player can ride a sea turtle
+player cannot ride a goat
+player can wear glasses
+player can wear boots
+player can wear a uniform
+player cannot wear a bucket
+magnetic rock + fork -> fork moves closer
+magnetic rock + pencil -> pencil does not move closer
+fire + pencil -> pencil catches fire
+fire + fork -> fork does not catch fire
+fire + shorts -> shorts catches fire
+fan + ticket -> ticket blows away
+fan + plastic bag -> plastic bag blows away
+rainbow -> rainbow floats
+butterfly -> butterfly floats
+phoenix -> phoenix floats
+voice actor + dog -> dog dances
+vet + sick dog -> sick dog feels better
+wolf + deer -> deer is afraid
+friendly wolf + deer -> deer is not afraid
+hungry shark + salmon -> salmon gets eaten
+hungry goat + salad -> salad gets eaten
+hungry deer + nut -> nut gets eaten
+hungry boy + rice ball -> rice ball gets eaten
+hungry tiger + steak -> steak gets eaten
+thirsty cousin + soda -> soda gets eaten
+thirsty boy + soup -> soup does not get eaten
+sleepy boy + green tea -> sleepy boy does not wake up
+dog + doll -> dog moves closer
+bad girl + cookie -> cookie moves away
+bad monkey + wall -> wall does not move away

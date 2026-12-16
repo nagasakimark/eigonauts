@@ -1,5 +1,7 @@
 // Each slot can own one object. Equipment lasts for the current visit.
 const gear={hand:null,hat:null,ride:null}
+// Where a worn thing sits: height above the ground, scale, and steps forward. Hats are the default.
+const wornAt=o=>catalog[o.name].worn||[155,.46]
 function slotOf(o){return Object.keys(gear).find(k=>gear[k]===o)}
 function equipped(o){return o===gear.hand||o===gear.hat||o===gear.ride}
 function toss(){
@@ -52,8 +54,8 @@ function syncGear(){
   if(!o)continue
   if(!allows(o,slot)){detach(slot);continue}
   o.flight=null;o.dir=player.dir;o.room=room;o.walk=player.walk
-  o.x=player.x+(slot==='hand'?player.dir*64*size(player):0)
-  o.y=player.y-(slot==='hat'?155:slot==='hand'?55:0)*size(player)
+  o.x=player.x+player.dir*size(player)*(slot==='hand'?64:slot==='hat'?wornAt(o)[2]||0:0)
+  o.y=player.y-(slot==='hat'?wornAt(o)[0]:slot==='hand'?55:0)*size(player)
  }
 }
 function release(){

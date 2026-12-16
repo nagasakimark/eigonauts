@@ -65,6 +65,7 @@ const wordSigns={
  smart(t,h){part(0,-h-22,0,()=>{cut('M-5 8Q-13 -1 -10 -9Q0 -20 10 -9Q13 -1 5 8Z',gold,2.2);path([-5,8,5,8,4,15,-4,15],'#9fb2c0',2);for(const a of [-1,0,1])part(0,-4,a*.8,()=>line([0,-17,0,-22],2.2))})},
  active(t,h,w){for(const y of [.3,.5,.7])line([-w-6,-h*y,-w-20-5*Math.sin(t*9+y*9),-h*y],3)},
  shy(t,h,w){bubble(-w*.4,-h-18,()=>{for(const x of [-6,6]){line([x-3,-3,x+3,-3],2.2);oval(x*1.5,3,4,2.6,'#ff8f95',0)}line([-2,5,2,5],2)})},
+ bad(t,h,w){part(0,-h+14,.06*Math.sin(t*6),()=>{for(const i of [-1,1])cut(i<0?'M-21 2Q-31 -12 -21 -23Q-18 -11 -8 -2Z':'M21 2Q31 -12 21 -23Q18 -11 8 -2Z','#a24ac0',2.6)})},
  cute(t,h,w){for(const [x,y,k] of [[-.7,-.95,.8],[.75,-1.02,1]])part(w*x,h*y+2*Math.sin(t*3+x),x*.3,()=>{c.scale(k,k);path([0,8,-9,-1,-8,-7,-3,-8,0,-4,4,-8,9,-5,9,0],'#ff8fb5',2)})},
  beautiful(t,h,w){part(-w*.55,-h-2,.2*Math.sin(t*2),()=>{for(let j=0;j<5;j++)part(0,0,j*1.257,()=>oval(0,-7,4.5,6,'#ffb3c8',1.6));oval(0,0,4,4,gold,1.4)});twinkle(w*.7,-h*.8,8+2*Math.sin(t*4));twinkle(-w*.8,-h*.4,6-2*Math.sin(t*4))},
  great(t,h,w){part(w*.7,-h*.95,0,()=>{path([-7,-2,-11,17,-3,13,0,17,4,-2],red,2);crest(0,-6,12,gold,11);star(0,-6,6,cream)})},
@@ -74,13 +75,6 @@ const wordSigns={
  shiny(t,h,w){twinkle(w*.45,-h*.8,11+3*Math.sin(t*5));twinkle(-w*.5,-h*.35,8-3*Math.sin(t*5));twinkle(w*.2,-h*.2,6+2*Math.sin(t*5+2))},
  hard(t,h,w){part(w*.55,-h*.75,.3,()=>{for(let i=0;i<3;i++)part(0,0,-.7+i*.7,()=>line([0,-8,0,-17],3.4))})},
  soft(t,h,w){for(const i of [-1,1])cut(`M${i*w*.9} ${-h*.2}Q${i*w*1.15} ${-h*.35} ${i*w*.95} ${-h*.5}`,null,2.6)},
- furry(t,h,w,o){
-  const word=o.mods.find(m=>colors[m]),fur=colors[word]||catalog[o.name].color
-  for(let i=0;i<13;i++){
-   const a=i*.483+.1,x=Math.cos(a)*w*.74,y=-h*.5+Math.sin(a)*h*.46
-   part(x,y,a+1.57+.06*Math.sin(t*3+i),()=>{path([-9,4,-11,-9,-4,-4,-1,-13,3,-4,9,-10,8,4],fur,0);line([-9,3,-11,-9,-4,-4,-1,-13,3,-4,9,-10,8,3],2.4)})
-  }
- },
  sweet(t,h,w){bubble(-w*.4,-h-18,()=>{path([-13,-6,-6,0,-13,6],red,1.6);path([13,-6,6,0,13,6],red,1.6);oval(0,0,7,7,'#ff9ac4',1.8)})},
  sour(t,h,w){bubble(-w*.4,-h-18,()=>{oval(0,0,11,8,'#ffe14d',2);path([5,-6,12,-10,10,-3],mint,1.4)})},
  bitter(t,h,w){bubble(-w*.4,-h-18,()=>{oval(0,0,8,10,'#7c4a32',2,.5);cut('M-3 -8Q4 0 2 8',null,1.8,cream)})},
@@ -94,7 +88,7 @@ const wordSigns={
 function weatherCloud(h,f){part(0,-h-26,0,()=>cut('M-32 8Q-40 -8 -22 -11Q-12 -28 6 -18Q26 -20 27 -5Q38 6 26 9Z',f,2.8))}
 function wordArt(o,t,h){
  const w=Math.max(26,Math.min(80,widthOf(o)))
- for(const m of o.mods)wordSigns[m]?.(t,h,w,o)
+ for(const m of o.mods)wordSigns[m]?.(t,h,w)
 }
 function drawSceneActors(local){
  const held=drag?.moved?drag.o:null
@@ -110,7 +104,8 @@ function drawSceneActors(local){
  if(gear.hand)draw(gear.hand)
  if(gear.hat){
   const hat=gear.hat
-  part(hat.x,hat.y,0,()=>{c.scale(.46,.46);c.translate(-hat.x,-hat.y);draw(hat)})
+  const k=wornAt(hat)[1]
+  part(hat.x,hat.y,0,()=>{c.scale(k,k);c.translate(-hat.x,-hat.y);draw(hat)})
  }
  c.restore()
  if(held){

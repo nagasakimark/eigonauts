@@ -19,9 +19,9 @@ Object.assign(lexicon,{
  Weight:{heavy:'重い',light:'軽い'},
  Needs:{thirsty:'のどがかわいた',sick:'具合が悪い'},
  Traits:{strong:'力の強い',friendly:'やさしい',scary:'こわい',brave:'勇気のある',invisible:'見えない',magnetic:'磁石の力がある',waterproof:'水を通さない'},
- Character:{kind:'親切な',gentle:'おだやかな',funny:'おもしろい',smart:'かしこい',active:'活発な',shy:'はずかしがりの'},
+ Character:{kind:'親切な',gentle:'おだやかな',funny:'おもしろい',smart:'かしこい',active:'活発な',shy:'はずかしがりの',bad:'わるい・いたずらな'},
  Looks:{cute:'かわいい',beautiful:'美しい',great:'すばらしい・すごい',amazing:'おどろくほどすごい',wonderful:'すてきな',fantastic:'とてもすばらしい'},
- Touch:{soft:'やわらかい',hard:'かたい',shiny:'ぴかぴかの',furry:'ふわふわの毛の'},
+ Touch:{soft:'やわらかい',hard:'かたい',shiny:'ぴかぴかの'},
  Taste:{sweet:'あまい',sour:'すっぱい',bitter:'にがい',spicy:'からい',salty:'しょっぱい',delicious:'とてもおいしい'},
  Weather:{rainy:'雨ふりの',snowy:'雪のふる',windy:'風の強い'},
  Condition:{dirty:'よごれた',clean:'きれいな',broken:'こわれた',fixed:'直った'},
@@ -35,7 +35,7 @@ const adjectives=Object.values(lexicon).slice(nounGroups).flatMap(Object.keys)
 const axes=new Map()
 for(const [group,entries] of Object.entries(lexicon).slice(nounGroups)){
  for(const word of Object.keys(entries)){
-  axes.set(word,word==='hungry'||word==='full'?'appetite':['Actions','Needs','Traits','Character'].includes(group)||['sleepy','shiny','furry'].includes(word)?word:
+  axes.set(word,word==='hungry'||word==='full'?'appetite':['Actions','Needs','Traits','Character'].includes(group)||['sleepy','shiny'].includes(word)?word:
    group==='Condition'?(['dirty','clean'].includes(word)?'dirt':'repair'):group)
  }
 }
@@ -58,7 +58,7 @@ function combine(list,word,toggle=false){
  return out
 }
 const adjectiveNames={repaired:'fixed',working:'fixed',repair:'fixed',fix:'fixed',grown:'growing',grow:'growing',sprouting:'growing',little:'small',large:'big',enormous:'giant',quick:'fast',grey:'gray',golden:'gold',colourful:'colorful',pretty:'beautiful',tasty:'delicious',yummy:'delicious',
- scared:'nervous',mad:'angry',clever:'smart',fluffy:'furry',elderly:'old'}
+ scared:'nervous',mad:'angry',clever:'smart',naughty:'bad',mischievous:'bad',elderly:'old'}
 function parse(text){
  const s=normalize(text).trim(),form=selected&&axes.has(s.split(' ').at(-1))?null:nounForm(s)
  const name=form?(aliases[form]||form):selected?.name

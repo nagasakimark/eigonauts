@@ -1,4 +1,4 @@
-// What to build next: node tests/next-words.cjs [how many] [noun|adjective|place]
+// What to build next: node tests/next-words.cjs [how many] [noun|adjective]
 // Reads docs/word-queue.csv, most common first, and leaves out everything already in the game.
 const fs=require('node:fs'),vm=require('node:vm')
 const ctx=vm.createContext({document:{querySelector:()=>({getContext:()=>({})})}})
@@ -8,7 +8,8 @@ const known=new Set(vm.runInContext('[...nouns,...Object.keys(aliases),...adject
 const [,...rows]=fs.readFileSync('docs/word-queue.csv','utf8').trim().split('\n').map(l=>l.split(','))
 const [many=30,type]=process.argv.slice(2),done=rows.filter(r=>known.has(r[0].toLowerCase()))
 const left=rows.filter(r=>!known.has(r[0].toLowerCase())&&(!type||r[1]===type))
-console.log(done.length+' of '+rows.length+' words are in the game. Next:')
-for(const r of left.filter(r=>!r[5]||type==='place').slice(0,+many))console.log(r[0]+'  '+r[2]+(type?'':'  ('+r[1]+')')+(r[4]==='picture dictionary'?'':'  '+r[4]))
-const parked=left.filter(r=>r[5]&&type!=='place')
-if(parked.length)console.log('\nWaiting for a decision: '+parked.filter(r=>r[1]!=='place').map(r=>r[0]).join(', ')+'\nPlaces: '+parked.filter(r=>r[1]==='place').length)
+console.log(done.length+' of '+rows.filter(r=>!r[5].startsWith('skip')||known.has(r[0].toLowerCase())).length+' words are in the game. Next:')
+for(const r of left.filter(r=>!r[5]).slice(0,+many))console.log(r[0]+'  '+r[2]+(type?'':'  ('+r[1]+')')+(r[4]==='picture dictionary'?'':'  '+r[4]))
+const parked=left.filter(r=>r[5]&&!r[5].startsWith('skip'))
+if(parked.length)console.log('\nNeeds an idea first: '+parked.map(r=>r[0]).join(', '))
+console.log('Left out on purpose: '+left.filter(r=>r[5].startsWith('skip')).length+' places, body parts and vague words')

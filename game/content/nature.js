@@ -33,5 +33,17 @@ words('Nature','thing',{
   for(const x of [-70,52]){path([x,-104,x+17,-105,x+19,0,x-1,0],'#c98a5e');path([x-5,-116,x+22,-118,x+23,-103,x-5,-102],'#e0a878',3)}
   for(let i=0;i<7;i++){const x=-44+i*14.5,h=78+14*Math.sin((i+.5)/7*3.14);path([x-3,-h,x,-h-9,x+3,-h,x+3,-6,x-3,-6],f,2.4)}
   cut('M-50 -66Q0 -92 52 -68',null,9);cut('M-50 -66Q0 -92 52 -68',null,4,f);strip(-50,-26,102,8,f);oval(5,-48,5,5,gold,2)
+ }},
+ nest:{jp:'巣',aka:['bird nest'],made:'leaf',kg:0.3,
+  color:'#b07a45',height:60,width:58,draw(o,t,f){
+  for(const [x,r,q] of [[-18,-.2,'#bfe3ea'],[2,.05,'#d4eef2'],[21,.22,'#bfe3ea']])part(x,-32,r,()=>{oval(0,-8,11,15,q,3);for(const [a,b] of [[-4,-12],[3,-6]])oval(a,b,1.8,1.6,'#7e9aa0',0)})
+  cut('M-50 -32Q0 -18 50 -34Q54 -6 24 -1L-24 0Q-54 -6 -50 -32Z',f);cut('M-46 -14Q0 2 50 -18Q44 -4 24 -1L-24 0Q-42 -4 -46 -14Z',shade,0)
+  for(const d of ['M-56 -36L-22 -22M-48 -14L-10 -24M-34 -8L4 -16M-8 -24L34 -16M10 -8L48 -22M20 -28L56 -38M-20 -4L16 -8','M-44 -28L-14 -12M0 -18L28 -4M26 -24L46 -10'])cut(d,null,2.8);cut('M-40 -22L-16 -18M6 -12L36 -18',null,3,'#e0ab6d')
+ }},
+ rainbow:{jp:'虹',made:'cloud',kg:200,does:['sky'],
+  color:'#ff6b5b',height:92,width:104,draw(o,t,f){
+  const arc=(r,q,w)=>{c.beginPath();c.lineCap='butt';c.ellipse(0,-6,r*1.12,r,0,Math.PI,0);c.lineWidth=w;c.strokeStyle=tint(q);c.stroke();c.lineCap='round'}
+  arc(57,ink,55);[f,'#ff9a3c','#ffd94a','#63bf6b','#4f9fe0','#9a70d8'].forEach((q,i)=>arc(78-i*8.4,q,9.2))
+  for(const i of [-1,1])part(i*66,0,0,()=>cut('M-32 0Q-40 -14 -24 -18Q-18 -32 0 -26Q18 -32 22 -18Q38 -14 32 0Z',cream,3.2))
  }}
 })

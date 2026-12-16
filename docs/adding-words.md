@@ -29,6 +29,7 @@ Add it to the matching file in `game/content/`. Nothing else needs editing.
 | carries, seat, speed | Vehicles only. Load in kg, height of the rider's feet, and speed (a bicycle is 1.35). |
 | inside | true draws the rider behind the bodywork, as in a car or boat. |
 | top | Height people stand at, when that is lower than the picture. Chair seats, mattresses. |
+| worn | Wearable things that are not hats: `[height above the ground, scale, steps forward]`. A shirt is `[38,.56]`. |
 | write | How to show the word when it needs capitals, such as `'TV'`. Keys stay lower case. |
 | sound | Instruments only. drum, wind or pluck. |
 | color, height, width | Main colour, full height and half width of the picture, in game pixels. |
