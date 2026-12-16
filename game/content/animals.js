@@ -212,7 +212,7 @@ words('Animals','animal',{
   for(const [r,q] of [[-.5,gold],[0,red],[.5,gold]])part(30,-102,r,()=>cut('M-4 2Q-8 -18 0 -27Q8 -16 4 2Z',q,2.4))
   path([46,-94,62,-87,47,-82],gold,3);animalEye(o,t,36,-91)
  }},
- 'blue whale':{jp:'シロナガスクジラ',made:'skin',kg:100000,eats:['seafood'],seat:92,
+ whale:{jp:'クジラ',made:'skin',kg:100000,eats:['seafood'],seat:92,
   color:'#4f86b8',height:128,width:140,moves:true,draw(o,t,f,dance){
   const sway=Math.sin(t*3)*.05;for(const i of [-1,1])cut(`M34 -106Q${34+i*6} -118 ${34+i*(14+3*Math.sin(t*5))} -122`,null,5,'#8ed3ea')
   part(-92,-50,sway*3,()=>{cut('M12 10Q-18 2 -24 -18Q-46 -20 -50 -42Q-28 -44 -18 -30Q-12 -50 8 -54Q10 -34 -2 -22Q4 -8 22 -8Z',f)})

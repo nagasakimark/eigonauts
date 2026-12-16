@@ -50,6 +50,8 @@ for(const word of nouns){
  if(!aliases[plural]&&!catalog[plural])aliases[plural]=word
 }
 const forms=[...nouns,...Object.keys(aliases)].sort((a,b)=>b.length-a.length)
+// Suggestions list the shortest match first, so "fri" offers fridge before fried chicken.
+const nearest=[...forms].reverse()
 const normalize=text=>text.toLowerCase().replace(/[’]/g,"'").replace(/[,.!\s]+/g,' ').trimStart().replace(/^(?:an?|the) /,'')
 const nounForm=s=>forms.find(n=>s===n||s.endsWith(' '+n))
 function combine(list,word,toggle=false){
@@ -78,7 +80,7 @@ function complete(text,editing){
  const words=clean.split(' '),found=new Set()
  for(;;){
   const prefix=words.join(' ')
-  if(!editing)for(const form of forms)if(form.startsWith(prefix))found.add(aliases[form]||form)
+  if(!editing)for(const form of nearest)if(form.startsWith(prefix))found.add(aliases[form]||form)
   for(const a of adjectives)if(a.startsWith(prefix))found.add(a)
   if(words.length===1||!axes.has(words[0]))break
   words.shift()
