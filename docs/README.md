@@ -77,5 +77,11 @@ Each row depends on the earlier foundation. Counts describe available vocabulary
 | 5 • Locations | Draw from 142 location keys. Prototype one connected playground or classroom with multiple optional goals. | Three independent solutions to one need. Leaving and returning preserves unfinished play. |
 | 6 • Progression | Stars, unlocks, cosmetics, discovery records, audio and secrets. | Reward once, celebrate, resume in place. Recheck device budget. |
 
-The next engineering milestone is batch 0. This plan changes no runtime behaviour.
+## Development record
+
+The tables above preserve the planning baseline. The pilot now has 47 canonical nouns, 30 modifiers and four noun aliases. It covers the first expansion and part of the foundations. Stable sense IDs, full reference review and profiling on school hardware remain open. The original six save slots are unchanged.
+
+Run node tests/run.cjs. Check the notebook with cold singing fridge, a cold pack, a happy hungry sleepy elephant and a tiny dancing robot. Try the ladder under the kite and hold Up to climb it. In the original room the boy and penguin are 700 units apart. Drag a single singing refrigerator between them. The test harness separately verifies simultaneous nearby reactions. Warm suppresses cooling. The bicycle is a prop and milk has a drink tag. Riding, general thirst and material simulation remain future work.
+
+Before further batches review the [reference gallery](https://store.steampowered.com/app/218680/Scribblenauts_Unlimited/) and [Objectnaut background](https://en.wikipedia.org/wiki/Scribblenauts_%28video_game%29). Maintain original programmatic art, English input with Japanese confirmation, shared traits and outcome-based quests. Keep the static site free of runtime services.
 

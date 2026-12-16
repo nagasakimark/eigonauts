@@ -22,6 +22,40 @@ assert.deepEqual(complete('a big ice c',false),['ice cream'])
 assert.deepEqual(complete('dan',true),['dancing'])
 assert.deepEqual(complete('おどる',true),[])
 assert.deepEqual(complete('ねこ',false),[])
+assert.equal(nouns.length,new Set(nouns).size)
+assert.equal(adjectives.length,new Set(adjectives).size)
+for(const key of Object.keys(families))inherited(key)
+for(const key of [...Object.keys(templates),...Object.keys(properties),...Object.values(aliases)])assert(nouns.includes(key),key)
+for(const key of Object.keys(effects))assert(axes.has(key))
+for(const name of Object.keys(pilotArt)){
+ assert(nouns.includes(name))
+ for(const mods of [[],['tiny','fast'],['huge','living','dancing','singing']])
+  draw({name,x:300,y:floor,phase:0,mods})
+}
+assert.deepEqual(parse('the happy hungry sleepy fast slow tiny huge elephant').mods,['happy','hungry','sleepy','slow','huge'])
+assert.equal(parse('a cold singing fridge').name,'refrigerator')
+assert.equal(parse('a cold cold pack').mods.join(' '),'cold')
+assert(complete('cold p',false).includes('cold pack'))
+assert(complete('a fast bi',false).includes('bicycle'))
+assert.equal(parse('guitar').name,'acoustic guitar')
+assert(!parse('ねこ'))
+assert.equal(parse('bike').name,'bicycle')
+const source={name:'refrigerator',mods:['cold','singing'],x:200,y:floor}
+const listeners=['penguin','boy'].map((name,i)=>({name,mods:[],x:100+i*200,y:floor}))
+function signal(held){
+ const state=perceive([...listeners,source],held)
+ return [state.get(listeners[0]).has('cooled'),state.get(listeners[1]).has('dancing')]
+}
+assert.deepEqual(signal(),[true,true])
+assert.deepEqual(signal(source),[false,false])
+source.mods.pop();assert.deepEqual(signal(),[true,false])
+source.mods=['warm','singing'];assert.deepEqual(signal(),[false,true])
+source.mods=[];assert.deepEqual(signal(),[true,false])
+source.name='desk';assert.deepEqual(signal(),[false,false])
+source.mods=['cold','singing'];assert.deepEqual(signal(),[true,true])
+assert(facts({name:'peach',mods:[]}).has('rabbitFood'))
+assert(!facts({name:'milk',mods:[]}).has('rabbitFood'))
+assert(!facts({name:'bread',mods:['living']}).has('rabbitFood'))
 const boy=friends[3],buddy={name:'penguin',x:boy.x+100,y:floor,mods:['dancing']}
 function reacts(){return perceive([boy,buddy]).get(boy).has('dancing')}
 for(const n of nouns){buddy.name=n;assert(reacts())}
@@ -44,5 +78,13 @@ for(let i=0;i<6;i++){
 assert.equal(count(),6);assert.equal(JSON.parse(localStorage.eigoSchool).filter(Boolean).length,6)
 approach(doors);tick(4);assert.equal(room,0)
 assert(facts({name:'ice',mods:['hot']}).has('cooling')===false)
+const ladder=add('ladder',player.x,floor)
+tick(.1);keys.ArrowUp=true;tick(1);assert.equal(player.y,topOf(ladder))
+keys={};tick(1);assert.equal(player.y,floor)
+const girl=friends[0]
+ladder.x=588;girl.y=floor;girl.x=538
+for(let j=0;j<100;j++)fulfilled(girl,perceive([girl,ladder]),1/60)
+assert(fulfilled(girl,perceive([girl,ladder]),1/60))
+console.log('Passed pilot art, inheritance, dual reactions, climbing and aliases')
 console.log('Passed vocabulary, reactions, notebook, doors, six quests, reward freeze and resume')
 `,context)

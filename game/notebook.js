@@ -13,15 +13,11 @@ function notebook(o=null){
  }
  let groups=Object.keys(lexicon).slice(editing?4:0),active=editing?'Actions':'Animals',options=[],cursor=-1
  function choose(word,fromList=false){
-  let raw=input.value.toLowerCase().trimStart().replace(/^(an?|the) +/,'')
-  let name=nouns.find(n=>raw===n||raw.endsWith(' '+n))||''
-  let attrs=raw.trim().split(/ +/).filter(a=>adjectives.includes(a))
+  const raw=normalize(input.value).trim(),form=nounForm(raw)
+  let name=form?(aliases[form]||form):''
+  let attrs=(form?raw.slice(0,-form.length):raw).split(' ').filter(a=>axes.has(a))
   if(nouns.includes(word))name=word
-  else{
-   let family=mods.find(g=>g.includes(word)),toggle=fromList&&attrs.includes(word)
-   attrs=attrs.filter(m=>!family.includes(m))
-   if(!toggle)attrs.push(word)
-  }
+  else attrs=combine(attrs,word,fromList)
   input.value=[...attrs,name].join(' ')
   input.focus();refresh()
  }
@@ -70,7 +66,7 @@ $('form').onsubmit=e=>{
 function help(){
  notebook();$('#tabs').hidden=$('#matches').hidden=true;$('form').style.display='none';$('p').textContent='Eigonauts   •   Windmill School'
  let d=$('div');d.replaceChildren()
- for(let msg of ['Click to walk or use ← → / A D • クリックで移動','Space / ↑ to jump • ジャンプ','Click ! to talk. Click again to change. • もう一度クリックで変更','N opens the notebook • ノートで作ろう','Drag objects • ドラッグで移動','Click the school door • ドアから出入り']){
+ for(let msg of ['Click to walk or use ← → / A D • クリックで移動','Space / ↑ to jump • ジャンプ','Click ! to talk. Click again to change. • もう一度クリックで変更','N opens the notebook • ノートで作ろう','Drag objects • ドラッグで移動','Hold ↑ on a ladder • はしごで ↑ を長押し','Click the school door • ドアから出入り']){
  let p=document.createElement('p');p.textContent=msg;d.append(p)}
  let reset=document.createElement('button');reset.textContent='Play again ↻';reset.onclick=()=>{
  if(reset.textContent==='Play again ↻'){reset.textContent='Reset all six?';return}

@@ -29,7 +29,12 @@ function fulfilled(o,state,dt){
  }
  if(goal.action==='kite'){
   const lift=[...state.keys()].some(a=>matches(a,['lift'])&&Math.abs(a.x-o.x)<188)
-  o.y=own.has('airborne')||lift||own.has('tall')?o.y-dt*205:Math.min(floor,o.y+dt*205)
+  const ladder=[...state.keys()].find(a=>matches(a,['climbable'])&&a.grounded&&size(a)>=1&&Math.abs(a.x-588)<75)
+  if(ladder&&!lift&&!own.has('airborne')&&!own.has('tall')){
+   if(!walkTo(o,ladder.x,dt)){o.y=Math.min(floor,o.y+dt*205);return false}
+   o.walk=true
+   o.y=Math.max(topOf(ladder)-32,o.y-dt*205)
+  }else o.y=own.has('airborne')||lift||own.has('tall')?o.y-dt*205:Math.min(floor,o.y+dt*205)
   return o.y-145*size(o)<252||[...state.keys()].some(a=>a!==o&&matches(a,['airborne'])&&Math.abs(a.x-588)<130&&a.y<350)
  }
  throw Error('Unknown goal '+o.id)

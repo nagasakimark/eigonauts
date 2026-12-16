@@ -157,13 +157,21 @@ function beast(o,t,f){
  part(-27,-60,step,()=>box(-8,0,16,34,f,8,3))
 }
 function draw(o){
- let n=o.name,s=size(o),t=clock+o.phase,p=people.includes(n),a=animals.includes(n),live=p||a||has(o,'living'),dance=has(o,'dancing')||o.dance
- let f=colors[o.mods.find(m=>colors[m])]||({rabbit:cream,penguin:ink,cat:'#ffa253',dog:'#eab477',pig:'#ffa6ad',fox:'#ff8241',bear:'#b17955',panda:cream,bird:gold,ball:'#ee6852',ice:'#93efff',apple:red,carrot:'#ff9036',strawberry:red,fish:'#7cbcee',rock:'#99a3ae',box:'#cb8756',balloon:red}[n]||gold)
+ let n=o.name,s=size(o),t=clock+o.phase,p=people.includes(n),a=animals.includes(n),live=facts(o).has('alive'),dance=has(o,'dancing')||o.dance
+ let f=colors[o.mods.find(m=>colors[m])]||pilotArt[n]?.color||({rabbit:cream,penguin:ink,cat:'#ffa253',dog:'#eab477',pig:'#ffa6ad',fox:'#ff8241',bear:'#b17955',panda:cream,bird:gold,ball:'#ee6852',ice:'#93efff',apple:red,carrot:'#ff9036',strawberry:red,fish:'#7cbcee',rock:'#99a3ae',box:'#cb8756',balloon:red}[n]||gold)
  let bob=dance?Math.abs(Math.sin(t*8))*17:live?2+2*Math.sin(4*t):0
  c.save();c.translate(o.x,o.y-(o===player?rewardHop():0));c.scale(s*(o.dir||1),s)
  c.translate(0,-bob);c.rotate(dance?Math.sin(t*8)*.18:0)
  if(has(o,'flying'))for(let i of [-1,1])part(i*28,-64,i*Math.sin(t*12)*.62,()=>path([0,0,58*i,-40,53*i,-6,39*i,7,37*i,17,6*i,21],cream,3))
- if(p)human(o,t,dance)
+ if(pilotArt[n]){
+  if(live&&!a&&n!=='robot'){
+   for(const i of [-1,1])part(i*15,-12,i*Math.sin(t*10)*.35,()=>oval(0,5,12,7,f))
+   c.translate(0,-14)
+  }
+  pilotArt[n].draw(o,t,f,dance)
+  if(live&&!a&&n!=='robot')face(o,-32,true)
+ }
+ else if(p)human(o,t,dance)
  else if(a)beast(o,t,f)
  else if(o.bag){box(-22,-72,44,24,'#a56544');box(-43,-59,86,58,'#a76542');box(-42,-58,84,29,'#d89655');box(-7,-34,14,15,gold)}
  else{
@@ -191,7 +199,9 @@ function draw(o){
  if(live)face(o,-31,true)
  }
  if(o.dir===-1)c.scale(-1,1)
- let y=p?-190:a?-148:-90
+ let y=-rigHeight(o)-8
+ if(has(o,'warm'))for(let i=-1;i<=1;i++)line([i*10,y,i*10+3,y-6,i*10,y-12],2)
+ if(has(o,'fast')||has(o,'slow'))label(has(o,'fast')?'»':'›',30,y-15,25)
  if(has(o,'sleepy'))label('Zz',36,y,22)
  if(has(o,'hot')||has(o,'cold'))label(has(o,'hot')?'♨':'❄',-39,y,31,has(o,'hot')?'#d53626':'#085aab')
  if(music(o))label('♫',39,y+8*Math.sin(t*6),35)
