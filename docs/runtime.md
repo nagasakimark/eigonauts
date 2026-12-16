@@ -1,6 +1,6 @@
 # Simulation guide
 
-This is the current implementation record. The original CSV files are the planning baseline. There are still **47 nouns**. The 43 modifiers include 13 added for the systems pass. No new level or spawnable object was added.
+This is the current implementation record. The original CSV files are the planning baseline. There are still **47 nouns**. The 43 modifiers include 13 added for the systems pass. The expanded school includes 18 star requests and two activity badges. See [School solutions](school-solutions.md) for the room guide, vocabulary rules and test coverage.
 
 ## Try it in the notebook
 

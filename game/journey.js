@@ -2,7 +2,7 @@
 const tutorialKey='eigonauts.lesson.dance.1'
 let sandboxActive=false
 let mapNote='',noteUntil=0
-let scene='school',taught=false,schoolSave,step=0,pupil,puppy,meadowLayer,atlasLayer,lessonStart=0
+let scene='school',taught=false,schoolSave,step=0,pupil,puppy,meadowLayer,treeLayer,atlasLayer,lessonStart=0
 try{taught=localStorage[tutorialKey]==='yes'}catch{}
 const inLesson=()=>scene==='lesson'
 function resetInput(){
@@ -39,6 +39,7 @@ function bootJourney(){
  schoolSave=snapshotWorld()
  widths[2]=W;platforms[2]=[]
  meadowLayer=cache(W,meadowArt)
+ treeLayer=cache(W,meadowTrees)
  showTitle()
 }
 function mapClick(x,y){

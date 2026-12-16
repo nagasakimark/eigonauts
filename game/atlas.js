@@ -107,7 +107,7 @@ function townMap(){
  plaque(107,663,154,49,'世界地図',gold,21)
  plaque(640,54,363,67,'Windmill Town',gold,35)
  plaque(87,53,130,58,'←  もどる',cream,21)
- plaque(1170,53,170,58,'★  '+count()+' / 6',cream,26)
+ plaque(1170,53,170,58,'★  '+count()+' / '+friends.length,cream,26)
  pin(301,319,true,taught);pin(627,211,taught,false)
  plaque(317,505,227,54,taught?'もう一度 れんしゅう':'① はじめの草原',taught?cream:gold,22)
  plaque(630,454,239,55,'② 風車の学校',taught?gold:'#e0e1d7',23)

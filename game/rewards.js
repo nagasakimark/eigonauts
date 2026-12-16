@@ -30,6 +30,10 @@ function drawReward(){
 }
 function doorCue(exit){
  const x=exit.x,near=Math.abs(player.x-x)<155
+ if(exit.to>=3){
+  const tasks=friends.filter(o=>o.room===exit.to)
+  tasks.forEach((o,i)=>star(x-21+42*i,202,17,o.done?gold:'#a28479'))
+ }
  const y=266+Math.sin(clock*4)*6
  box(x-69,359,138,223,near?'#ffee7066':'#fffbb92b',7,0)
  c.save();c.strokeStyle=near?'#fff68a':cream;c.lineWidth=5;c.strokeRect(x-60,365,120,211);c.restore()

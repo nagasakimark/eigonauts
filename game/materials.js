@@ -28,7 +28,7 @@ function environment(list){
    if(gap<87&&Math.abs(o.y-a.y)<95){
     if(f.has('water'))water=true
     if(f.has('clean')||f.has('water'))clean=true
-    if(f.has('repair')&&has(o,'broken'))o.mods=o.mods.filter(m=>m!=='broken')
+    if(f.has('repair')&&has(o,'broken'))o.mods=combine(o.mods,'fixed')
    }
    if(f.has('magnetic')&&mat.magnetic&&loose(o)&&!o.bag&&!self.has('magnetic')&&gap>55){
     o.x=clamp(o.x+Math.sign(a.x-o.x)*Math.min(gap-55,40/mass(o)),55,widths[room]-55)

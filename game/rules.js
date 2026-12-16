@@ -1,7 +1,7 @@
 // Single parent prototypes. Independent capabilities compose across families.
 const families={
  Entity:[],Actor:['Entity','alive'],Animals:['Actor'],People:['Actor'],
- Food:['Entity','edible'],Things:['Entity'],Instrument:['Things','music','switchable'],
+ Food:['Entity','edible'],Things:['Entity'],Instrument:['Things','instrument','music','switchable'],
  Cooler:['Things','cooling'],Machine:['Things','mechanical'],
  Performer:['Machine','alive'],Climber:['Things','climbable'],
  Fruit:['Food','fruit'],Vehicle:['Things','wheeled']
@@ -19,7 +19,7 @@ function inherited(key,seen=new Set()){
  return parent?[...inherited(parent,seen),...tags]:tags
 }
 const properties={
- doctor:['helper'],robot:['repair'],tree:['plant'],star:['wearable'],bicycle:['mount'],
+ sun:['warm'],doctor:['helper'],robot:['repair'],tree:['plant'],star:['wearable'],bicycle:['mount'],
  singer:['music'],fan:['switchable'],refrigerator:['switchable'],'ice cream':['cooling'],milk:['drink'],desk:['surface'],
  elephant:['likes:fruit','mount'],owl:['likes:toy'],
  balloon:['lift'],flower:['flower','plant','wearable'],ball:['toy'],fish:['seafood'],carrot:['root'],
@@ -38,14 +38,15 @@ function facts(o){
  const old=cacheFacts.get(o)
  if(old&&old.off===o.off&&old.phaseState===o.phaseState&&old.name===o.name&&old.mods.length===o.mods.length&&old.mods.every((m,i)=>m===o.mods[i]))return old.tags
  const tags=new Set(baseFacts.get(o.name))
+ if(o.mods.some(m=>['hot','cold'].includes(m)))tags.delete('warm')
  if(o.off){tags.delete('music');tags.delete('cooling')}
  for(const m of o.mods){
   tags.add(m)
   for(const effect of effects[m]||[])tags.add(effect)
  }
- if(o.phaseState==='melted'){tags.delete('cooling');tags.add('water')}
+ if(o.phaseState==='melted'){tags.delete('cooling');tags.add('water');tags.add('drink')}
  if(o.phaseState==='frozen'){tags.add('frozen');tags.add('cooling')}
- if(tags.has('broken'))for(const key of ['music','cooling','repair','lift','climbable','rhythm'])tags.delete(key)
+ if(tags.has('broken'))for(const key of ['instrument','music','cooling','repair','lift','climbable','rhythm'])tags.delete(key)
  if(tags.has('hot')||tags.has('warm'))tags.delete('cooling')
  if(tags.has('heavy'))tags.delete('lift')
  if(tags.has('edible')&&!tags.has('hot')&&!tags.has('seafood')&&!tags.has('drink')&&!tags.has('alive'))tags.add('rabbitFood')

@@ -17,7 +17,7 @@ function floorAt(o,previous,list){
 }
 function physics(list,dt){
  for(const o of list){
-  o.walk=false
+  o.walk=false;o.bounced=false
   if(equipped(o)||drag?.o===o&&drag.moved)continue
   if(airborne(o)){fly(o,dt);continue}
   const wasFlying=!!o.flight
@@ -34,7 +34,7 @@ function physics(list,dt){
   o.vy+=dt*1610;o.y+=o.vy*dt;o.grounded=false
   const ground=floorAt(o,prev,list)
   if(o.y>=ground){
-   o.vx=0;o.arriving=false;o.y=ground;o.vy=has(o,'bouncy')?-755:0;o.grounded=!o.vy
+   o.vx=0;o.arriving=false;o.y=ground;o.bounced=has(o,'bouncy');o.vy=o.bounced?-755:0;o.grounded=!o.vy
   }
  }
 }

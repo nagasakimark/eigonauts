@@ -40,6 +40,8 @@ function meadowArt(){
   const x=650+j*37
   path([818+j*9,367,x,476,x+19,476],'#e5ac4c',0)
  }
+}
+function meadowTrees(){
  for(let i=0;i<26;i++)tree(i*54,485+Math.sin(i*3)*14,.23+Math.cos(i*4)*.07)
  path([0,490,260,456,612,477,912,444,1280,480,1280,604,0,604],'#a4d541',3)
  for(const y of [496,517])box(0,y,W,9,'#f4cf8b',1,2)
@@ -65,7 +67,8 @@ function meadow(){
    cut('M-84 -3L-53 -10 -24 -5 15 -13 35 -7 71 -13 88 0Z','#e1dfc9',0)
   })
  }
- windmill(748,409,.57,clock*.42)
+ windmill(748,420,.57,clock*.42)
+ c.drawImage(treeLayer,0,0)
 }
 function titleArt(){
  part(640,185+4*Math.sin(clock*1.7),-.045,()=>{

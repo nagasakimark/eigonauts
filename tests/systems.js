@@ -106,6 +106,6 @@
  for(let i=0;i<40;i++)make(i%2?'robot':'ball',60*i+50,i%3?['dancing']:['magnetic'])
  tick(3);render()
  assert(objects.every(o=>Number.isFinite(o.x+o.y)))
- assert(restoreWorld(snapshotWorld()));assert.equal(objects.length,48)
- console.log('Passed modifier matrix, reservations, care, materials, equipment, reload, room isolation and 48-object simulation')
+ assert(restoreWorld(snapshotWorld()));assert.equal(objects.length,42+friends.length)
+ console.log('Passed modifier matrix, reservations, care, materials, equipment, reload, room isolation and 40 created objects')
 }

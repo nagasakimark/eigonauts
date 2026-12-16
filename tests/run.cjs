@@ -101,3 +101,4 @@ console.log('Passed pilot art, inheritance, dual reactions, climbing and aliases
 console.log('Passed vocabulary, reactions, notebook, doors, six quests, reward freeze and resume')
 `,context)
 vm.runInContext(fs.readFileSync('tests/systems.js','utf8'),context,{filename:'tests/systems.js'})
+vm.runInContext(fs.readFileSync('tests/solutions.js','utf8'),context,{filename:'tests/solutions.js'})

@@ -14,7 +14,11 @@ function saveWorld(){
  if(resetting||scene!=='school')return
  try{localStorage[saveKey]=JSON.stringify(snapshotWorld())}catch{}
 }
+// The first six records retain their original indexes. Fill only new slots.
+const initialFriends=snapshotWorld().friends
 function restoreWorld(data){
+ if(Array.isArray(data?.friends)&&data.friends.length===6)
+  data={...data,friends:[...data.friends,...initialFriends.slice(6)]}
  if(!data||data.version!==1||!schoolRoom(data.room)||!Array.isArray(data.items)||
   data.items.length>40||!Array.isArray(data.friends)||data.friends.length!==friends.length)return false
  const fixed=[player,...friends,bag],records=[data.player,...data.friends,data.bag]

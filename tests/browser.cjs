@@ -91,8 +91,8 @@ await create('dog');await create('ball');await choose(570,'Carry');await p.keybo
 await p.waitForFunction(()=>objects.at(-1).fetchable)
 await p.waitForFunction(()=>!objects.at(-1).fetchable&&Math.abs(objects.at(-1).x-player.x)<140,null,{timeout:10000})
 console.log('Legacy save, reset and fetch passed')
-console.log('48-object CPU time in ms per update and canvas submission',await p.evaluate(()=>{
- while(objects.length<48)add(objects.length%2?'elephant':'robot',60+(objects.length*73)%1150,floor,['dancing'])
+console.log('40 spawned objects CPU time in ms per update and canvas submission',await p.evaluate(()=>{
+ while(objects.filter(o=>loose(o)&&!o.bag).length<40)add(objects.length%2?'elephant':'robot',60+(objects.length*73)%1150,floor,['dancing'])
  const times=[]
  for(let i=0;i<100;i++){
   const start=performance.now();update(1/60);render()

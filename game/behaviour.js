@@ -15,11 +15,11 @@ function consume(actor,item,need){
  discard(item)
  actor.mods=actor.mods.filter(m=>m!==need)
  actor.chew=.85;actor.joy=2;actor.intent=null
- if(need==='hungry'&&actor.met&&goals[actor.id]?.action==='eat')actor.fed=true
+ if(goals[actor.id]?.action==='eat'&&need===(goals[actor.id].need||'hungry'))actor.fed=true
  return true
 }
 function want(o){
- if(o.met&&!o.done&&goals[o.id]?.action==='eat'&&!o.fed)return 'hungry'
+ if(!o.done&&goals[o.id]?.action==='eat'&&!o.fed)return goals[o.id].need||'hungry'
  return has(o,'hungry')?'hungry':has(o,'thirsty')?'thirsty':null
 }
 function closest(o,list,test,radius){

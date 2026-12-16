@@ -20,7 +20,7 @@ function hud(){
  }else if(!reward&&(gear.ride||gear.hat)){
   box(100,650,210,47,cream,16,3);label('X  Get off / Drop',205,681,19)
  }
- if(stamp>0){box(460,24,360,64,cream,18);star(500,55,24);label(count()===friends.length?'All six friends helped!':'Thank you!',661,65,25)}
+ if(stamp>0){box(460,24,360,64,cream,18);star(500,55,24);label(count()===friends.length?'Everyone helped!':'Thank you!',661,65,25)}
 }
 function localBalloon(){return objects.some(o=>here(o)&&o.name==='balloon'&&o.x===609&&!has(o,'heavy'))}
 function render(){
@@ -28,7 +28,7 @@ function render(){
  if(scene==='map')return atlas()
  if(scene!=='school')return fieldScene()
  if(!room){c.globalAlpha=.75;c.fillStyle='#fff4d7';c.fillRect(0,0,W,H);c.globalAlpha=1;c.drawImage(skyline,-cam*.48,0);c.fillStyle='#fff4db77';c.fillRect(0,0,W,H)}
- if(!maps[room])maps[room]=cache(W,room===3?musicRoom:roofGarden)
+ if(!maps[room])maps[room]=cache(W,roomArt[room])
  c.drawImage(maps[room],-cam,0)
  c.save();c.translate(-cam,0);roomEffects()
  for(const e of exits)if(e.from===room)doorCue(e)
@@ -51,7 +51,7 @@ function render(){
  let o=focusNPC,x=clamp(o.x,cam+195,cam+1085),y=Math.max(145,marker(o)-31)
  box(x-184,y-42,368,82,cream,20,3)
  path([x-12,y+38,x,y+55,x+14,y+38],cream,0);line([x-12,y+40,x,y+55,x+14,y+40])
- label(o.done?o.thanks:o.msg,x,y-4,26);label(o.done?'★':o.jp,x,y+23,18,'#74503c')
+ label(o.done?o.thanks:o.msg,x,y-4,23);label(o.done?'★':o.jp,x,y+23,18,'#74503c')
  }
  for(let p of particles)star(p.x,p.y,p.life*13+2)
  c.restore();hud();schoolSigns();drawReward()

@@ -7,9 +7,11 @@ function linkRooms(a,x,b,y,forward,back){
 linkRooms(0,1910,1,135,'SCHOOL','YARD')
 linkRooms(1,1480,3,130,'MUSIC','CLASS')
 linkRooms(1,1870,4,130,'GARDEN','CLASS')
+const wing=['MUSIC','GARDEN','LAB','LUNCH','GYM','ART']
+for(let i=2;i<wing.length;i++)linkRooms(1,1480+i*390,i+3,130,wing[i],'CLASS')
 const schoolRoom=id=>exits.some(e=>e.from===id)
 const portalNear=(x,range)=>exits.find(e=>e.from===room&&Math.abs(x-e.x)<range)
-const portalNames={SCHOOL:'校舎',YARD:'校庭',MUSIC:'音楽室',GARDEN:'屋上',CLASS:'教室'}
+const portalNames={SCHOOL:'校舎',YARD:'校庭',MUSIC:'音楽室',GARDEN:'屋上',CLASS:'教室',LAB:'理科室',LUNCH:'食堂',GYM:'体育館',ART:'図工室'}
 let noteEnd=0,noteIndex=-1,rainEnd=0,audioBus
 const badges=new Set()
 const activities={
@@ -43,7 +45,6 @@ function touchFixture(x,y){
 }
 function roomEffects(){
  if(room===0){
-  windmill(102,513,.94,clock*.45)
   for(let j=0;j<8;j++)part((clock*36+j*341)%2640,290+Math.sin(clock+j)*99,clock+j,()=>oval(0,0,7,3,'#ffb5ab',1))
  }
  if(room===3&&noteEnd>clock){
@@ -67,11 +68,21 @@ function cutRain(x,y){
  c.fillStyle='#3179bd';c.fillRect(x,y,3,12)
 }
 function schoolSigns(){
+ if(stamp>0||reward)return
  const task=activities[room]
  if(task){
   const won=badges.has(room)
   plaque(640,56,476,60,won?'★  '+task.hint+'    できた！':task.hint+'    '+task.text,won?gold:cream,21)
- }else if(room===1&&stamp<=0)plaque(640,52,392,48,'音楽室  Music   ·   屋上  Garden  →',cream,20)
+ }else if(room===1)plaque(640,52,560,48,'音楽室   ·   屋上   ·   理科室   ·   食堂   ·   体育館   ·   図工室   →',cream,19)
+ if(room>=3){
+  const local=friends.filter(here)
+  for(let i=0;i<local.length;i++)star(977+49*i,52,21,local[i].done?gold:'#927c80')
+  const goal=goals[focusNPC?.id]
+  if(goal?.count&&!focusNPC.done){
+   const state=new Map(objects.filter(a=>here(a)&&!a.arriving).map(a=>[a,facts(a)]))
+   plaque(640,661,118,48,nearbySolutions(focusNPC,goal,state)+' / '+goal.count,gold,22)
+  }
+ }
 }
 function bunting(x,y,w){
  const points=[]
@@ -110,17 +121,24 @@ function campus(){
  }
 }
 function corridor(){
- box(1320,0,780,574,'#f9daa0',0,0)
- box(1320,481,780,92,'#bb815c',0,2)
- box(1320,573,780,160,'#abccdb',0,3)
- for(let i=0;i<8;i++){
-  const x=1574+i%4*50,y=347+Math.floor(i/4)*119
+ box(1320,0,2240,574,'#f9daa0',0,0)
+ box(1320,481,2240,92,'#bb815c',0,2)
+ box(1320,573,2240,160,'#abccdb',0,3)
+ for(let n=0;n<5;n++)for(let i=0;i<8;i++){
+  const x=1574+n*390+i%4*50,y=347+Math.floor(i/4)*119
   box(x,y,48,116,i%2?'#86d7c5':'#77b8c2',4,3)
   for(let j=0;j<3;j++)line([x+9,y+14+j*6,x+35,y+14+j*6],2)
   box(x+34,y+56,6,17,cream,2,2)
  }
- bunting(1330,122,683)
- door(1480,574,'MUSIC');door(1870,574,'GARDEN')
+ for(let i=0;i<wing.length;i++){
+  const x=1480+390*i
+  bunting(x-195,96,390)
+  door(x,574,wing[i])
+  if(i<5){
+   box(x+125,197,135,101,cream,5,3)
+   part(x+192,247,0,()=>{c.scale(.48,.48);roomEmblem(i+3)})
+  }
+ }
 }
 function stageFloor(){
  box(0,557,W,170,'#d4965d',0,3)
@@ -145,7 +163,7 @@ function musicRoom(){
   box(x,310,76,115,cream,6,3);label(['Do','Re','Mi','Fa','Sol','La','Ti','Do'][i],x+38,404,23)
  }
  for(const j of [1,2,4,5,6])box(409+76*j,310,30,57,ink,3,1)
- label('タップして ひいてみよう！',729,486,24,cream)
+ label('タップして ひいてみよう！',729,456,21,cream)
  for(const x of [353,1100])for(const y of [188,312,465])star(x,y,15)
  stageFloor();door(130,574,'CLASS')
 }
