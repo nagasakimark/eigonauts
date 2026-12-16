@@ -46,6 +46,7 @@ function menu(o){
   list.append(b)
  }
  add('Add adjectives','ことばをつける',()=>notebook(o))
+ if(!inLesson()){
  if(o===player)add('Use notebook','ノートを開く',()=>notebook())
  if(o.id!=null)add('Talk','話す',()=>approach(o))
  contextual(o,add)
@@ -57,6 +58,7 @@ function menu(o){
    add(o.off?'Turn on':'Turn off',o.off?'つける':'とめる',()=>{o.off=!o.off})
   }
   add('Remove','消す',()=>discard(o))
+ }
  }
  dialog.showModal();dialog.scrollTop=0;list.firstChild.focus()
 }

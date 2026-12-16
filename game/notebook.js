@@ -13,6 +13,21 @@ function notebook(o=null){
   if(gloss){let s=document.createElement('small');s.textContent=gloss;b.append(s)}
   parent.append(b);return b
  }
+ $('#browse').hidden=inLesson()
+ if(inLesson()){
+  const word=editing?'dancing':'dog'
+  $('#title').textContent=editing?'「dancing」で犬をおどらせよう！':'「dog」で犬をよぼう！'
+  $('#ok').textContent=editing?'Change 決定':'Create 作る'
+  input.placeholder=word
+  function lessonRefresh(){
+   matches.replaceChildren();tabs.replaceChildren();d.replaceChildren()
+   $('p').textContent='「'+word+'」と入力しよう。下のボタンでもいいよ。'
+   button(matches,word,()=>{input.value=word;input.focus();lessonRefresh()},japanese[word])
+   if(normalize(input.value).trim()===word)$('p').textContent='緑のボタンをおしてね！'
+  }
+  input.onkeydown=null;input.oninput=lessonRefresh;lessonRefresh()
+  dialog.showModal();input.focus();return
+ }
  let browsing=false
  $('#browse').onclick=()=>{browsing=!browsing;refresh();input.focus()}
  let groups=Object.keys(lexicon).slice(editing?4:0),active=editing?'Actions':'Animals',options=[],cursor=-1
@@ -60,7 +75,8 @@ function notebook(o=null){
 }
 $('#close').onclick=()=>dialog.close()
 $('form').onsubmit=e=>{
- e.preventDefault();let p=parse(input.value)
+ e.preventDefault();if(inLesson())return lessonSubmit()
+ let p=parse(input.value)
  if(!p||selected&&selected.name!==p.name){$('p').textContent='Choose words below • 下の言葉を選んでね';return}
  if(selected){selected.mods=p.mods;selected.intent=null;syncGear()}
  else{
@@ -78,9 +94,10 @@ function help(){
  let d=$('div');d.replaceChildren()
  for(let msg of ['Click to walk or use ← → / A D • クリックで移動','Space / ↑ to jump • ジャンプ','Click ! to talk. Click a character for actions. • キャラクターをクリック','N opens the notebook • ノートで作ろう','Drag objects • ドラッグで移動','Click a nearby object for actions • 物をクリック','X to drop or get off • X ではなす・おりる','T to throw • T で投げる','Try a hungry cat and fish • おなかがすいたねこに魚','Hold ↑ on a ladder • はしごで ↑ を長押し','Click the school door • ドアから出入り']){
  let p=document.createElement('p');p.textContent=msg;d.append(p)}
+ if(scene==='title'){let back=document.createElement('button');back.textContent='もどる';back.onclick=()=>dialog.close();d.append(back);return}
  let reset=document.createElement('button');reset.textContent='Play again ↻';reset.onclick=()=>{
  if(reset.textContent==='Play again ↻'){reset.textContent='Reset world and stars?';return}
- resetting=true;try{localStorage.removeItem(saveKey);localStorage.removeItem('eigoSchool')}catch{}
+ resetting=true;try{localStorage.removeItem(tutorialKey);localStorage.removeItem(saveKey);localStorage.removeItem('eigoSchool')}catch{}
  location.reload()
  };d.append(reset)
  let b=document.createElement('button');b.textContent='Close ×';b.onclick=()=>dialog.close();d.append(b)

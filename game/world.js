@@ -25,6 +25,7 @@ try{
 }catch{}
 function count(){return friends.filter(o=>o.done).length}
 function update(dt){
+ if(scene==='map'){clock+=dt;return}
  if(reward){advanceReward(dt);return}
  clock+=dt;hint-=dt;stamp-=dt
  let local=objects.filter(here)
@@ -50,6 +51,7 @@ function update(dt){
  simulate(state,dt)
  for(const o of state.keys())if(!objects.includes(o))state.delete(o)
  for(const [o,tags] of state)o.dance=tags.has("dancing")||o.done&&goals[o.id]?.self==="dancing"
+ if(inLesson())lessonUpdate()
  for(let o of friends.filter(here)){
  if(o.done)continue
  if(!o.met&&closeTo(o,player,170)&&!route&&dest==null&&!focusNPC){
@@ -60,7 +62,7 @@ function update(dt){
  }
  for(let o of local){
  if(o.id===0&&o.done)o.y=has(o,'flying')?365+9*Math.sin(clock*3):Math.min(floor,o.y+dt*165)
- if(loose(o)&&!equipped(o)&&o!==drag?.o&&o.name==='balloon'&&friends[0].met&&!friends[0].done&&Math.abs(o.x-538)<188){o.x=609;o.y=friends[0].y-145}
+ if(scene==='school'&&loose(o)&&!equipped(o)&&o!==drag?.o&&o.name==='balloon'&&friends[0].met&&!friends[0].done&&Math.abs(o.x-538)<188){o.x=609;o.y=friends[0].y-145}
  if(o.bag&&friends[5].done&&drag?.o!==o){o.x=1102;o.y=573}
  }
  for(let p of particles){p.life-=dt;p.x+=p.vx*dt;p.vy+=dt*725;p.y+=p.vy*dt}

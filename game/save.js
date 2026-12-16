@@ -11,7 +11,7 @@ function snapshotWorld(){
   items:looseItems.map(record),slots:Object.fromEntries(Object.entries(gear).map(([k,v])=>[k,looseItems.indexOf(v)]))}
 }
 function saveWorld(){
- if(resetting)return
+ if(resetting||scene!=='school')return
  try{localStorage[saveKey]=JSON.stringify(snapshotWorld())}catch{}
 }
 function restoreWorld(data){
@@ -38,7 +38,7 @@ function restoreWorld(data){
  }
  discovered.clear()
  if(Array.isArray(data.words))for(const w of data.words)if(nouns.includes(w)||axes.has(w))discovered.add(w)
- objects=objects.filter(o=>fixed.includes(o))
+ objects=[...fixed]
  room=data.room
  fixed.forEach((o,i)=>apply(o,records[i]))
  player.room=room;player.x=clamp(data.player.x,50,widths[room]-50)

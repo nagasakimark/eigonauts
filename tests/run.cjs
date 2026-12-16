@@ -14,6 +14,7 @@ for(const [,file] of fs.readFileSync('index.html','utf8').matchAll(/<script src=
  vm.runInContext(fs.readFileSync(file,'utf8'),context,{filename:file})
 }
 vm.runInContext(`
+assert.equal(scene,'title');showMap();beginLesson();taught=true;enterSchool()
 function tick(t){for(let i=0;i<60*t;i++)update(1/60)}
 function enter(w,o){notebook(o);input.value=w;$('form').onsubmit({preventDefault(){}});assert(!dialog.open)}
 assert.equal(goals.length,friends.length)

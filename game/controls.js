@@ -4,6 +4,10 @@ function marker(o){return Math.max(120,topOf(o)-42)}
 canvas.onpointerdown=e=>{
  if(reward)return
  let [x,y]=pos(e);hint=0
+ if(scene==='map')return mapClick(x,y)
+ if(inLesson())return lessonPoint(e,x,y)
+ if(scene==='title'&&y>613&&Math.abs(x-640)<194)return showMap()
+ if(scene==='school'&&Math.abs(x-255)<65&&y<97)return showMap()
  if(y<110&&x>1160)return notebook()
  if(y<110&&x<120)return help()
  if(y>615&&x>1160)return jump()
@@ -32,16 +36,23 @@ canvas.onpointermove=e=>{
  if(Math.hypot(x-d.x,y-d.y)>7)d.moved=true
  if(d.moved){d.o.fetchable=false;d.o.vx=0;d.o.grounded=false;d.o.x=clamp(d.ox+x-d.x,55,widths[room]-55);d.o.y=clamp(d.oy+y-d.y,120,floor);d.o.vy=0}
 }
-canvas.onpointerup=()=>{if(drag&&!drag.moved)menu(drag.o);drag=null}
-canvas.onpointercancel=()=>drag=null
+canvas.onpointerup=()=>{
+ if(inLesson()&&drag){
+  if(Math.abs(puppy.x-858)>91){puppy.x=575;puppy.y=floor;puppy.grounded=true}
+ }else if(drag&&!drag.moved)menu(drag.o)
+ drag=null
+}
+canvas.onpointercancel=()=>{if(inLesson()&&drag){puppy.x=575;puppy.y=floor}drag=null}
 window.onkeydown=e=>{
  if(dialog.open||reward)return
+ if(e.repeat&&['Enter','m','n','e'].includes(e.key))return
+ if(journeyKeys(e.key)){e.preventDefault();return}
  keys[e.key]=true;hint=0
  if(e.repeat)return
  if(e.key===' '||(['ArrowUp','w'].includes(e.key)&&!supportAt(player,objects)))jump()
  if(e.key==='t')toss()
  if(e.key==='x')release()
- if(e.key==='n')notebook()
+ if(e.key==='n'){e.preventDefault();notebook()}
  if(e.key==='h')help()
  if(e.key==='e'){
  if(Math.abs(player.x-doors[room])<125)return goDoor()

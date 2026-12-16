@@ -20,3 +20,11 @@ Optional browser smoke test with Playwright and Chrome installed — run node te
 The shared side-view rig in game/quadrupeds.js draws far legs, tail, torso, near legs and head in order. Keep the feet at local y = 0 and draw facing right. Choose proportions, markings, gait, ears and tail from the species profile. Head details belong in game/animal-heads.js. Use static path strings so the Path2D cache stays bounded. Check picking width, overlay height and any seat offset at normal and modified scales.
 
 Run `node tests/animals.cjs animals.png` with @napi-rs/canvas installed to compare the eight profiles. Test both directions and inspect walking, dancing and eating at gameplay size.
+
+## Opening and first lesson
+
+START opens the Windmill Town area of the world map. 世界地図 zooms out to the 12-region overview. The meadow is intentionally temporary. School saves are parked while the title, map or lesson is active. Completing the Japanese dance lesson unlocks the school on this browser. The school map button or M returns to the map. The meadow pin replays the lesson. Resetting the world clears the completion flag too.
+
+Keyboard route from the title — Enter, Enter, Right, Space, Enter, N, type dog and press Enter, Enter to inspect, Enter to edit, type dancing and press Enter, Right to deliver the dog. Wait for the celebration, then Enter twice to reach the school.
+
+Run node tests/journey.cjs in a fresh Playwright Chrome context. The first optional argument selects the test URL and the second an existing output directory for screenshots. This test completes the required lesson. The separate school regression suite seeds the completion flag to test legacy saves independently.
