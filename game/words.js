@@ -27,6 +27,8 @@ Object.assign(lexicon,{
  Touch:{soft:'やわらかい',hard:'かたい',shiny:'ぴかぴかの'},
  Taste:{sweet:'あまい',sour:'すっぱい',bitter:'にがい',spicy:'からい',salty:'しょっぱい',delicious:'とてもおいしい'},
  Weather:{sunny:'晴れの',cloudy:'くもりの',rainy:'雨ふりの',snowy:'雪のふる',windy:'風の強い'},
+ State:{frozen:'こおった',melted:'とけた',burning:'もえている'},
+ Water:{wet:'ぬれた',dry:'かわいた'},
  Condition:{dirty:'よごれた',clean:'きれいな',broken:'こわれた',fixed:'直った'},
  Actions:{growing:'育っている',flying:'飛んでいる',singing:'歌っている',dancing:'おどっている',living:'生きている',bouncy:'よくはずむ'}
 })
@@ -67,7 +69,7 @@ function combine(list,word,toggle=false){
  return out
 }
 const adjectiveNames={repaired:'fixed',working:'fixed',repair:'fixed',fix:'fixed',grown:'growing',grow:'growing',sprouting:'growing',little:'small',large:'big',enormous:'giant',quick:'fast',grey:'gray',golden:'gold',colourful:'colorful',pretty:'beautiful',tasty:'delicious',yummy:'delicious',
- scared:'nervous',mad:'angry',clever:'smart',naughty:'bad',mischievous:'bad',elderly:'old'}
+ scared:'nervous',mad:'angry',clever:'smart',naughty:'bad',mischievous:'bad',elderly:'old',icy:'frozen',soaked:'wet'}
 function parse(text){
  const s=normalize(text).trim(),form=selected&&axes.has(s.split(' ').at(-1))?null:nounForm(s)
  const name=form?(aliases[form]||form):selected?.name

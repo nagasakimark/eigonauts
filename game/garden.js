@@ -37,12 +37,11 @@ function plantRig(o,t,f){
   cut('M-25 -11Q-16 -30 17 -33',null,3,cream)
   if(!g)return
  }
- const h=n==='seed'?17+g*56:n==='sprout'?39+g*33:68
+ const h=n==='seed'?17+g*22:n==='sprout'?39+g*33:68
  part(0,-base,.04*Math.sin(t*2+o.phase),()=>{
   c.save();c.scale(1,h/62);cut('M-4 2L-8 -29 -2 -62 3 -64 -2 -31 4 1Z',n==='sapling'?'#926340':'#65a951',2);c.restore()
   leafPair(0,-h*.45,.88)
   if(['sunflower','rose','tulip'].includes(n))blossom(0,-h,n==='sunflower'?gold:red,n)
-  else if(n==='seed'&&g>.85)blossom(0,-h,'#ff9584','flower')
   else leafPair(0,-h,n==='sapling'?1.1:.7)
  })
  if(n==='plant'){

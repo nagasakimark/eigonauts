@@ -1,4 +1,4 @@
-// Textbook words that work in the game, in unit order. The notebook shows one tab per book.
+// Textbook words that work in the game, in unit order. The notebook suggests these first.
 // Made from the vocabulary lists in nagasakimark/draw.
 const textbook={
  "Let's Try 1":"happy|sad|hungry|excited|tired|sleepy|angry|surprised|red|blue|green|yellow|orange fruit|orange|brown|purple|pink|black|white|gray|carrot|cucumber|green pepper|onion|tomato|banana|peach|pineapple|strawberry|circle|square|triangle|rectangle|star|heart|diamond|moon|cat|dog|elephant|gorilla|horse|monkey|moth|owl|panda|seahorse|spider|tiger|nest|tree|footprints|mouse|cow|rabbit|dragon|snake|sheep|chicken|wild boar|big|small|long|short|round|cute|scary|shiny".split('|'),

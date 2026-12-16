@@ -1,7 +1,7 @@
 // Rejects incomplete or misspelled words, rules and quests before they can reach a student. Loaded by run.cjs.
 {
  const faults=[],say=(who,what)=>faults.push(' ✗ '+who+': '+what)
- const fields=new Set('group kind jp aka made kg does eats likes heat carries seat sound color height width moves draw rig face looks write speed inside top worn'.split(' '))
+ const fields=new Set('group kind jp aka made kg does eats likes heat carries seat sound color height width moves draw rig face looks write speed inside top worn becomes'.split(' '))
  const meanings={}
  for(const [name,w] of Object.entries(catalog)){
   const bad=what=>say(name,what)
@@ -41,11 +41,33 @@
   if(!new RegExp("['\" ]"+t+"['\" ]").test(engine)&&!Object.values(catalog).some(w=>[...w.eats||[],...w.likes||[]].includes(t)))say('trait '+t,'nothing in the game reads it')
   if(!['alive'].includes(t)&&!Object.keys(catalog).some(n=>baseFacts.get(n).includes(t)))say('trait '+t,'no word has it')
  }
- const derived=new Set(['soaks','metal','burns','wet','airy','rhythm','cooling','cooled','frozen','airborne','portable','tall'])
+ const derived=new Set(['soaks','metal','burns','airy','rhythm','cooling','cooled','airborne','portable','tall'])
  for(const r of reactionTable){
   for(const t of [r.on,r.not,r.near,r.unless].flatMap(s=>s?s.split(' '):[]))if(!traits[t]&&!axes.has(t)&&!derived.has(t))say('rule '+r.does,'unknown trait "'+t+'"')
   if(!r.feels&&!outcomes[r.does])say('rule '+r.does,'has no outcome')
   if(r.near&&!r.within)say('rule '+r.does,'needs a distance in within')
+ }
+ // Everything that changes must change into something real, and never round in a circle.
+ const goesTo=(name,event)=>{const r=resultOf(name,event);return r&&r[0]!=='+'?r:null}
+ for(const [who,o] of [...Object.entries(catalog),...Object.entries(materials).map(([k,m])=>['material '+k,m])]){
+  for(const [event,result] of Object.entries(o.becomes||{})){
+   if(!changeEvents[event])say(who,'unknown change "'+event+'". Use one of '+Object.keys(changeEvents).join(', '))
+   else if(result[0]==='+'?!axes.has(result.slice(1)):!catalog[result])say(who,event+' gives "'+result+'", which is not in the game')
+   else if(result===who)say(who,event+' turns it into itself')
+  }
+ }
+ for(const [name,m] of Object.entries(materials))for(const [point,event] of [['melts','melt'],['freezes','freeze'],['burns','burn']])
+  if(m[point]!=null&&!m.becomes?.[event])say('material '+name,point+' but does not say what it becomes')
+ for(const name of nouns){
+  for(const event of Object.keys(changeEvents)){
+   let at=name,steps=0
+   while((at=goesTo(at,event))&&at!==name&&steps++<20);
+   if(steps>=20||at===name)say(name,event+' goes round in a circle')
+  }
+  const melted=goesTo(name,'melt'),cold=goesTo(name,'freeze')
+  if(melted&&materials[catalog[melted].made].freezes==null)say(name,'melts into '+melted+', which cannot freeze again')
+  if(cold&&materials[catalog[cold].made].melts==null)say(name,'freezes into '+cold+', which cannot melt again')
+  if(catalog[name].becomes?.grow&&!baseFacts.get(name).includes('plant'))say(name,'only plants grow')
  }
  const ids=new Set()
  for(const q of quests){

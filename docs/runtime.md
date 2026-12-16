@@ -1,10 +1,10 @@
 # Simulation guide
 
-This is the current implementation record. The original CSV files are the planning baseline. There are **438 nouns and 99 adjectives**, plus aliases. The expanded school includes 18 star requests and two activity badges. See [School solutions](school-solutions.md) for the room guide, vocabulary rules and test coverage.
+This is the current implementation record. The original CSV files are the planning baseline. There are **439 nouns and 104 adjectives**, plus aliases. The expanded school includes 18 star requests and two activity badges. See [School solutions](school-solutions.md) for the room guide, vocabulary rules and test coverage.
 
 ## Try it in the notebook
 
-Press N, enter an English phrase and press Enter. Click an object or character to see its portrait and available actions. Add adjectives always comes first. Click ! to talk directly. Use the arrow keys and Enter to select an action, or Escape to close the menu. The Words button expands vocabulary categories. Spelling suggestions preserve valid words and require a selection before creation. Drag distant objects closer or choose Walk closer. Use H for controls.
+Press N, enter an English phrase and press Enter. Click an object or character to see its portrait and available actions. Add adjectives always comes first. Click ! to talk directly. Use the arrow keys and Enter to select an action, or Escape to close the menu. The notebook has no word lists to browse. It shows up to six suggestions for what has been typed, or a few starters. Spelling suggestions preserve valid words and require a selection before creation. Drag distant objects closer or choose Walk closer. Use H for controls.
 
 | Experiment | Expected result |
 |---|---|
@@ -15,7 +15,9 @@ Press N, enter an English phrase and press Enter. Click an object or character t
 | flying desk | Choose Ride. A grounded desk also works as a jump-through platform. |
 | strong | Apply to the player to lift heavier objects. Heavy, light, size and moisture affect the mass check. |
 | cold singing refrigerator | Drag it between the penguin and the boy. Both reactions work simultaneously when observers are close enough. |
-| hot rock + ice + flower | Place in contact. Ice becomes a puddle and the flower grows. Change hot to cold to reverse melting. |
+| hot rock + ice + flower | Place in contact. Ice turns into water and the flower grows. Change hot to cold and the water turns back into ice. |
+| fire + egg, bread, potato or book | They become fried egg, toast, french fries and ash. |
+| rain + seed | It becomes a sprout, a sapling and then a tree. |
 | broken piano + robot | The nearby robot repairs the piano. Music resumes and listeners dance. |
 | sad sick girl + doctor | A created doctor approaches a created patient. Friendly creatures can cheer up a sad companion. |
 | scary robot + dog | The dog retreats. Try brave on the dog or invisible on the robot. |
@@ -26,7 +28,7 @@ Press N, enter an English phrase and press Enter. Click an object or character t
 
 Pet cheers up nearby animals. Turn off pauses an instrument, fan or refrigerator's built-in effect for this visit. Choose Play music for a short synthesized motif. A separately added singing or cold adjective still works. Quest characters and the doctor's bag cannot be removed.
 
-The My words tab records successful English creations and edits on this browser. Listen appears when the browser reports an installed local English voice. Words and progress stay on the device. Use the gear icon for Settings. Reset stars & badges preserves tutorial completion and learned words. Reset everything also clears the notebook and restarts the tutorial. Both actions require a second confirmation.
+Words and progress stay on the device. Use the gear icon for Settings. Reset stars & badges preserves tutorial completion and learned words. Reset everything also clears the learned words and restarts the tutorial. Both actions require a second confirmation.
 
 ## Runtime boundaries
 
@@ -37,6 +39,7 @@ The My words tab records successful English creations and edits on this browser.
 - **actions** owns hand, accessory and mount slots. Carrying checks mass, wearing checks compatibility and riding checks load. Equipment follows its owner. Only hand and accessory cross doors. Dragging, removal and replacement must release or invalidate any dependent intent.
 - **behaviour** chooses targets about ten times per second. Stable creation order breaks ties. Eating and drinking use exclusive claims. Movement runs each frame and rechecks targets before commit. The rabbit quest reads the completed meal. Created actors can roam. Story characters stay at their posts except for authored quest movement.
 - **reactions** is one table. Each row says which traits change, what must be near and how close. All results are decided before any is applied, so creation order does not matter. Temperature is in degrees: every source adds or takes away heat, and things drift toward it. Things in the air reach the ground below. Searches are bounded by the active room and the 40-created-object cap.
+- **changes** turns one thing into another. Words and materials say the result in becomes, and one function applies it. Wet, dry, frozen, melted and burning are ordinary adjectives that students can also type. Story characters and the quest bag can gain an adjective but never turn into another word.
 - **pose and art** layer the existing articulated rigs with riding, carrying, eating, shivering, visibility and status effects. Use the same ground anchors for graphics and hit tests.
 - **save** keeps stars and badges by name, word history and the last school room. Versions 1 and 2 and the oldest flag list are upgraded on load. Progress this edition does not recognise is kept and written back. Never edit the firstQuests list or rename a quest id.
 

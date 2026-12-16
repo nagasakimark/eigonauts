@@ -22,11 +22,13 @@ const kinds={
  thing:{does:['mendable']}
 }
 // What things are made of. Melting and freezing points are in degrees.
+// becomes is the usual result for that material. See game/changes.js.
+const burnsAway={burn:'ash'}
 const materials={
- skin:{soaks:true},leaf:{soaks:true,burns:true},fruit:{},meat:{},bread:{soaks:true},
- wood:{soaks:true,burns:true},paper:{soaks:true,burns:true},fabric:{soaks:true,burns:true},
+ skin:{soaks:true},leaf:{soaks:true,burns:true,becomes:burnsAway},fruit:{},meat:{},bread:{soaks:true},
+ wood:{soaks:true,burns:true,becomes:burnsAway},paper:{soaks:true,burns:true,becomes:burnsAway},fabric:{soaks:true,burns:true,becomes:burnsAway},
  metal:{metal:true},glass:{},plastic:{},rubber:{},stone:{},soil:{soaks:true},cloud:{},star:{},
- ice:{melts:28,rest:0},cream:{melts:28,rest:0},liquid:{freezes:0}
+ ice:{melts:28,rest:0,becomes:{melt:'water'}},cream:{melts:28,rest:0,becomes:{melt:'+melted'}},liquid:{freezes:0,becomes:{freeze:'+frozen'}}
 }
 // Every ability a word can have. The meaning is for people. The checker rejects any other spelling.
 const traits={

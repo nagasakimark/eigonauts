@@ -114,8 +114,8 @@ function drawEntity(o,layer){
  if(has(o,'flying'))for(let i of [-1,1])part(i*28,-64,i*Math.sin(t*12)*.62,()=>path([0,0,58*i,-40,53*i,-6,39*i,7,37*i,17,6*i,21],cream,3))
  const [wide,high]=stretch(o)
  c.save();c.scale(wide,high)
- if(o.phaseState==='melted'){
-  oval(0,-6,48,8,word.made==='ice'?'#7ddaf5':f,2);oval(10,-8,15,2,cream,0)
+ if(has(o,'melted')&&!live){
+  oval(0,-6,48,8,f,2);oval(10,-8,15,2,cream,0)
  }else if(o.bag){box(-22,-72,44,24,'#a56544');box(-43,-59,86,58,'#a76542');box(-42,-58,84,29,'#d89655');box(-7,-34,14,15,gold)
  }else if(word.rig)quadruped(o,t,f,dance)
  else if(p){
@@ -135,6 +135,7 @@ function drawEntity(o,layer){
  pigment=null
  conditionArt(o,t)
  if(o.dir===-1)c.scale(-1,1)
+ if(o.turned>0)turnedSign(o,s)
  let y=-rigHeight(o)-8
  if(has(o,'warm'))for(let i=-1;i<=1;i++)line([i*10,y,i*10+3,y-6,i*10,y-12],2)
  if(has(o,'fast')||has(o,'slow'))label(has(o,'fast')?'»':'›',30,y-15,25)
@@ -144,9 +145,17 @@ function drawEntity(o,layer){
  if(has(o,'heavy')||has(o,'light'))label(has(o,'heavy')?'↓':'↑',0,y,23)
  c.restore()
 }
+// The new word appears for a moment when something turns into something else.
+function turnedSign(o,s){
+ part(0,-rigHeight(o)-34-8*Math.min(1,(2.6-o.turned)*4),0,()=>{
+  c.scale(1/s,1/s);c.globalAlpha*=Math.min(1,o.turned*2)
+  const text=spell(o.name),w=Math.max(44,text.length*7+18,japanese[o.name].length*8+14)
+  path([-w,-24,w,-26,w-3,22,9,22,0,34,-9,22,-w+3,23],cream,3);label(text,0,0,22);label(japanese[o.name],0,17,13,'#74503c')
+ })
+}
 // Local coordinates use a ground anchor. Heights also drive picking and overlays.
 function rigHeight(o){
- return (o.name==='seed'&&o.growth?60+o.growth*61:catalog[o.name].height)*stretch(o)[1]
+ return (o.name==='seed'&&o.growth?44+o.growth*22:catalog[o.name].height)*stretch(o)[1]
 }
 // Words without moves:true look the same every frame, so paint each one once and reuse the picture.
 const stills=new Map(),world2d=c

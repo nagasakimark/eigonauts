@@ -80,6 +80,7 @@ function planActors(list){
  }
 }
 function act(o,dt){
+ if(has(o,'frozen')&&o!==player)return
  if(o===drag?.o||o===gear.ride||o.arriving||o===gear.hand||o===gear.hat)return
  if(o.intent){
   const {kind,item}=o.intent
@@ -125,6 +126,7 @@ let thinkIn=0
 function simulate(state,dt){
  const list=[...state.keys()]
  for(const o of list){
+  if(o.turned)o.turned=Math.max(0,o.turned-dt)
   if(o.chew)o.chew=Math.max(0,o.chew-dt)
   if(o.joy)o.joy=Math.max(0,o.joy-dt)
  }

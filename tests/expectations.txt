@@ -1,7 +1,7 @@
 # What should happen when things meet. One line each, in the game's own English.
 #   things + things -> who does what
 # Add a line whenever a student finds something odd, then run: node tests/run.cjs
-# Outcomes: melts, freezes, gets wet, gets clean, grows, gets fixed, feels better, dances, is afraid,
+# Outcomes: becomes X, dries, thaws, melts, freezes, gets wet, gets clean, grows, gets fixed, feels better, dances, is afraid,
 #   gets eaten, moves closer, moves away, cools down, warms up, floats, rolls
 # Player: carry, ride, wear, climb, stand on. Put "does not" or "cannot" in front for the opposite.
 
@@ -311,3 +311,46 @@ cloudy dog + flower -> flower does not grow
 open book + fire -> open book catches fire
 light blue cat -> light blue cat does not float
 sky blue bird -> light blue bird floats
+
+# Turning into something else (the becomes line of a word or its material)
+sun + ice -> ice becomes water
+hot rock + ice -> ice becomes water
+sun + snow -> snow becomes water
+hot rock + shaved ice -> shaved ice becomes water
+refrigerator + water -> water becomes ice
+cold rock + water -> water becomes ice
+hot ice -> hot ice becomes hot water
+melted ice -> melted ice becomes water
+frozen water -> frozen water becomes ice
+cold water -> cold water does not become ice
+cold water -> cold water does not freeze
+sun + ice cream -> ice cream becomes melted ice cream
+refrigerator + melted ice cream -> melted ice cream becomes ice cream
+refrigerator + milk -> milk becomes frozen milk
+frozen milk -> frozen milk thaws
+frozen cat -> frozen cat thaws
+hot rock + egg -> egg becomes fried egg
+fire + egg -> egg becomes fried egg
+sun + egg -> egg becomes chicken
+egg -> egg does not become chicken
+fire + bread -> bread becomes toast
+fire + meat -> meat becomes steak
+fire + corn -> corn becomes popcorn
+fire + fish -> fish becomes grilled fish
+fire + potato -> potato becomes french fries
+fire + sugar -> sugar becomes candy
+sun + bread -> bread does not become toast
+hot rock + living egg -> living egg does not become fried egg
+fire + book -> book becomes ash
+fire + table -> table becomes ash
+burning book -> burning book becomes ash
+burning rock -> burning rock does not become ash
+burning book + ice -> ice becomes water
+rain + burning book -> burning book goes out
+fire + waterproof book -> waterproof book does not become ash
+rain + seed -> seed becomes sprout
+rain + seed -> seed becomes tree
+gardener + sapling -> sapling becomes tree
+ash + flower -> flower grows
+sun + wet box -> wet box dries
+fire + potato + ice -> potato becomes french fries

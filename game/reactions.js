@@ -33,14 +33,14 @@ const outcomes={
  grow(o){
   if((o.growth||0)>=1)return
   o.growth=Math.min(1,(o.growth||0)+.065)
-  if(o.growth===1)burst(o.x,topOf(o))
+  if(o.growth===1&&!become(o,'grow')){(o.did??={}).grow=true;burst(o.x,topOf(o))}
  },
- soak(o){if(!(o.warmth>0))o.wet=80},
- wash(o){o.mods=o.mods.filter(m=>m!=='dirty')},
+ soak(o){if(!(o.warmth>0)){o.damp=80;if(!has(o,'wet'))gain(o,'wet')}},
+ wash(o){lose(o,'dirty')},
  mend(o){repairObject(o)},
- burn(o){if(loose(o)&&!o.bag)o.burning=50},
+ burn(o){if(loose(o)&&!o.bag){o.fuel=50;gain(o,'burning')}},
  douse(o){
-  if(o.burning){o.burning=0;o.wet=80}
+  if(has(o,'burning')){lose(o,'burning');o.fuel=null;o.damp=80;gain(o,'wet')}
   else if(loose(o)){burst(o.x,o.y-40);discard(o)}
  },
  blow(o,source){
@@ -49,7 +49,7 @@ const outcomes={
   o.x=clamp(o.x+move,55,widths[room]-55)
   if(o.flight)o.flight.x=o.x
  },
- rest(o){o.mods=o.mods.filter(m=>m!=='sleepy'&&m!=='tired');o.joy=2},
+ rest(o){lose(o,'sleepy','tired');o.joy=2},
  scare(o,source){o.afraid=true;o.threat=source},
  pull(o,source){
   const gap=Math.abs(o.x-source.x)
@@ -114,36 +114,21 @@ function environment(list){
    o.growthBoost-=.1
    if(!done.has('grow')&&self.has('plant'))results.push([o,'grow',o])
   }
-  let heat=0,chill=0
+  let heat=0,chill=0,hotGap=1,coldGap=1
   for(const a of sources){
    const h=a===o?0:compiled(a).heat
-   if(h&&reaches(a,o,185)){heat=Math.max(heat,h);chill=Math.min(chill,h)}
+   if(!h||!reaches(a,o,185))continue
+   const gap=Math.max(30,Math.abs(a.x-o.x))
+   if(h>heat){heat=h;hotGap=gap}
+   if(h<chill){chill=h;coldGap=gap}
   }
+  // Between hot and cold, the closer one counts for more.
+  if(heat&&chill)hotGap<coldGap?chill*=hotGap/coldGap:heat*=coldGap/hotGap
   results.push([o,null,heat+chill])
  }
  for(const o of sources){
   o.afraid=false;o.threat=null
-  // Something on fire burns for five seconds, then it is gone.
-  if(o.burning&&--o.burning<=0){burst(o.x,o.y-30);discard(o)}
+  burnDown(o)
  }
  for(const [o,does,source] of results)if(objects.includes(o))does?outcomes[does](o,source):temperature(o,source)
-}
-// Things drift toward the temperature around them. Cold air and hot rocks act at different strengths.
-function temperature(o,outside){
- const mat=material(o),word=o.mods.find(m=>heatWords[m])
- const rest=o.phaseState==='melted'?roomHeat:mat.rest??roomHeat
- const aim=word?roomHeat+heatWords[word]:outside?roomHeat+outside:rest
- o.temp??=rest
- o.temp+=(aim-o.temp)*(word||outside?.12:.01)
- o.warmth=Math.sign(aim-roomHeat)
- const before=o.phaseState||null
- let now=before
- if(mat.melts!=null)now=before?o.temp<=2?null:before:o.temp>=mat.melts?'melted':null
- if(mat.freezes!=null)now=before?o.temp>=10?null:before:o.temp<=mat.freezes?'frozen':null
- if(now!==before){o.phaseState=now;burst(o.x,o.y-30)}
- if(o.wet)o.wet=o.warmth>0?0:o.wet-1
- // A strong opposite wears the adjective off. A fan cannot cool a hot rock, but a refrigerator can.
- const fading=word==='hot'&&outside<=-25||word==='warm'&&outside<=-15||(word==='cold'||word==='snowy')&&outside>=20
- o.fade=fading?(o.fade||0)+1:0
- if(o.fade>=15){o.fade=0;o.mods=o.mods.filter(m=>m!==word);burst(o.x,o.y-30)}
 }

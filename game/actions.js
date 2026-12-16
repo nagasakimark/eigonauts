@@ -29,12 +29,12 @@ function detach(slot){
  player.grounded=false
 }
 function allows(o,slot){
- if(!o||o.phaseState==='melted'||!loose(o)||o.bag||!here(o)||!objects.includes(o)||has(o,'broken'))return false
+ if(!o||has(o,'melted')||!loose(o)||o.bag||!here(o)||!objects.includes(o)||has(o,'broken'))return false
  const tags=facts(o)
  if(slot==='hand')return mass(o)<=capacity(player)&&!tags.has('alive')&&!has(o,'hot')
  if(slot==='hat')return tags.has('wearable')&&!tags.has('alive')&&size(o)<=size(player)*1.6
  if(slot==='ride')return rideable(o)&&
-  !o.phaseState&&size(o)>=.6&&capacity(o)>=mass(player)+(gear.hand?mass(gear.hand):0)
+  !has(o,'frozen')&&size(o)>=.6&&capacity(o)>=mass(player)+(gear.hand?mass(gear.hand):0)
  return false
 }
 function attach(o,slot){

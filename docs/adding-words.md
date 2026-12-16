@@ -25,6 +25,7 @@ Add it to the matching file in `game/content/`. Nothing else needs editing.
 | kg | Real weight. The player can carry 20 kg. Animals of 75 kg or more can be ridden. |
 | does | Abilities, from `traits` in `game/registry.js`. Leave out the ones its kind already has. |
 | eats, likes | For characters. Traits again, such as `['fruit','leaf']`. |
+| becomes | What it turns into. See Changes below. Most words need nothing here. |
 | heat | Degrees it adds to or takes from things nearby. Sun 25, fan -6, ice -18, refrigerator -30. Room is 20. Water freezes at 0, ice melts at 28. |
 | carries, seat, speed | Vehicles only. Load in kg, height of the rider's feet, and speed (a bicycle is 1.35). |
 | inside | true draws the rider behind the bodywork, as in a car or boat. |
@@ -63,6 +64,24 @@ Never add an alias that starts with an adjective. "big brother" would stop "big"
 Never write code for a single word. Reactions are rows in `game/reactions.js` and they name traits.
 If a word needs something new, add a trait and one row, and every future word can use it.
 
+## Changes
+
+Melting, freezing, cooking, burning, hatching and growing all go through `become()` in `game/changes.js`. A word only says the result:
+
+```js
+ egg:{jp:'たまご', ... becomes:{cook:'fried egg',hatch:'chicken'}}
+```
+
+- A plain word turns it into that word. Its other adjectives stay, so a big egg becomes a big fried egg.
+- `'+melted'` keeps the word and adds an adjective, so ice cream becomes melted ice cream.
+- Materials in `game/registry.js` already cover the usual cases: ice melts to water, creamy food becomes melted, drinks
+  become frozen, and wood, paper, fabric and leaves burn to ash. Write `becomes` only when the word is different.
+- cook needs 65 degrees from something nearby, such as a fire or a hot rock. hatch needs 32 to 60 degrees for a few seconds, such as the sun.
+- Nothing alive is ever cooked or burnt.
+
+The checker rejects results that are not in the game, changes that go round in a circle, and ice that could not freeze again.
+Test a change with a line such as `sun + egg -> egg becomes chicken`.
+
 ## Check it
 
 1. Add a few lines to `tests/expectations.txt`, in plain English, for what a child would try.
@@ -73,8 +92,8 @@ Pictures are only checked when `@napi-rs/canvas` is installed (`npm install --no
 
 ## Textbook words
 
-`game/content/textbook.js` lists the words of each book in unit order. The notebook makes one tab per book and suggests
-these words first. When a textbook word is added to the game, add it to its book there too.
+`game/content/textbook.js` lists the words of each book in unit order. The notebook suggests these words first
+while a student is typing. It has no word lists to browse, so students think of words themselves. When a textbook word is added to the game, add it to its book there too.
 
 ## Adding a quest
 

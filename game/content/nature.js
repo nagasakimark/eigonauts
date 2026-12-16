@@ -45,5 +45,9 @@ words('Nature','thing',{
   const arc=(r,q,w)=>{c.beginPath();c.lineCap='butt';c.ellipse(0,-6,r*1.12,r,0,Math.PI,0);c.lineWidth=w;c.strokeStyle=tint(q);c.stroke();c.lineCap='round'}
   arc(57,ink,55);[f,'#ff9a3c','#ffd94a','#63bf6b','#4f9fe0','#9a70d8'].forEach((q,i)=>arc(78-i*8.4,q,9.2))
   for(const i of [-1,1])part(i*66,0,0,()=>cut('M-32 0Q-40 -14 -24 -18Q-18 -32 0 -26Q18 -32 22 -18Q38 -14 32 0Z',cream,3.2))
+ }},
+ ash:{jp:'灰',aka:['ashes'],made:'soil',kg:0.1,does:['cultivate'],
+  color:'#9a98a3',height:36,width:50,draw(o,t,f){
+  cut('M-48 -2Q-38 -16 -24 -16Q-14 -32 2 -30Q18 -32 26 -17Q40 -16 49 -2Z',f);cut('M-46 -2Q0 -12 48 -4L49 -2L-48 -2Z',shade,0);for(const [x,y,r] of [[-16,-18,.4],[8,-23,-.3],[24,-9,.2]])part(x,y,r,()=>path([-7,-3,6,-4,8,3,-6,4],'#4a4650',2.2));for(const [x,y] of [[-30,-9],[-4,-12],[14,-14],[36,-6]])oval(x,y,2,1.6,'#ff9a4a',0)
  }}
 })

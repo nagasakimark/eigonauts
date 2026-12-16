@@ -3,7 +3,7 @@ function starters(){
  const defaults=['apple','penguin','balloon','flower']
  if(scene!=='school')return defaults
  const nearby=objects.filter(here),quest=focusNPC&&!focusNPC.done?questBy[focusNPC.id]:null
- if(quest?.id==='grow'||room===4&&!quest)return nearby.some(a=>facts(a).has('plant')&&!(a.growth>=.95))
+ if(quest?.id==='grow'||room===4&&!quest)return nearby.some(a=>facts(a).has('plant')&&!a.did?.grow)
   ?['water','rain','sun','watering can','fertilizer','seed']:['seed','plant','sapling','flower','tree','sunflower']
  return quest?.tries||(room===3&&!quest?questBy.band.tries:defaults)
 }
@@ -12,7 +12,7 @@ function notebook(o=null){
  $('#title').textContent=o?'Add adjectives':'Create an object'
  selected=o;keys={};dest=route=drag=null
  const editing=!!o,d=$('div'),matches=$('#matches'),tabs=$('#tabs')
- $('form').style.display='flex';tabs.hidden=matches.hidden=false
+ $('form').style.display='flex';tabs.hidden=true;matches.hidden=false
  $('#ok').textContent=editing?'Change':'Create'
  $('#subject').textContent=editing?spell(o.name)+' · '+japanese[o.name]:''
  input.placeholder=editing?'e.g. dancing':'e.g. a flying cat'
@@ -22,14 +22,13 @@ function notebook(o=null){
   if(gloss){let s=document.createElement('small');s.textContent=gloss;b.append(s)}
   parent.append(b);return b
  }
- $('#browse').hidden=inLesson()
  if(inLesson()){
   const word=editing?'dancing':'dog'
   $('#title').textContent=editing?'「dancing」で犬をおどらせよう！':'「dog」で犬をよぼう！'
   $('#ok').textContent=editing?'Change 決定':'Create 作る'
   input.placeholder=word
   function lessonRefresh(){
-   matches.replaceChildren();tabs.replaceChildren();d.replaceChildren()
+   matches.replaceChildren();d.replaceChildren()
    $('p').textContent='「'+word+'」と入力しよう。下のボタンでもいいよ。'
    button(matches,word,()=>{input.value=word;input.focus();lessonRefresh()},japanese[word])
    if(normalize(input.value).trim()===word)$('p').textContent='緑のボタンをおしてね！'
@@ -37,22 +36,19 @@ function notebook(o=null){
   input.onkeydown=null;input.oninput=lessonRefresh;lessonRefresh()
   dialog.showModal();input.focus();return
  }
- let browsing=false
- $('#browse').onclick=()=>{browsing=!browsing;refresh();input.focus()}
- // Nouns and textbooks first. All adjective groups wait behind one button so the list stays short.
- const describing=Object.keys(lexicon).slice(nounGroups),books=Object.keys(textbook)
- let groups=editing?describing:[...books,...Object.keys(lexicon).slice(0,nounGroups)],active=editing?'Actions':room===3?'Instruments':room===4?'Garden':room===5?'Tools':'Animals',options=[],cursor=-1
- function choose(word,fromList=false){
+ // Students think of the words. The only help is the short row of suggestions.
+ let options=[],cursor=-1
+ function choose(word){
   const raw=normalize(input.value).trim(),form=editing||axes.has(raw)?null:nounForm(raw)
   let name=form?(aliases[form]||form):''
   let attrs=(form?raw.slice(0,-form.length):raw).split(' ').filter(a=>axes.has(a))
   if(nouns.includes(word))name=word
-  else attrs=combine(twoWords[word]?attrs.filter(a=>a!==twoWords[word].split(' ')[0]):attrs,word,fromList)
+  else attrs=combine(twoWords[word]?attrs.filter(a=>a!==twoWords[word].split(' ')[0]):attrs,word)
   input.value=[...attrs,name].map(spell).join(' ')
   input.focus();refresh()
  }
  function refresh(){
-  cursor=-1;matches.replaceChildren();d.replaceChildren();tabs.replaceChildren()
+  cursor=-1;matches.replaceChildren();d.replaceChildren()
   const typed=input.value.trim(),parsed=parse(typed)
   let found=complete(input.value,editing)
   if(!typed)found=editing?['big','flying','dancing','cold']:starters()
@@ -66,23 +62,7 @@ function notebook(o=null){
   for(const fix of fixes)options.push(button(matches,fix.text,()=>{input.value=fix.text;refresh();input.focus()},fix.gloss))
   $('p').textContent=fixes.length?'Did you mean…?   このことばかな？':typed&&parsed?parsed.mods.concat(parsed.name).map(w=>japanese[w]).join(' · '):
     typed&&!found.length?'Try English words • 英語で入力してね':editing?'ことばなしで決定すると、もとの姿にもどるよ。':
-    room===4?'種や植物を作って、雨・水・太陽で育てよう。':room===3?'Words → Instruments で楽器を選ぼう！':'Suggestions • 英語で入力、または下から選ぼう'
-  if(parsed&&localVoice())button(matches,'Listen',()=>pronounce(parsed),'聞く')
-  if(knownWords(editing).length)button(tabs,'My words ★ '+knownWords(editing).length,()=>{active='My words';browsing=true;refresh()}).className=active==='My words'?'active':''
-  $('#browse').textContent=browsing?'Hide ▴':'Words ▾'
-  if(!browsing)return
-  const open=editing||describing.includes(active)
-  for(const group of groups){
-   const b=button(tabs,group,()=>{active=group;refresh()})
-   b.className=(books.includes(group)?'textbook ':'')+(group===active?'active':'')
-  }
-  if(!editing)button(tabs,'Adjectives '+(open?'▴':'▾'),()=>{active=open?'Animals':describing[0];refresh()}).className='describing'
-  if(open&&!editing)for(const group of describing)button(tabs,group,()=>{active=group;refresh()}).className=group===active?'active':''
-  const entries=active==='My words'?knownWords(editing).map(w=>[w,japanese[w]]):textbook[active]?textbook[active].map(w=>[w,japanese[w]]):Object.entries(lexicon[active]).sort(([a],[b])=>schoolWords.has(b)-schoolWords.has(a))
-  for(const [word,gloss] of entries){
-   const b=button(d,spell(word),()=>choose(word,true),gloss)
-   if(parsed?.mods.includes(word)||parsed?.name===word)b.className='active'
-  }
+    room===4?'種や植物を作って、雨・水・太陽で育てよう。':room===3?'知っている楽器を英語で書いてみよう！':'作りたいものを英語で書いてみよう！'
  }
  input.oninput=refresh
  input.onkeydown=e=>{
@@ -173,7 +153,7 @@ function settings(){
  }
  function confirmReset(all){
   list.replaceChildren()
-  note.textContent=all?'星・バッジ・単語帳を消して、チュートリアルからやり直しますか？':'星とバッジを消して学校をやり直しますか？ 単語帳とチュートリアルの記録は残ります。'
+  note.textContent=all?'星とバッジを消して、チュートリアルからやり直しますか？':'星とバッジを消して学校をやり直しますか？ チュートリアルの記録は残ります。'
   option('Cancel  やめる',home)
   option('Confirm reset  リセットする',()=>{
    resetting=true

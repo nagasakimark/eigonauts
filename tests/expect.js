@@ -14,13 +14,14 @@
  }
  const name=text=>{selected=null;const p=parse(text);return p?[...p.mods,p.name].join(' '):text}
  const outcomes=[
-  [/melts?$/,o=>o.phaseState==='melted'],[/freezes?$/,o=>o.phaseState==='frozen'],
-  [/gets? wet$/,o=>!!o.wet],[/gets? clean$/,o=>!has(o,'dirty')],[/grows?$/,o=>o.growth>0],
+  [/becomes? (.+)$/,(o,s)=>[...o.mods,o.name].join(' ')===s.into||!s.into.includes(' ')&&o.name===s.into],
+  [/melts?$/,o=>!!o.did?.melt],[/freezes?$/,o=>!!o.did?.freeze],
+  [/gets? wet$/,o=>has(o,'wet')],[/dries$/,o=>!has(o,'wet')],[/thaws$/,o=>!has(o,'frozen')],[/gets? clean$/,o=>!has(o,'dirty')],[/grows?$/,o=>o.growth>0||!!o.did?.grow],
   [/gets? fixed$/,o=>!has(o,'broken')],[/feels? better$/,o=>!has(o,'sick')],
   [/dances?$/,o=>!!o.dance],[/(?:is|be) (?:not )?afraid$/,o=>!!o.afraid],[/gets? eaten$/,o=>!objects.includes(o)],
   [/moves? closer$/,(o,s)=>Math.abs(o.x-s.other.x)<s.gap-25],[/moves? away$/,(o,s)=>Math.abs(o.x-s.from)>s.gap+45],
   [/cools? down$/,o=>!has(o,'hot')&&!has(o,'warm')],[/warms? up$/,o=>!has(o,'cold')],
-  [/catch(?:es)? fire$/,o=>!!o.burning],[/burns? up$/,o=>!objects.includes(o)],[/goes out$|go out$/,o=>!objects.includes(o)||!facts(o).has('flame')],
+  [/catch(?:es)? fire$/,o=>has(o,'burning')],[/burns? up$/,o=>!objects.includes(o)||!!o.did?.burn],[/goes out$|go out$/,o=>!objects.includes(o)||!facts(o).has('flame')],
   [/wakes? up$/,o=>!has(o,'sleepy')],[/blows? away$/,(o,s)=>Math.abs(o.x-s.start)>60],[/(?:gets|feels?) (?:happy|hot|sad|thirsty|surprised)$/,(o,s)=>has(o,s.word)],
   [/floats?$/,(o,s)=>s.time>1&&o.y<floor-100]
  ]
@@ -46,9 +47,10 @@
   const cast=left.split('+').map((s,i)=>put(s.trim(),500+i*gap))
   const o=cast.find(a=>a.label===who)
   if(!o)throw Error('"'+who+'" is not on the left side')
-  const scene={other:cast.find(a=>a!==o)||player,gap,time:0}
+  const into=right.match(/becomes? (.+)$/)
+  const scene={into:into&&name(into[1]),other:cast.find(a=>a!==o)||player,gap,time:0}
   scene.from=scene.other.x;scene.start=o.x;scene.word=right.split(' ').at(-1)
-  for(let i=0;i<360;i++){
+  for(let i=0;i<480;i++){
    update(1/60);scene.time=i/60
    if(rule[1](o,scene))return !not
   }

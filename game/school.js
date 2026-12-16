@@ -16,7 +16,7 @@ let noteEnd=0,noteIndex=-1,rainEnd=0,audioBus
 const badges=new Set() // names, such as 'music'
 const activities={
  3:{id:'music',text:'３人で おどろう！',hint:'Dance together',test:state=>[...state.values()].filter(tags=>tags.has('alive')&&tags.has('dancing')).length>=3},
- 4:{id:'garden',text:'植物を２つ 育てよう！',hint:'Grow two plants',test:state=>[...state].filter(([o,tags])=>tags.has('plant')&&o.growth>=.95).length>=2}
+ 4:{id:'garden',text:'植物を２つ 育てよう！',hint:'Grow two plants',test:state=>[...state].filter(([o,tags])=>tags.has('plant')&&o.did?.grow).length>=2}
 }
 function checkActivity(state){
  const task=activities[room]

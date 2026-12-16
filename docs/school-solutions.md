@@ -7,7 +7,7 @@ The school has 18 star requests. The music room dance and roof garden growing ac
 ## Three quick classroom demonstrations
 
 * **Garden** — Ask the farmer, then create `seed` and `rain` as two entries. Watch for leaves and the green growth bar. Create a second plant for the activity badge. Tap the rooftop cloud to bring rain without typing.
-* **Music** — Ask the pig, then choose Words → Instruments. Create `violin` and `recorder` separately. Click an instrument and choose Play music to hear a short synthesized pattern.
+* **Music** — Ask the pig, then type `violin` and `recorder` separately. Click an instrument and choose Play music to hear a short synthesized pattern.
 * **Repair** — Tap the robot and choose Remove broken. Alternatively, open Add adjectives, tap × broken and press Change. Students can also erase the whole word and submit the empty box.
 
 ## Solutions by room

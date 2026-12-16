@@ -2,11 +2,11 @@
 words('Garden','thing',{
  plant:{jp:'植物',aka:['potted plant','flower pot','pot plant'],kind:'plant',made:'leaf',kg:3,
   color:'#81bd4a',height:130,width:48,moves:true,draw:(...a)=>plantRig(...a)},
- seed:{jp:'種',aka:['flower seed','tree seed'],kind:'plant',made:'leaf',kg:0.01,
+ seed:{jp:'種',aka:['flower seed','tree seed'],kind:'plant',made:'leaf',kg:0.01,becomes:{grow:'sprout'},
   color:'#81bd4a',height:44,width:48,moves:true,draw:(...a)=>plantRig(...a)},
- sprout:{jp:'芽',aka:['seedling'],kind:'plant',made:'leaf',kg:0.05,does:['leaf'],
+ sprout:{jp:'芽',aka:['seedling'],kind:'plant',made:'leaf',kg:0.05,does:['leaf'],becomes:{grow:'sapling'},
   color:'#81bd4a',height:112,width:48,moves:true,draw:(...a)=>plantRig(...a)},
- sapling:{jp:'若木',kind:'plant',made:'leaf',kg:3,
+ sapling:{jp:'若木',kind:'plant',made:'leaf',kg:3,becomes:{grow:'tree'},
   color:'#81bd4a',height:112,width:48,moves:true,draw:(...a)=>plantRig(...a)},
  tree:{jp:'木',kind:'plant',made:'wood',kg:400,does:['climbable'],
   color:gold,height:232,width:80,draw(o,t,f,dance){
@@ -28,7 +28,7 @@ words('Garden','thing',{
   color:'#81bd4a',height:76,width:48,draw:(...a)=>plantRig(...a)},
  bush:{jp:'低木',kind:'plant',made:'leaf',kg:15,
   color:'#81bd4a',height:74,width:48,draw:(...a)=>plantRig(...a)},
- water:{jp:'水',aka:['bottle of water','water bottle','glass of water'],made:'liquid',kg:1,does:['drink','water'],
+ water:{jp:'水',aka:['bottle of water','water bottle','glass of water'],made:'liquid',kg:1,does:['drink','water'],becomes:{freeze:'ice'},
   color:'#5ebfee',height:85,width:41,draw(o,t,f,dance){
   cut('M1 -84Q19 -55 31 -41Q48 -4 2 -1Q-41 -3 -31 -39Z',f)
   cut('M-26 -27Q-25 -50 -4 -62L-15 -31Z',cream,0)

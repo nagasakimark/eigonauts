@@ -5,6 +5,7 @@ function actionPose(o,t){
   c.translate(0,-3);c.scale(1+.04*bite,1-.04*bite)
  }
  if(o.warmth>0&&!has(o,'hot'))c.translate(0,Math.sin(t*8)*1.5)
+ if(has(o,'melted')&&facts(o).has('alive'))c.scale(1.18,.78)
  if(o.afraid||has(o,'nervous'))c.translate((o.afraid?2:1)*Math.sin(t*34),0)
  if(has(o,'excited'))c.translate(0,-7*Math.abs(Math.sin(t*9)))
  if(has(o,'soft'))c.scale(1+.05*Math.sin(t*4),1-.05*Math.sin(t*4))
@@ -17,12 +18,13 @@ function conditionArt(o,t){
   box(-28,-h-22,56,11,cream,4,2)
   box(-26,-h-20,52*o.growth,7,mint,3,0)
  }
- if(o.phaseState==='frozen'){
-  box(-34,-h,68,h,'#b8f6ff94',8,3)
+ if(has(o,'frozen')){
+  const w=Math.max(34,widthOf(o)+6)
+  box(-w,-h-6,w*2,h+8,'#b8f6ff94',8,3)
   line([-19,-h+26,-7,-h+13],2)
  }
- if(o.burning)for(const x of [-18,2,20])flame(x,-4,.5+.06*Math.sin(t*9+x),t+x)
- if(o.wet)for(const x of [-15,18])oval(x,-8+5*Math.sin(t*4+x),3,6,'#57bbeb',1)
+ if(facts(o).has('flame')&&has(o,'burning'))for(const x of [-18,2,20])flame(x,-4,.5+.06*Math.sin(t*9+x),t+x)
+ if(has(o,'wet')||has(o,'melted'))for(const x of [-15,18])oval(x,-8+5*Math.sin(t*4+x),3,6,'#57bbeb',1)
  if(has(o,'dirty'))for(const x of [-19,-10,15])oval(x,y+x*.42,7,5,'#885335',1)
  if(has(o,'broken'))line([-7,y-17,5,y-8,-2,y,8,y+13],4)
  if(o.joy>0||has(o,'friendly')){
@@ -90,6 +92,7 @@ const wordSigns={
  expensive(t,h,w){tagSign(w,h,'¥¥¥',gold,t);twinkle(w*.2,-h*.95,7+2*Math.sin(t*5))},
  open(t,h){hungSign(h,'OPEN',mint,t)},
  closed(t,h){hungSign(h,'CLOSED',red,t)},
+ dry(t,h,w){for(const i of [-1,0,1])cut(`M${i*14} ${-h-6}q-5 -5 0 -9t0 -9`,null,2.6)},
  sunny(t,h){part(0,-h-26,t*.3,()=>{for(let i=0;i<9;i++)part(0,0,i*.698,()=>path([-4,-15,0,-25,5,-14],'#ff9a30',1.8));oval(0,0,14,14,gold,2.6)})},
  cloudy(t,h){weatherCloud(h,'#c3cbd6');part(22,-6,0,()=>{c.scale(.7,.7);weatherCloud(h/.7,'#dde2e8')})},
  rainy(t,h){weatherCloud(h,'#a3c6da');for(let i=0;i<4;i++)cutRainDrop(-22+i*15,-h-12+(t*60+i*13)%34)},
