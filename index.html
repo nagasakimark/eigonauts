@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eigonauts • Harbour Islands</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#ccecea;color:#21354b;font: bold 17px 'Trebuchet MS',sans-serif;display:grid;place-items:center;min-height:100dvh}main{width:min(1160px,100%,158vh);background:ivory;border:3px solid;border-radius:22px;overflow:hidden;box-shadow:0 7px #25384c33}
+header,form,footer{display:flex;align-items:center;gap:9px;padding:10px 2%}header{border-bottom:3px solid;background:#fff9e8}strong{font:bold italic clamp(20px,3vw,35px) Trebuchet MS,sans-serif;letter-spacing:-1.5px;margin-right:auto}strong span{color:#ea5142}button,input,select{font:inherit;color:inherit;border:2px solid;border-radius:12px;background:white;padding:9px;min-width:0}button,select{cursor:pointer;box-shadow:0 3px #21354b}button:hover{filter:brightness(.94);transform:translateY(-1px)}button:active{transform:translateY(2px);box-shadow:none}canvas{width:100%;display:block;touch-action:none;cursor:grab}section{background:repeating-linear-gradient(#fffdf4 0 26px,#dee8e9 26px 27px);border-top:3px solid;padding:7px 0 12px}input{flex:1;font-size:22px}#make,.gold{background:#ffcd42}#words{background:#90e3cf}footer{font-size:15px;padding-block:3px;flex-wrap:wrap}dialog{color:inherit;border:3px solid;border-radius:18px;background:#fffbee;width:min(570px,95%);max-height:85vh}dialog::backdrop{background:#192d4777}dialog button{margin:4px}h3{margin:10px 0}#close{float:right}#score{color:#b1640c}aside{position:relative}#win{position:absolute;bottom:6%;left:50%;transform:translateX(-50%);white-space:nowrap}#win[hidden]{display:none}
+@media(max-width:700px){body{font-size:13px}button,select,input{padding:6px}header,form{gap:4px}input{font-size:16px}footer{font-size:12px}main{border-radius:10px}#score{display:none}}
+</style>
+<main>
+<header><strong><span>Eigo</span>nauts</strong><b id="score"></b><select id="levels" aria-label="Level"></select><button id="reset" title="Restart">↻</button><button id="help">?</button></header>
+<aside><canvas width="1200" height="530"></canvas><button id="win" class="gold" hidden></button></aside>
+<section><form><button type="button" id="words">▤ Words</button><input aria-label="English phrase" maxlength="80" placeholder="Type here…  e.g. a big apple" autocomplete="off" autocapitalize="off"><button id="make">Create ✦</button><button type="button" id="cancel" hidden>×</button></form><footer></footer></section>
+</main>
+<dialog><button id="close">×</button><div></div></dialog>
+<script>
+const $=s=>document.querySelector(s), canvas=$('canvas'),c=canvas.getContext('2d'),input=$('input'),menu=$('#levels'),dialog=$('dialog'),win=$('#win'),ink='#253348'
+const levels=[
+ ['Picnic trouble','I’m hungry!','rabbit','おなかがすいた！ Give the rabbit something to eat.'],
+ ['Up in the air','I want my kite!','girl','たこをとりたい！ Help her reach the kite.'],
+ ['Summer heat','I’m hot!','penguin','暑い！ Help the penguin cool down.'],
+ ['The drawbridge','I want to go home!','boy','橋を下ろそう。 Put enough weight on the red button.'],
+ ['Harbour festival','I want to dance!','teacher','おどりたい！ Make some music.'],
+ ['Free play','',null,'自由に遊ぼう！ Try a flying, singing apple.']]
+const groups={
+ Animals:'rabbit cat dog bear penguin pig panda fox bird',
+ People:'girl boy teacher doctor singer cook farmer',
+ Food:'apple carrot banana strawberry fish hamburger ice cream',
+ Things:'ball box rock ice fan piano drum balloon star sun tree flower'}
+const split=s=>s.split(' '),people=split(groups.People),animals=split(groups.Animals),food=split(groups.Food.replace('ice cream','')).filter(Boolean).concat('ice cream')
+const nouns=[...people,...animals,...food,...split(groups.Things)]
+const colors={red:'#ff544a',blue:'#549dff',pink:'#ff92c4',green:'#88ce4b',yellow:'#ffd63c',purple:'#ad86ef',orange:'#ff953c',white:'#fffdf2',black:'#49516a'}
+const mods=[Object.keys(colors),split('big small giant'),split('hot cold'),split('happy sad sleepy hungry'),['heavy','light'],['flying'],['singing'],['dancing'],['living'],['bouncy']]
+let level,objects,hero,selected,drag,won,clock=0,last=0,stars=[],sparks=[],scene,bridge=0
+try{stars=JSON.parse(localStorage.eigonauts||'[]')}catch{}
+const has=(o,a)=>o.mods.includes(a),size=o=>has(o,'giant')?2.2:has(o,'big')?1.5:has(o,'small')?.6:1
+function add(name,x,y,mods=[]){let o={name,x,y,mods,phase:Math.random()*6,vy:0};objects.push(o);return o}
+function setHint(s){$('footer').textContent=s}
+function edit(o){
+ selected=o;input.value=o?[...o.mods,o.name].join(' '):''
+ $('#make').textContent=o?'Change ✎':'Create ✦';$('#cancel').hidden=!o
+ setHint(o?'Add an adjective • 形容詞をつけよう':'Click to change • Drag to move • クリックで変更、ドラッグで移動')
+ if(o&&o!==hero){let b=document.createElement('button');b.textContent='Remove';b.onclick=()=>{objects.splice(objects.indexOf(o),1);edit(null)};$('footer').append(b)}
+}
+function start(i){
+ level=i;menu.value=i;objects=[];sparks=[];won=false;bridge=0;win.hidden=true
+ hero=i<5?add(levels[i][2],250,415):null
+ if(i===0)hero.mods=['hungry']
+ if(i===2)hero.mods=['hot']
+ edit(null);background();score()
+}
+function score(){$('#score').textContent='★ '+stars.length+' / 5'}
+levels.forEach(([name],i)=>menu.add(new Option((i<5?i+1+' · ':'')+name,i)))
+menu.onchange=()=>start(+menu.value);$('#reset').onclick=()=>start(level);$('#cancel').onclick=()=>edit(null)
+function parse(str){
+ let s=str.toLowerCase().trim().replace(/[,.!]+/g,' ').replace(/\s+/g,' ').trim().replace(/^(a|an|the) /,'')
+ let name=nouns.find(n=>s===n||s.endsWith(' '+n))
+ if(!name&&selected){name=selected.name;s+=' '+name}
+ if(!name)return
+ let list=split(s.slice(0,-name.length).trim()).filter(Boolean),out=[]
+ for(let a of list){let g=mods.find(g=>g.includes(a));if(!g)return;out=out.filter(m=>!g.includes(m));out.push(a)}
+ return {name,mods:out}
+}
+$('form').onsubmit=e=>{
+ e.preventDefault();let p=parse(input.value)
+ if(!p)return setHint('Try Words • 「Words」から言葉を選んでね')
+ if(selected){
+ if(selected.name!==p.name)return setHint('Keep the same noun or press × to create. 名詞はそのまま！')
+ Object.assign(selected,p)
+ }else{
+ if(objects.length>=24)return setHint('Remove an object first • １つ消してね')
+ add(p.name,520+(objects.length*137)%540,210,p.mods)
+ }
+ edit(null);input.focus()
+}
+function show(title,description){
+ let d=$('dialog div');d.replaceChildren()
+ let h=document.createElement('h3');h.textContent=title;d.append(h,description);dialog.showModal();dialog.scrollTop=0;return d
+}
+$('#close').onclick=()=>dialog.close()
+$('#help').onclick=()=>show(levels[level][1]||'Free play',levels[level][3]+'　Words → Create で作ろう。ドラッグで動かそう。クリックして言葉を変えたら Change を押そう。× で選択を解除。')
+$('#words').onclick=()=>{
+ let draft=parse(input.value)||{name:selected?.name||'',mods:[]}
+ let d=show('Word book',''),preview=document.createElement('button')
+ function render(){preview.textContent=([...draft.mods,draft.name].join(' ').trim()||'Choose words')+' →';preview.disabled=!draft.name}
+ render();preview.className='gold';preview.style='position:sticky;top:0;z-index:1';d.append(preview)
+ preview.onclick=()=>{input.value=[...draft.mods,draft.name].join(' ');dialog.close();input.focus()}
+ for(let [title,list] of Object.entries({Adjectives:mods.flat(),...(selected?{}:{Animals:animals,People:people,Food:food,Things:split(groups.Things)})})){
+ let h=document.createElement('h3');h.textContent=title;d.append(h)
+ for(let word of list){let b=document.createElement('button');b.textContent=word;b.onclick=()=>{
+ if(nouns.includes(word))draft.name=word
+ else{let g=mods.find(g=>g.includes(word)),remove=draft.mods.includes(word);draft.mods=draft.mods.filter(m=>!g.includes(m));if(!remove)draft.mods.push(word)}
+ render()};d.append(b)}
+ }
+}
+function pos(e){let r=canvas.getBoundingClientRect();return [(e.clientX-r.left)*1200/r.width,(e.clientY-r.top)*530/r.height]}
+canvas.onpointerdown=e=>{
+ let [x,y]=pos(e),o=objects.slice().reverse().find(o=>Math.abs(o.x-x)<55*size(o)&&Math.abs(o.y-y-48*size(o))<64*size(o))
+ if(!o)return edit(null)
+ canvas.setPointerCapture(e.pointerId);drag={o,x,y,ox:o.x,oy:o.y}
+}
+canvas.onpointermove=e=>{
+ if(!drag)return
+ let [x,y]=pos(e),d=drag
+ if(Math.hypot(x-d.x,y-d.y)>6)d.moved=true
+ if(d.moved&&d.o!==hero){d.o.x=Math.max(65,Math.min(1135,d.ox+x-d.x));d.o.y=Math.max(100,d.oy+y-d.y);d.o.vy=0}
+}
+canvas.onpointerup=()=>{if(drag&&!drag.moved)edit(drag.o);drag=null}
+canvas.onpointercancel=()=>drag=null
+function finish(){
+ won=true;win.hidden=false;win.textContent='★ Great!   '+(level===4?'Free play':'Next level')+' →'
+ if(!stars.includes(level)){stars.push(level);try{localStorage.eigonauts=JSON.stringify(stars)}catch{}score()}
+ for(let i=0;i<90;i++)sparks.push([600,300,Math.random()*1100-550,-Math.random()*800,Object.values(colors)[i%8]])
+}
+win.onclick=()=>start(level+1)
+const cream='#fff9e9',gold='#ffcf42',red='#f7594b',mint='#57cfa9'
+function paint(f,w){if(f){c.fillStyle=f;c.fill()}if(w){c.lineWidth=w;c.strokeStyle=ink;c.stroke()}}
+function oval(x,y,a,b,f,w=4,r=0){c.beginPath();c.ellipse(x,y,a,b,r,0,7);paint(f,w)}
+function box(x,y,a,b,f,r=6,w=4){c.beginPath();c.roundRect(x,y,a,b,r);paint(f,w)}
+function path(points,f,w=4){c.beginPath();for(let i=0;i<points.length;i+=2)c.lineTo(points[i],points[i+1]);if(f)c.closePath();paint(f,w)}
+function label(t,x,y,s=24,f=ink){c.font='900 '+s+'px Trebuchet MS,sans-serif';c.textAlign='center';c.fillStyle=f;c.fillText(t,x,y)}
+function tree(x,y,s){
+ c.save();c.translate(x,y);c.scale(s,s)
+ box(-11,-99,22,100,'#a66644')
+ oval(0,-120,56,75,'#449e77');oval(-7,-136,47,57,'#87cf58',0)
+ for(let i of [-1,1])oval(i*24,-143+i*15,9,14,'#c5e96c',0,.5)
+ path([-23,-93,0,-72,22,-113],null);c.restore()
+}
+function background(){
+ c.lineJoin=c.lineCap='round'
+ let sky=c.createLinearGradient(0,0,0,350);sky.addColorStop(0,['#75d6ff','#8adfff','#68ccfa','#ffb993','#9789d5','#78d7fd'][level]);sky.addColorStop(1,'#fff6ca');box(0,0,1200,530,sky,0,0)
+ oval(936,87,58,58,'#fff4aa',0)
+ for(let [x,y] of [[50,95],[490,68],[805,150],[1130,46]]){
+ for(let j=-1;j<=1;j++)oval(x+j*40,y+10*j*j,41,33-14*j*j,'#fffef2',0)
+ box(x-80,y+8,160,22,'#fffef2',12,0)}
+ for(let i=0;i<10;i++)oval(i*147,322,152,105+55*Math.sin(i*2),'#76babc',0)
+ for(let i=0;i<24;i++){
+ let x=i*54,y=265+23*Math.sin(i*.8)
+ box(x,y,50,80,i%2?'#ffefc9':'#ffe2ac',0,0);path([x-5,y,x+25,y-23,x+55,y],i%3?'#dd8971':'#6397ac',0)
+ for(let j=0;j<2;j++)box(x+8+22*j,y+9,11,19,'#76aaba',1,0)}
+ box(0,307,1200,223,'#45bad3',0,0)
+ for(let i=0;i<65;i++)box(i*89%1200,312+i*37%200,26,4,'#98e7e6',3,0)
+ c.save();c.translate(827,312)
+ path([-34,0,-20,-142,20,-142,34,0],cream);path([-28,-54,-24,-96,24,-96,28,-54],red)
+ box(-23,-179,46,36,gold);box(-33,-149,66,10,red);path([-36,-178,0,-203,36,-178],red);box(-7,-126,14,20,ink);c.restore()
+ path([555,346,680,346,661,364,575,364],'#d56650',3);path([616,339,616,256,566,339],cream,3);path([625,339,625,281,666,339],gold,3)
+ tree(52,414,1.32);tree(1123,418,1.13)
+ if(level===3){box(931,312,141,104,cream);path([910,316,1000,244,1090,316],red);box(980,345,42,70,'#895d4f')}
+ for(let [left,right] of level===3?[[-16,537],[875,1216]]:[[-16,1216]]){
+ for(let i=left;i<right-30;i+=53)oval(i+25,419,36,31+13*Math.sin(i),'#52af68',3)
+ box(left,410,right-left,145,'#d89156',20)
+ box(left,424,right-left,34,'#a96950',13,0)
+ for(let i=left+30;i<right-14;i+=43)oval(i,471+i*47%51,10,5,'#efb970',0,.3)
+ box(left,402,right-left,38,'#8dd44d',17);box(left+6,405,right-left-12,11,'#c6f66a',7,0)
+ for(let i=left+22;i<right-12;i+=55)path([i,424,i+6,430,i+12,423],null,2)
+ }
+ scene=document.createElement('canvas');scene.width=1200;scene.height=530;scene.getContext('2d').drawImage(canvas,0,0)
+}
+function face(o,y,smile){
+ for(let i of [-1,1]){
+ let x=17*i
+ if(has(o,'sleepy'))path([x-4,y,x,y+3,x+4,y],null,3)
+ else oval(x,y,3.8,6,ink,0)
+ oval(x*1.47,y+9,5,2.8,'#f58982',0)}
+ let f=smile||has(o,'happy')?6:has(o,'sad')?-5:3
+ path([-5,y+7,0,y+7+f,5,y+7],null,3)
+}
+function draw(o){
+ let n=o.name,s=size(o),t=clock+o.phase,p=people.includes(n),a=animals.includes(n),live=p||a||has(o,'living'),dance=has(o,'dancing')||o.dance
+ let f=colors[o.mods.find(m=>colors[m])]||({rabbit:cream,penguin:ink,cat:'#ffa253',dog:'#eab477',pig:'#ffa6ad',fox:'#ff8241',bear:'#b17955',panda:cream,bird:gold,ball:'#ee6852',ice:'#93efff',apple:red,carrot:'#ff9036',strawberry:red,fish:'#7cbcee',rock:'#99a3ae',box:'#cb8756',balloon:red}[n]||gold)
+ let bob=dance?Math.abs(Math.sin(t*8))*17:live?2+2*Math.sin(4*t):0
+ c.save();c.translate(o.x,o.y);c.scale(s,s)
+ if(selected===o){c.setLineDash([6,6]);box(-55,-119,110,126,null,22,3);c.setLineDash([])}
+ c.translate(0,-bob);c.rotate(dance?Math.sin(t*8)*.22:0)
+ if(has(o,'flying'))for(let i of [-1,1]){oval(i*50,-54,33,15,cream,4,i*Math.sin(t*12)*.6);oval(i*46,-40,24,9,cream)}
+ if(live){
+ for(let i of [-1,1])oval(i*15,-7+(o.walk?Math.sin(t*19)*5*i:0),12,7,p?ink:f)
+ if(!a&&!p)c.translate(0,-14)}
+ if(a||p){
+ let skin='#ffcf9c',suit=colors[o.mods[0]]||({girl:red,boy:'#538be7',teacher:mint,doctor:cream,cook:cream,singer:'#bd80ef',farmer:'#6598d3'}[n])
+ for(let i of [-1,1])oval(i*23,-34,9,19,p?skin:f,4,i*(dance?1.4:.48))
+ box(-23,-63,46,53,p?suit:f,19)
+ if(a)oval(0,-33,15,17,cream,0)
+ else{path([-12,-52,0,-40,12,-52],cream,2);oval(0,-27,3,3,ink,0)}
+ if(n==='rabbit')for(let i of [-1,1]){oval(i*17,-111,12,34,f,4,.16*i);oval(i*17,-111,5,23,'#ffafab',0,.16*i)}
+ if(['cat','fox','pig'].includes(n))for(let i of [-1,1])path([i*8,-92,i*35,-115,i*35,-78],f)
+ if(['bear','dog','panda'].includes(n))for(let i of [-1,1])oval(i*31,-88,n==='dog'?14:12,n==='dog'?25:13,n==='panda'?ink:'#865542')
+ if(n==='girl')for(let i of [-1,1])oval(i*38,-73,13,18,'#653c39')
+ box(-39,-102,78,59,p?skin:f,26)
+ if(n==='penguin')oval(0,-69,32,24,cream,0)
+ if(p){path([-38,-74,-41,-96,-24,-110,15,-112,39,-99,39,-76,19,-92,10,-85,0,-92,-26,-86], '#654037')
+ if(n==='farmer'){box(-30,-130,60,30,gold);box(-50,-109,100,12,gold)}
+ if(n==='cook')for(let i=-1;i<2;i++)oval(i*20,-116-i*i*-6,19,20,cream)
+ if(n==='teacher'||n==='doctor'){for(let i of [-1,1])oval(i*17,-70,13,12,null,3);path([-4,-71,4,-71],null,3)}
+ if(n==='doctor'){box(-34,-112,68,19,cream);label('+',0,-95,24,red)}
+ }
+ face(o,-70,won&&o===hero)
+ if(n==='penguin'||n==='bird')path([-9,-64,9,-64,0,-54],gold,2)
+ if(n==='pig'){oval(0,-59,12,8,'#fd8484',2);label('••',0,-55,12)}
+ if(n==='panda')for(let i of [-1,1])oval(17*i,-70,9,10,null,4)
+ }else switch(n){
+ case 'apple':oval(0,-31,33,30,f);path([0,-55,4,-76],null,5);oval(14,-68,14,7,mint,3,-.45);oval(-15,-40,6,9,cream,0,.5);break
+ case 'carrot':case 'strawberry':
+ for(let i=-1;i<=1;i++)oval(i*11,-78,7,17,mint,3,i*.6)
+ path([-29,-59,-15,-70,15,-70,29,-59,3,0,-3,0],f);for(let i=0;i<3;i++)box(-11,-53+i*13,9,3,ink,1,0);break
+ case 'banana':path([-37,-49,-10,-29,15,-31,37,-60,38,-30,21,-7,-7,-3,-28,-13],f);break
+ case 'fish':path([15,-30,46,-50,46,-9],f);oval(-5,-30,33,23,f);oval(-20,-34,4,4,ink,0);break
+ case 'hamburger':box(-37,-35,74,34,f,17);box(-41,-37,82,18,'#904829');box(-43,-44,86,12,mint);box(-38,-68,76,29,f,16);break
+ case 'ice cream':path([-21,-46,21,-46,0,0],'#dfa067');oval(0,-53,27,25,f);break
+ case 'ball':oval(0,-31,30,30,f);path([-28,-35,0,-26,28,-35],null);break
+ case 'balloon':path([0,0,6,-23,0,-41],null,2);oval(0,-66,28,34,f);break
+ case 'box':case 'ice':box(-32,-64,64,64,f);path([-22,-27,4,-53,-22,-27,-22,-39],null,3);path([23,-37,-3,-11],null,3);break
+ case 'rock':path([-40,-2,-45,-26,-23,-56,14,-62,43,-31,40,-2],f);path([-40,-22,9,-32,14,-62],null,3);break
+ case 'piano':box(-48,-63,96,61,f);for(let j=-4;j<4;j++)box(j*11,-39,11,29,cream,1,2);for(let j of [-3,-2,0,1,2])box(j*11-3,-39,7,15,ink,0,0);break
+ case 'drum':box(-34,-52,68,50,f);path([-33,-45,-17,-6,0,-45,17,-6,33,-45],null,3);oval(0,-49,34,10,cream);break
+ case 'fan':box(-18,-12,36,12,f);oval(0,-44,34,34,cream);for(let j=0;j<3;j++){let r=t*12+j*2.094;oval(15*Math.cos(r),-44+15*Math.sin(r),13,6,f,2,r)}break
+ case 'tree':tree(0,0,.66);break
+ case 'flower':path([0,0,0,-53],null,6);for(let r=0;r<6;r++)oval(20*Math.cos(r*1.047),-54+20*Math.sin(r*1.047),12,12,f);oval(0,-54,13,13,cream);break
+ default:label(n==='star'?'★':'☀',0,-6,82,f)
+ }
+ if(live&&!a&&!p)face(o,-31,true)
+ let y=n==='rabbit'?-149:p||a?-126:-87
+ if(has(o,'sleepy'))label('Zz',36,y,22)
+ if(has(o,'hot')||has(o,'cold'))label(has(o,'hot')?'♨':'❄',-39,y,31,has(o,'hot')?'#d53626':'#085aab')
+ if(music(o))label('♫',39,y+8*Math.sin(t*6),35)
+ if(has(o,'heavy')||has(o,'light'))label(has(o,'heavy')?'↓':'↑',0,y,23)
+ c.restore()
+}
+const music=o=>has(o,'singing')||['singer','piano','drum'].includes(o.name)
+function update(dt){
+ let load=0
+ for(let o of objects){
+ o.walk=false;o.dance=false
+ if(o===drag?.o&&o!==hero)continue
+ if(has(o,'flying')||o.name==='balloon'&&!has(o,'heavy'))o.y=190+12*Math.sin(clock*3+o.phase)
+ else{
+ o.vy+=dt*(has(o,'light')?190:960);o.y+=dt*o.vy
+ if(o.y>=415){o.y=415;o.vy=has(o,'bouncy')?-600:0}
+ if(level===3&&o!==hero&&o.x>540&&o.x<875&&bridge<.95&&o.y>=415){o.x=480;o.y=280}
+ }
+ if(Math.abs(o.x-432)<56&&o.y>=400)load+=has(o,'heavy')?4:has(o,'light')?0:size(o)**2*(o.name==='rock'?3:1)
+ }
+ if(!hero||won)return
+ let near=o=>Math.abs(hero.x-o.x)<104*(size(hero)+size(o))/2&&Math.abs(hero.y-o.y)<155
+ function go(x){if(Math.abs(hero.x-x)>4){hero.walk=true;hero.x+=Math.sign(x-hero.x)*dt*190}}
+ if(level===0){
+ let meal=objects.slice().reverse().find(o=>food.includes(o.name)&&o.name!=='fish'&&!has(o,'hot')&&o!==drag?.o)
+ if(meal){go(meal.x);if(near(meal)&&Math.abs(hero.x-meal.x)<44){
+ objects.splice(objects.indexOf(meal),1);hero.mods=hero.mods.filter(m=>m!=='hungry');edit(null);finish()}}
+ }
+ if(level===1){
+ let lift=objects.some(o=>o.name==='balloon'&&Math.abs(o.x-hero.x)<95)
+ if(lift){hero.y=190;objects.find(o=>o.name==="balloon"&&Math.abs(o.x-hero.x)<95).x=hero.x+54}
+ if(hero.y-100*size(hero)<157){go(688);if(hero.x>645)finish()}
+ }
+ if(level===2&&(has(hero,'cold')||objects.some(o=>o!==hero&&near(o)&&!has(o,'hot')&&(has(o,'cold')||['ice','ice cream','fan'].includes(o.name))))){
+ hero.mods=hero.mods.filter(m=>m!=='hot');finish()}
+ if(level===3){
+ bridge=Math.min(1,bridge+dt*(load>=3||bridge>=1?1.5:0))
+ if(bridge>=1||has(hero,'flying'))go(995)
+ else if(hero.x>520)hero.x=510
+ if(hero.x>970)finish()
+ }
+ if(level===4&&(objects.some(music)||has(hero,'dancing'))){for(let o of objects)o.dance=true;finish()}
+}
+function frame(now){
+ let dt=Math.min(.04,(now-last)/1000);last=now;clock+=dt
+ update(dt);c.drawImage(scene,0,0)
+ if(level===3){
+ box(378,394,108,14,bridge?mint:red)
+ c.save();c.translate(537,407);c.rotate((bridge-1)*1.3);box(0,-6,340,24,'#aa6744');for(let j=5;j<330;j+=34)box(j,-7,32,22,'#f0b56a',2,2);c.restore()
+ }
+ if(level===1){
+ let x=won?hero.x+60:688,y=won?hero.y-105:93
+ path([x,y+45,x+25,y+63,x+13,y+88],null,3);path([x,y-44,x+38,y-5,x,y+48,x-38,y-5],red);path([x-38,y-5,x,y-44,x,y-5,x+38,y-5,x,y+48,x,y-5],gold,2)}
+ for(let o of objects){
+ if(level!==3||o.x<535||o.x>875||bridge>=1)oval(o.x,414,38*size(o),7,'#29393944',0)
+ o.dance=level===4&&won;draw(o)}
+ if(hero&&!won){
+ let x=Math.min(980,Math.max(188,hero.x)),y=Math.max(47,hero.y-154*size(hero)-51)
+ let msg=levels[level][1],w=msg.length*15+62
+ box(x-w/2,y-33,w,65,cream,20);path([x-14,y+29,x-4,y+49,x+13,y+29],cream,0);path([x-14,y+32,x-4,y+49,x+13,y+32],null,4)
+ label(msg,x,y+10,30)}
+ sparks=sparks.filter(p=>p[1]<550)
+ for(let p of sparks){p[0]+=p[2]*dt;p[3]+=1000*dt;p[1]+=p[3]*dt;box(p[0],p[1],9,13,p[4],2,0)}
+ requestAnimationFrame(frame)
+}
+start(0);requestAnimationFrame(frame)
+</script>
+</html>
