@@ -8,7 +8,7 @@ words('Instruments','instrument',{
   color:gold,height:84,width:52,draw(o,t,f,dance){
   box(-34,-52,68,50,f);path([-33,-45,-17,-6,0,-45,17,-6,33,-45],null,3);oval(0,-49,34,10,cream)
  }},
- 'acoustic guitar':{jp:'アコースティックギター',aka:['classic guitar','classical guitar','instrument','musical instrument','guitar'],made:'wood',kg:2,sound:'pluck',
+ 'acoustic guitar':{jp:'アコースティックギター',write:'guitar',aka:['classic guitar','classical guitar','instrument','musical instrument','guitar'],made:'wood',kg:2,sound:'pluck',
   color:'#ef9c42',height:126,width:52,draw(o,t,f,dance){
   part(-13,-32,.43,()=>{
    oval(0,-14,24,23,f);oval(0,5,30,26,f)
@@ -62,7 +62,7 @@ words('Instruments','instrument',{
   color:'#4177ad',height:48,width:66,draw:(...a)=>keyRig(...a)},
  keyboard:{jp:'キーボード',aka:['electric piano','piano keyboard','synthesizer'],made:'plastic',kg:8,
   color:'#4177ad',height:95,width:66,draw:(...a)=>keyRig(...a)},
- melodica:{jp:'鍵盤ハーモニカ',aka:['pianica','pianika','keyboard harmonica','piano harmonica'],made:'plastic',kg:1,
+ melodica:{jp:'鍵盤ハーモニカ',write:'keyboard harmonica',aka:['pianica','pianika','keyboard harmonica','piano harmonica'],made:'plastic',kg:1,
   color:'#4177ad',height:95,width:66,draw:(...a)=>keyRig(...a)},
  accordion:{jp:'アコーディオン',made:'plastic',kg:9,
   color:'#4177ad',height:95,width:66,draw:(...a)=>keyRig(...a)},
@@ -74,7 +74,7 @@ words('Instruments','instrument',{
   for(let j=0;j<7;j++)strip(-56+j*16,-71+j*4,15,70-j*6,[red,'#ea813b',gold,mint,'#65bfe9','#617cbd','#a882c1'][j],2,2)
   line([-25,-89,31,-54],4);oval(-25,-89,8,8,cream,2)
  }},
- triangle:{jp:'トライアングル',made:'metal',kg:0.5,
+ triangle:{jp:'トライアングル・三角',made:'metal',kg:0.5,
   color:gold,height:93,width:61,draw(o,t,f,dance){
   cut('M-28 -7L45 -8 1 -83 -44 -10',null,11);cut('M-28 -7L45 -8 1 -83 -44 -10',null,6,'#cbdae6')
   line([9,-33,54,-66],5);oval(52,-65,5,5,red,2)

@@ -34,6 +34,7 @@
  }
  for(const [alias,name] of Object.entries(aliases))if(alias.includes(' ')&&axes.has(alias.split(' ')[0])&&!(name.includes(' ')&&name.split(' ')[0]===alias.split(' ')[0]))say(name,'alias "'+alias+'" starts with an adjective, so that adjective would stop working')
  for(const [alias,name] of Object.entries(aliases))if(axes.has(alias)&&alias!=='orange')say(name,'alias "'+alias+'" is also an adjective')
+ for(const [book,list] of Object.entries(textbook))for(const w of list)if(!catalog[w]&&!axes.has(w))say(book,'lists "'+w+'", which is not in the game')
  // Every trait, material and rule must connect to something real.
  const engine=fs.readdirSync('game').filter(f=>f.endsWith('.js')&&f!=='registry.js').map(f=>fs.readFileSync('game/'+f,'utf8')).join('\n')
  for(const t of Object.keys(traits)){

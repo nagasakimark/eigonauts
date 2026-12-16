@@ -16,7 +16,7 @@ function notebook(o=null){
  $('#ok').textContent=editing?'Change':'Create'
  $('#subject').textContent=editing?spell(o.name)+' · '+japanese[o.name]:''
  input.placeholder=editing?'e.g. dancing':'e.g. a flying cat'
- input.value=editing?o.mods.join(' '):''
+ input.value=editing?o.mods.map(spell).join(' '):''
  function button(parent,text,action,gloss){
   let b=document.createElement('button');b.textContent=text;b.onclick=action
   if(gloss){let s=document.createElement('small');s.textContent=gloss;b.append(s)}
@@ -39,14 +39,16 @@ function notebook(o=null){
  }
  let browsing=false
  $('#browse').onclick=()=>{browsing=!browsing;refresh();input.focus()}
- let groups=Object.keys(lexicon).slice(editing?nounGroups:0),active=editing?'Actions':room===3?'Instruments':room===4?'Garden':room===5?'Tools':'Animals',options=[],cursor=-1
+ // Nouns and textbooks first. All adjective groups wait behind one button so the list stays short.
+ const describing=Object.keys(lexicon).slice(nounGroups),books=Object.keys(textbook)
+ let groups=editing?describing:[...books,...Object.keys(lexicon).slice(0,nounGroups)],active=editing?'Actions':room===3?'Instruments':room===4?'Garden':room===5?'Tools':'Animals',options=[],cursor=-1
  function choose(word,fromList=false){
   const raw=normalize(input.value).trim(),form=editing||axes.has(raw)?null:nounForm(raw)
   let name=form?(aliases[form]||form):''
   let attrs=(form?raw.slice(0,-form.length):raw).split(' ').filter(a=>axes.has(a))
   if(nouns.includes(word))name=word
-  else attrs=combine(attrs,word,fromList)
-  input.value=[...attrs,spell(name)].join(' ')
+  else attrs=combine(twoWords[word]?attrs.filter(a=>a!==twoWords[word].split(' ')[0]):attrs,word,fromList)
+  input.value=[...attrs,name].map(spell).join(' ')
   input.focus();refresh()
  }
  function refresh(){
@@ -55,8 +57,8 @@ function notebook(o=null){
   let found=complete(input.value,editing)
   if(!typed)found=editing?['big','flying','dancing','cold']:starters()
   if(editing&&parsed)for(const word of parsed.mods){
-   button(matches,'× '+word,()=>{
-    input.value=parsed.mods.filter(m=>m!==word).join(' ');refresh();input.focus()
+   button(matches,'× '+spell(word),()=>{
+    input.value=parsed.mods.filter(m=>m!==word).map(spell).join(' ');refresh();input.focus()
    },'はずす')
   }
   const fixes=typed&&!found.length&&!parsed?corrections(typed,editing):[]
@@ -69,8 +71,14 @@ function notebook(o=null){
   if(knownWords(editing).length)button(tabs,'My words ★ '+knownWords(editing).length,()=>{active='My words';browsing=true;refresh()}).className=active==='My words'?'active':''
   $('#browse').textContent=browsing?'Hide ▴':'Words ▾'
   if(!browsing)return
-  for(const group of groups)button(tabs,group,()=>{active=group;refresh()}).className=group===active?'active':''
-  const entries=active==='My words'?knownWords(editing).map(w=>[w,japanese[w]]):Object.entries(lexicon[active])
+  const open=editing||describing.includes(active)
+  for(const group of groups){
+   const b=button(tabs,group,()=>{active=group;refresh()})
+   b.className=(books.includes(group)?'textbook ':'')+(group===active?'active':'')
+  }
+  if(!editing)button(tabs,'Adjectives '+(open?'▴':'▾'),()=>{active=open?'Animals':describing[0];refresh()}).className='describing'
+  if(open&&!editing)for(const group of describing)button(tabs,group,()=>{active=group;refresh()}).className=group===active?'active':''
+  const entries=active==='My words'?knownWords(editing).map(w=>[w,japanese[w]]):textbook[active]?textbook[active].map(w=>[w,japanese[w]]):Object.entries(lexicon[active]).sort(([a],[b])=>schoolWords.has(b)-schoolWords.has(a))
   for(const [word,gloss] of entries){
    const b=button(d,spell(word),()=>choose(word,true),gloss)
    if(parsed?.mods.includes(word)||parsed?.name===word)b.className='active'

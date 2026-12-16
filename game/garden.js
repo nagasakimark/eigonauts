@@ -70,3 +70,12 @@ function flame(x,y,k,t){
   cut('M0 0Q-24 -6 -18 -34Q-11 -28 -8 -30Q-8 -50 6 -62Q8 -44 18 -34Q26 -4 0 0Z',gold,0)
  })
 }
+// Tableware shared by cooked dishes. The food itself is always drawn for its own word.
+function steam(t,y,...xs){for(const x of xs)cut(`M${x} ${y}Q${x-7-3*Math.sin(t*3)} ${y-7} ${x} ${y-11}T${x+1} ${y-20}`,null,3,'#b9a99a')}
+function bowl(f,band){
+ cut('M-50 -42L50 -44Q46 -15 21 -7L21 0 -19 1 -20 -6Q-46 -15 -50 -42Z',f);cut('M18 -43L50 -44Q46 -15 21 -7L21 0 6 0Z',shade,0)
+ if(band)cut('M-42 -30Q0 -22 43 -32',null,3.4,band)
+}
+function plate(f='#eef1f0'){cut('M-62 -11Q-30 -18 0 -18Q34 -18 62 -12Q46 1 0 1Q-46 1 -62 -11Z',f);cut('M-52 -5Q0 2 56 -8Q42 1 0 1Q-38 1 -52 -5Z',shade,0)}
+// Curved noodles inside a dish.
+function noodles(f,y,n=5){for(let i=0;i<n;i++){const d=`M${-36+i*3} ${y+i*3}Q${-18+i*2} ${y-9+i*4} 0 ${y+i*3}T${36-i*3} ${y-1+i*3}`;cut(d,null,5.4);cut(d,null,2.8,f)}}

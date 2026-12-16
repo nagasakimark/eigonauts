@@ -36,7 +36,7 @@ words('Garden','thing',{
  }},
  rain:{jp:'雨',aka:['rain cloud','raincloud','rainfall','rainstorm'],made:'cloud',kg:200,does:['sky','rain'],
   color:'#a3c6da',height:128,width:65,moves:true,draw:(...a)=>cloudRig(...a)},
- sun:{jp:'太陽',aka:['sunlight','sunshine','sunny'],made:'star',kg:1000,does:['sky','sunlight'],heat:25,
+ sun:{jp:'太陽',aka:['sunlight','sunshine'],made:'star',kg:1000,does:['sky','sunlight'],heat:25,
   color:gold,height:102,width:53,moves:true,draw(o,t,f,dance){
   part(0,-51,t*.29,()=>{
    for(let i=0;i<10;i++)part(0,0,i*.628,()=>path([-9,-32,4,-51,11,-30],'#ff9a30',2))

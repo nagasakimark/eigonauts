@@ -82,5 +82,15 @@ words('Vehicles','thing',{
   for(const x of [-74,10]){path([x,-99,x+18,-99,x+18,-24,x,-24],'#eef4f5',2.8);path([x+20,-99,x+38,-100,x+38,-24,x+20,-24],'#eef4f5',2.8);for(const k of [4,24])path([x+k,-93,x+k+10,-93,x+k+10,-68,x+k,-68],'#5d7c9c',2)}
   for(const x of [-114,-28,60])path([x,-97,x+28,-98,x+28,-68,x,-67],'#5d7c9c',3);path([98,-98,113,-99,119,-70,98,-69],'#5d7c9c',3);crest(109,-52,7,gold,10)
   path([-124,-22,124,-24,120,-10,-120,-10],'#4c5266');for(const x of [-96,-66,62,92])oval(x,-9,11,9,'#6d7488',3)
+ }},
+ yacht:{jp:'ヨット',aka:['sailboat','sailing boat'],made:'wood',kg:900,carries:600,seat:18,speed:1.4,inside:true,
+  color:'#fbf7ea',height:188,width:88,moves:true,draw(o,t,f){
+  c.rotate(.03*Math.sin(t*2));path([-3,-178,4,-178,6,-34,-4,-34],'#a9683f',3);cut(`M10 -172Q${52+3*Math.sin(t*2)} -110 70 -46L10 -44Z`,red);cut('M10 -100Q40 -90 56 -78L64 -60Q36 -72 10 -74Z',cream,0);cut('M-10 -164Q-36 -110 -58 -50L-10 -46Z','#4f9fd0');path([4,-186,24,-181,4,-174],gold,2.6)
+  cut('M-76 -40Q0 -28 84 -44Q72 -10 46 -5L-46 -4Q-70 -10 -76 -40Z',f);cut('M-66 -20Q0 -8 74 -26Q64 -8 46 -5L-46 -4Q-60 -8 -66 -20Z','#3f6fa8',0);cut('M-76 -40Q0 -28 84 -44Q72 -10 46 -5L-46 -4Q-70 -10 -76 -40Z',null)
+  cut('M-86 0Q-66 -12 -46 -1Q-26 -12 -6 -1Q14 -12 34 -1Q54 -12 86 0Q0 10 -86 0Z','#69b9e8',2.6)
+ }},
+ unicycle:{jp:'一輪車',made:'metal',kg:6,does:['rolls'],carries:90,seat:62,speed:1.2,
+  color:'#df5847',height:108,width:34,moves:true,draw(o,t,f){
+  oval(0,-30,28,28,null,7);part(0,-30,o.walk?o.x/28:0,()=>{for(let i=0;i<5;i++)part(0,0,i*Math.PI/5,()=>line([-26,0,26,0],1.3));line([0,-13,0,13],5);path([-11,-18,11,-18,11,-12,-11,-12],gold,2);path([-11,12,11,12,11,18,-11,18],gold,2)});cut('M-9 -30L-8 -62Q0 -68 8 -62L9 -30',null,8);cut('M-9 -30L-8 -62Q0 -68 8 -62L9 -30',null,3.8,f);line([0,-64,0,-92],6);cut('M-24 -100Q-24 -108 -12 -104Q2 -96 18 -106Q30 -106 26 -96Q10 -84 -8 -90Q-22 -92 -24 -100Z','#4a4558');oval(0,-30,5,5,'#c9d3dc',2)
  }}
 })

@@ -9,7 +9,7 @@ words('Nature','thing',{
   color:'#fbfdff',height:76,width:56,draw(o,t,f){
   cut('M-54 -2Q-58 -18 -40 -22Q-38 -38 -20 -36Q-8 -54 10 -44Q26 -48 30 -30Q50 -28 54 -2Z',f);cut('M-50 -6Q-20 -14 -2 -8Q24 -20 48 -14L54 -2 -54 -2Z','#a9cfe6',0)
   cut('M-54 -2Q-58 -18 -40 -22Q-38 -38 -20 -36Q-8 -54 10 -44Q26 -48 30 -30Q50 -28 54 -2Z',null)
-  for(const [x,y,k] of [[-30,-60,.8],[26,-64,1]])for(let j=0;j<3;j++)part(x,y,j*Math.PI/3+.2,()=>{line([0,-11*k,0,11*k],5.5);c.strokeStyle=cream;c.lineWidth=2.2;c.stroke()})
+  for(const [x,y,k] of [[-30,-60,.8],[26,-64,1]])for(let j=0;j<3;j++)part(x,y,j*Math.PI/3+.2,()=>{line([0,-11*k,0,11*k],5.5);c.strokeStyle=tint(cream);c.lineWidth=2.2;c.stroke()})
  }},
  moon:{jp:'月',made:'stone',kg:1000,does:['sky'],
   color:'#ffe27a',height:100,width:46,moves:true,draw(o,t,f){

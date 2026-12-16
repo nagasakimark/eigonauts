@@ -3,7 +3,7 @@ const kindOf=o=>catalog[o.name].kind
 const effects={singing:['music'],dancing:['rhythm'],living:['alive'],flying:['airborne','portable'],
  small:['portable'],light:['portable'],tiny:['portable'],giant:['tall'],huge:['tall'],
  kind:['friendly'],gentle:['friendly'],funny:['friendly'],smart:['repair'],angry:['scary'],round:['rolls'],
- delicious:['edible','snack'],rainy:['rain'],windy:['wind']}
+ delicious:['edible','snack'],high:['airborne'],fun:['friendly'],sunny:['sunlight'],rainy:['rain'],windy:['wind']}
 const breaks=['instrument','music','repair','irrigate','cultivate','rain','sunlight','lift','climbable','rhythm']
 const materialTraits=['soaks','metal','burns']
 const baseFacts=new Map(Object.entries(catalog).map(([name,w])=>
@@ -11,7 +11,7 @@ const baseFacts=new Map(Object.entries(catalog).map(([name,w])=>
 
 // Degrees added to or taken from the things nearby. Room temperature is 20.
 const roomHeat=20
-const heatWords={hot:60,warm:20,cold:-40,snowy:-18}
+const heatWords={hot:60,warm:20,cold:-40,snowy:-18,sunny:25}
 function heatOf(o,tags){
  const word=o.mods.find(m=>heatWords[m])
  if(word)return heatWords[word]
@@ -51,7 +51,7 @@ function compiled(o){
  if(tags.has('heavy'))tags.delete('lift')
  // Story characters wait at their posts. Anything heavy or bouncy comes down to the ground.
  if((tags.has('lift')||tags.has('sky')||tags.has('wings')&&!tags.has('sleepy')&&!tags.has('broken'))&&
-  !tags.has('heavy')&&!tags.has('bouncy')&&o.id==null)tags.add('airborne')
+  !tags.has('heavy')&&!tags.has('bouncy')&&!tags.has('low')&&o.id==null)tags.add('airborne')
  const made={off:o.off,phaseState:o.phaseState,burning:!!o.burning,wet:!!o.wet,name:o.name,mods:o.mods.slice(),tags,heat}
  cacheFacts.set(o,made)
  return made

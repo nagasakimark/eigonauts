@@ -11,7 +11,7 @@ function hover(o,x,y){
 function fly(o,dt){
  if(!o.flight){
   const launch=o.y>=floor-5
-  hover(o,o.x,facts(o).has('sky')?ceiling(o)+90:launch?o.y-260:o.y)
+  hover(o,o.x,facts(o).has('sky')||has(o,'high')?ceiling(o)+90:launch?o.y-260:o.y)
   o.flight.roam=o!==player&&loose(o)&&!o.bag&&facts(o).has('alive')&&(has(o,'flying')||facts(o).has('wings'))
  }
  const aim=o.flight

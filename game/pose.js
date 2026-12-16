@@ -81,10 +81,23 @@ const wordSigns={
  spicy(t,h,w){bubble(-w*.4,-h-18,()=>{cut('M-8 -7Q-2 -10 2 -5Q6 4 11 8Q-4 9 -9 -2Z',red,2);line([-7,-7,-10,-12],3)})},
  salty(t,h,w){bubble(-w*.4,-h-18,()=>{path([-5,-9,5,-9,7,9,-7,9],'#eef4f5',2);path([-6,-9,6,-9,4,-13,-4,-13],'#9fb2c0',1.6)})},
  delicious(t,h,w){bubble(-w*.4,-h-18,()=>{line([-5,-9,-5,9],3);line([-9,-9,-9,-3,-1,-3,-1,-9],2);cut('M6 9L6 -9Q12 -4 6 1',null,2.6)})},
+ high(t,h,w){for(const i of [0,1])path([-9,-h-8-i*11,0,-h-18-i*11,9,-h-8-i*11],null,4)},
+ low(t,h,w){for(const i of [0,1])path([-9,-h-24+i*11,0,-h-14+i*11,9,-h-24+i*11],null,4)},
+ cool(t,h){part(0,-h-12,-.08+.04*Math.sin(t*3),()=>{path([-27,-8,27,-9,25,-3,-25,-2],ink,0);cut('M-25 -6L-3 -6Q-4 9 -14 9Q-24 8 -25 -6Z','#3a3f5c',2.4);cut('M3 -6L25 -7Q24 8 14 9Q4 9 3 -6Z','#3a3f5c',2.4);for(const x of [-19,9])path([x,-3,x+5,-3,x+1,4,x-1,3],'#ffffffaa',0)})},
+ fun(t,h,w){for(let i=0;i<9;i++){const x=-w+((i*37)%(2*w)),y=-h-24+((t*26+i*17)%46);part(x,y,t*3+i,()=>path([-4,-2,4,-3,3,3,-3,3],[red,gold,mint,'#4fa8e8','#ff9ac4'][i%5],1.4))}
+  part(-w*.8,-h+4,.06*Math.sin(t*2),()=>{cut('M0 -10Q4 6 -2 22',null,1.8);oval(0,-22,9,11,red,2.4)});part(w*.8,-h+2,-.06*Math.sin(t*2),()=>{cut('M0 -10Q-4 6 2 22',null,1.8);oval(0,-22,9,11,'#4fa8e8',2.4)})},
+ cheap(t,h,w){tagSign(w,h,'¥10','#a9dc8c',t)},
+ expensive(t,h,w){tagSign(w,h,'¥¥¥',gold,t);twinkle(w*.2,-h*.95,7+2*Math.sin(t*5))},
+ open(t,h){hungSign(h,'OPEN',mint,t)},
+ closed(t,h){hungSign(h,'CLOSED',red,t)},
+ sunny(t,h){part(0,-h-26,t*.3,()=>{for(let i=0;i<9;i++)part(0,0,i*.698,()=>path([-4,-15,0,-25,5,-14],'#ff9a30',1.8));oval(0,0,14,14,gold,2.6)})},
+ cloudy(t,h){weatherCloud(h,'#c3cbd6');part(22,-6,0,()=>{c.scale(.7,.7);weatherCloud(h/.7,'#dde2e8')})},
  rainy(t,h){weatherCloud(h,'#a3c6da');for(let i=0;i<4;i++)cutRainDrop(-22+i*15,-h-12+(t*60+i*13)%34)},
  snowy(t,h){weatherCloud(h,cream);for(let i=0;i<4;i++)oval(-22+i*15+3*Math.sin(t*2+i),-h-12+(t*24+i*11)%36,3.4,3.4,'#ffffff',1.4)},
  windy(t,h,w){for(const [y,k] of [[.85,1],[.6,.8],[.35,1]])part(-w-8+6*Math.sin(t*4+y*9),-h*y,0,()=>{c.scale(k,k);cut('M-26 4Q-2 8 10 0Q18 -10 8 -13Q0 -12 3 -6',null,3)})}
 }
+function tagSign(w,h,text,f,t){part(w*.62,-h*.82,.18+.08*Math.sin(t*3),()=>{cut('M0 -14Q-6 -24 -14 -22',null,1.8);path([-17,-6,0,-14,17,-6,17,13,-17,13],f,2.6);oval(0,-7,2.4,2.4,cream,1.4);label(text,0,9,12)})}
+function hungSign(h,text,f,t){part(0,-h-22,.05*Math.sin(t*3),()=>{path([-20,-8,0,-22,20,-8],null,2);path([-31,-9,31,-10,31,10,-31,11],cream,2.8);path([-28,-6,28,-7,28,7,-28,8],f,0);label(text,0,5,13,ink)})}
 function weatherCloud(h,f){part(0,-h-26,0,()=>cut('M-32 8Q-40 -8 -22 -11Q-12 -28 6 -18Q26 -20 27 -5Q38 6 26 9Z',f,2.8))}
 function wordArt(o,t,h){
  const w=Math.max(26,Math.min(80,widthOf(o)))

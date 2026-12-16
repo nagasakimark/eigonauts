@@ -248,5 +248,241 @@ words('Animals','animal',{
   cut('M38 -30Q44 -50 62 -50Q78 -46 76 -32Q72 -20 54 -18L38 -12Z',f);cut('M-54 -14Q-56 -62 -4 -66Q44 -62 48 -18Q0 -2 -54 -14Z','#8a6a3e')
   cut('M-12 -56L10 -58L18 -40L4 -26L-16 -28L-24 -42Z M-30 -50L-18 -56M18 -40L36 -42M4 -26L8 -10M-16 -28L-22 -10M-24 -42L-44 -38M10 -58L22 -60','#b58d52',2.6);cut('M-54 -14Q0 -2 48 -18L46 -10Q0 4 -52 -6Z','#e2c88a',3);cut('M-40 -44Q-30 -56 -14 -60',null,3.6,rim)
   part(16,-12,-.2+p,()=>{cut('M-10 -6Q10 -10 26 8Q34 20 22 20Q0 16 -12 6Z',f,3);for(const [x,y] of [[2,2],[12,8]])oval(x,y,2.6,2.2,'#3f7d52',0)});animalEye(o,t,62,-38);line([66,-28,74,-29],2.2)
+ }},
+ ant:{jp:'アリ',made:'skin',kg:0.001,eats:['snack','fruit','root'],likes:['snack'],
+  color:'#5a3d3f',height:56,width:56,moves:true,draw(o,t,f,dance){
+  const step=o.walk||dance?Math.sin(t*18)*4:0
+  for(let j=0;j<3;j++)for(const i of [-1,1]){const x=-8+j*13,s=step*((j+(i>0))%2?1:-1);line([x,-20,x+(j-1)*9+i*7,-12,x+(j-1)*15+i*9+s,0],3.4)}
+  oval(-30,-26,22,17,f);oval(-2,-24,12,10,f);cut('M-46 -18Q-30 -8 -12 -20Q-16 -10 -30 -9Q-42 -10 -46 -18Z',shade,0);cut('M-42 -32Q-38 -38 -30 -39',null,3,'#a4787a');oval(24,-28,18,16,f);cut('M28 -42Q32 -54 44 -52M18 -43Q18 -54 26 -56',null,3);cut('M38 -20Q46 -18 42 -12',null,3);oval(28,-31,5.4,6,cream,1.6);animalEye(o,t,29,-31);cut('M22 -19Q28 -15 34 -20',null,2,cream)
+ }},
+ hawk:{jp:'タカ',aka:['falcon','eagle'],made:'skin',kg:1.5,does:['wings','predator'],eats:['meat','seafood'],likes:['prey'],
+  color:'#9a6a42',height:112,width:66,moves:true,draw(o,t,f,dance){
+  const flap=airborne(o)?Math.sin(t*7)*.5:0;path([-24,-34,-60,-14,-52,-8,-56,0,-42,-4,-14,-20],f)
+  for(const i of [-1,1])part(i*9,-14,0,()=>{line([0,-6,0,8],5);path([-9,13,-1,6,0,13,2,6,10,13],null,3.6)})
+  cut('M-28 -40Q-30 -78 4 -84Q34 -82 32 -48Q30 -12 2 -10Q-24 -12 -28 -40Z',f);cut('M8 -70Q34 -66 30 -42Q26 -14 4 -14Q10 -40 8 -70Z','#f3e2c4',0);for(const [x,y] of [[18,-52],[24,-42],[16,-36],[22,-28],[14,-24]])line([x-3,y-3,x,y,x+3,y-3],2)
+  part(-12,-62,.2+flap,()=>{cut('M10 -8Q14 26 -20 42L-24 32 -32 34 -32 22 -38 20Q-30 -14 10 -8Z','#7a4f32');line([-4,6,-20,24],2);line([2,12,-12,32],2)})
+  cut('M-6 -84Q-8 -110 16 -110Q40 -108 38 -88Q32 -76 14 -76Q-2 -76 -6 -84Z',f);cut('M10 -84Q22 -94 37 -88Q32 -76 14 -76Z','#f3e2c4',0);cut('M34 -98Q52 -98 50 -82Q44 -88 34 -86Z',gold,3);line([14,-102,28,-97],3.6);animalEye(o,t,23,-93)
+ }},
+ dinosaur:{jp:'恐竜',aka:['t-rex','trex'],made:'skin',kg:6000,does:['predator'],eats:['meat','seafood'],likes:['prey'],seat:84,
+  color:'#7bb04a',height:172,width:120,moves:true,draw(o,t,f,dance){
+  const step=o.walk?Math.sin(t*9)*.35:dance?Math.sin(t*9)*.2:0
+  part(16,-46,-step,()=>{cut('M-18 -14Q4 -24 18 -8L14 24 30 42 -8 43 -6 18Z','#5f8c38')})
+  cut('M-34 -92Q-70 -62 -116 -62Q-84 -30 -30 -34Q22 -24 34 -62Q36 -90 46 -104L16 -126Q0 -104 -34 -92Z',f);cut('M34 -62Q22 -24 -30 -34Q-64 -32 -90 -48Q-40 -44 -6 -56Q18 -66 28 -100L46 -104Q36 -90 34 -62Z','#eef0b4',0);cut('M-34 -92Q-70 -62 -116 -62Q-84 -30 -30 -34Q22 -24 34 -62Q36 -90 46 -104',null)
+  part(-14,-44,step,()=>{cut('M-22 -16Q4 -30 22 -8L12 22 32 44 -10 45 -8 18Z',f);for(const x of [10,19])line([x,43,x-1,37],2.2)})
+  part(34,-82,.2+.1*Math.sin(t*5),()=>{cut('M-8 -6Q6 -4 18 6L14 14 -2 8Z',f,3);line([16,9,23,9],2.4);line([14,12,20,16],2.4)})
+  cut('M8 -124Q8 -164 46 -166L78 -158Q104 -152 106 -136Q102 -124 78 -122L50 -112Q18 -100 8 -124Z',f);cut('M54 -128L104 -136Q100 -122 78 -120L56 -116Z','#7a3440',2.6);path([60,-129,65,-122,70,-130,76,-123,82,-132,88,-126,94,-134],cream,1.6);cut('M20 -116Q44 -112 58 -116L50 -112Q30 -104 20 -116Z',shade,0)
+  for(const [x,y] of [[-60,-70],[-38,-84],[-16,-98],[2,-114]])path([x-9,y+6,x-2,y-9,x+8,y-1],'#e0844a',2.4);oval(96,-146,2,2.2,ink,0);line([44,-154,60,-148],3);animalEye(o,t,54,-143)
+ }},
+ crab:{jp:'カニ',made:'skin',kg:0.5,eats:['seafood','leaf'],
+  color:'#ee5c43',height:70,width:68,moves:true,draw(o,t,f,dance){
+  const step=o.walk||dance?Math.sin(t*16)*4:0,snap=.12*Math.sin(t*4)
+  for(const i of [-1,1]){for(let j=0;j<3;j++){const s=step*(j%2?1:-1);line([i*26,-20+j*3,i*(44+j*-3),-24+j*9,i*(52-j*6)+s,0],7);line([i*26,-20+j*3,i*(44+j*-3),-24+j*9,i*(52-j*6)+s,0],3);c.strokeStyle=tint(f);c.stroke()}
+   part(i*34,-34,0,()=>{c.scale(i,1);line([0,0,14,-10],8);line([0,0,14,-10],4);c.strokeStyle=tint(f);c.stroke();part(16,-14,snap,()=>{cut('M-6 6Q-12 -12 2 -24L6 -10 12 -24Q24 -14 16 2Q6 14 -6 6Z',f,3)})});line([i*11,-42,i*12,-54],4)}
+  cut('M-38 -28Q-34 -46 0 -46Q36 -46 40 -28Q34 -6 0 -5Q-32 -6 -38 -28Z',f);cut('M-34 -20Q0 -10 40 -28Q34 -6 0 -5Q-28 -6 -34 -20Z',shade,0);for(const x of [-12,13]){oval(x,-57,7,8,cream,2.8);if(has(o,'sleepy'))line([x-4,-57,x+4,-57],2.4);else oval(x+1,-57,2.8,3.6,ink,0)}cut('M-10 -26Q2 -16 14 -27',null,2.8);cut('M-26 -34Q-18 -40 -8 -41',null,3,rim)
+ }},
+ dolphin:{jp:'イルカ',made:'skin',kg:150,eats:['seafood'],likes:['seafood','toy'],seat:58,
+  color:'#5fa0cf',height:108,width:98,moves:true,draw(o,t,f,dance){
+  const k=o.walk||dance?9:3,sw=Math.sin(t*k);c.translate(0,-5*Math.abs(sw));c.rotate(.05*sw)
+  part(-64,-28,.15*sw,()=>cut('M8 8Q-12 2 -18 -10Q-36 -10 -40 -26Q-22 -28 -12 -18Q-8 -34 10 -36Q12 -20 0 -12Z',f))
+  path([-16,-74,-18,-104,16,-78],f);cut('M-70 -34Q-40 -78 10 -82Q50 -82 64 -62Q74 -56 92 -54Q96 -46 84 -44L62 -40Q30 -6 -16 -10Q-50 -12 -70 -34Z',f)
+  cut('M-54 -26Q-10 -20 30 -38Q50 -46 88 -47L84 -44L62 -40Q30 -6 -16 -10Q-40 -12 -54 -26Z','#eaf4f8',0);cut('M-70 -34Q-40 -78 10 -82Q50 -82 64 -62Q74 -56 92 -54Q96 -46 84 -44L62 -40Q30 -6 -16 -10Q-50 -12 -70 -34Z',null);cut('M62 -50Q76 -48 88 -49',null,2.4)
+  cut('M8 -28Q-4 -4 -22 0Q-20 -18 -10 -30Z',f,3);cut('M-34 -62Q-10 -74 14 -74',null,3.8,rim);animalEye(o,t,46,-58)
+ }},
+ snail:{jp:'カタツムリ',made:'skin',kg:0.02,does:['prey'],eats:['leaf'],likes:['leaf'],
+  color:'#d98b54',height:80,width:60,moves:true,draw(o,t,f,dance){
+  const s=3*Math.sin(t*(o.walk?6:2));cut(`M${-56-s} -2Q-40 -16 -20 -14L22 -16Q28 -40 40 -44Q56 -44 54 -28Q50 -2 28 0L${-50-s} 1Z`,'#f0cf9a')
+  for(const [x,r] of [[38,-.15],[49,.25]])part(x,-42,r+.08*Math.sin(t*3),()=>{line([0,0,0,-20],4.4);line([0,0,0,-20],2);c.strokeStyle=tint('#f0cf9a');c.stroke();oval(0,-24,4.6,5,cream,2);oval(.8,-24,1.8,2.2,ink,0)})
+  oval(-10,-38,31,30,f,3.6);cut('M-38 -26Q-14 -10 20 -32Q18 -8 -10 -8Q-30 -10 -38 -26Z',shade,0);cut('M19 -34Q12 -62 -14 -58Q-34 -52 -30 -32Q-24 -16 -6 -20Q8 -26 4 -40Q-4 -50 -14 -44Q-20 -36 -12 -32',null,3.6);cut('M-32 -50Q-26 -60 -16 -63',null,3,rim);cut('M42 -24Q48 -20 53 -26',null,2.2)
+ }},
+ camel:{jp:'ラクダ',made:'skin',kg:500,eats:['leaf','root','fruit'],likes:['leaf'],seat:112,
+  color:'#dba35a',height:170,width:108,
+  rig:{accent:'#9a6a3a',scale:1.16,back:1.1,leg:1.4,head:.96,tail:'tassel',hoof:true,neck:44,farLegs:'#a87840',
+   marks(f){cut('M-36 -18Q-32 -46 -18 -46Q-6 -44 -4 -22Q0 -44 12 -46Q26 -44 26 -24Q0 -14 -36 -18Z',f);cut('M-30 -22Q-28 -38 -19 -40M4 -24Q6 -38 13 -40',null,3,rim);cut('M-20 -44Q-14 -50 -10 -42M10 -45Q16 -51 20 -42',null,2.6)}},
+  face(o,t,f,a){
+   cut('M-40 44Q-14 46 -12 18Q-14 0 -8 -10L14 -2Q10 20 8 34Q0 62 -34 60Z',f);cut('M-30 58Q4 54 12 4L14 -2Q10 20 8 34Q0 62 -30 58Z',shade,0)
+   cut('M-8 -22Q-20 -30 -22 -20Q-18 -10 -6 -14Z',a,3);cut('M-10 0Q-14 -24 6 -27Q22 -26 30 -14L46 -8Q56 2 48 10Q32 16 18 10Q-4 14 -10 0Z',f);cut('M20 2Q36 8 51 2Q50 10 44 11Q28 14 18 10Z',cream,0);cut('M-4 -24Q0 -34 8 -30Q14 -34 14 -24Z',a,2.6);oval(45,-4,2,1.8,ink,0);line([32,5,46,5],2.2);animalEye(o,t,17,-13);line([12,-19,22,-18],2.4)
+  }},
+ gorilla:{jp:'ゴリラ',made:'skin',kg:160,eats:['fruit','leaf','root'],likes:['fruit'],seat:70,
+  color:'#56545f',height:136,width:72,moves:true,draw(o,t,f,dance){
+  const sw=dance?Math.sin(t*9)*.5:o.walk?Math.sin(t*10)*.35:.04*Math.sin(t*2),skin='#8d8790'
+  for(const i of [1,-1])part(i*18,-26,i*sw*.5,()=>{cut('M-14 -8Q0 -16 15 -8L13 16 -13 16Z',f,3.4);cut('M-15 14Q4 8 22 18Q24 27 16 27L-12 27Q-20 20 -15 14Z',skin,3)})
+  part(42,-84,-.18-sw,()=>{cut('M-14 -8Q6 -18 18 2L17 46 -5 48Z',f);oval(6,56,15,13,skin,3.4);for(const x of [0,7,13])line([x,60,x,67],2)})
+  cut('M-50 -82Q-30 -106 4 -104Q44 -104 54 -80Q56 -30 2 -24Q-50 -30 -50 -82Z',f);cut('M-22 -80Q4 -70 30 -80Q36 -48 4 -42Q-26 -48 -22 -80Z',skin,0);cut('M4 -74L4 -50M-10 -60Q4 -54 18 -60',null,2.4)
+  part(-40,-84,.18+sw,()=>{cut('M14 -8Q-6 -18 -18 2L-17 46 5 48Z',f);oval(-6,56,15,13,skin,3.4);for(const x of [-13,-7,0])line([x,60,x,67],2)})
+  cut('M-28 -98Q-32 -126 -8 -132Q4 -142 18 -131Q40 -124 36 -98Q32 -78 4 -78Q-24 -78 -28 -98Z',f);cut('M-20 -100Q-24 -116 -8 -116Q4 -110 14 -116Q30 -116 28 -100Q34 -82 6 -80Q-22 -82 -20 -100Z',skin,0);cut('M-16 -112Q-4 -118 4 -110Q12 -118 26 -112',null,4.6);animalEye(o,t,-5,-105);animalEye(o,t,15,-105);for(const x of [0,10])oval(x,-96,3,2.4,ink,0);cut('M-8 -87Q5 -82 18 -88',null,2.8)
+ }},
+ mosquito:{jp:'蚊',made:'skin',kg:0.001,does:['wings','prey'],
+  color:'#8f96a8',height:66,width:54,moves:true,draw(o,t,f,dance){
+  const b=airborne(o)?Math.sin(t*34)*.35:0;for(let j=0;j<3;j++)for(const i of [0,1])line([4+j*7,-28,-4+j*13+i*9,-16,-12+j*19+i*8,0],2.2)
+  for(const r of [-.5,-1])part(6,-38,r+b,()=>{cut('M0 0Q8 -32 34 -32Q40 -18 0 0Z','#e2f3f8',2.4)})
+  part(0,-30,.35,()=>{cut('M-2 -8Q-30 -10 -50 2Q-30 10 -2 8Z',f,3);for(const x of [-12,-22,-32])line([x,-7,x,7],2.6)});oval(8,-34,12,10,f,3.2);oval(25,-34,10,9.4,f,3);line([33,-31,50,-16],3);cut('M28 -42Q34 -52 42 -50M24 -43Q24 -54 32 -56',null,2);animalEye(o,t,27,-36)
+ }},
+ unicorn:{jp:'ユニコーン',made:'skin',kg:400,eats:['fruit','leaf','flower'],likes:['flower'],seat:98,
+  color:'#fbf8ff',height:200,width:104,
+  rig:{accent:'#e58fc4',scale:1.16,back:1.1,leg:1.42,head:1,tail:'hair',hoof:true,neck:52,farLegs:'#d5cfe4'},
+  face(o,t,f,a){
+   cut('M-40 45Q-30 8 -16 -14L16 -6Q8 20 10 50Z',f);cut('M-2 44Q4 18 12 2L10 48Z',shade,0);cut('M-5 -34Q-22 -36 -28 -16Q-44 4 -50 34Q-34 32 -26 14Q-12 2 -8 -14Z',a);cut('M-14 -26Q-28 -8 -38 18M-20 -8Q-28 8 -36 24',null,3,'#9fd0f5')
+   cut('M8 -28L20 -70 22 -27Z',gold);line([11,-38,21,-42],2);line([14,-49,21,-52],2);cut('M-16 2Q-20 -26 0 -30Q18 -30 27 -14L47 4Q53 20 39 24Q22 22 8 12Q-8 16 -16 2Z',f);cut('M30 -6L47 4Q53 20 39 24Q28 22 22 18Q32 10 30 -6Z','#ffd9ea',0);cut('M-6 -26L-7 -44 7 -29Z',f);cut('M-8 -31Q6 -38 12 -26Q8 -12 -4 -12Q-8 -20 -8 -31Z',a,2.6);oval(43,8,1.9,2.8,ink,0);line([36,18,45,16],2.2);animalEye(o,t,15,-11)
+  }},
+ beetle:{jp:'カブトムシ',aka:['rhinoceros beetle'],made:'skin',kg:0.01,does:['wings'],eats:['fruit','root'],likes:['fruit'],
+  color:'#7a3f2c',height:72,width:62,moves:true,draw(o,t,f,dance){
+  const s=o.walk||dance?Math.sin(t*16)*3:0;for(let j=0;j<3;j++){const x=-24+j*20;line([x,-18,x+(j-1)*9-3,-10,x+(j-1)*13+s*(j%2?1:-1),0],4)}
+  cut('M-50 -22Q-46 -52 -12 -52L4 -50L6 -16Q-38 -10 -50 -22Z',f);cut('M-48 -24Q-20 -12 6 -24L6 -16Q-38 -10 -48 -24Z',shade,0);cut('M-46 -32Q-20 -38 4 -34',null,2.4);cut('M-38 -40Q-28 -47 -14 -47',null,4,rim);cut('M2 -50Q24 -50 28 -32Q26 -16 4 -16Z',f);cut('M10 -50Q20 -60 26 -54Q22 -50 22 -44Z',f,3)
+  cut('M26 -26Q34 -34 40 -24Q38 -16 28 -18Z',f,3);cut('M36 -24Q50 -30 50 -48L42 -56 48 -56 52 -64 56 -56 63 -58 56 -48Q56 -26 40 -18Z',f,3);animalEye(o,t,33,-25)
+ }},
+ 'stag beetle':{jp:'クワガタ',made:'skin',kg:0.01,does:['wings'],eats:['fruit','root'],likes:['fruit'],
+  color:'#3f3a4a',height:54,width:66,moves:true,draw(o,t,f,dance){
+  const s=o.walk||dance?Math.sin(t*16)*3:0,j2=.1*Math.sin(t*4);for(let j=0;j<3;j++){const x=-32+j*18;line([x,-16,x+(j-1)*9-3,-10,x+(j-1)*13+s*(j%2?1:-1),0],4)}
+  cut('M-60 -20Q-58 -42 -26 -44L-8 -42L-6 -14Q-48 -10 -60 -20Z',f);cut('M-58 -22Q-30 -12 -6 -22L-6 -14Q-48 -10 -58 -22Z',shade,0);cut('M-56 -28Q-32 -33 -8 -29',null,2.2,'#8a84a0');cut('M-48 -34Q-38 -40 -24 -40',null,3.6,rim);path([-10,-43,14,-40,16,-16,-8,-14],f);cut('M14 -38Q30 -38 32 -27Q30 -16 14 -16Z',f)
+  part(26,-32,-.15-j2,()=>cut('M-2 2Q14 -20 34 -8Q38 2 30 4L26 -4 20 -4 18 2 14 -4Q6 0 2 8Z','#6a3f2c',3));part(27,-22,.12+j2,()=>cut('M-2 -4Q12 12 34 4Q38 -6 30 -6L26 0 20 0 17 -6 13 0Q6 -2 2 -8Z','#6a3f2c',3));oval(22,-29,3.4,3.6,cream,0);animalEye(o,t,22,-29)
+ }},
+ kangaroo:{jp:'カンガルー',made:'skin',kg:70,eats:['leaf','root'],likes:['leaf'],
+  color:'#c98750',height:150,width:70,moves:true,draw(o,t,f,dance){
+  const hop=o.walk||dance?Math.abs(Math.sin(t*7)):0;c.translate(0,-hop*18);const cream2='#f4dfb8'
+  cut('M-14 -44Q-38 -18 -66 -6Q-60 4 -44 0Q-12 -6 6 -24Z',f);cut('M-22 -40Q-34 -80 2 -96Q26 -98 28 -70Q34 -22 6 -18Q-16 -18 -22 -40Z',f);cut('M8 -84Q28 -78 26 -50Q22 -22 8 -24Q-2 -34 4 -54Z',cream2,0)
+  cut('M2 -44Q16 -36 29 -46Q28 -22 12 -20Q0 -24 2 -44Z',f,3);part(16,-46,0,()=>{cut('M-9 -4L-12 -20 -4 -14 4 -14 12 -21 10 -4Q8 4 0 4Q-8 4 -9 -4Z',f,2.6);oval(-3,-6,1.6,2,ink,0);oval(5,-6,1.6,2,ink,0);oval(1,-1,2,1.4,ink,0)})
+  cut('M-22 -36Q4 -50 12 -24Q12 -10 2 -8L30 -6Q36 2 26 2L-14 2Q-26 -14 -22 -36Z',f);cut('M-18 -14Q-4 -6 8 -10L28 -5Q34 1 26 2L-14 2Z',shade,0);part(20,-78,.3+.2*Math.sin(t*4),()=>{cut('M-6 -4Q6 -6 12 10L14 20 6 22 -4 8Z',f,3)})
+  cut('M4 -110Q-10 -138 2 -148Q16 -138 14 -114Z',f);cut('M14 -112Q12 -142 26 -146Q34 -132 24 -110Z',f);cut('M18 -116Q18 -132 25 -137Q28 -128 22 -114Z','#eaa79a',0);cut('M-2 -96Q-4 -118 16 -120Q34 -118 40 -106L52 -100Q54 -90 44 -88Q26 -82 14 -84Q2 -84 -2 -96Z',f);cut('M28 -94L52 -97Q52 -90 44 -88Q30 -84 22 -86Z',cream2,0);oval(51,-100,4.4,4,ink,0);animalEye(o,t,26,-106)
+ }},
+ moth:{jp:'ガ',made:'skin',kg:0.001,does:['wings','prey'],eats:['flower','leaf'],
+  color:'#b89b78',height:74,width:56,moves:true,draw(o,t,f,dance){
+  const k=.7+.3*Math.abs(Math.sin(t*(airborne(o)?10:2)));for(const i of [-1,1])part(0,-36,0,()=>{c.scale(i*k,1);cut('M2 4Q20 8 30 22Q28 34 14 33Q4 26 2 10Z','#d8c3a0');cut('M2 -8Q22 -34 54 -26Q52 -4 38 12Q20 14 2 4Z',f);cut('M10 -6Q24 -22 46 -20M12 2Q26 0 40 8',null,2,'#7a6048');oval(28,-9,7,7,cream,2);oval(28,-9,3,3,ink,0);for(const [x,y] of [[47,-18],[44,-8],[39,2]])oval(x,y,2,2,'#7a6048',0)})
+  cut('M-8 -46Q0 -56 8 -46L7 -14Q0 -4 -7 -14Z','#8f7355');for(const y of [-34,-26,-18])line([-6,y,6,y],1.8);oval(0,-50,9,8.4,'#e8dcc2',2.8);for(const i of [-1,1]){cut(i<0?'M-4 -56Q-12 -66 -20 -66':'M4 -56Q12 -66 20 -66',null,2.4);for(const x of [9,14,18])line([i*x,-62-(x-9)*.5,i*(x-1),-69],1.6);oval(i*3.6,-50,1.9,2.4,ink,0)}
+ }},
+ crocodile:{jp:'ワニ',aka:['alligator'],made:'skin',kg:300,does:['predator'],eats:['meat','seafood'],likes:['prey'],seat:46,
+  color:'#5f9a4c',height:66,width:120,moves:true,draw(o,t,f,dance){
+  const s=o.walk||dance?Math.sin(t*12)*.4:0,jaw=.06+.07*Math.max(0,Math.sin(t*2));for(const x of [-34,24])part(x+7,-14,-s,()=>path([-9,-6,9,-6,12,14,-9,14],'#457a38',3))
+  cut('M-44 -44Q-74 -40 -116 -10Q-80 -8 -44 -14L34 -12Q50 -16 50 -32L46 -48Q0 -58 -44 -44Z',f);cut('M-96 -12Q-40 -22 48 -22Q46 -14 34 -12L-44 -14Z','#e5edb0',0);for(let i=0;i<9;i++){const x=-92+i*15,y=-24-Math.sin((i+1)/10*3.14)*25;path([x-7,y+3,x,y-8,x+7,y+1],'#457a38',2.2)}
+  part(44,-22,jaw,()=>path([-6,-4,64,-2,68,5,58,10,-4,10],'#e5edb0',3));part(44,-26,-jaw,()=>{cut('M-10 -12Q0 -30 14 -24Q20 -16 30 -14L62 -14Q74 -10 70 0L-8 4Z',f);for(let i=0;i<6;i++)path([8+i*10,1,13+i*10,8,18+i*10,0],cream,1.6);oval(64,-12,2.2,2,ink,0);oval(7,-20,7,7,f,2.6)});for(const x of [-34,24])part(x-8,-14,s,()=>{path([-10,-8,10,-8,13,14,-10,14],f,3);for(const k of [5,10])line([k,13,k,8],1.8)});animalEye(o,t,52,-47)
+ }},
+ octopus:{jp:'タコ',made:'skin',kg:3,eats:['seafood'],
+  color:'#e0526a',height:92,width:64,moves:true,draw(o,t,f,dance){
+  const a=o.walk||dance?7:2;[[-46,4],[-28,2],[-9,0],[11,0],[30,2],[47,4]].forEach(([x,u],i)=>{const s=5*Math.sin(t*a+i*1.3),d=`M${x*.45} -28Q${x*.9} -20 ${x*.8+s} -8Q${x*.9+s} 2 ${x*1.18+s} ${-u}`;cut(d,null,17);cut(d,null,10.4,f)})
+  cut('M-30 -26Q-40 -44 -36 -62Q-30 -90 2 -90Q36 -90 38 -60Q40 -42 32 -25Q0 -14 -30 -26Z',f);cut('M-30 -34Q4 -22 38 -50Q40 -38 32 -25Q0 -14 -30 -26Z',shade,0);cut('M-26 -66Q-20 -80 -4 -82',null,4.6,rim);for(const [x,y,r] of [[18,-76,4],[27,-66,3],[10,-82,2.4]])oval(x,y,r,r,'#f59aa8',0)
+  for(const x of [-8,15]){oval(x,-50,7.6,8.6,cream,2.4);if(has(o,'sleepy'))line([x-4,-50,x+5,-50],2.4);else oval(x+2,-49,3.4,4.4,ink,0)}oval(4,-33,6,5,'#8f2f44',2.4);for(const x of [-19,27])oval(x,-39,4.4,3,'#ffb0ba',0)
+ }},
+ squid:{jp:'イカ',made:'skin',kg:1,eats:['seafood'],
+  color:'#f3d9dc',height:118,width:46,moves:true,draw(o,t,f,dance){
+  const a=o.walk||dance?7:2;[-22,-13,-4,5,14,23].forEach((x,i)=>{const s=4*Math.sin(t*a+i),d=`M${x*.7} -34Q${x*1.1+s} -20 ${x*1.2-s} -1`;cut(d,null,11);cut(d,null,5.6,f)});for(const i of [-1,1]){const s=5*Math.sin(t*a+i);cut(`M${i*14} -34Q${i*38} -28 ${i*36+s} -8`,null,7);cut(`M${i*14} -34Q${i*38} -28 ${i*36+s} -8`,null,3,f);oval(i*36+s,-5,6,8,f,2.8)}
+  cut('M0 -116Q-20 -110 -40 -84Q-30 -78 -20 -82ZM2 -116Q22 -110 42 -84Q32 -78 22 -82Z',f);cut('M1 -116Q-20 -96 -22 -56L24 -57Q22 -96 1 -116Z',f);cut('M10 -104Q22 -88 24 -57L12 -56Q16 -80 10 -104Z',shade,0);cut('M-20 -56L22 -57Q28 -38 18 -32L-16 -31Q-26 -38 -20 -56Z',f);for(const x of [-10,12]){oval(x,-45,6.4,7,cream,2.2);if(has(o,'sleepy'))line([x-4,-45,x+4,-45],2.2);else oval(x+1,-44,3,3.8,ink,0)}for(const [x,y] of [[-8,-84],[6,-76],[-10,-68],[8,-92]])oval(x,y,2.4,2.2,'#e59aa5',0)
+ }},
+ zebra:{jp:'シマウマ',made:'skin',kg:350,does:['prey'],eats:['leaf','root'],likes:['leaf'],seat:88,
+  color:'#fbf9f2',height:158,width:98,
+  rig:{accent:'#37343f',scale:1.14,back:1.06,leg:1.2,head:1,tail:'tassel',hoof:true,neck:44,farLegs:'#c9c5be',
+   marks(f,a){for(const [x,w] of [[-36,6],[-24,6],[-12,6],[0,6],[12,6],[24,6]])path([x-w*.6,-24-(x>10?5:0),x+w*.6,-24-(x>10?6:0),x+w*.2+2,-2,x+w*.1,10,x-w*.1,-2],a,0)}},
+  face(o,t,f,a){
+   cut('M-38 42Q-28 8 -16 -14L14 -6Q8 18 10 46Z',f);for(const y of [2,14,26])path([-20-y*.45,y-4,-17-y*.45,y+2,4,y+9,5,y+3],a,0);cut('M-5 -38Q-18 -38 -24 -18Q-38 4 -46 30L-36 30Q-18 4 -8 -14Z',a)
+   cut('M5 -27L9 -43 18 -26Z',a);cut('M-16 2Q-20 -26 0 -30Q18 -30 27 -14L45 4Q50 18 38 22Q22 20 8 12Q-8 16 -16 2Z',f);cut('M30 -8L45 4Q50 18 38 22Q28 20 23 16Q32 8 30 -8Z',a,0);path([-13,-18,-8,-25,2,-10,-2,-8],a,0);path([-16,-2,-13,-9,4,2,0,6],a,0);path([16,-26,21,-22,14,-15],a,0);cut('M-6 -26L-7 -45 7 -29Z',f);oval(41,7,1.8,2.4,cream,0);animalEye(o,t,14,-9)
+  }},
+ 'sea otter':{jp:'ラッコ',aka:['otter'],made:'skin',kg:30,eats:['seafood'],likes:['seafood'],
+  color:'#8a5f45',height:70,width:78,moves:true,draw(o,t,f,dance){
+  c.rotate(.04*Math.sin(t*2));cut('M-46 -22Q-70 -24 -76 -38Q-64 -44 -44 -34Z',f);for(const x of [-48,-36])cut(`M${x} -32Q${x-10} -52 ${x+2} -54Q${x+12} -50 ${x+12} -32Z`,'#6b4734',3);cut('M-54 -24Q-50 -44 -10 -44Q30 -46 44 -28Q40 -6 -4 -5Q-48 -6 -54 -24Z',f);cut('M-50 -18Q0 -6 44 -28Q40 -6 -4 -5Q-44 -6 -50 -18Z',shade,0)
+  cut('M14 -36Q10 -62 36 -64Q66 -64 66 -38Q64 -16 40 -16Q18 -18 14 -36Z','#e9d3b0');oval(24,-60,5,5,f,2.6);oval(54,-61,5,5,f,2.6);animalEye(o,t,30,-44);animalEye(o,t,51,-44);oval(41,-37,5.4,4,ink,0);cut('M41 -33Q36 -27 31 -30M41 -33Q46 -27 51 -30',null,2);for(const i of [-1,1])line([41+i*12,-34,41+i*22,-36],1.4)
+  part(-6,-48,.1*Math.sin(t*3),()=>{cut('M-13 4Q-15 -12 0 -14Q15 -12 13 4Q0 10 -13 4Z','#f3b79a',2.8);line([-6,3,-3,-11],1.6);line([6,3,3,-11],1.6)});cut('M-22 -36Q-26 -50 -16 -50Q-10 -44 -12 -34ZM4 -34Q0 -46 8 -50Q16 -46 14 -34Z',f,3);cut('M-80 -2Q-60 -14 -40 -3Q-20 -14 0 -3Q20 -14 40 -3Q60 -14 80 -2Q0 8 -80 -2Z','#69b9e8',2.6)
+ }},
+ giraffe:{jp:'キリン',made:'skin',kg:900,eats:['leaf','fruit'],likes:['leaf'],seat:100,
+  color:'#f7c552',height:248,width:88,
+  rig:{accent:'#a5602f',scale:1.14,back:.96,leg:1.62,head:.98,tail:'tassel',hoof:true,neck:118,farLegs:'#cf9a3a',
+   marks(f,a){for(const [x,y,r] of [[-34,-12,7],[-18,-15,7],[-2,-13,7],[-28,4,6],[-10,2,7],[8,0,6],[16,-18,6],[28,-20,6]])path([x-r,y+1,x-2,y-r*.8,x+r,y-2,x+r*.7,y+r*.8,x-r*.6,y+r*.8],a,0)}},
+  face(o,t,f,a){
+   cut('M-40 112Q-18 60 -14 -8L12 -4Q10 60 14 116Z',f);cut('M0 110Q4 50 6 0L12 -4Q10 60 14 116Z',shade,0);for(const [x,y,r] of [[-2,12,6],[-7,30,6],[3,44,6],[-10,56,7],[2,72,7],[-16,82,7],[-2,98,7],[-26,104,6]])path([x-r,y+1,x-1,y-r*.8,x+r,y-1,x+r*.6,y+r,x-r*.7,y+r*.8],a,0);cut('M-14 -10Q-22 10 -24 40Q-30 70 -40 94',null,6,a)
+   for(const x of [-2,9]){line([x,-24,x-3,-40],5);line([x,-24,x-3,-40],2);c.strokeStyle=tint(f);c.stroke();oval(x-3,-42,4.4,4,a,2)}cut('M-12 -14Q-30 -24 -34 -14Q-26 -4 -12 -6Z',f,3);cut('M-14 -2Q-16 -24 4 -27Q20 -26 28 -12L44 0Q48 12 36 16Q18 16 6 8Q-10 12 -14 -2Z',f);cut('M28 -4L44 0Q48 12 36 16Q22 15 16 11Z',cream,0);oval(41,2,1.9,2.2,ink,0);line([32,11,41,10],2.2);animalEye(o,t,14,-10)
+  }},
+ hamster:{jp:'ハムスター',made:'skin',kg:0.1,does:['prey'],eats:['root','fruit','snack'],likes:['root'],
+  color:'#f0b264',height:72,width:46,moves:true,draw(o,t,f,dance){
+  const s=o.walk||dance?Math.sin(t*16)*3:0;for(const i of [-1,1]){oval(i*15+i*s*.4,-4,10,5.4,'#f5c7bd',2.8);oval(i*23,-59,9,9,f,3.2);oval(i*23,-58,4.4,4.4,'#f2a9a9',0)}
+  cut('M-36 -28Q-40 -62 0 -64Q40 -62 37 -28Q34 -4 0 -4Q-34 -4 -36 -28Z',f);cut('M-26 -24Q-38 -44 -14 -46Q-4 -56 0 -46Q4 -56 15 -46Q40 -44 27 -24Q24 -6 0 -6Q-22 -6 -26 -24Z','#fff6e4',0);cut('M-34 -20Q0 -6 36 -26Q34 -4 0 -4Q-30 -4 -34 -20Z',shade,0)
+  for(const x of [-13,14])if(has(o,'sleepy')||Math.sin(t*1.55)>.995)line([x-4,-42,x+4,-42],2.4);else{oval(x,-42,4.4,5.2,ink,0);oval(x+1.4,-44,1.4,1.6,cream,0)}for(const x of [-23,24])oval(x,-32,5.4,3.6,'#f58982',0);oval(0,-35,3.2,2.4,'#d95c65',1.6);cut('M0 -32Q-4 -27 -7 -30M0 -32Q4 -27 8 -30',null,2);part(0,-18,0,()=>{cut('M0 -10Q8 -4 5 5Q0 9 -5 5Q-8 -4 0 -10Z','#5a4a44',2);line([0,-6,0,4],1.4);c.strokeStyle=tint(cream);c.stroke()});for(const i of [-1,1])oval(i*8,-17,4.6,4,'#f5c7bd',2.2)
+ }},
+ 'wild boar':{jp:'イノシシ',aka:['boar'],made:'skin',kg:90,eats:['root','fruit','leaf'],likes:['root'],
+  color:'#80604c',height:100,width:92,
+  rig:{accent:'#553c32',scale:1.08,back:1.08,leg:.78,head:1.08,tail:'whip',hoof:true,bulky:true,neck:10,farLegs:'#553c32',
+   marks(f,a){cut('M-42 -20Q-30 -32 -22 -24L-14 -33 -8 -25 2 -33 8 -26 20 -38 26 -34Q12 -20 -10 -20Q-30 -18 -42 -20Z',a,0);cut('M-30 -4L-22 -6M-12 -2L-4 -4M-24 8L-16 6M6 4L14 2',null,2.4)}},
+  face(o,t,f,a){
+   cut('M-14 -18L-18 -40 4 -26Z',a,3);cut('M-28 -6Q-26 -30 4 -27L12 -32 14 -24Q26 -18 32 -4L42 2Q46 16 34 19L10 24Q-28 24 -28 -6Z',f);cut('M-24 10Q4 16 42 8Q42 18 34 19L10 24Q-18 22 -24 10Z',shade,0);cut('M-10 -22Q-4 -36 4 -26L14 -34 16 -22Z',a,2.6)
+   oval(39,8,8,10,'#d99a8c',3);for(const x of [37,42])oval(x,7,1.6,2.6,ink,0);cut('M22 18Q24 4 33 -1Q34 12 29 19Z',cream,2.6);line([12,18,24,19],2.2);line([6,-12,20,-8],3);animalEye(o,t,14,-4)
+  }},
+ jellyfish:{jp:'クラゲ',made:'skin',kg:1,
+  color:'#a9a0ea',height:108,width:46,moves:true,draw(o,t,f,dance){
+  const a=o.walk||dance?6:2.4,p=1+.05*Math.sin(t*a);c.translate(0,-4-4*Math.sin(t*a));[-26,-13,0,13,26].forEach((x,i)=>{const s=5*Math.sin(t*a+i);cut(`M${x} -54Q${x+s} -40 ${x-s} -26T${x+s*.6} -2`,null,6.4);cut(`M${x} -54Q${x+s} -40 ${x-s} -26T${x+s*.6} -2`,null,2.8,i%2?'#f3b8dc':f)})
+  part(0,-56,0,()=>{c.scale(p,2-p);cut('M-42 2Q-44 -46 0 -48Q44 -46 42 1Q34 10 25 1Q17 10 8 2Q0 10 -8 2Q-17 10 -25 2Q-34 10 -42 2Z',f);cut('M-38 -4Q0 8 42 -10L42 1Q34 10 25 1Q17 10 8 2Q0 10 -8 2Q-17 10 -25 2Q-34 8 -38 -4Z',shade,0);cut('M-30 -18Q-26 -34 -10 -39',null,5,'#ffffffaa');for(const x of [-11,12])if(has(o,'sleepy'))line([x-4,-16,x+4,-16],2.4);else oval(x,-16,3.4,4.6,ink,0);cut('M-5 -9Q0 -4 6 -9',null,2.2);for(const x of [-20,21])oval(x,-10,4.4,2.8,'#f58fb5',0)})
+ }},
+ eel:{jp:'ウナギ',made:'skin',kg:0.5,eats:['seafood'],
+  color:'#5c6b52',height:54,width:88,moves:true,draw(o,t,f,dance){
+  const a=o.walk||dance?9:3,s=5*Math.sin(t*a),d=`M-78 -12Q-56 ${-36-s} -32 -18T12 ${-20+s}T58 -32`;cut(`M-60 ${-26-s*.4}Q-44 ${-42-s} -28 -28T8 ${-34+s}L30 -36`,null,9);cut(`M-60 ${-26-s*.4}Q-44 ${-42-s} -28 -28T8 ${-34+s}L30 -36`,null,4,'#7d8f6e')
+  cut(d,null,26);cut(d,null,19,f);cut(`M-74 -7Q-54 ${-28-s} -32 -11T12 ${-13+s}T50 -24`,null,6,'#dfe0b8');cut('M46 -44Q72 -50 84 -32Q80 -20 58 -20Q42 -24 46 -44Z',f);cut('M50 -24Q66 -24 84 -32Q80 -20 58 -20Z','#dfe0b8',0);cut('M46 -44Q72 -50 84 -32Q80 -20 58 -20',null);cut('M44 -24Q36 -18 40 -10Q50 -12 52 -22Z','#7d8f6e',2.4);line([68,-27,82,-30],2.2);animalEye(o,t,67,-36)
+ }},
+ firefly:{jp:'ホタル',made:'skin',kg:0.001,does:['wings','prey'],
+  color:'#4a4456',height:66,width:54,moves:true,draw(o,t,f,dance){
+  const glow=.5+.5*Math.sin(t*3),b=airborne(o)?Math.sin(t*26)*.3:0;c.save();c.globalAlpha*=.25+.35*glow;oval(-30,-22,24+6*glow,22+6*glow,'#e8ff6a',0);c.restore();for(let j=0;j<3;j++)line([-6+j*10,-20,-9+j*13,-8,-12+j*15,0],2.6)
+  cut('M-10 -34Q-44 -38 -50 -22Q-46 -8 -10 -14Z','#d9f04a',3.2);line([-24,-34,-24,-12],2);line([-36,-33,-36,-12],2);for(const r of [-.3,.1])part(2,-32,r+b,()=>cut('M4 0Q-14 -26 -44 -18Q-38 4 4 4Z',r<0?'#e2f3f8':f,3));oval(6,-25,16,12,f,3.2);path([8,-37,22,-35,24,-15,10,-13],'#e0533f',3);oval(31,-25,11,10,f,3.2);cut('M34 -34Q38 -46 46 -46M30 -35Q30 -48 38 -52',null,2.4);oval(34,-27,4.4,4.8,cream,0);animalEye(o,t,34,-27)
+ }},
+ hippo:{jp:'カバ',aka:['hippopotamus'],made:'skin',kg:1500,eats:['leaf','root','fruit'],likes:['leaf'],seat:82,
+  color:'#a58fae',height:124,width:120,
+  rig:{accent:'#7d6788',scale:1.36,back:1.2,leg:.72,head:1.1,tail:'whip',broad:true,bulky:true,toes:true,neck:13,farLegs:'#7d6788'},
+  face(o,t,f,a){
+   for(const x of [-10,8])oval(x,-25,6,6.4,f,3);cut('M-26 -4Q-26 -26 2 -27Q18 -26 24 -14Q46 -16 48 4Q50 24 28 27Q4 28 -6 20Q-26 18 -26 -4Z',f);cut('M-20 10Q10 18 48 8Q46 25 28 27Q4 28 -6 20Q-16 18 -20 10Z',shade,0);cut('M10 2Q18 -10 34 -12',null,2.4);cut('M6 14Q26 22 47 11',null,2.8);path([16,18,18,25,23,24,23,18],cream,1.8);path([34,16,36,23,41,21,40,14],cream,1.8);for(const x of [32,42])oval(x,-5,2.6,3,ink,0);oval(-9,-25,2.8,3,'#f2b8c6',0);animalEye(o,t,8,-12)
+  }},
+ mantis:{jp:'カマキリ',aka:['praying mantis'],made:'skin',kg:0.005,does:['predator','wings'],
+  color:'#8cc24a',height:112,width:56,moves:true,draw(o,t,f,dance){
+  const s=o.walk||dance?Math.sin(t*12)*3:0,b=.12*Math.sin(t*3);for(const [x,k] of [[-26,-1],[-8,1]]){line([x,-30,x-10,-40,x-18+s*k,0],4);line([x+6,-28,x+14,-36,x+16-s*k,0],4)}
+  cut('M-52 -16Q-44 -40 -8 -44L4 -36Q-8 -22 -52 -16Z',f);cut('M-46 -20Q-34 -42 -2 -46Q-4 -34 -46 -20Z','#6ba236',2.8);cut('M-6 -42Q6 -60 14 -84L24 -82Q20 -54 8 -34Z',f)
+  for(const [r,y] of [[b,-70],[-b+.15,-64]])part(18,y,r,()=>{cut('M-4 -4L20 14 16 20 -6 6Z',f,3);cut('M18 20Q14 -6 34 -24Q46 -26 42 -16Q30 -8 26 18Z',f,3);for(const y2 of [4,-4,-11])line([24-y2*.3,y2,30-y2*.4,y2+3],1.8)})
+  path([4,-98,20,-104,42,-100,26,-80,18,-80],f,3.4);for(const [x,y] of [[10,-97],[35,-98]]){oval(x,y,6.4,7,'#d9ef8a',2.4);oval(x+1,y,2.2,2.8,ink,0)}cut('M18 -102Q10 -114 2 -112M26 -103Q32 -114 42 -112',null,2);cut('M18 -87Q22 -85 26 -88',null,2)
+ }},
+ koala:{jp:'コアラ',made:'skin',kg:10,eats:['leaf'],likes:['leaf'],
+  color:'#9aa3b5',height:104,width:56,moves:true,draw(o,t,f,dance){
+  const sw=dance?Math.sin(t*9)*.5:o.walk?Math.sin(t*11)*.4:.05*Math.sin(t*2);for(const i of [-1,1])part(i*15,-14,i*sw*.5,()=>{cut('M-11 -8Q0 -14 11 -8L12 10Q0 17 -12 10Z',f,3);oval(0,10,7,4.4,'#5c6376',0)});part(23,-44,-.4-sw,()=>{cut('M-8 -6Q4 -10 9 2L8 22Q0 28 -7 21Z',f,3)})
+  cut('M-28 -40Q-26 -60 2 -60Q30 -60 30 -40Q30 -8 2 -7Q-28 -8 -28 -40Z',f);cut('M-16 -44Q2 -54 20 -44Q22 -14 2 -13Q-18 -14 -16 -44Z','#f0efe9',0);part(-22,-44,.4+sw,()=>{cut('M8 -6Q-4 -10 -9 2L-8 22Q0 28 7 21Z',f,3)});part(-24,-18,-.5,()=>{line([0,6,0,-12],3);leafPair(0,-10,.38)})
+  for(const i of [-1,1]){oval(2+i*35,-84,18,17,f,3.6);oval(2+i*35,-82,10,10,'#f2cfd4',0)}cut('M-30 -76Q-30 -102 3 -103Q36 -102 36 -76Q34 -52 3 -52Q-28 -52 -30 -76Z',f);cut('M-26 -66Q3 -54 36 -76Q34 -52 3 -52Q-20 -52 -26 -66Z',shade,0);cut('M-4 -84Q3 -90 12 -84Q16 -66 4 -64Q-8 -66 -4 -84Z',ink,2.4);cut('M0 -82Q3 -85 6 -83',null,2.4,'#8d95a8');animalEye(o,t,-14,-78);animalEye(o,t,21,-78);cut('M-3 -59Q4 -55 11 -60',null,2.2)
+ }},
+ dragonfly:{jp:'トンボ',made:'skin',kg:0.001,does:['wings','prey'],
+  color:'#e8603c',height:60,width:72,moves:true,draw(o,t,f,dance){
+  const b=airborne(o)?Math.sin(t*30)*.16:0;for(let j=0;j<3;j++)line([14+j*7,-22,10+j*9,-10,6+j*11,0],2.2)
+  cut('M8 -36L-62 -30Q-70 -24 -60 -20L10 -22Z',f,3.2);for(const x of [-50,-38,-26,-14])line([x,-31-(x+50)*.06,x,-20],2.2)
+  for(const [r,k] of [[-1.15,1],[-1.75,.92],[-.6,.8]])part(16,-34,r+b,()=>{c.scale(k,k);cut('M0 -3Q24 -13 52 -8Q60 0 48 6Q22 8 0 4Z','#d9f1f8',2.6);line([6,0,44,-2],1.4);path([44,-7,51,-7,51,-3,44,-3],'#6b4734',0)});oval(19,-30,15,12,f,3.2);for(const x of [36,44])oval(x,-34-(x-36)*.2,10,10.4,'#4fa08a',3);oval(39,-38,3,3.4,'#ffffffaa',0);cut('M38 -23Q46 -21 50 -26',null,2.4);if(has(o,'sleepy'))line([38,-33,50,-34],2.6);else oval(47,-34,2.8,3.4,ink,0)
+ }},
+ grasshopper:{jp:'バッタ',made:'skin',kg:0.003,does:['prey'],eats:['leaf'],likes:['leaf'],
+  color:'#83bb45',height:66,width:64,moves:true,draw(o,t,f,dance){
+  const hop=o.walk||dance?Math.abs(Math.sin(t*8)):0;c.translate(0,-hop*16);for(const x of [10,24])line([x,-18,x+7,-10,x+4,0],3.4);cut('M26 -40Q10 -58 6 -38L-54 -24Q-56 -18 -48 -16L18 -12Q38 -18 36 -30Z',f);cut('M-50 -18L36 -26Q34 -14 18 -12L-48 -16Z','#d9ea9a',0);cut('M-58 -26Q-20 -46 14 -42Q6 -28 -58 -26Z','#669a34',2.8)
+  cut('M-4 -22Q-22 -60 -32 -60Q-40 -56 -30 -44L-14 -16Z',f,3.2);line([-33,-57,-44,-2,-34,0],4.4);cut('M18 -46Q38 -54 46 -36Q46 -20 34 -18Q22 -20 18 -46Z',f);cut('M38 -46Q46 -62 58 -60M34 -48Q36 -64 48 -66',null,2.2);oval(36,-38,5,5.6,cream,2);animalEye(o,t,37,-38);cut('M34 -24Q40 -22 45 -27',null,2)
+ }},
+ starfish:{jp:'ヒトデ',aka:['sea star'],made:'skin',kg:0.2,eats:['seafood'],
+  color:'#ff9a4a',height:84,width:46,moves:true,draw(o,t,f,dance){
+  part(0,-40,.06*Math.sin(t*(o.walk||dance?8:2)),()=>{cut('M-7 -36Q0 -50 8 -36L15 -17Q16 -14 20 -14L38 -13Q50 -8 40 1L24 13Q20 16 22 20L28 34Q28 46 16 38L4 29Q0 26 -4 29L-17 38Q-30 45 -28 32L-22 19Q-21 15 -24 13L-40 0Q-48 -10 -36 -13L-19 -14Q-15 -14 -14 -17Z',f);cut('M-24 13Q4 22 42 -8Q46 -4 40 1L24 13Q20 16 22 20L28 34Q28 46 16 38L4 29L-4 29L-17 38Q-30 45 -28 32L-22 19Z',shade,0);for(const [x,y] of [[0,-34],[0,-26],[32,-7],[25,-4],[-31,-6],[-24,-4],[19,30],[15,24],[-19,30],[-15,24]])oval(x,y,2.6,2.6,'#ffd9a8',0);for(const x of [-8,9])if(has(o,'sleepy'))line([x-3,-3,x+4,-3],2.2);else oval(x,-3,3,4,ink,0);cut('M-6 6Q1 13 8 6',null,2.4);for(const x of [-15,16])oval(x,3,3.8,2.6,'#f58982',0)})
+ }},
+ orangutan:{jp:'オランウータン',made:'skin',kg:70,eats:['fruit','leaf'],likes:['fruit'],
+  color:'#cf6a34',height:126,width:74,moves:true,draw(o,t,f,dance){
+  const sw=dance?Math.sin(t*9)*.6:o.walk?Math.sin(t*10)*.35:.05*Math.sin(t*2),skin='#b58a72';for(const i of [1,-1])part(i*16,-18,i*sw*.5,()=>{cut('M-11 -10Q0 -16 12 -10L10 10 -10 10Z',f,3);oval(i*3,13,14,6,skin,2.8)})
+  part(34,-70,-.35-sw,()=>{cut('M-10 -8Q8 -14 14 4L18 34 12 50 2 44 -3 38Z',f);path([4,30,12,36,16,28],f,0);oval(9,54,9,9,skin,3)});cut('M-34 -56Q-34 -86 2 -88Q38 -86 38 -56Q38 -12 2 -10Q-34 -12 -34 -56Z',f);cut('M-26 -20L-20 -14 -14 -22 -6 -14 2 -22 10 -14 18 -22 26 -15 30 -26Q30 -12 2 -10Q-20 -11 -26 -20Z',shade,0);cut('M-14 -60Q2 -68 20 -60Q22 -34 4 -32Q-16 -34 -14 -60Z',skin,0)
+  part(-30,-70,.35+sw,()=>{cut('M10 -8Q-8 -14 -14 4L-18 34 -12 50 -2 44 3 38Z',f);oval(-9,54,9,9,skin,3)});cut('M-28 -92Q-32 -116 -12 -119L-8 -128 2 -120 12 -129 16 -118Q38 -114 34 -90Q32 -72 4 -72Q-26 -74 -28 -92Z',f);cut('M-22 -92Q-26 -110 -10 -108Q4 -104 16 -108Q32 -108 28 -92Q30 -74 4 -73Q-22 -74 -22 -92Z',skin,0);cut('M-12 -86Q4 -96 20 -86Q22 -74 4 -73Q-14 -74 -12 -86Z','#d4ae94',0);animalEye(o,t,-6,-98);animalEye(o,t,15,-98);for(const x of [1,8])oval(x,-88,1.8,1.6,ink,0);cut('M-6 -80Q5 -75 16 -81',null,2.6)
+ }},
+ iguana:{jp:'イグアナ',aka:['lizard'],made:'skin',kg:4,eats:['leaf','fruit'],likes:['leaf'],
+  color:'#6fae5f',height:72,width:102,moves:true,draw(o,t,f,dance){
+  const s=o.walk||dance?Math.sin(t*12)*.45:0;for(const x of [-24,26])part(x+6,-18,-s,()=>path([-6,-5,7,-5,14,12,20,18,-4,18],'#4d8744',3));cut(`M-34 -36Q-66 -36 -80 -14Q-88 -4 ${-98+3*Math.sin(t*3)} -10Q-92 4 -78 0Q-58 -14 -34 -14L34 -14Q48 -20 48 -38Q10 -52 -34 -36Z`,f);cut('M-62 -14Q-10 -22 48 -28Q46 -18 34 -14L-34 -14Q-54 -14 -70 -4Z','#dbe8a0',0);for(const x of [-60,-48])line([x,-26-(x+60)*.4,x+4,-12],2.2)
+  for(let i=0;i<9;i++)path([-40+i*10,-38-Math.sin(i/8*3)*8,-38+i*10,-54-Math.sin(i/8*3)*8,-30+i*10,-39-Math.sin(i/8*3)*8],'#e0844a',2);for(const x of [-30,20])part(x,-18,s,()=>{path([-7,-6,8,-6,14,12,22,18,-5,18],f,3);for(const k of [8,14])line([k,17,k-2,12],1.6)});cut('M38 -44Q42 -62 64 -62Q88 -58 90 -44Q84 -34 60 -32Q40 -30 38 -44Z',f);cut('M50 -34Q62 -30 70 -33Q66 -12 56 -10Q48 -20 50 -34Z','#e8b85a',2.8);oval(50,-44,5.4,5.4,'#dbe8a0',2);cut('M64 -42Q78 -38 89 -44',null,2.4);oval(84,-50,1.6,1.6,ink,0);animalEye(o,t,69,-52)
+ }},
+ manatee:{jp:'マナティー',made:'skin',kg:450,eats:['leaf'],likes:['leaf'],seat:62,
+  color:'#a3a9ad',height:80,width:104,moves:true,draw(o,t,f,dance){
+  const a=o.walk||dance?7:2,sw=Math.sin(t*a);c.translate(0,-3*Math.abs(sw));part(-68,-30,.12*sw,()=>cut('M12 -12Q-8 -18 -26 -26Q-38 -10 -32 10Q-26 24 -12 18Q4 12 14 8Z',f));cut('M-74 -32Q-40 -70 10 -72Q60 -74 84 -50Q98 -38 94 -22Q84 -8 50 -8Q-30 -2 -74 -32Z',f);cut('M-62 -24Q10 -10 95 -30Q92 -8 50 -8Q-22 -4 -62 -24Z',shade,0)
+  cut('M70 -40Q88 -46 97 -34Q100 -18 86 -14Q68 -14 66 -26Z','#bcc1c4',3);for(const x of [84,92])oval(x,-34,1.8,2.2,ink,0);cut('M72 -22Q82 -16 94 -22',null,2.2);for(const [x,y] of [[74,-30],[80,-27],[74,-26]])oval(x,y,1.1,1.1,ink,0);cut('M40 -22Q30 4 12 2Q8 -8 20 -26Z',f,3);for(const x of [15,20])line([x,-1,x+2,-6],1.8);cut('M-20 -62Q10 -68 34 -64',null,4,rim);cut('M-36 -44Q-30 -40 -24 -44M-10 -34Q-4 -30 2 -34',null,2);animalEye(o,t,62,-48)
+ }},
+ ladybug:{jp:'てんとう虫',aka:['ladybird'],made:'skin',kg:0.001,does:['wings','prey'],eats:['leaf'],
+  color:'#ec4a3c',height:54,width:48,moves:true,draw(o,t,f,dance){
+  const s=o.walk||dance?Math.sin(t*16)*3:0;for(let j=0;j<3;j++){const x=-22+j*17;line([x,-12,x-3+(j-1)*4+s*(j%2?1:-1),0],4)}cut('M18 -14Q20 -36 36 -34Q48 -28 44 -14Q34 -6 18 -14Z','#3a3542');cut('M34 -33Q38 -46 46 -46M28 -34Q28 -46 36 -50',null,2.4);cut('M-42 -12Q-44 -50 -8 -52Q26 -50 28 -12Q-6 -4 -42 -12Z',f);cut('M-40 -18Q-8 -8 28 -22L28 -12Q-6 -4 -42 -12Z',shade,0);cut('M-14 -51Q6 -34 4 -9',null,2.8);for(const [x,y,r] of [[-28,-28,6],[-12,-38,5.4],[-10,-18,5.4],[16,-34,4.4],[18,-19,4.4]])oval(x,y,r,r,ink,0);cut('M-32 -38Q-26 -46 -16 -48',null,3.4,rim);oval(35,-24,4.6,5,cream,0);animalEye(o,t,36,-24)
+ }},
+ seahorse:{jp:'タツノオトシゴ',made:'skin',kg:0.1,
+  color:'#f2a93f',height:116,width:40,moves:true,draw(o,t,f,dance){
+  c.translate(0,3*Math.sin(t*(o.walk||dance?8:2.4))-4);const d='M2 -78Q-16 -70 -14 -52Q-10 -36 0 -28Q8 -16 -2 -7Q-14 -2 -16 -12Q-12 -20 -7 -13';cut('M-12 -62Q-32 -66 -34 -52Q-30 -38 -12 -44Z','#f6d27a',3);line([-30,-56,-14,-54],1.8);line([-29,-48,-13,-50],1.8);cut(d,null,12);cut('M2 -82Q-20 -72 -16 -50Q-12 -34 -4 -26L8 -30Q18 -42 18 -58Q20 -74 12 -82Z',f);cut(d,null,0);cut('M0 -28Q8 -16 -2 -7Q-14 -2 -16 -12Q-12 -20 -7 -13',null,6,f);cut('M8 -78Q20 -70 18 -56Q16 -40 6 -31Q8 -54 8 -78Z',cream,0);for(const y of [-70,-60,-50,-40])line([-13+Math.abs(y+55)*.14,y,17-Math.abs(y+58)*.2,y-2],2)
+  cut('M-12 -84Q-14 -104 4 -106Q20 -104 22 -94L40 -90L40 -82L20 -82Q10 -72 -2 -76Q-12 -78 -12 -84Z',f);path([-8,-102,-12,-113,-2,-107,2,-116,8,-106,16,-111,14,-102],'#e0703a',2.6);oval(5,-92,6,6.4,cream,2);animalEye(o,t,6,-92);line([38,-90,38,-82],2)
+ }},
+ cicada:{jp:'セミ',made:'skin',kg:0.003,does:['wings','prey','music'],
+  color:'#6f8a4e',height:66,width:60,moves:true,draw(o,t,f,dance){
+  const b=airborne(o)?Math.sin(t*28)*.2:.03*Math.sin(t*30);for(let j=0;j<3;j++)line([2+j*11,-20,0+j*13,-9,-2+j*14,0],3.4);cut('M6 -44Q-36 -44 -46 -18Q-20 -8 10 -14Z',f);for(const x of [-28,-18,-8])line([x,-36-(x+28)*.2,x+1,-13],2);part(8,-40,.12+b,()=>{cut('M4 -4Q-30 -22 -68 8Q-64 22 -50 20Q-18 18 6 10Z','#dff0ea',3);cut('M0 0Q-30 -6 -58 12M-4 6Q-28 4 -48 18M-20 -8L-26 16M-36 -4L-42 17',null,1.6)})
+  cut('M2 -46Q28 -52 34 -32Q32 -14 8 -14Q-2 -28 2 -46Z',f);cut('M10 -40Q18 -34 14 -24M22 -42Q26 -34 24 -24',null,2.2);cut('M28 -42Q44 -44 46 -28Q42 -16 30 -18Z',f);for(const y of [-40,-21])oval(38,y,6,6,'#d96a4a',2.6);line([44,-36,52,-42],2);oval(39,-40,2.2,2.6,ink,0)
+ }},
+ earthworm:{jp:'ミミズ',aka:['worm'],made:'skin',kg:0.005,does:['prey','cultivate'],eats:['leaf'],
+  color:'#e8909a',height:54,width:68,moves:true,draw(o,t,f,dance){
+  const s=4*Math.sin(t*(o.walk||dance?9:2.5)),d=`M-58 -9Q-40 ${-34-s} -20 -12T18 -12Q34 ${-12+s*.4} 36 -36`;cut(d,null,21);cut(d,null,14,f);cut('M27 -32Q24 -52 40 -53Q54 -50 50 -36Q46 -26 36 -26Z',f);path([-6,-20,6,-19,5,-2,-6,-3],'#f5b9b4',2);for(const [x,y] of [[-46,-19],[-32,-18],[16,-13]])cut(`M${x-3} ${y-6}Q${x+4} ${y} ${x} ${y+7}`,null,1.8);animalEye(o,t,37,-42);animalEye(o,t,47,-42);cut('M36 -34Q41 -30 47 -34',null,2)
  }}
 })

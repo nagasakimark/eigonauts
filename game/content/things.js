@@ -39,7 +39,7 @@ words('Things','thing',{
   box(-39,-62,78,60,f,9);box(-32,-55,64,46,'#ffffff42',8,2)
   for(let j=0;j<3;j++)part(0,-32,j*Math.PI/3,()=>line([-15,0,15,0],3))
  }},
- bicycle:{jp:'自転車',aka:['bike'],made:'metal',kg:12,does:['rolls'],carries:150,seat:35,
+ bicycle:{jp:'自転車',write:'bike',aka:['bike'],made:'metal',kg:12,does:['rolls'],carries:150,seat:35,
   color:'#f26759',height:86,width:60,moves:true,draw(o,t,f,dance){
   for(const i of [-1,1]){
    const x=i*35
@@ -86,5 +86,15 @@ words('Things','thing',{
  star:{jp:'星',made:'star',kg:1,does:['wearable'],
   color:gold,height:84,width:52,draw(o,t,f,dance){
   star(0,-38,40,f)
- }}
+ }},
+ circle:{jp:'丸・円',made:'wood',kg:0.3,does:['toy','rolls'],
+  color:'#f2644f',height:78,width:40,draw(o,t,f){oval(4,-36,37,36,'#8d3a34');oval(0,-39,37,36,f);oval(0,-39,28,27,null,2.2);cut('M-25 -48Q-20 -62 -6 -66',null,4.6,rim)}},
+ square:{jp:'四角・正方形',made:'wood',kg:0.4,does:['surface'],
+  color:'#4f9fe0',height:80,width:44,draw(o,t,f){path([34,-76,43,-70,43,-2,35,0],'#2d608f');path([-36,-74,34,-76,35,0,-35,1],f);path([-28,-66,26,-68,27,-8,-27,-7],null,2.2);line([-28,-44,-28,-60,-14,-61],4);c.strokeStyle=rim;c.stroke()}},
+ rectangle:{jp:'長方形',made:'wood',kg:0.6,does:['surface'],
+  color:'#5cb870',height:60,width:66,draw(o,t,f){path([54,-56,63,-50,63,-2,55,0],'#357545');path([-58,-54,54,-56,55,0,-57,1],f);path([-50,-46,46,-48,47,-8,-49,-7],null,2.2);line([-50,-28,-50,-40,-34,-41],4);c.strokeStyle=rim;c.stroke()}},
+ diamond:{jp:'ひし形',made:'wood',kg:0.3,does:['toy'],
+  color:'#b07ae0',height:92,width:42,draw(o,t,f){path([6,-86,42,-42,6,2,-2,0,32,-44],'#6b4596');path([0,-90,35,-45,-1,0,-35,-44],f);path([0,-76,24,-45,-1,-14,-24,-44],null,2.2);line([-22,-50,-5,-72],4);c.strokeStyle=rim;c.stroke()}},
+ cube:{jp:'立方体',made:'wood',kg:1,does:['surface','toy'],
+  color:'#ffb53c',height:86,width:48,draw(o,t,f){path([0,-84,42,-68,0,-50,-42,-66],'#ffd98a');path([-42,-66,0,-50,0,0,-40,-17],f);path([0,-50,42,-68,40,-18,0,0],f);path([0,-50,42,-68,40,-18,0,0],shade,0);path([0,-50,42,-68,40,-18,0,0],null);line([-34,-54,-33,-32],4);c.strokeStyle=rim;c.stroke()}}
 })

@@ -258,3 +258,56 @@ sleepy boy + green tea -> sleepy boy does not wake up
 dog + doll -> dog moves closer
 bad girl + cookie -> cookie moves away
 bad monkey + wall -> wall does not move away
+
+# Third textbook batch
+magnet + hammer -> hammer moves closer
+magnet + spoon -> spoon moves closer
+magnet + notebook -> notebook does not move closer
+fire + notebook -> notebook catches fire
+fire + eraser -> eraser does not catch fire
+fire + magnet -> magnet does not catch fire
+sun + shaved ice -> shaved ice melts
+sleepy boy + sofa -> sleepy boy wakes up
+player can stand on a sofa
+player can stand on a cube
+player can ride a wheelchair
+player can ride a unicycle
+player can ride a yacht
+player can ride a dinosaur
+player can ride a giraffe
+player can ride a camel
+player can ride a hippo
+player cannot ride a hamster
+player cannot ride a koala
+player can wear a sweater
+player can wear a ribbon
+dinosaur + zebra -> zebra is afraid
+lion + giraffe -> giraffe is not afraid
+hawk + hamster -> hamster is afraid
+hawk -> hawk floats
+dragonfly -> dragonfly floats
+ladybug -> ladybug floats
+snail -> snail does not float
+cicada + dog -> dog dances
+earthworm + plant -> plant grows
+dentist + sick boy -> sick boy feels better
+fire + astronaut -> astronaut does not catch fire
+hungry koala + grass -> grass gets eaten
+hungry koala + sausage -> sausage does not get eaten
+hungry crocodile + steak -> steak gets eaten
+hungry hamster + tomato -> tomato gets eaten
+hungry boy + sushi -> sushi gets eaten
+hungry boy + curry -> curry and rice gets eaten
+thirsty boy + cola -> cola gets eaten
+thirsty boy + barley tea -> barley tea gets eaten
+hungry friend + pancake -> pancake gets eaten
+
+# High, low, sunny and the rest
+high box -> high box floats
+low bird -> low bird does not float
+sunny dog + flower -> flower grows
+sunny dog + ice -> ice melts
+cloudy dog + flower -> flower does not grow
+open book + fire -> open book catches fire
+light blue cat -> light blue cat does not float
+sky blue bird -> light blue bird floats

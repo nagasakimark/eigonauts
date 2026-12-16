@@ -9,7 +9,8 @@ function words(group,kind,entries){
  }
 }
 // The spelling a student should see. Keys stay lower case.
-const spell=word=>catalog[word]?.write||word
+const twoWords={lightblue:'light blue',yellowgreen:'yellow green'} // colours stored as one word
+const spell=word=>catalog[word]?.write||twoWords[word]||word
 // What every member of a kind can do before its own "does" list is added.
 const kinds={
  animal:{does:['alive']},
@@ -39,6 +40,6 @@ const traits={
  wearable:'can be worn',toy:'dogs and owls fetch it',flower:'a flower',
  flame:'sets fire to wood, paper, cloth and leaves',restful:'wakes sleepy and tired characters up fresh',
  wakes:'a drink that ends sleepiness',
- wind:'blows light things along',
+ wind:'blows light things along',magnetic:'pulls metal things',
  predator:'frightens prey',prey:'runs from predators'
 }

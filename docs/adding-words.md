@@ -71,6 +71,11 @@ If a word needs something new, add a trait and one row, and every future word ca
 
 Pictures are only checked when `@napi-rs/canvas` is installed (`npm install --no-save @napi-rs/canvas`).
 
+## Textbook words
+
+`game/content/textbook.js` lists the words of each book in unit order. The notebook makes one tab per book and suggests
+these words first. When a textbook word is added to the game, add it to its book there too.
+
 ## Adding a quest
 
 Add one entry to `game/quests.js` with a new `id`. Stars are saved by id, so quests can be added or moved freely.
