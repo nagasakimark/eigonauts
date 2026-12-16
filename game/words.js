@@ -1,8 +1,8 @@
 const colors={red:'#ff544a',blue:'#549dff',pink:'#ff92c4',green:'#88ce4b',yellow:'#ffd63c',purple:'#ad86ef',orange:'#ff953c',white:'#fffdf2',black:'#49516a'}
 const has=(o,a)=>o.mods.includes(a)
 const scales={tiny:.4,small:.6,big:1.5,huge:1.88,giant:2.2}
-const size=o=>scales[o.mods.find(m=>scales[m])]||1
-const pace=o=>has(o,'fast')?1.65:has(o,'slow')?.5:1
+const size=o=>(scales[o.mods.find(m=>scales[m])]||1)*(1+.5*(o.growth||0))
+const pace=o=>(has(o,'fast')?1.65:has(o,'slow')?.5:1)*(has(o,'sick')?.65:1)
 // English is the only lookup key. Glosses are for confirmation.
 const lexicon={
  Animals:{elephant:'ゾウ',owl:'フクロウ',rabbit:'うさぎ',cat:'ねこ',dog:'いぬ',bear:'くま',penguin:'ペンギン',pig:'ぶた',panda:'パンダ',fox:'きつね',bird:'鳥'},
@@ -15,6 +15,9 @@ const lexicon={
  Temperature:{warm:'暖かい',hot:'熱い・暑い',cold:'冷たい・寒い'},
  Feelings:{happy:'うれしい',sad:'悲しい',sleepy:'ねむい',hungry:'おなかがすいた'},
  Weight:{heavy:'重い',light:'軽い'},
+ Needs:{thirsty:'のどがかわいた',sick:'具合が悪い'},
+ Traits:{strong:'力の強い',friendly:'やさしい',scary:'こわい',brave:'勇気のある',invisible:'見えない',magnetic:'磁石の力がある',waterproof:'水を通さない'},
+ Condition:{dirty:'よごれた',clean:'きれいな',broken:'こわれた',fixed:'直った'},
  Actions:{flying:'飛んでいる',singing:'歌っている',dancing:'おどっている',living:'生きている',bouncy:'よくはずむ'}
 }
 
@@ -25,7 +28,8 @@ const adjectives=Object.values(lexicon).slice(4).flatMap(Object.keys)
 const axes=new Map()
 for(const [group,entries] of Object.entries(lexicon).slice(4)){
  for(const word of Object.keys(entries)){
-  axes.set(word,group==='Actions'||word==='hungry'||word==='sleepy'?word:group)
+  axes.set(word,['Actions','Needs','Traits'].includes(group)||word==='hungry'||word==='sleepy'?word:
+   group==='Condition'?(['dirty','clean'].includes(word)?'dirt':'repair'):group)
  }
 }
 const aliases={fridge:'refrigerator',guitar:'acoustic guitar',bike:'bicycle',coldpack:'cold pack'}

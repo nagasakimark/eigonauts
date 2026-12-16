@@ -19,14 +19,7 @@ function fulfilled(o,state,dt){
  if(goal.self)return own.has(goal.self)
  if(goal.target)return matches(goal.target,goal.requires)
  if(goal.near)return [...state.keys()].some(a=>a!==o&&closeTo(o,a,218)&&matches(a,goal.near))
- if(goal.action==='eat'){
-  const meal=[...state.keys()].find(a=>matches(a,goal.requires)&&Math.abs(a.x-o.x)<460&&a.y>450)
-  if(!meal)return false
-  walkTo(o,meal.x,dt)
-  if(!closeTo(o,meal,46))return false
-  objects.splice(objects.indexOf(meal),1)
-  return true
- }
+ if(goal.action==='eat')return !!o.fed
  if(goal.action==='kite'){
   const lift=[...state.keys()].some(a=>matches(a,['lift'])&&Math.abs(a.x-o.x)<188)
   const ladder=[...state.keys()].find(a=>matches(a,['climbable'])&&a.grounded&&size(a)>=1&&Math.abs(a.x-588)<75)

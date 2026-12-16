@@ -102,10 +102,10 @@ function human(o,t,dance){
  let me=o===player,n=o.name,skin=me?'#ffd69a':n==='boy'?'#b97550':'#ffe0aa',hair=n==='doctor'?'#8a6952':n==='girl'?'#833932':ink
  let shirt=colors[o.mods.find(a=>colors[a])]||(me?'#109fa9':({girl:'#ef6047',teacher:'#965198',boy:'#4a85bd',singer:'#d74d7e',farmer:'#6eaa48'}[n]||cream))
  let stride=o.walk?Math.sin(t*15):dance?Math.sin(t*10):0,air=me&&o.y<floor&&!o.grounded
- function leg(i){part(i*12,-44,air?i*.75:i*stride*.69,()=>{
+ function leg(i){part(i*12,-44,me&&gear.ride?-1.05+i*stride*.52:air?i*.75:i*stride*.69,()=>{
  box(-9,-4,18,35,'#3d536b',3,3)
  part(0,23,Math.max(0,stride*i)*.55,()=>{path([-10,0,9,0,10,7,20,11,19,20,-11,20],me?red:'#53403b',3);box(-10,15,30,5,cream,1,2)})})}
- function arm(i){part(i*23,-78,me&&reward?i*armSpin():air?i*1.7:dance?i*(2+stride*.7):-i*stride*.92+i*-.16,()=>{
+ function arm(i){part(i*23,-78,me&&reward?i*armSpin():me&&(gear.hand||gear.ride)?-1.3+i*.15:o.chew>0?-2.3:air?i*1.7:dance?i*(2+stride*.7):-i*stride*.92+i*-.16,()=>{
  box(-9,-4,18,29,shirt,6,3);part(0,21,-.24-Math.abs(stride)*.38,()=>{box(-8,0,16,23,skin,7,3);box(-9,-1,18,7,cream,2,2)})})}
  leg(1);leg(-1);arm(1)
  if(me)box(-42,-84,32,47,'#dd8734',9,3)
@@ -133,7 +133,7 @@ function human(o,t,dance){
  if(n==='cook')for(let i=-1;i<=1;i++)oval(i*22,-77-i*i*-7,22,25,cream,3)
  if(n==='singer')star(-29,-52,13)}
  for(let x of [-7,26])oval(x,-26,3,has(o,'sleepy')||Math.sin(t*2.1)>.993?1:5,ink,0)
- let smile=o.done||dance||has(o,'happy')
+ let smile=o.done||o.joy>0||dance||has(o,'happy')
  line([5,-12,13,-12+(smile?4:has(o,'sad')?-4:1),20,-13],2.7)
  })
 }
@@ -161,9 +161,12 @@ function draw(o){
  let f=colors[o.mods.find(m=>colors[m])]||pilotArt[n]?.color||({rabbit:cream,penguin:ink,cat:'#ffa253',dog:'#eab477',pig:'#ffa6ad',fox:'#ff8241',bear:'#b17955',panda:cream,bird:gold,ball:'#ee6852',ice:'#93efff',apple:red,carrot:'#ff9036',strawberry:red,fish:'#7cbcee',rock:'#99a3ae',box:'#cb8756',balloon:red}[n]||gold)
  let bob=dance?Math.abs(Math.sin(t*8))*17:live?2+2*Math.sin(4*t):0
  c.save();c.translate(o.x,o.y-(o===player?rewardHop():0));c.scale(s*(o.dir||1),s)
+ actionPose(o,t)
  c.translate(0,-bob);c.rotate(dance?Math.sin(t*8)*.18:0)
  if(has(o,'flying'))for(let i of [-1,1])part(i*28,-64,i*Math.sin(t*12)*.62,()=>path([0,0,58*i,-40,53*i,-6,39*i,7,37*i,17,6*i,21],cream,3))
- if(pilotArt[n]){
+ if(o.phaseState==='melted'){
+  oval(0,-6,48,8,'#7ddaf5',2);oval(10,-8,15,2,cream,0)
+ }else if(pilotArt[n]){
   if(live&&!a&&n!=='robot'){
    for(const i of [-1,1])part(i*15,-12,i*Math.sin(t*10)*.35,()=>oval(0,5,12,7,f))
    c.translate(0,-14)
@@ -191,13 +194,14 @@ function draw(o){
  case 'rock':path([-40,-2,-45,-26,-23,-56,14,-62,43,-31,40,-2],f);path([-40,-22,9,-32,14,-62],null,3);break
  case 'piano':box(-48,-63,96,61,f);for(let j=-4;j<4;j++)box(j*11,-39,11,29,cream,1,2);for(let j of [-3,-2,0,1,2])box(j*11-3,-39,7,15,ink,0,0);break
  case 'drum':box(-34,-52,68,50,f);path([-33,-45,-17,-6,0,-45,17,-6,33,-45],null,3);oval(0,-49,34,10,cream);break
- case 'fan':box(-18,-12,36,12,f);oval(0,-44,34,34,cream);for(let j=0;j<3;j++){let r=t*12+j*2.094;oval(15*Math.cos(r),-44+15*Math.sin(r),13,6,f,2,r)}break
+ case 'fan':box(-18,-12,36,12,f);oval(0,-44,34,34,cream);for(let j=0;j<3;j++){let r=(has(o,'broken')?0:t*12)+j*2.094;oval(15*Math.cos(r),-44+15*Math.sin(r),13,6,f,2,r)}break
  case 'tree':tree(0,0,.66);break
  case 'flower':path([0,0,0,-53],null,6);for(let r=0;r<6;r++)oval(20*Math.cos(r*1.047),-54+20*Math.sin(r*1.047),12,12,f);oval(0,-54,13,13,cream);break
  default:label(n==='star'?'★':'☀',0,-6,82,f)
  }
  if(live)face(o,-31,true)
  }
+ conditionArt(o,t)
  if(o.dir===-1)c.scale(-1,1)
  let y=-rigHeight(o)-8
  if(has(o,'warm'))for(let i=-1;i<=1;i++)line([i*10,y,i*10+3,y-6,i*10,y-12],2)

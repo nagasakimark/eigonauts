@@ -1,5 +1,7 @@
 # Eigonauts • Vocabulary and simulation plan
 
+**Current build** — See the [simulation guide](runtime.md) for implemented systems and controls. The tables and pilot below are historical planning snapshots.
+
 **Start with the six existing quests.** Make one new word change what a child can do in several of them. A cold singing refrigerator should cool the penguin and get the boy dancing. Removing singing should stop the music while cooling continues. This is a useful acceptance test before adding another room.
 
 ## What arrived
@@ -84,4 +86,3 @@ The tables above preserve the planning baseline. The pilot now has 47 canonical 
 Run node tests/run.cjs. Check the notebook with cold singing fridge, a cold pack, a happy hungry sleepy elephant and a tiny dancing robot. Try the ladder under the kite and hold Up to climb it. In the original room the boy and penguin are 700 units apart. Drag a single singing refrigerator between them. The test harness separately verifies simultaneous nearby reactions. Warm suppresses cooling. The bicycle is a prop and milk has a drink tag. Riding, general thirst and material simulation remain future work.
 
 Before further batches review the [reference gallery](https://store.steampowered.com/app/218680/Scribblenauts_Unlimited/) and [Objectnaut background](https://en.wikipedia.org/wiki/Scribblenauts_%28video_game%29). Maintain original programmatic art, English input with Japanese confirmation, shared traits and outcome-based quests. Keep the static site free of runtime services.
-

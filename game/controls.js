@@ -7,27 +7,40 @@ canvas.onpointerdown=e=>{
  if(y<110&&x>1160)return notebook()
  if(y<110&&x<120)return help()
  if(y>615&&x>1160)return jump()
+ if(y>=650&&y<=697&&x>=100){
+  if(gear.hand&&x<=428)return x<265?toss():release()
+  if(!gear.hand&&(gear.ride||gear.hat)&&x<=310)return release()
+ }
  x+=cam
- if(Math.abs(x-doors[room])<70&&y>225&&y<580)return approach(doors)
- let o=objects.slice().reverse().find(a=>here(a)&&Math.abs(a.x-x)<(pilotArt[a.name]?.width||52)*size(a)&&y<a.y+9&&y>(a.id!=null?marker(a)-31:topOf(a)))
+ const lift=gear.ride?seatHeight(gear.ride):0
+ function hit(a){
+  const relY=y+((a===player||a===gear.hat||a===gear.hand)?lift:0)
+  const scale=size(a)*(a===gear.hat?.46:1)
+  return here(a)&&Math.abs(a.x-x)<(pilotArt[a.name]?.width||52)*scale&&
+   relY<a.y+9&&relY>(a.id!=null?marker(a)-31:a.y-rigHeight(a)*scale)
+ }
+ const o=[gear.hat,gear.hand].find(a=>a&&hit(a))||objects.slice().reverse().find(hit)
+ if((!o||!loose(o))&&Math.abs(x-doors[room])<70&&y>225&&y<580)return approach(doors)
+ if(!o&&gear.ride&&Math.abs(x-player.x)<55&&y>topOf(player)-seatHeight(gear.ride)&&y<player.y)return notebook(player)
  if(!o){dest=clamp(x,50,widths[room]-50);route=null;return}
  if(o.id!=null&&(!o.met||focusNPC!==o||Math.abs(o.x-player.x)>260))return approach(o)
  drag={x,y,o,ox:o.x,oy:o.y};canvas.setPointerCapture(e.pointerId)
 }
 canvas.onpointermove=e=>{
- if(!drag||!loose(drag.o))return
+ if(!drag||!loose(drag.o)||equipped(drag.o))return
  let [x,y]=pos(e);x+=cam;let d=drag
  if(Math.hypot(x-d.x,y-d.y)>7)d.moved=true
- if(d.moved){d.o.grounded=false;d.o.x=clamp(d.ox+x-d.x,55,widths[room]-55);d.o.y=clamp(d.oy+y-d.y,120,floor);d.o.vy=0}
+ if(d.moved){d.o.fetchable=false;d.o.vx=0;d.o.grounded=false;d.o.x=clamp(d.ox+x-d.x,55,widths[room]-55);d.o.y=clamp(d.oy+y-d.y,120,floor);d.o.vy=0}
 }
 canvas.onpointerup=()=>{if(drag&&!drag.moved)notebook(drag.o);drag=null}
 canvas.onpointercancel=()=>drag=null
-window.onblur=()=>{keys={};drag=null}
 window.onkeydown=e=>{
  if(dialog.open||reward)return
  keys[e.key]=true;hint=0
  if(e.repeat)return
  if(e.key===' '||(['ArrowUp','w'].includes(e.key)&&!supportAt(player,objects)))jump()
+ if(e.key==='t')toss()
+ if(e.key==='x')release()
  if(e.key==='n')notebook()
  if(e.key==='h')help()
  if(e.key==='e'){

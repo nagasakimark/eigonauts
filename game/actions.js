@@ -1,0 +1,84 @@
+// Each slot can own one object. Equipment is still part of the room save.
+const gear={hand:null,hat:null,ride:null}
+function slotOf(o){return Object.keys(gear).find(k=>gear[k]===o)}
+function equipped(o){return o===gear.hand||o===gear.hat||o===gear.ride}
+function toss(){
+ const item=gear.hand
+ if(!item)return
+ detach('hand')
+ item.y=player.y-75*size(player)
+ item.vx=player.dir*clamp(520/Math.sqrt(mass(item)),180,600)
+ item.vy=-365;item.fetchable=true
+}
+function discard(o){
+ const slot=slotOf(o)
+ if(slot)gear[slot]=null
+ const i=objects.indexOf(o)
+ if(i>=0)objects.splice(i,1)
+ if(drag?.o===o)drag=null
+}
+function detach(slot){
+ const o=gear[slot]
+ if(!o)return
+ gear[slot]=null
+ o.x=clamp(player.x+player.dir*95,55,widths[room]-55)
+ o.y=Math.min(floor,player.y);o.vy=0;o.arriving=true;o.grounded=false
+ player.grounded=false
+}
+function allows(o,slot){
+ if(!o||o.phaseState==='melted'||!loose(o)||o.bag||!here(o)||!objects.includes(o)||has(o,'broken'))return false
+ const tags=facts(o)
+ if(slot==='hand')return mass(o)<=capacity(player)&&!tags.has('alive')&&!has(o,'hot')
+ if(slot==='hat')return tags.has('wearable')&&!tags.has('alive')&&size(o)<=size(player)*1.6
+ if(slot==='ride')return (tags.has('mount')||tags.has('surface')&&has(o,'flying'))&&
+  !o.phaseState&&size(o)>=.6&&capacity(o)>=mass(player)+(gear.hand?mass(gear.hand):0)
+ return false
+}
+function attach(o,slot){
+ if(equipped(o)||!allows(o,slot)||Math.abs(player.x-o.x)>=235)return false
+ detach(slot)
+ gear[slot]=o;o.intent=null;o.vx=0;o.fetchable=false;o.arriving=false;o.vy=0
+ if(slot==='ride'){player.x=o.x;player.y=o.y;player.vy=0}
+ syncGear();return true
+}
+function seatHeight(o){return size(o)*(o.name==='bicycle'?35:o.name==='elephant'?58:rigHeight(o)-38)}
+function syncGear(){
+ for(const slot of ['hand','hat','ride']){
+  const o=gear[slot]
+  if(!o)continue
+  if(!allows(o,slot)){detach(slot);continue}
+  o.dir=player.dir;o.room=room;o.walk=player.walk
+  o.x=player.x+(slot==='hand'?player.dir*64*size(player):0)
+  o.y=player.y-(slot==='hat'?155:slot==='hand'?55:0)*size(player)
+ }
+}
+function release(){
+ if(gear.hand)detach('hand')
+ else if(gear.ride)detach('ride')
+ else detach('hat')
+}
+function contextual(o,add){
+ if(o===player){
+  if(gear.hand)add('Throw','投げる',toss)
+  for(const [slot,item] of Object.entries(gear))if(item)add('Release '+item.name,'はなす',()=>detach(slot))
+  return
+ }
+ const need=want(o)
+ if(gear.hand&&facts(o).has('alive')&&need&&accepts(o,gear.hand,need)&&closeTo(player,o,235)){
+  add('Give '+gear.hand.name,'あげる',()=>consume(o,gear.hand,need))
+ }
+ if(!loose(o)||o.bag)return
+ const slot=slotOf(o)
+ if(slot==='hand')add('Throw','投げる',toss)
+ if(slot){add(slot==='ride'?'Get off':'Drop','はなす',()=>detach(slot));return}
+ if(Math.abs(o.x-player.x)>=235){
+  add('Walk closer','近くに行く',()=>{dest=clamp(o.x,55,widths[room]-55);route=null})
+  return
+ }
+ for(const [key,en,jp] of [['hand','Carry','持つ'],['hat','Wear','身につける'],['ride','Ride','乗る']]){
+  if(allows(o,key))add(en,jp,()=>attach(o,key))
+ }
+ for(const need of ['hungry','thirsty'])if(accepts(player,o,need)){
+  add(need==='hungry'?'Eat':'Drink',need==='hungry'?'食べる':'飲む',()=>consume(player,o,need))
+ }
+}

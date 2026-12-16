@@ -98,7 +98,7 @@ const pilotArt={
   for(const i of [-1,1]){
    const x=i*35
    oval(x,-24,23,23,null,5)
-   for(let j=0;j<4;j++)part(x,-24,j*Math.PI/4,()=>line([-20,0,20,0],1))
+   for(let j=0;j<4;j++)part(x,-24,(o.walk?o.x/23:0)+j*Math.PI/4,()=>line([-20,0,20,0],1))
   }
   line([-17,-68,0,-24,35,-24,19,-77,32,-81],5)
   path([-35,-24,-12,-56,24,-56,0,-24,-35,-24],f,3)

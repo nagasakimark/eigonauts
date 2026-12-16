@@ -7,7 +7,12 @@ function hud(){
  for(let j=-2;j<3;j++)box(-46,12*j,14,5,cream,2,2)
  part(14,-4,.65,()=>{box(-10,-45,20,64,gold,1);box(-10,-49,20,13,red);path([-10,19,0,38,10,19],cream,3)})})
  oval(1213,661,40,39,'#fffbeaab',3);path([1190,659,1213,633,1236,659,1221,659,1221,681,1205,681,1205,659],mint,3)
- if(hint>0){box(350,644,580,50,'#fffbeaee',19,3);label('Click to walk    •    Space to jump    •    N for words',640,677,22)}
+ if(hint>0&&!gear.hand){box(350,644,580,50,'#fffbeaee',19,3);label('Click to walk    •    Space to jump    •    N for words',640,677,22)}
+ if(!reward&&gear.hand){
+  box(100,650,328,47,cream,16,3);label('T  Throw 投げる    X  Drop はなす',264,681,18)
+ }else if(!reward&&(gear.ride||gear.hat)){
+  box(100,650,210,47,cream,16,3);label('X  Get off / Drop',205,681,19)
+ }
  if(stamp>0){box(460,24,360,64,cream,18);star(500,55,24);label(count()===friends.length?'All six friends helped!':'Thank you!',661,65,25)}
 }
 function localBalloon(){return objects.some(o=>here(o)&&o.name==='balloon'&&o.x===609&&!has(o,'heavy'))}
@@ -23,8 +28,8 @@ function render(){
  }
  if(dest!=null){oval(dest,floor,17,6,gold,2)}
  let local=objects.filter(here)
- for(let o of local)oval(o.x,floor+2,42*size(o),7,'#28243736',0)
- for(let o of local)draw(o)
+ for(let o of local)if(!equipped(o))oval(o.x,floor+2,42*size(o),7,'#28243736',0)
+ drawSceneActors(local)
  for(let o of friends.filter(here)){
  if(focusNPC===o)continue
  let y=marker(o)+5*Math.sin(clock*3+o.phase)
@@ -40,8 +45,10 @@ function render(){
  for(let p of particles)star(p.x,p.y,p.life*13+2)
  c.restore();hud();drawReward()
 }
+let saveAt=0
 function frame(now){
  if(!dialog.open){update(Math.min(.035,(now-last)/1000));render()}
+ if(now>saveAt&&!drag&&!reward){saveWorld();saveAt=now+5000}
  last=now;requestAnimationFrame(frame)
 }
 requestAnimationFrame(frame)

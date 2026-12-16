@@ -29,12 +29,16 @@ function notebook(o=null){
   options=found.slice(0,6).map(w=>button(matches,w,()=>choose(w),japanese[w]))
   $('p').textContent=typed&&parsed?parsed.mods.concat(parsed.name).map(w=>japanese[w]).join(' · '):
     typed&&!found.length?'Try English words • 英語で入力してね':'Suggestions • 英語で入力、または下から選ぼう'
+  if(parsed&&localVoice())button(matches,'Listen',()=>pronounce(parsed),'聞く')
+  if(knownWords(editing).length)button(tabs,'My words ★ '+knownWords(editing).length,()=>{active='My words';refresh()}).className=active==='My words'?'active':''
   for(const group of groups)button(tabs,group,()=>{active=group;refresh()}).className=group===active?'active':''
-  for(const [word,gloss] of Object.entries(lexicon[active])){
+  if(editing)contextual(o,(en,jp,fn)=>button(d,en,()=>{fn();dialog.close()},jp).className='action')
+  const entries=active==='My words'?knownWords(editing).map(w=>[w,japanese[w]]):Object.entries(lexicon[active])
+  for(const [word,gloss] of entries){
    const b=button(d,word,()=>choose(word,true),gloss)
    if(parsed?.mods.includes(word)||parsed?.name===word)b.className='active'
   }
-  if(editing&&loose(o)&&!o.bag)button(d,'Remove ×',()=>{objects.splice(objects.indexOf(o),1);dialog.close()}).className='remove'
+  if(editing&&loose(o)&&!o.bag)button(d,'Remove ×',()=>{discard(o);dialog.close()}).className='remove'
  }
  input.oninput=refresh
  input.onkeydown=e=>{
@@ -52,25 +56,25 @@ $('#close').onclick=()=>dialog.close()
 $('form').onsubmit=e=>{
  e.preventDefault();let p=parse(input.value)
  if(!p||selected&&selected.name!==p.name){$('p').textContent='Choose words below • 下の言葉を選んでね';return}
- if(selected)selected.mods=p.mods
+ if(selected){selected.mods=p.mods;selected.intent=null;syncGear()}
  else{
  if(objects.length>47){$('p').textContent='Remove something first!';return}
  let x=clamp(player.x+player.dir*119,60,widths[room]-60)
- if(focusNPC&&Math.abs(focusNPC.x-player.x)<270){
+ if(focusNPC&&!focusNPC.done&&Math.abs(focusNPC.x-player.x)<270){
  let side=Math.sign(focusNPC.x-player.x)||1
  x=clamp(focusNPC.x+side*101,58,widths[room]-58)
  }
  let o=add(p.name,x,Math.max(210,player.y-220),p.mods);o.arriving=true;o.room=room;o.dir=-player.dir;burst(o.x,o.y)}
- dialog.close()
+ recordWords(p);dialog.close()
 }
 function help(){
  notebook();$('#tabs').hidden=$('#matches').hidden=true;$('form').style.display='none';$('p').textContent='Eigonauts   •   Windmill School'
  let d=$('div');d.replaceChildren()
- for(let msg of ['Click to walk or use ← → / A D • クリックで移動','Space / ↑ to jump • ジャンプ','Click ! to talk. Click again to change. • もう一度クリックで変更','N opens the notebook • ノートで作ろう','Drag objects • ドラッグで移動','Hold ↑ on a ladder • はしごで ↑ を長押し','Click the school door • ドアから出入り']){
+ for(let msg of ['Click to walk or use ← → / A D • クリックで移動','Space / ↑ to jump • ジャンプ','Click ! to talk. Click again to change. • もう一度クリックで変更','N opens the notebook • ノートで作ろう','Drag objects • ドラッグで移動','Click a nearby object for actions • 物をクリック','X to drop or get off • X ではなす・おりる','T to throw • T で投げる','Try a hungry cat and fish • おなかがすいたねこに魚','Hold ↑ on a ladder • はしごで ↑ を長押し','Click the school door • ドアから出入り']){
  let p=document.createElement('p');p.textContent=msg;d.append(p)}
  let reset=document.createElement('button');reset.textContent='Play again ↻';reset.onclick=()=>{
- if(reset.textContent==='Play again ↻'){reset.textContent='Reset all six?';return}
- try{localStorage.removeItem('eigoSchool')}catch{}
+ if(reset.textContent==='Play again ↻'){reset.textContent='Reset world and stars?';return}
+ resetting=true;try{localStorage.removeItem(saveKey);localStorage.removeItem('eigoSchool')}catch{}
  location.reload()
  };d.append(reset)
  let b=document.createElement('button');b.textContent='Close ×';b.onclick=()=>dialog.close();d.append(b)

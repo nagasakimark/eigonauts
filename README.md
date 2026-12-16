@@ -1,5 +1,7 @@
 # Eigonauts
 
+See the [simulation guide](docs/runtime.md) for experiments, controls, save format and regression checks.
+
 Run a static server at the repo root or use GitHub Pages. No build or online dictionary is required. Open index.html to see the script dependency order. Run `node tests/run.cjs` from the repository root with Node 18 or newer. The tests use a drawing stub unless @napi-rs/canvas is available.
 
 ## Extending the game

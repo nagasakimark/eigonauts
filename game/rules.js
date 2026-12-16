@@ -19,9 +19,10 @@ function inherited(key,seen=new Set()){
  return parent?[...inherited(parent,seen),...tags]:tags
 }
 const properties={
+ doctor:['helper'],robot:['repair'],tree:['plant'],star:['wearable'],bicycle:['mount'],
  singer:['music'],'ice cream':['cooling'],milk:['drink'],desk:['surface'],
- elephant:['likes:fruit'],owl:['likes:toy'],
- balloon:['lift'],flower:['flower'],ball:['toy'],fish:['seafood'],carrot:['root'],
+ elephant:['likes:fruit','mount'],owl:['likes:toy'],
+ balloon:['lift'],flower:['flower','plant','wearable'],ball:['toy'],fish:['seafood'],carrot:['root'],
  cat:['likes:seafood'],dog:['likes:toy'],rabbit:['likes:root']
 }
 const effects={singing:['music'],dancing:['rhythm'],living:['alive'],cold:['cooling'],flying:['airborne','portable'],small:['portable'],light:['portable'],giant:['tall'],huge:['tall'],tiny:['portable']}
@@ -35,16 +36,19 @@ for(const group of ['Animals','People','Things','Food']){
 const cacheFacts=new WeakMap()
 function facts(o){
  const old=cacheFacts.get(o)
- if(old&&old.name===o.name&&old.mods.length===o.mods.length&&old.mods.every((m,i)=>m===o.mods[i]))return old.tags
+ if(old&&old.phaseState===o.phaseState&&old.name===o.name&&old.mods.length===o.mods.length&&old.mods.every((m,i)=>m===o.mods[i]))return old.tags
  const tags=new Set(baseFacts.get(o.name))
  for(const m of o.mods){
   tags.add(m)
   for(const effect of effects[m]||[])tags.add(effect)
  }
+ if(o.phaseState==='melted'){tags.delete('cooling');tags.add('water')}
+ if(o.phaseState==='frozen'){tags.add('frozen');tags.add('cooling')}
+ if(tags.has('broken'))for(const key of ['music','cooling','repair','lift','climbable','rhythm'])tags.delete(key)
  if(tags.has('hot')||tags.has('warm'))tags.delete('cooling')
  if(tags.has('heavy'))tags.delete('lift')
  if(tags.has('edible')&&!tags.has('hot')&&!tags.has('seafood')&&!tags.has('drink')&&!tags.has('alive'))tags.add('rabbitFood')
- cacheFacts.set(o,{name:o.name,mods:o.mods.slice(),tags})
+ cacheFacts.set(o,{phaseState:o.phaseState,name:o.name,mods:o.mods.slice(),tags})
  return tags
 }
 const music=o=>facts(o).has('music')
@@ -53,15 +57,30 @@ const reactions=[
  {actor:'alive',stimuli:['cooling'],radius:218,result:'cooled'}
 ]
 function perceive(list,held){
- const sources=new Map(list.map(o=>[o,facts(o)]))
+ // Bin only actual emitters. Each rule scans the cells intersecting its radius.
+ const cells=new Map(),span=256
+ for(const o of list){
+  if(o===held)continue
+  const tags=facts(o)
+  if(!reactions.some(rule=>rule.stimuli.some(k=>tags.has(k))))continue
+  const i=Math.floor(o.x/span)
+  if(!cells.has(i))cells.set(i,[])
+  cells.get(i).push(o)
+ }
  const state=new Map()
- for(const [o,base] of sources){
-  const result=new Set(base)
+ for(const o of list){
+  const base=facts(o)
+  let result=base
   for(const rule of reactions){
-   if(!base.has(rule.actor))continue
-   for(const [other,tags] of sources){
-    if(other===held||!closeTo(o,other,rule.radius))continue
-    if(rule.stimuli.some(tag=>tags.has(tag))){result.add(rule.result);break}
+   if(!base.has(rule.actor)||rule.result==='dancing'&&base.has('sleepy'))continue
+   scan:for(let i=Math.floor((o.x-rule.radius)/span);i<=Math.floor((o.x+rule.radius)/span);i++){
+    const group=cells.get(i)
+    if(!group)continue
+    for(const other of group){
+     if(!closeTo(o,other,rule.radius)||!rule.stimuli.some(tag=>facts(other).has(tag)))continue
+     if(result===base)result=new Set(base)
+     result.add(rule.result);break scan
+    }
    }
   }
   state.set(o,result)
@@ -69,18 +88,8 @@ function perceive(list,held){
  return state
 }
 function supportAt(actor,list){
- return list.find(a=>here(a)&&a!==drag?.o&&!a.arriving&&a.grounded&&facts(a).has('climbable')&&
+ return list.find(a=>here(a)&&!equipped(a)&&a!==drag?.o&&!a.arriving&&a.grounded&&facts(a).has('climbable')&&
   Math.abs(a.x-actor.x)<44*size(a)&&actor.y>=topOf(a)-8&&actor.y<=a.y+10)
 }
 const preferences=new Map([...baseFacts].map(([name,tags])=>
  [name,tags.filter(x=>x.startsWith('likes:')).map(x=>x.slice(6))]))
-function seek(o,state,dt){
- const wants=preferences.get(o.name)
- if(!wants.length||has(o,'sleepy'))return
- for(const [other,tags] of state){
-  if(wants.some(t=>tags.has(t))&&other!==o&&other!==drag?.o&&Math.abs(other.x-o.x)<555){
-   if(Math.abs(other.x-o.x)>62)walkTo(o,other.x,dt)
-   return
-  }
- }
-}
