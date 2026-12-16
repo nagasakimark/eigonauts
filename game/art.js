@@ -40,7 +40,7 @@ const skyline=cache(2200,city),maps=[cache(widths[0],outside),cache(widths[1],in
 // Shared cut-paper rig. Joint coordinates are local to the parent part.
 function human(o,t,dance,layer){
  let me=o===player,n=o.name,skin=me?'#ffd69a':n==='boy'?'#b97550':'#ffe0aa',hair=n==='doctor'?'#8a6952':n==='girl'?'#833932':ink
- let shirt=(me?'#109fa9':({girl:'#ef6047',teacher:'#965198',boy:'#4a85bd',singer:'#d74d7e',farmer:'#6eaa48'}[n]||cream))
+ let shirt=(me?'#109fa9':({girl:'#ef6047',mechanic:'#367b9b',gardener:'#689844',teacher:'#965198',boy:'#4a85bd',singer:'#d74d7e',farmer:'#6eaa48'}[n]||cream))
  let stride=o.walk?Math.sin(t*15):dance?Math.sin(t*10):0,air=me&&o.y<floor&&!o.grounded
  function leg(i){part(i*12,-44,me&&gear.ride?-.83+i*stride*.15:air?i*.75:i*stride*.69,()=>{
  box(-9,-4,18,35,'#3d536b',3,3)
@@ -72,7 +72,14 @@ function human(o,t,dance,layer){
  if(n==='doctor'||n==='teacher'){for(let x of [-8,26])box(x-12,-36,24,20,'#ffffff33',6,3);line([4,-27,14,-27])}
  if(n==='farmer'){box(-34,-93,60,30,gold);box(-55,-70,110,12,gold)}
  if(n==='cook')for(let i=-1;i<=1;i++)oval(i*22,-77-i*i*-7,22,25,cream,3)
- if(n==='singer')star(-29,-52,13)}
+ if(n==='singer')star(-29,-52,13)
+ if(n==='gardener'||n==='mechanic'){
+  cut('M-43 -58Q-37 -99 4 -93Q37 -91 42 -59Z',n==='gardener'?gold:'#568ba4',3)
+  strip(n==='gardener'?-63:-39,-67,n==='gardener'?122:96,14,n==='gardener'?'#e4a64b':'#397998',-3)
+  if(n==='gardener')star(-28,-70,10,red)
+  else strip(-5,-87,21,16,cream,2)
+ }
+ }
  for(let x of [-7,26])oval(x,-26,3,has(o,'sleepy')||Math.sin(t*2.1)>.993?1:5,ink,0)
  let smile=o.done||o.joy>0||dance||has(o,'happy')
  line([5,-12,13,-12+(smile?4:has(o,'sad')?-4:1),20,-13],2.7)

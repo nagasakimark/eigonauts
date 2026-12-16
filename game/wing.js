@@ -82,6 +82,7 @@ function roofGarden(){
  for(let j=0;j<39;j++)oval(520+j*15,568+j*13%29,4,2,'#653934',0)
  part(827,324,-.055,()=>{
   timber(-96,-23,193,42,'#ffd781');label('雲をタップ → 雨',0,5,19)
+  strip(-129,28,260,39,cream,-1);label('種 ＋ 雨・水・太陽 → 芽',0,54,18)
  })
 }
 function workbench(x,w,y=427){

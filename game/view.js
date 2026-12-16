@@ -2,6 +2,10 @@ function hud(){
  if(!inLesson()){
  part(56,55,-.1,()=>{
  box(-15,-40,30,26,cream,10);box(-34,-29,68,64,'#4fc0c7',15);box(-24,-4,48,32,'#3597b0',8);label('?',0,22,29,cream)})
+ part(1102,56,.12,()=>{
+  for(let i=0;i<8;i++)part(0,0,i*Math.PI/4,()=>box(-8,-36,16,17,'#87c9cd',3,3))
+  oval(0,0,28,28,'#87c9cd',3);oval(0,0,14,14,cream,3)
+ })
  if(scene==='school'){
  plaque(255,54,106,52,'地図',gold,22)
  star(145,53,34);label((count()-(reward&&reward.time<1?1:0))+'/'+friends.length,145,62,19)

@@ -1,6 +1,6 @@
 # Simulation guide
 
-This is the current implementation record. The original CSV files are the planning baseline. There are still **47 nouns**. The 43 modifiers include 13 added for the systems pass. The expanded school includes 18 star requests and two activity badges. See [School solutions](school-solutions.md) for the room guide, vocabulary rules and test coverage.
+This is the current implementation record. The original CSV files are the planning baseline. There are **121 nouns and 44 modifiers**, plus aliases. The expanded school includes 18 star requests and two activity badges. See [School solutions](school-solutions.md) for the room guide, vocabulary rules and test coverage.
 
 ## Try it in the notebook
 
@@ -22,9 +22,9 @@ Press N, enter an English phrase and press Enter. Click an object or character t
 | magnetic rock + fan | The nearby metal fan moves toward the magnet. |
 | dirty box + clean ball | Contact removes dirt. Melted water can wash the box too. Waterproof prevents soaking. |
 
-Pet cheers up nearby animals. Turn off pauses an instrument, fan or refrigerator's built-in effect and survives reload. A separately added singing or cold adjective still works. Quest characters and the doctor's bag cannot be removed.
+Pet cheers up nearby animals. Turn off pauses an instrument, fan or refrigerator's built-in effect for this visit. Choose Play music for a short synthesized motif. A separately added singing or cold adjective still works. Quest characters and the doctor's bag cannot be removed.
 
-The My words tab records successful English creations and edits on this browser. Listen appears when the browser reports an installed local English voice. Words and progress stay on the device. Play again resets both after confirmation.
+The My words tab records successful English creations and edits on this browser. Listen appears when the browser reports an installed local English voice. Words and progress stay on the device. Use the gear icon for Settings. Reset stars & badges preserves tutorial completion and learned words. Reset everything also clears the notebook and restarts the tutorial. Both actions require a second confirmation.
 
 ## Runtime boundaries
 
@@ -33,9 +33,9 @@ The My words tab records successful English creations and edits on this browser.
 - **world and physics** advance the active room. Feet cross one-way surfaces from above. The world freezes during rewards and while the notebook is open. Gravity, throwing, jumping, flying and climbable supports share the same coordinates.
 - **actions** owns hand, accessory and mount slots. Carrying checks mass, wearing checks compatibility and riding checks load. Equipment follows its owner. Only hand and accessory cross doors. Dragging, removal and replacement must release or invalidate any dependent intent.
 - **behaviour** chooses targets about ten times per second. Stable creation order breaks ties. Eating and drinking use exclusive claims. Movement runs each frame and rechecks targets before commit. The rabbit quest reads the completed meal. Created actors can roam. Story characters stay at their posts except for authored quest movement.
-- **materials** calculates local heat and cold, phase changes, moisture, growth, cleaning, repair, fear and magnetic movement. Phase changes require eight consecutive environmental evaluations. Material and intent searches are bounded by the active room and the current 48-entity cap. Revisit those searches before raising the cap.
+- **materials** calculates local heat and cold, phase changes, moisture, growth, cleaning, repair, fear and magnetic movement. Phase changes require eight consecutive environmental evaluations. Material and intent searches are bounded by the active room and the current 40-created-object cap. Revisit those searches before raising the cap.
 - **pose and art** layer the existing articulated rigs with riding, carrying, eating, shivering, visibility and status effects. Use the same ground anchors for graphics and hit tests.
-- **save** keeps the original six completion flags and a versioned world snapshot. Validate the full snapshot before applying. Save periodically, on blur, page exit and quest completion. Restoration discards velocity, transient reservations and reward animations. Malformed snapshots fall back to the legacy flags. Storage failures leave the current session playable.
+- **save** keeps only completed stars, badges, word history and the last school room. Returning to the map or reloading ends the visit. Door transitions within school keep creations. Migrate legacy flags and v1 saves without importing spawned items, gear or character edits. Storage failures leave the current session playable.
 
 ## Release checks
 

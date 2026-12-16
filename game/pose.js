@@ -11,6 +11,10 @@ function actionPose(o,t){
 }
 function conditionArt(o,t){
  const h=rigHeight(o),y=-h*.46
+ if(facts(o).has('plant')&&o.growth>0&&o.growth<1){
+  box(-28,-h-22,56,11,cream,4,2)
+  box(-26,-h-20,52*o.growth,7,mint,3,0)
+ }
  if(o.phaseState==='frozen'){
   box(-34,-h,68,h,'#b8f6ff94',8,3)
   line([-19,-h+26,-7,-h+13],2)

@@ -1,7 +1,8 @@
 // Drive the same parser, placement, physics, AI and quest checks as play.
 {
- const old=snapshotWorld()
- old.friends=old.friends.slice(0,6);old.items=[]
+ const old={version:1,friends:friends.slice(0,6),items:[{name:'dog'}]}
+ for(const key of Object.keys(instruments))assert(facts({name:key,mods:[]}).has('instrument'))
+ for(const key of [...Object.keys(plants),...Object.keys(toolsForRepair),...Object.keys(instruments)])assert(pilotArt[key]||['tree','flower','piano','drum'].includes(key),key)
  assert(restoreWorld(old));assert.equal(count(),6)
  assert(has(friends[10],'broken'))
  const base=snapshotWorld()
@@ -28,26 +29,31 @@
  }
  win(6,['singer']);win(6,[],()=>enter('singing',player))
  win(6,['living guitar']);reject(6,['piano'])
- const instruments=['drum','piano','acoustic guitar']
- for(const a of instruments)for(const b of instruments)win(7,[a,b])
+ for(const a of Object.keys(instruments))win(7,[a,'drum'])
+ for(const a of ['flute','violin','ukulele','trumpet'])win(7,[a,a])
+ win(7,['guitar','drums'])
  reject(7,['broken drum','piano'])
  for(const plant of ['tree','flower']){
   win(8,[plant],()=>touchFixture(820,211))
   win(8,[plant,'hot ice'])
  }
- reject(8,['big tree'])
+ for(const plant of Object.keys(plants))for(const method of ['sun','rain','water','watering can','sprinkler','fertilizer','gardener','hose','cloud','soil'])win(8,[plant,method])
+ win(8,['growing seed']);reject(8,['big tree'])
  win(9,[],()=>enter('flying',player))
  win(9,['living flying desk']);reject(9,['flying box'])
  win(10,[],a=>enter('fixed',a));win(10,['robot'])
  reject(10,['broken robot'])
+ for(const mod of ['','working','repaired','fix','not broken'])win(10,[],a=>enter(mod,a))
+ for(const a of [...Object.keys(toolsForRepair),'mechanic','repair kit'])win(10,[a])
+ reject(11,['water'])
  for(const heat of ['hot','warm']){
   win(11,[heat+' ice']);win(11,['ice',heat+' rock'])
  }
  win(11,['ice','sun']);reject(11,['ice','cold rock'])
- const fruits=['banana','apple','peach','strawberry']
+ const fruits=Object.keys(fruitWords)
  for(const a of fruits)for(const b of fruits)if(a!==b)win(12,[a,b])
  reject(12,['apple','green apple'])
- win(13,['milk']);win(13,['warm ice']);reject(13,['fish'])
+ win(13,['milk']);win(13,['water']);win(13,['juice']);win(13,['warm ice']);reject(13,['fish'])
  for(const ride of ['bike','elephant','flying desk']){
   win(15,[ride],()=>{tick(.6);assert(attach(objects.at(-1),'ride'))})
  }
@@ -66,24 +72,24 @@
   win(14,[(name==='balloon'?'heavy ':'')+'bouncy '+name])
   for(const mod of adjectives){
    const trial=parse(mod+' '+name)
-   assert.equal(trial.name,name);assert(facts(trial).has(mod))
+   assert.equal(trial.name,name);assert(facts(trial).has(mod),mod+' '+name)
   }
  }
  reject(14,['ball'])
  win(16,['red box','blue box'],actor=>enter('pink',actor))
  win(17,['tiny star'],actor=>enter('huge',actor))
  const added=paths
- base.friends=initialFriends
- base.bag.mods=['heavy']
+ base.stars.fill(false)
  win(0,['ladder']);win(0,['balloon']);win(0,['flying dog'],()=>hover(objects.at(-1),588,295))
  for(const mod of ['giant','huge','flying'])win(0,[],a=>enter(mod,a))
- for(const word of food.filter(w=>!['milk','fish'].includes(w)))win(1,[word])
+ for(const word of food.filter(w=>!['milk','juice','fish'].includes(w)))win(1,[word])
  reject(1,['fish']);reject(1,['hot carrot'])
  for(const word of ['ice','cold pack','ice cream','fridge','fan'])win(2,[word])
- reject(2,['hot fan'])
+ reject(2,['hot fan']);win(2,[],a=>enter('cold',a))
  for(const word of ['singer','piano','guitar','drum'])win(3,[word])
  win(3,[],a=>enter('dancing',a))
- win(4,['red flower']);reject(4,['red tree'])
+ for(const n of ['rose','flower','tulip','sunflower'])win(4,['red '+n]);reject(4,['red tree'])
+ win(5,[],a=>enter('strong',a));win(5,[],()=>enter('',bag))
  for(const mod of ['tiny','small','flying','light'])win(5,[],()=>enter(mod,bag))
  for(const name of nouns){
   // Floating balloons need to be brought into the same vertical range.

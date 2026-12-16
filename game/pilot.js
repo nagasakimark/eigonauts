@@ -1,5 +1,7 @@
 // Local coordinates use a ground anchor. Heights also drive picking and overlays.
 function rigHeight(o){
+ if(o.name==='tree')return 232
+ if(o.name==='seed'&&o.growth)return 60+o.growth*61
  return coats[o.name]?.height||pilotArt[o.name]?.height||(people.includes(o.name)?184:animals.includes(o.name)?146:84)
 }
 const pilotArt={

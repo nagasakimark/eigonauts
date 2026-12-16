@@ -23,16 +23,31 @@ function checkActivity(state){
  if(!task||badges.has(room)||!task.test(state))return
  badges.add(room);burst(player.x,player.y-140);saveWorld()
 }
-function rainAt(o){return room===4&&clock<rainEnd&&Math.abs(o.x-820)<330}
+function rainAt(o){return room===4&&clock<rainEnd}
 function playKey(i){
  noteIndex=i;noteEnd=clock+1.3
+ playTone(261.63*2**([0,2,4,5,7,9,11,12][i]/12))
+}
+// Short, user-triggered motifs use the room keyboard's local audio context.
+function playInstrument(o){
+ o.off=false
+ const drum=/drum|bongo|castanet|maracas/.test(o.name)
+ const wind=/horn|trumpet|saxophone|tuba|trombone|clarinet|oboe/.test(o.name)
+ const plucked=/guitar|bass|harp|banjo|shamisen|koto|ukulele/.test(o.name)
+ const pitch=drum?140:plucked?196:wind?220:330
+ const notes=drum?[0,0,7,0]:wind?[0,4,7,12]:[0,7,12,16]
+ notes.forEach((step,j)=>playTone(pitch*2**(step/12),j*.16,wind?'sawtooth':plucked?'triangle':'sine',drum))
+ burst(o.x,topOf(o))
+}
+function playTone(hz,delay=0,wave='sine',drum=false){
  try{
   audioBus??=new AudioContext()
   if(audioBus.state==='suspended')audioBus.resume()
-  const sound=audioBus.createOscillator(),gain=audioBus.createGain(),t=audioBus.currentTime
-  sound.frequency.value=261.63*2**([0,2,4,5,7,9,11,12][i]/12)
-  gain.gain.setValueAtTime(0,t);gain.gain.linearRampToValueAtTime(.11,t+.015)
-  gain.gain.exponentialRampToValueAtTime(.0001,t+.75)
+  const sound=audioBus.createOscillator(),gain=audioBus.createGain(),t=audioBus.currentTime+delay
+  sound.type=wave;sound.frequency.setValueAtTime(hz,t)
+  if(drum)sound.frequency.exponentialRampToValueAtTime(55,t+.1)
+  gain.gain.setValueAtTime(0,t);gain.gain.linearRampToValueAtTime(wave==='sawtooth'?.045:.11,t+.015)
+  gain.gain.exponentialRampToValueAtTime(.0001,t+(drum?.16:.65))
   sound.connect(gain);gain.connect(audioBus.destination);sound.start(t);sound.stop(t+.8)
  }catch{} // Musical cues and the puzzle work without audio.
 }
@@ -58,8 +73,8 @@ function roomEffects(){
    cut('M-89 8 Q-91 -18 -53 -21 Q-28 -74 12 -43 Q46 -54 59 -23 Q96 -16 89 10Z',rainEnd>clock?'#9ac4d9':cream,3)
    label('Rain   雨',0,-5,18)
   })
-  if(rainEnd>clock)for(let i=0;i<74;i++){
-   const x=490+i*179%660,y=268+(clock*415+i*71)%326
+  if(rainEnd>clock||objects.some(o=>here(o)&&o!==drag?.o&&facts(o).has('rain')))for(let i=0;i<74;i++){
+   const x=265+i*179%1000,y=268+(clock*415+i*71)%326
    cutRain(x,y)
   }
  }

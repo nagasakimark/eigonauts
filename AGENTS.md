@@ -2,4 +2,6 @@
 
 Read docs/art-direction.md before drawing or changing a scene. Keep the crooked, layered, inked paper construction of the school across future areas. Inspect real gameplay captures with actors and controls visible before calling the art finished.
 
+For each request, brainstorm familiar English words a child might actually try, including alternative nouns and spelling variants. Check discovery in Words, drawing, behavior and the actual reward. Test removing the problem adjective, using helpers, combining materials and saving progress. A large matrix of modifier checks alone cannot establish that an ordinary classroom solution works. Keep spawned objects temporary and progress persistent.
+
 Preserve the English notebook, Japanese guidance, existing saves and open-ended solutions. Use original programmatic vector art. Keep static scenery cached and test with node tests/run.cjs and the relevant Chrome walkthroughs.

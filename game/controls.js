@@ -36,6 +36,7 @@ canvas.onpointerdown=e=>{
  if(scene==='title')sandboxActive=true
  if(scene==='school'&&y<99&&Math.abs(x-145)<45)return starBook()
  if(scene==='school'&&Math.abs(x-255)<65&&y<97)return showMap()
+ if(y<106&&Math.abs(x-1102)<49)return settings()
  if(y<110&&x>1160)return notebook()
  if(y<110&&x<120)return help()
  if(y>615&&x>1160){
@@ -118,6 +119,7 @@ window.onkeydown=e=>{
  if(e.key==='x')release()
  if(e.key==='n'){e.preventDefault();notebook()}
  if(e.key==='h')help()
+ if(e.key===',')settings()
  if(e.key==='j'&&scene==='school')starBook()
  if(e.key==='e'){
  const exit=portalNear(player.x,125)

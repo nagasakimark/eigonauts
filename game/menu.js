@@ -48,6 +48,7 @@ function menu(o,target=null){
  }
  add('Add adjectives','ことばをつける',()=>notebook(o))
  if(!inLesson()){
+ if(has(o,'broken'))add('Remove broken','こわれた を取る',()=>repairObject(o))
  if(o===player)add('Use notebook','ノートを開く',()=>notebook())
  if(o.id!=null)add('Talk','話す',()=>approach(o))
  if(target)dropActions(o,target,add)
@@ -62,6 +63,7 @@ function menu(o,target=null){
   if(animals.includes(o.name)&&closeTo(player,o,235))add('Pet','なでる',()=>{
    o.joy=3;o.mods=o.mods.filter(m=>m!=='sad');o.dir=player.x<o.x?-1:1
   })
+  if(facts(o).has('instrument'))add('Play music','演奏する',()=>playInstrument(o))
   if(facts(o).has('switchable')&&!has(o,'broken')){
    add(o.off?'Turn on':'Turn off',o.off?'つける':'とめる',()=>{o.off=!o.off})
   }

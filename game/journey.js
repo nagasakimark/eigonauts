@@ -1,4 +1,4 @@
-// School is parked as a complete save while the player experiments in room 2.
+// Returning to the map ends the current school visit.
 const tutorialKey='eigonauts.lesson.dance.1'
 let sandboxActive=false
 let mapNote='',noteUntil=0
@@ -21,7 +21,7 @@ function showTitle(){
  newField();scene='title';sandboxActive=false
 }
 function showMap(){
- if(scene==='school'){saveWorld();schoolSave=snapshotWorld()}
+ if(scene==='school'){saveWorld();newField()}
  resetInput();scene='map';overview=false;noteUntil=0
  if(!atlasLayer)atlasLayer=cache(W,mapArt)
 }

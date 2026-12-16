@@ -24,10 +24,10 @@ const doors=[1910,135],widths=[2640,3560,W,W,W,W,W,W,W],platforms=[[[729,990,392
 const goals=[
  {action:'kite'}, {action:'eat',requires:['rabbitFood']},
  {self:'cooled'}, {self:'dancing'}, {near:['red','flower']}, {target:bag,requires:['portable']},
- {near:['music'],test:a=>has(a,'singing')||facts(a).has('alive'),height:floor}, {near:['instrument'],count:2},
- {near:['plant'],test:a=>a.growth>=.95,radius:320},
+ {near:['music'],test:a=>has(a,'singing')||facts(a).has('alive'),height:floor}, {near:['instrument'],count:2,radius:W,height:H},
+ {near:['plant'],test:a=>a.growth>=.95,radius:W,height:H},
  {near:['alive','airborne'],height:floor},
- {self:'fixed'}, {near:['water']},
+ {without:'broken'}, {near:[],test:a=>a.phaseState==='melted'},
  {near:['fruit'],distinct:a=>a.name,count:2}, {action:'eat',need:'thirsty'},
  {near:['bouncy'],test:a=>a.bounced,height:floor},
  {near:[],test:a=>gear.ride===a,height:floor},
@@ -47,8 +47,9 @@ function nearbySolutions(o,goal,state){
 function fulfilled(o,state,dt){
  const goal=goals[o.id],own=state.get(o)
  const matches=(a,tags)=>a!==drag?.o&&tags.every(tag=>state.get(a)?.has(tag))
+ if(goal.without)return !own.has(goal.without)
  if(goal.self)return own.has(goal.self)
- if(goal.target)return matches(goal.target,goal.requires)
+ if(goal.target)return goal.target!==drag?.o&&(matches(goal.target,goal.requires)||!has(goal.target,'heavy')||has(o,'strong'))
  if(goal.near)return nearbySolutions(o,goal,state)>=(goal.count||1)
  if(goal.action==='eat')return !!o.fed
  if(goal.action==='kite'){

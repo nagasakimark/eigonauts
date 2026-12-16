@@ -34,7 +34,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
    return failed
   })
   assert.deepEqual(report,[])
-  console.log('All 47 nouns and the briefcase passed blue/red pixel coverage and removal')
+  console.log('All nouns and the briefcase passed blue/red pixel coverage and removal')
   const enter=async text=>{await p.fill('input',text);await key('Enter')}
   const make=async text=>{await key('n');await enter(text)}
   await make('flying box')
@@ -67,7 +67,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
   await wait(()=>badges.has(4))
   await p.reload();await p.evaluate(()=>taught=true);await key('Enter');await key('Enter')
   await wait(()=>room===4)
-  assert(await p.evaluate(()=>badges.size===2&&bag.mods.includes('blue')&&friends[0].mods.includes('purple')))
+  assert(await p.evaluate(()=>badges.size===2&&!bag.mods.includes('blue')&&!friends[0].mods.includes('purple')&&!objects.some(o=>loose(o)&&!o.bag)))
   assert.deepEqual(errors,[])
   console.log('Passed altitude, hover, classroom, music, rain, activity badges and restore')
  }finally{await b.close()}

@@ -1,4 +1,4 @@
-// Each slot can own one object. Equipment is still part of the room save.
+// Each slot can own one object. Equipment lasts for the current visit.
 const gear={hand:null,hat:null,ride:null}
 function slotOf(o){return Object.keys(gear).find(k=>gear[k]===o)}
 function equipped(o){return o===gear.hand||o===gear.hat||o===gear.ride}
@@ -60,7 +60,10 @@ function release(){
 }
 // Resolve a pair at release. Ordinary Carry/Wear/Ride actions still use allows().
 function dropActions(item,target,add){
- const tags=facts(target)
+ const tags=facts(target),source=facts(item)
+ if(tags.has('broken')&&source.has('repair'))add('Repair','直す',()=>repairObject(target))
+ if(tags.has('plant')&&['water','irrigate','cultivate','rain','sunlight'].some(t=>source.has(t)))
+  add('Grow','育てる',()=>nourish(target))
  if(target!==player&&tags.has('alive')){
   if(target!==gear.ride&&preferences.get(target.name)?.includes('toy')&&facts(item).has('toy')&&
      !facts(item).has('alive')&&!has(target,'sleepy')&&!airborne(item)){

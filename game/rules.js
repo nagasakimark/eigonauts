@@ -1,16 +1,16 @@
 // Single parent prototypes. Independent capabilities compose across families.
 const families={
  Entity:[],Actor:['Entity','alive'],Animals:['Actor'],People:['Actor'],
- Food:['Entity','edible'],Things:['Entity'],Instrument:['Things','instrument','music','switchable'],
+ Garden:['Things'],Tools:['Things','repair'],Instruments:['Instrument'],Food:['Entity','edible'],Things:['Entity'],Instrument:['Things','instrument','music','switchable'],
  Cooler:['Things','cooling'],Machine:['Things','mechanical'],
  Performer:['Machine','alive'],Climber:['Things','climbable'],
  Fruit:['Food','fruit'],Vehicle:['Things','wheeled']
 }
 const templates={
- piano:'Instrument',drum:'Instrument','acoustic guitar':'Instrument',
+
  fan:'Cooler',refrigerator:'Cooler','cold pack':'Cooler',ice:'Cooler',
  robot:'Performer',ladder:'Climber',bicycle:'Vehicle',
- apple:'Fruit',banana:'Fruit',strawberry:'Fruit',peach:'Fruit'
+ ...Object.fromEntries(Object.keys(fruitWords).map(n=>[n,'Fruit']))
 }
 function inherited(key,seen=new Set()){
  if(seen.has(key)||!Object.hasOwn(families,key))throw Error('Invalid family '+key)
@@ -19,7 +19,10 @@ function inherited(key,seen=new Set()){
  return parent?[...inherited(parent,seen),...tags]:tags
 }
 const properties={
- sun:['warm'],doctor:['helper'],robot:['repair'],tree:['plant'],star:['wearable'],bicycle:['mount'],
+ ...Object.fromEntries(Object.keys(plants).map(n=>[n,['plant']])),
+ ...Object.fromEntries(['rose','tulip','sunflower'].map(n=>[n,['plant','flower','wearable']])),
+ mechanic:['repair'],gardener:['cultivate'],sun:['warm','sunlight'],rain:['rain'],cloud:['rain'],water:['water','drink'],juice:['drink'],
+ 'watering can':['irrigate'],sprinkler:['irrigate'],hose:['irrigate'],fertilizer:['cultivate'],soil:['cultivate'],doctor:['helper'],robot:['repair'],tree:['plant'],star:['wearable'],bicycle:['mount'],
  singer:['music'],fan:['switchable'],refrigerator:['switchable'],'ice cream':['cooling'],milk:['drink'],desk:['surface'],
  elephant:['likes:fruit','mount'],owl:['likes:toy'],
  balloon:['lift'],flower:['flower','plant','wearable'],ball:['toy'],fish:['seafood'],carrot:['root'],
@@ -27,7 +30,7 @@ const properties={
 }
 const effects={singing:['music'],dancing:['rhythm'],living:['alive'],cold:['cooling'],flying:['airborne','portable'],small:['portable'],light:['portable'],giant:['tall'],huge:['tall'],tiny:['portable']}
 const baseFacts=new Map()
-for(const group of ['Animals','People','Things','Food']){
+for(const group of Object.keys(lexicon).slice(0,nounGroups)){
  for(const name of Object.keys(lexicon[group])){
   baseFacts.set(name,Object.freeze([...inherited(templates[name]||group),...properties[name]||[]]))
  }
@@ -45,9 +48,10 @@ function facts(o){
   for(const effect of effects[m]||[])tags.add(effect)
  }
  if(o.phaseState==='melted'){tags.delete('cooling');tags.add('water');tags.add('drink')}
- if(o.phaseState==='frozen'){tags.add('frozen');tags.add('cooling')}
- if(tags.has('broken'))for(const key of ['instrument','music','cooling','repair','lift','climbable','rhythm'])tags.delete(key)
+ if(o.phaseState==='frozen'){tags.delete('water');tags.add('frozen');tags.add('cooling')}
+ if(tags.has('broken'))for(const key of ['instrument','music','cooling','repair','irrigate','cultivate','rain','sunlight','lift','climbable','rhythm'])tags.delete(key)
  if(tags.has('hot')||tags.has('warm'))tags.delete('cooling')
+ if(tags.has('cold'))tags.add('cooled')
  if(tags.has('heavy'))tags.delete('lift')
  if(tags.has('edible')&&!tags.has('hot')&&!tags.has('seafood')&&!tags.has('drink')&&!tags.has('alive'))tags.add('rabbitFood')
  cacheFacts.set(o,{off:o.off,phaseState:o.phaseState,name:o.name,mods:o.mods.slice(),tags})
