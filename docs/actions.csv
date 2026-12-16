@@ -1,0 +1,98 @@
+﻿Action,Evidence,Related entries (check sense)
+fly,exact,"fly rod, fly swatter, tsetse fly"
+paint,exact,"paint gun, paint roller, spray paint"
+brush,exact,"hair brush, hoof brush, toilet brush"
+hammer,exact,war hammer
+drill,exact,"dental drill, drill bit"
+saw,exact,"band saw, circular saw, musical saw, saw mill, saw shark"
+swing,exact,"rope swing, tire swing"
+ring,exact,"boxing ring, diamond ring, ice skating ring, life ring, nose ring"
+pump,exact,"gas pump, pump truck, water pump"
+tie,exact,"bow tie, tie bar"
+train,exact,"bullet train, land train, train car, train conductor, train station, train yard"
+fish,exact,"chimaera fish, elephantnose fish, fish finder, fish ladder, fish stick, fish tank, flying fish, four-eyed fish, gefilte fish"
+water,exact,"american water spaniel, bottled water, holy water, large water spout, water beetle, water bomb, water cooler, water fountain, water gun, wat"
+rock,exact,"cracked rock column, cracked rock platform, large cracked rock column, large cracked rock platform, rock candy, rock salt"
+fan,exact,"ceiling fan, folding fan, sports fan, window fan"
+plant,proposed,"pepper plant, potted plant, power plant, strawberry plant, tomato plant, water treatment plant"
+skate,proposed,skater
+ski,proposed,"roller ski, sit ski, skier, ski hill, ski jump, ski lift, ski mask, ski pole"
+jump,proposed,"jump rope, ski jump"
+ride,proposed,
+climb,proposed,
+sing,proposed,singer
+dance,proposed,dancer
+eat,proposed,
+drink,proposed,energy drink
+sleep,proposed,
+carry,proposed,
+throw,proposed,
+catch,proposed,
+kick,proposed,"kick drum, kick scooter"
+play,proposed,play room
+read,proposed,
+write,proposed,
+draw,proposed,
+swim,proposed,swim trunks
+run,proposed,dog run
+walk,proposed,walker
+help,proposed,
+clean,proposed,
+wash,proposed,"body wash, car wash, wash bottle, washer"
+open,proposed,
+close,proposed,
+freeze,proposed,"freezer, freeze ray"
+melt,proposed,
+grow,proposed,
+roll,proposed,"cabbage roll, neck roll, spring roll, swiss roll, ticket roll, toilet roll tube"
+bounce,proposed,
+fetch,proposed,
+lift,proposed,"boat lift, scissor lift, ski lift"
+drop,proposed,drop net
+wear,proposed,
+sit,proposed,sit ski
+cool,proposed,cooler
+heat,proposed,"heat detector, heater"
+repair,proposed,
+cook,proposed,
+feed,proposed,"chicken feed, feeder"
+blow,proposed,blow dart gun
+shake,proposed,
+wave,proposed,
+watch,exact,pocket watch
+light,proposed,"fiber optic light, gig light, light bulb, lighter, light switch, strobe light"
+push,proposed,push broom
+pull,proposed,
+cut,proposed,
+comb,exact,
+glue,exact,glue gun
+stamp,exact,rubber stamp
+slide,exact,"guitar slide, slide whistle"
+drive,proposed,"hard drive, warp drive"
+sail,exact,
+dive,proposed,dive lights
+bark,exact,
+hug,proposed,
+smile,proposed,
+laugh,proposed,
+cry,proposed,
+race,proposed,race bridle
+shop,proposed,"antique shop, body shop, butcher shop, coffee shop, flower shop, gift shop, hobby shop, souvenir shop, tackle shop, taxidermy shop"
+work,proposed,
+whistle,exact,"dog whistle, samba whistle, slide whistle"
+shovel,exact,
+rake,exact,
+dig,proposed,
+bat,exact,"bat flower, bat house, batter, cricket bat, jockey bat"
+bow,exact,"bow tie, cupid bow"
+scale,exact,medical scale
+pick,exact,"hoof pick, ice pick, pick holder, thumb pick"
+nail,exact,"nail clipper, nail file, nail gun, nail polish"
+sketch,proposed,
+lock,proposed,locker
+unlock,proposed,
+balance,proposed,balance board
+row,proposed,
+float,proposed,float tester
+snow,exact,"snow blower, snow cat, snow coach, snow crab, snow cutter, snow globe, snow melter"
+rain,exact,rain forest

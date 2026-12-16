@@ -1,0 +1,37 @@
+﻿System,Forms,Existing,New,Words
+material,13,0,13,"wooden, paper, cardboard, gold, golden, silver, iron, steel, metal, metallic, glass, plastic, rubber"
+palette,12,9,3,"red, orange, yellow, green, blue, purple, pink, white, black, brown, grey, gray"
+scale,9,3,6,"big, large, huge, enormous, giant, small, little, tiny, miniature"
+mood,8,2,6,"happy, cheerful, sad, unhappy, angry, grumpy, scared, afraid"
+heat,7,2,5,"cold, cool, freezing, icy, warm, hot, boiling"
+signal,6,0,6,"scary, frightening, beautiful, pretty, cute, funny"
+speed,5,0,5,"fast, quick, speedy, slow, sluggish"
+needs,5,2,3,"hungry, full, thirsty, sleepy, tired"
+light source,5,0,5,"bright, glowing, shiny, dark, dim"
+mass,4,2,2,"heavy, massive, light, lightweight"
+social,4,0,4,"friendly, kind, helpful, playful"
+sound,4,0,4,"loud, noisy, silent, quiet"
+motor,4,0,4,"jumping, hopping, running, walking"
+grip,4,0,4,"slippery, smooth, sticky, rough"
+health,4,0,4,"sick, ill, healthy, well"
+rest,3,0,3,"sleeping, asleep, awake"
+visibility,3,0,3,"invisible, hidden, visible"
+condition,3,0,3,"broken, fixed, repaired"
+surface,3,0,3,"dirty, muddy, clean"
+moisture,3,0,3,"wet, damp, dry"
+buoyancy,3,0,3,"floating, buoyant, sinking"
+strength,3,0,3,"strong, powerful, weak"
+access,3,0,3,"open, closed, shut"
+pattern,3,0,3,"striped, spotted, rainbow"
+shape,3,0,3,"round, square, flat"
+flight,2,1,1,"flying, winged"
+music,2,1,1,"singing, musical"
+agency,2,1,1,"living, alive"
+bounce,2,1,1,"bouncy, springy"
+power,2,0,2,"electric, powered"
+rhythm,1,1,0,dancing
+barrier,1,0,1,waterproof
+swim,1,0,1,swimming
+magnet,1,0,1,magnetic
+food,1,0,1,edible
+ride,1,0,1,rideable
