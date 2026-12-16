@@ -2,17 +2,10 @@
 function starters(){
  const defaults=['apple','penguin','balloon','flower']
  if(scene!=='school')return defaults
- const nearby=objects.filter(here)
- const task=focusNPC&&!focusNPC.done?focusNPC.id:null
- if(task===8||room===4&&task==null)return nearby.some(a=>facts(a).has('plant')&&!(a.growth>=.95))
+ const nearby=objects.filter(here),quest=focusNPC&&!focusNPC.done?questBy[focusNPC.id]:null
+ if(quest?.id==='grow'||room===4&&!quest)return nearby.some(a=>facts(a).has('plant')&&!(a.growth>=.95))
   ?['water','rain','sun','watering can','fertilizer','seed']:['seed','plant','sapling','flower','tree','sunflower']
- if(task===7||room===3&&task==null)return ['piano','drum','violin','flute','trumpet','acoustic guitar']
- return [
-  ['ladder','balloon'],['carrot','apple','bread'],['fan','ice','cold pack'],['singer','piano','drum'],
-  ['flower','rose','tulip'],null,['singer','singing'],null,null,['flying','bird','owl'],
-  ['wrench','mechanic','toolbox','screwdriver','robot'],['ice','sun','warm'],['apple','banana','grapes','pear','strawberry'],
-  ['water','milk','juice'],['bouncy','ball'],['bicycle','elephant','desk'],['red','green','blue','star'],['big','small','box']
- ][task]||defaults
+ return quest?.tries||(room===3&&!quest?questBy.band.tries:defaults)
 }
 function notebook(o=null){
  dialog.className='writing'
@@ -116,26 +109,6 @@ $('form').onsubmit=e=>{
  let o=add(p.name,x,Math.max(210,player.y-220),p.mods);o.arriving=true;o.room=room;o.dir=-player.dir;burst(o.x,o.y)}
  recordWords(p);dialog.close()
 }
-const starHints=[
- '高いところにとどくように、はしごや風船を使ってみよう。空を飛ぶ方法もあるよ。',
- 'うさぎの近くに、にんじんやくだものを置いてみよう。',
- '冷たいものを近くに置いたり、ペンギンに cold をつけたりしよう。',
- '楽器を鳴らしたり、近くで歌ったり、おどったりしてみよう。',
- '花を作ってから、色を変えてもいいよ。',
- 'かばんの heavy をはずすか、軽くしたり小さくしたりしよう。お医者さんを強くしてもいいよ。',
- '自分に歌うことばをつけたり、歌手をよんだりしてみよう。',
- 'Words の Instruments から楽器を２つ作ろう。同じ楽器でもいいよ。',
- 'seed（種）や plant（植物）を作り、雲をタップ。sun や water でも育つよ。',
- '自分や動物に空を飛ぶことばをつけてみよう。',
- 'ロボットをタップして broken をはずそう。道具や整備士も使えるよ。',
- '氷を温めよう。太陽や熱いものを近くに置くとどうなるかな？',
- 'りんごの色を変えても、りんごは１種類。別のくだものも探そう。',
- '牛乳か、氷がとけてできた水をあげよう。熱いものは飲めないよ。',
- 'はずむことばをつけたものを、犬の近くで落としてみよう。',
- '自転車やゾウを作って、Ride で乗ろう。飛ぶ机にも乗れるよ。',
- '色のことばを３つ選んで、別々のものにつけてみよう。',
- '同じものを２つ作って、大きさを変えてみよう。'
-]
 function starBook(){
  keys={};drag=dest=route=selected=null
  dialog.className='stars'
@@ -153,7 +126,7 @@ function starBook(){
    const gloss=document.createElement('small'),tip=document.createElement('p')
    title.textContent=(o.done?'★ ':'☆ ')+japanese[o.name]+'   ·   '+o.msg
    gloss.textContent=o.jp;title.append(gloss)
-   tip.textContent='ヒント　'+starHints[o.id]
+   tip.textContent='ヒント　'+questBy[o.id].hint
    card.append(title,tip);list.append(card)
   }
  }
@@ -198,7 +171,7 @@ function settings(){
    resetting=true
    try{
     if(all){localStorage.removeItem(tutorialKey);localStorage.removeItem(saveKey)}
-    else localStorage[saveKey]=JSON.stringify({version:2,room:0,stars:friends.map(()=>false),badges:[],words:[...discovered]})
+    else localStorage[saveKey]=JSON.stringify({version:3,room:0,stars:[],badges:[],words:[...discovered]})
     localStorage.removeItem('eigoSchool')
    }catch{resetting=false;note.textContent='保存できませんでした。';return}
    location.reload()

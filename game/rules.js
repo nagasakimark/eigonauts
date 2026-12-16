@@ -1,103 +1,67 @@
-// Single parent prototypes. Independent capabilities compose across families.
-const families={
- Entity:[],Actor:['Entity','alive'],Animals:['Actor'],People:['Actor'],
- Garden:['Things'],Tools:['Things','repair'],Instruments:['Instrument'],Food:['Entity','edible'],Things:['Entity'],Instrument:['Things','instrument','music','switchable'],
- Cooler:['Things','cooling'],Machine:['Things','mechanical'],
- Performer:['Machine','alive'],Climber:['Things','climbable'],
- Fruit:['Food','fruit'],Vehicle:['Things','wheeled']
-}
-const templates={
+// Turns a word and its adjectives into facts. Everything else in the game reads facts, never names.
+const kindOf=o=>catalog[o.name].kind
+const effects={singing:['music'],dancing:['rhythm'],living:['alive'],flying:['airborne','portable'],
+ small:['portable'],light:['portable'],tiny:['portable'],giant:['tall'],huge:['tall']}
+const breaks=['instrument','music','repair','irrigate','cultivate','rain','sunlight','lift','climbable','rhythm']
+const materialTraits=['soaks','metal']
+const baseFacts=new Map(Object.entries(catalog).map(([name,w])=>
+ [name,Object.freeze([...kinds[w.kind].does,...w.does||[],...materialTraits.filter(t=>materials[w.made][t])])]))
 
- fan:'Cooler',refrigerator:'Cooler','cold pack':'Cooler',ice:'Cooler',
- robot:'Performer',ladder:'Climber',bicycle:'Vehicle',
- ...Object.fromEntries(Object.keys(fruitWords).map(n=>[n,'Fruit']))
-}
-function inherited(key,seen=new Set()){
- if(seen.has(key)||!Object.hasOwn(families,key))throw Error('Invalid family '+key)
- seen.add(key)
- const [parent,...tags]=families[key]
- return parent?[...inherited(parent,seen),...tags]:tags
-}
-const properties={
- ...Object.fromEntries(Object.keys(plants).map(n=>[n,['plant']])),
- ...Object.fromEntries(['rose','tulip','sunflower'].map(n=>[n,['plant','flower','wearable']])),
- mechanic:['repair'],gardener:['cultivate'],sun:['warm','sunlight'],rain:['rain'],cloud:['rain'],water:['water','drink'],juice:['drink'],
- 'watering can':['irrigate'],sprinkler:['irrigate'],hose:['irrigate'],fertilizer:['cultivate'],soil:['cultivate'],doctor:['helper'],robot:['repair'],tree:['plant'],star:['wearable'],bicycle:['mount'],
- singer:['music'],fan:['switchable'],refrigerator:['switchable'],'ice cream':['cooling'],milk:['drink'],desk:['surface'],
- elephant:['likes:fruit','mount'],owl:['likes:toy'],
- balloon:['lift'],flower:['flower','plant','wearable'],ball:['toy'],fish:['seafood'],carrot:['root'],
- cat:['likes:seafood'],dog:['likes:toy'],rabbit:['likes:root']
-}
-const effects={singing:['music'],dancing:['rhythm'],living:['alive'],cold:['cooling'],flying:['airborne','portable'],small:['portable'],light:['portable'],giant:['tall'],huge:['tall'],tiny:['portable']}
-const baseFacts=new Map()
-for(const group of Object.keys(lexicon).slice(0,nounGroups)){
- for(const name of Object.keys(lexicon[group])){
-  baseFacts.set(name,Object.freeze([...inherited(templates[name]||group),...properties[name]||[]]))
- }
+// Degrees added to or taken from the things nearby. Room temperature is 20.
+const roomHeat=20
+const heatWords={hot:60,warm:20,cold:-40}
+function heatOf(o,tags){
+ const word=o.mods.find(m=>heatWords[m])
+ if(word)return heatWords[word]
+ if(o.phaseState)return o.phaseState==='frozen'?-18:0
+ const own=catalog[o.name].heat||0
+ return own&&(o.off||tags.has('broken')&&(tags.has('switchable')||own>0))?0:own
 }
 // Compare contents too, so external edits to a modifier array cannot stale the cache.
 const cacheFacts=new WeakMap()
-function facts(o){
+function compiled(o){
  const old=cacheFacts.get(o)
- if(old&&old.off===o.off&&old.phaseState===o.phaseState&&old.name===o.name&&old.mods.length===o.mods.length&&old.mods.every((m,i)=>m===o.mods[i]))return old.tags
+ if(old&&old.off===o.off&&old.phaseState===o.phaseState&&old.name===o.name&&old.mods.length===o.mods.length&&old.mods.every((m,i)=>m===o.mods[i]))return old
  const tags=new Set(baseFacts.get(o.name))
- if(o.mods.some(m=>['hot','cold'].includes(m)))tags.delete('warm')
- if(o.off){tags.delete('music');tags.delete('cooling')}
+ if(o.off)tags.delete('music')
  for(const m of o.mods){
   tags.add(m)
   for(const effect of effects[m]||[])tags.add(effect)
  }
- if(o.phaseState==='melted'){tags.delete('cooling');tags.add('water');tags.add('drink')}
- if(o.phaseState==='frozen'){tags.delete('water');tags.add('frozen');tags.add('cooling')}
- if(tags.has('broken'))for(const key of ['instrument','music','cooling','repair','irrigate','cultivate','rain','sunlight','lift','climbable','rhythm'])tags.delete(key)
- if(tags.has('hot')||tags.has('warm'))tags.delete('cooling')
+ if(tags.has('broken'))for(const key of breaks)tags.delete(key)
+ if(o.phaseState==='melted'){
+  for(const key of ['edible','snack','surface'])tags.delete(key)
+  tags.add('drink')
+  if(catalog[o.name].made==='ice')tags.add('water')
+ }
+ if(o.phaseState==='frozen'){tags.delete('water');tags.add('frozen')}
+ const heat=heatOf(o,tags)
+ if(heat<0)tags.add('cooling')
  if(tags.has('cold'))tags.add('cooled')
  if(tags.has('heavy'))tags.delete('lift')
- if(tags.has('edible')&&!tags.has('hot')&&!tags.has('seafood')&&!tags.has('drink')&&!tags.has('alive'))tags.add('rabbitFood')
- cacheFacts.set(o,{off:o.off,phaseState:o.phaseState,name:o.name,mods:o.mods.slice(),tags})
- return tags
+ // Story characters wait at their posts. Anything heavy or bouncy comes down to the ground.
+ if((tags.has('lift')||tags.has('sky')||tags.has('wings')&&!tags.has('sleepy')&&!tags.has('broken'))&&
+  !tags.has('heavy')&&!tags.has('bouncy')&&o.id==null)tags.add('airborne')
+ const made={off:o.off,phaseState:o.phaseState,name:o.name,mods:o.mods.slice(),tags,heat}
+ cacheFacts.set(o,made)
+ return made
 }
+const facts=o=>compiled(o).tags
 const music=o=>facts(o).has('music')
-const reactions=[
- {actor:'alive',stimuli:['rhythm','music'],radius:236,result:'dancing'},
- {actor:'alive',stimuli:['cooling'],radius:218,result:'cooled'}
-]
-function perceive(list,held){
- // Bin only actual emitters. Each rule scans the cells intersecting its radius.
- const cells=new Map(),span=256
- for(const o of list){
-  if(o===held)continue
-  const tags=facts(o)
-  if(!reactions.some(rule=>rule.stimuli.some(k=>tags.has(k))))continue
-  const i=Math.floor(o.x/span)
-  if(!cells.has(i))cells.set(i,[])
-  cells.get(i).push(o)
- }
- const state=new Map()
- if(room===3&&noteEnd>clock){
-  const key={name:'piano',x:462+76*noteIndex,y:470,mods:[]}
-  const i=Math.floor(key.x/span)
-  if(!cells.has(i))cells.set(i,[])
-  cells.get(i).push(key)
- }
- for(const o of list){
-  const base=facts(o)
-  let result=base
-  for(const rule of reactions){
-   if(!base.has(rule.actor)||rule.result==='dancing'&&base.has('sleepy'))continue
-   scan:for(let i=Math.floor((o.x-rule.radius)/span);i<=Math.floor((o.x+rule.radius)/span);i++){
-    const group=cells.get(i)
-    if(!group)continue
-    for(const other of group){
-     if(!closeTo(o,other,rule.radius)||!rule.stimuli.some(tag=>facts(other).has(tag)))continue
-     if(result===base)result=new Set(base)
-     result.add(rule.result);break scan
-    }
-   }
-  }
-  state.set(o,result)
- }
- return state
+
+// Weights are in kilograms. Size adjectives scale all three dimensions.
+const material=o=>materials[catalog[o.name].made]
+function mass(o){
+ const kg=catalog[o.name].kg
+ return (has(o,'heavy')?Math.max(60,kg*8):has(o,'light')?Math.min(5,kg*.1):kg)*size(o)**3*(o.wet?1.1:1)
+}
+function capacity(o){
+ const w=catalog[o.name]
+ const base=w.carries??(w.kind==='animal'?w.kg:facts(o).has('surface')?Math.max(60,w.kg):20)
+ return base*size(o)**3*(has(o,'strong')?25:1)
+}
+function rideable(o){
+ return facts(o).has('surface')?has(o,'flying'):!!catalog[o.name].carries||kindOf(o)==='animal'&&catalog[o.name].kg*size(o)**3>=75
 }
 function supportAt(actor,list){
  const fixed=climbingZones.find(z=>room===z.room&&actor.x>=z.left&&actor.x<=z.right&&actor.y>=z.top&&actor.y<=z.bottom)
@@ -105,5 +69,3 @@ function supportAt(actor,list){
  return list.find(a=>here(a)&&!equipped(a)&&a!==drag?.o&&!a.arriving&&a.grounded&&facts(a).has('climbable')&&
   Math.abs(a.x-actor.x)<44*size(a)&&actor.y>=topOf(a)-8&&actor.y<=a.y+10)
 }
-const preferences=new Map([...baseFacts].map(([name,tags])=>
- [name,tags.filter(x=>x.startsWith('likes:')).map(x=>x.slice(6))]))

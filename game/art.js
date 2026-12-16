@@ -1,4 +1,3 @@
-const cream='#fff9e9',gold='#ffcf42',red='#f7594b',mint='#57cfa9'
 function paint(f,w){if(f){c.fillStyle=tint(f);c.fill()}if(w){c.lineWidth=w;c.strokeStyle=ink;c.stroke()}}
 function oval(x,y,a,b,f,w=4,r=0){c.beginPath();c.ellipse(x,y,a,b,r,0,7);paint(f,w)}
 function box(x,y,a,b,f,r=6,w=4){c.beginPath();c.roundRect(x,y,a,b,r);paint(f,w)}
@@ -39,8 +38,8 @@ function cache(w,fn){
 const skyline=cache(2200,city),maps=[cache(widths[0],outside),cache(widths[1],inside)]
 // Shared cut-paper rig. Joint coordinates are local to the parent part.
 function human(o,t,dance,layer){
- let me=o===player,n=o.name,skin=me?'#ffd69a':n==='boy'?'#b97550':'#ffe0aa',hair=n==='doctor'?'#8a6952':n==='girl'?'#833932':ink
- let shirt=(me?'#109fa9':({girl:'#ef6047',mechanic:'#367b9b',gardener:'#689844',teacher:'#965198',boy:'#4a85bd',singer:'#d74d7e',farmer:'#6eaa48'}[n]||cream))
+ let me=o===player,n=o.name,looks=catalog[n].looks||{},skin=me?'#ffd69a':looks.skin||'#ffe0aa',hair=me?ink:looks.hair||ink
+ let shirt=me?'#109fa9':looks.shirt||cream
  let stride=o.walk?Math.sin(t*15):dance?Math.sin(t*10):0,air=me&&o.y<floor&&!o.grounded
  function leg(i){part(i*12,-44,me&&gear.ride?-.83+i*stride*.15:air?i*.75:i*stride*.69,()=>{
  box(-9,-4,18,35,'#3d536b',3,3)
@@ -86,7 +85,7 @@ function human(o,t,dance,layer){
  })
  arm(-1)
 }
-function smallBird(o,t,f){
+function birdRig(o,t,f){
  const step=Math.sin(t*14)*(o.walk?.65:.06)
  for(const i of [-1,1])part(17*i,-26,i*step,()=>path([-8,0,8,0,10,12,20,19,16,26,-9,26],gold,3))
  box(-36,-78,68,60,f,22,3);oval(8,-44,21,22,cream,0)
@@ -103,51 +102,28 @@ function draw(o,layer='full'){
  try{drawEntity(o,layer)}finally{pigment=previous}
 }
 function drawEntity(o,layer){
- let n=o.name,s=size(o),t=clock+o.phase,p=people.includes(n),a=animals.includes(n),live=facts(o).has('alive'),dance=has(o,'dancing')||o.dance
- let f=coats[n]?.color||pilotArt[n]?.color||({penguin:ink,bird:gold,ball:'#ee6852',ice:'#93efff',apple:red,carrot:'#ff9036',strawberry:red,fish:'#7cbcee',rock:'#99a3ae',box:'#cb8756',balloon:red}[n]||gold)
- let bob=coats[n]&&!dance?0:dance?Math.abs(Math.sin(t*8))*17:live?2+2*Math.sin(4*t):0
+ const word=catalog[o.name],n=o.name,s=size(o),t=clock+o.phase,f=word.color
+ const p=word.kind==='person',a=word.kind==='animal',body=facts(o).has('alive')&&!p&&!a&&n!=='robot'
+ const live=facts(o).has('alive'),dance=has(o,'dancing')||o.dance
+ let bob=word.rig&&!dance?0:dance?Math.abs(Math.sin(t*8))*17:live?2+2*Math.sin(4*t):0
  c.save();c.translate(o.x,o.y-(o===player?rewardHop():0));c.scale(s*(o.dir||1),s)
  actionPose(o,t)
  c.translate(0,-bob-flightBob(o)/s);c.rotate(dance?Math.sin(t*8)*.18:0)
  if(layer==='far'){human(o,t,dance,layer);c.restore();return}
  if(has(o,'flying'))for(let i of [-1,1])part(i*28,-64,i*Math.sin(t*12)*.62,()=>path([0,0,58*i,-40,53*i,-6,39*i,7,37*i,17,6*i,21],cream,3))
  if(o.phaseState==='melted'){
-  oval(0,-6,48,8,'#7ddaf5',2);oval(10,-8,15,2,cream,0)
- }else if(coats[n])quadruped(o,t,f,dance)
- else if(pilotArt[n]){
-  if(live&&!a&&n!=='robot'){
+  oval(0,-6,48,8,word.made==='ice'?'#7ddaf5':f,2);oval(10,-8,15,2,cream,0)
+ }else if(o.bag){box(-22,-72,44,24,'#a56544');box(-43,-59,86,58,'#a76542');box(-42,-58,84,29,'#d89655');box(-7,-34,14,15,gold)
+ }else if(word.rig)quadruped(o,t,f,dance)
+ else if(p)human(o,t,dance,layer)
+ else{
+  // Any living object grows feet and a face.
+  if(body){
    for(const i of [-1,1])part(i*15,-12,i*Math.sin(t*10)*.35,()=>oval(0,5,12,7,f))
    c.translate(0,-14)
   }
-  pilotArt[n].draw(o,t,f,dance)
-  if(live&&!a&&n!=='robot')face(o,-32,true)
- }
- else if(p)human(o,t,dance,layer)
- else if(a)smallBird(o,t,f)
- else if(o.bag){box(-22,-72,44,24,'#a56544');box(-43,-59,86,58,'#a76542');box(-42,-58,84,29,'#d89655');box(-7,-34,14,15,gold)}
- else{
- if(live){for(let i of [-1,1])oval(i*15,-7,12,7,f);c.translate(0,-14)}
- switch(n){
- case 'apple':oval(0,-31,33,30,f);path([0,-55,4,-76],null,5);oval(14,-68,14,7,mint,3,-.45);oval(-15,-40,6,9,cream,0,.5);break
- case 'carrot':case 'strawberry':
- for(let i=-1;i<=1;i++)oval(i*11,-78,7,17,mint,3,i*.6)
- path([-29,-59,-15,-70,15,-70,29,-59,3,0,-3,0],f);for(let i=0;i<3;i++)box(-11,-53+i*13,9,3,ink,1,0);break
- case 'banana':path([-37,-49,-10,-29,15,-31,37,-60,38,-30,21,-7,-7,-3,-28,-13],f);break
- case 'fish':path([15,-30,46,-50,46,-9],f);oval(-5,-30,33,23,f);oval(-20,-34,4,4,ink,0);break
- case 'hamburger':box(-37,-35,74,34,f,17);box(-41,-37,82,18,'#904829');box(-43,-44,86,12,mint);box(-38,-68,76,29,f,16);break
- case 'ice cream':path([-21,-46,21,-46,0,0],'#dfa067');oval(0,-53,27,25,f);break
- case 'ball':oval(0,-31,30,30,f);path([-28,-35,0,-26,28,-35],null);break
- case 'balloon':path([0,0,6,-23,0,-41],null,2);oval(0,-66,28,34,f);break
- case 'box':case 'ice':box(-32,-64,64,64,f);path([-22,-27,4,-53,-22,-27,-22,-39],null,3);path([23,-37,-3,-11],null,3);break
- case 'rock':path([-40,-2,-45,-26,-23,-56,14,-62,43,-31,40,-2],f);path([-40,-22,9,-32,14,-62],null,3);break
- case 'piano':box(-48,-63,96,61,f);for(let j=-4;j<4;j++)box(j*11,-39,11,29,cream,1,2);for(let j of [-3,-2,0,1,2])box(j*11-3,-39,7,15,ink,0,0);break
- case 'drum':box(-34,-52,68,50,f);path([-33,-45,-17,-6,0,-45,17,-6,33,-45],null,3);oval(0,-49,34,10,cream);break
- case 'fan':box(-18,-12,36,12,f);oval(0,-44,34,34,cream);for(let j=0;j<3;j++){let r=(o.off||has(o,'broken')?0:t*12)+j*2.094;oval(15*Math.cos(r),-44+15*Math.sin(r),13,6,f,2,r)}break
- case 'tree':tree(0,0,.66);break
- case 'flower':path([0,0,0,-53],null,6);for(let r=0;r<6;r++)oval(20*Math.cos(r*1.047),-54+20*Math.sin(r*1.047),12,12,f);oval(0,-54,13,13,cream);break
- default:label(n==='star'?'★':'☀',0,-6,82,f)
- }
- if(live)face(o,-31,true)
+  if(!stillPicture(o,f))word.draw(o,t,f,dance)
+  if(body)face(o,-32,true)
  }
  pigment=null
  conditionArt(o,t)
@@ -160,4 +136,27 @@ function drawEntity(o,layer){
  if(music(o))label('♫',39,y+8*Math.sin(t*6),35)
  if(has(o,'heavy')||has(o,'light'))label(has(o,'heavy')?'↓':'↑',0,y,23)
  c.restore()
+}
+// Local coordinates use a ground anchor. Heights also drive picking and overlays.
+function rigHeight(o){
+ return o.name==='seed'&&o.growth?60+o.growth*61:catalog[o.name].height
+}
+// Words without moves:true look the same every frame, so paint each one once and reuse the picture.
+const stills=new Map(),world2d=c
+function stillPicture(o,f){
+ const word=catalog[o.name]
+ if(word.moves||c!==world2d)return false
+ const k=Math.min(3,Math.max(1,Math.ceil(size(o)*2)/2)),tone=o.mods.find(m=>Object.hasOwn(colors,m))||''
+ const key=o.name+'|'+tone+'|'+k
+ let still=stills.get(key)
+ if(!still){
+  if(stills.size>=160)stills.delete(stills.keys().next().value)
+  const left=word.width+30,up=word.height+40,sheet=document.createElement('canvas')
+  sheet.width=left*2*k;sheet.height=(up+24)*k
+  c=sheet.getContext('2d')
+  try{c.lineJoin=c.lineCap='round';c.scale(k,k);c.translate(left,up);word.draw(o,0,f,false)}finally{c=world2d}
+  still={sheet,left,up,w:left*2,h:up+24};stills.set(key,still)
+ }
+ c.drawImage(still.sheet,-still.left,-still.up,still.w,still.h)
+ return true
 }

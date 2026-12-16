@@ -1,0 +1,88 @@
+// Rejects incomplete or misspelled words, rules and quests before they can reach a student. Loaded by run.cjs.
+{
+ const faults=[],say=(who,what)=>faults.push(' ✗ '+who+': '+what)
+ const fields=new Set('group kind jp aka made kg does eats likes heat carries seat sound color height width moves draw rig face looks'.split(' '))
+ const meanings={}
+ for(const [name,w] of Object.entries(catalog)){
+  const bad=what=>say(name,what)
+  for(const key of Object.keys(w))if(!fields.has(key))bad('unknown field "'+key+'"')
+  if(!/^[a-z][a-z' -]*$/.test(name))bad('use lower-case English')
+  if(!w.jp||!/[぀-ヿ一-鿿]/.test(w.jp))bad('needs a Japanese meaning in jp')
+  if(meanings[w.jp])bad('has the same Japanese as '+meanings[w.jp]+'. One of them is probably wrong')
+  meanings[w.jp]=name
+  if(!kinds[w.kind])bad('unknown kind "'+w.kind+'"')
+  if(!materials[w.made])bad(w.made?'unknown material "'+w.made+'"':'needs a material in made')
+  if(!(w.kg>0))bad('needs a weight in kg')
+  if(!w.color||!(w.height>0)||!(w.width>0))bad('needs color, height and width')
+  const drawn=w.kind==='person'?!!w.looks:!!(w.rig||typeof w.draw==='function')
+  if(!drawn)bad('needs a drawing')
+  if(w.heat!=null&&!(Math.abs(w.heat)<=100))bad('heat is degrees above or below the room')
+  if(w.sound&&!['drum','wind','pluck'].includes(w.sound))bad('unknown sound "'+w.sound+'"')
+  const builtIn=kinds[w.kind]?.does||[]
+  for(const t of w.does||[]){
+   if(!traits[t])bad('unknown trait "'+t+'"')
+   if(builtIn.includes(t))bad('"'+t+'" already comes with kind '+w.kind)
+   if(w.does.indexOf(t)!==w.does.lastIndexOf(t))bad('"'+t+'" is listed twice')
+  }
+  for(const key of ['eats','likes'])for(const t of w[key]||[]){
+   if(!traits[t])bad(key+' unknown trait "'+t+'"')
+   else if(!Object.keys(catalog).some(n=>baseFacts.get(n).includes(t)))bad(key+' "'+t+'" but nothing has it')
+  }
+  // Two owners of one job are nearly always a copying mistake.
+  if(w.kind==='person'&&(w.does||[]).filter(t=>['repair','cultivate','helper','music'].includes(t)).length>1)bad('has two jobs')
+  if(w.heat&&['person','animal'].includes(w.kind))bad('characters do not heat or cool a room')
+ }
+ for(const [alias,name] of Object.entries(aliases))if(axes.has(alias)&&alias!=='orange')say(name,'alias "'+alias+'" is also an adjective')
+ // Every trait, material and rule must connect to something real.
+ const engine=fs.readdirSync('game').filter(f=>f.endsWith('.js')&&f!=='registry.js').map(f=>fs.readFileSync('game/'+f,'utf8')).join('\n')
+ for(const t of Object.keys(traits)){
+  if(!new RegExp("['\" ]"+t+"['\" ]").test(engine)&&!Object.values(catalog).some(w=>[...w.eats||[],...w.likes||[]].includes(t)))say('trait '+t,'nothing in the game reads it')
+  if(!['alive'].includes(t)&&!Object.keys(catalog).some(n=>baseFacts.get(n).includes(t)))say('trait '+t,'no word has it')
+ }
+ const derived=new Set(['soaks','metal','rhythm','cooling','cooled','frozen','airborne','portable','tall'])
+ for(const r of reactionTable){
+  for(const t of [r.on,r.not,r.near,r.unless].flatMap(s=>s?s.split(' '):[]))if(!traits[t]&&!axes.has(t)&&!derived.has(t))say('rule '+r.does,'unknown trait "'+t+'"')
+  if(!r.feels&&!outcomes[r.does])say('rule '+r.does,'has no outcome')
+  if(r.near&&!r.within)say('rule '+r.does,'needs a distance in within')
+ }
+ const ids=new Set()
+ for(const q of quests){
+  if(ids.has(q.id))say('quest '+q.id,'id is used twice')
+  ids.add(q.id)
+  for(const key of ['who','x','room','says','jp','thanks','hint','goal'])if(q[key]==null)say('quest '+q.id,'needs '+key)
+  if(!catalog[q.who])say('quest '+q.id,'unknown character '+q.who)
+  for(const word of q.tries||[])if(!catalog[word]&&!axes.has(word))say('quest '+q.id,'suggests unknown word "'+word+'"')
+ }
+ for(const id of firstQuests)if(!questBy[id])say('quest '+id,'was renamed or removed, so old stars would disappear')
+ // With a real canvas, look at the pictures themselves.
+ if(canvas.toBuffer){
+  const view=createCanvas(700,600),old=c
+  const shot=(name,mods,time)=>{
+   const k=clock;c=view.getContext('2d');c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,700,600);c.setTransform(1,0,0,1,350,400);c.lineJoin=c.lineCap='round';clock=time
+   try{catalog[name].draw({name,mods,x:0,y:0,phase:0,dir:1},time,catalog[name].color,false)}finally{clock=k}
+   return c.getImageData(0,0,700,600).data
+  }
+  const seen={}
+  for(const [name,w] of Object.entries(catalog)){
+   if(!w.draw)continue
+   const a=shot(name,[],.3).slice(),b=shot(name,[],1.1)
+   let left=700,right=0,topmost=600,low=0,moved=false,sum=0
+   for(let i=3;i<a.length;i+=4){
+    if(a[i]!==b[i]||a[i-1]!==b[i-1])moved=true
+    if(a[i]<99)continue
+    const x=(i>>2)%700,y=(i>>2)/700|0;left=Math.min(left,x);right=Math.max(right,x);topmost=Math.min(topmost,y);low=Math.max(low,y)
+    sum=(sum*31+a[i-1]+a[i-2]*7+a[i-3]*13+x+y*3)>>>0
+   }
+   if(!low){say(name,'draws nothing');continue}
+   if(seen[sum])say(name,'has exactly the same picture as '+seen[sum])
+   seen[sum]=name
+   if(moved&&!w.moves)say(name,'is animated, so it needs moves:true')
+   if(low-400>16)say(name,'reaches '+(low-400)+' below the ground')
+   if(400-topmost>w.height+34||400-topmost<w.height*.5)say(name,'is '+(400-topmost)+' tall but height says '+w.height)
+   if(Math.max(350-left,right-350)>w.width+24)say(name,'is wider than width says: '+Math.max(350-left,right-350)+' against '+w.width)
+  }
+  c=old
+ }
+ assert(!faults.length,faults.length+' problems\n'+faults.join('\n'))
+ console.log('Checked',Object.keys(catalog).length,'words,',reactionTable.length,'rules and',quests.length,'quests'+(canvas.toBuffer?', including every picture':' (pictures skipped: install @napi-rs/canvas)'))
+}

@@ -1,8 +1,9 @@
 // Drive the same parser, placement, physics, AI and quest checks as play.
 {
+ const instruments=lexicon.Instruments,toolsForRepair=lexicon.Tools,food=Object.keys(lexicon.Food)
+ const plants=Object.fromEntries(nouns.filter(n=>kindOf({name:n})==='plant').map(n=>[n,1])),fruitWords=Object.fromEntries(food.filter(n=>catalog[n].does?.includes('fruit')).map(n=>[n,1]))
  const old={version:1,friends:friends.slice(0,6),items:[{name:'dog'}]}
  for(const key of Object.keys(instruments))assert(facts({name:key,mods:[]}).has('instrument'))
- for(const key of [...Object.keys(plants),...Object.keys(toolsForRepair),...Object.keys(instruments)])assert(pilotArt[key]||['tree','flower','piano','drum'].includes(key),key)
  assert(restoreWorld(old));assert.equal(count(),6)
  assert(has(friends[10],'broken'))
  const base=snapshotWorld()
@@ -20,7 +21,7 @@
   for(const w of words)enter(w)
   if(extra)extra(actor)
   for(let i=0;i<240&&!reward;i++)update(1/60)
-  assert.equal(reward?.source?.id,id,'quest '+id+' via '+words)
+  assert.equal(reward?.source,friends[id],'quest '+id+' via '+words)
   paths++
  }
  function reject(id,words){
@@ -79,7 +80,7 @@
  win(16,['red box','blue box'],actor=>enter('pink',actor))
  win(17,['tiny star'],actor=>enter('huge',actor))
  const added=paths
- base.stars.fill(false)
+ base.stars.length=0
  win(0,['ladder']);win(0,['balloon']);win(0,['flying dog'],()=>hover(objects.at(-1),588,295))
  for(const mod of ['giant','huge','flying'])win(0,[],a=>enter(mod,a))
  for(const word of food.filter(w=>!['milk','juice','fish'].includes(w)))win(1,[word])

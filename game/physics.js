@@ -9,7 +9,7 @@ function floorAt(o,previous,list){
  }
  for(const a of list){
   if(a===o||a===drag?.o||equipped(a)||!a.grounded||a.arriving||
-   Math.abs(o.x-a.x)>50*size(a)||!facts(a).has('surface')||has(a,'broken'))continue
+   Math.abs(o.x-a.x)>Math.max(50,catalog[a.name].width)*size(a)||!facts(a).has('surface')||has(a,'broken'))continue
   const y=topOf(a)
   if(previous<=y)ground=Math.min(ground,y)
  }
@@ -34,7 +34,21 @@ function physics(list,dt){
   o.vy+=dt*1610;o.y+=o.vy*dt;o.grounded=false
   const ground=floorAt(o,prev,list)
   if(o.y>=ground){
-   o.vx=0;o.arriving=false;o.y=ground;o.bounced=has(o,'bouncy');o.vy=o.bounced?-755:0;o.grounded=!o.vy
+   // Round things keep rolling after a throw and slow down.
+   o.vx=facts(o).has('rolls')&&Math.abs(o.vx||0)>25?o.vx*Math.exp(-3.5*dt):0
+   o.arriving=false;o.y=ground;o.bounced=has(o,'bouncy');o.vy=o.bounced?-755:0;o.grounded=!o.vy
   }
+ }
+ separate(list,dt)
+}
+// Solid things resting on the same level slide apart. The lighter one moves more.
+function separate(list,dt){
+ const solid=list.filter(o=>loose(o)&&!o.bag&&o!==drag?.o&&!equipped(o)&&o.grounded&&facts(o).has('surface'))
+ for(let i=0;i<solid.length;i++)for(let j=i+1;j<solid.length;j++){
+  const a=solid[i],b=solid[j],wide=w=>Math.min(catalog[w.name].width,60)*size(w)*.8
+  const gap=wide(a)+wide(b)-Math.abs(a.x-b.x)
+  if(gap<=0||Math.abs(a.y-b.y)>20)continue
+  const push=Math.min(gap,220*dt),side=a.x<b.x||a.x===b.x?-1:1,share=mass(b)/(mass(a)+mass(b))
+  a.x=clamp(a.x+side*push*share,55,widths[room]-55);b.x=clamp(b.x-side*push*(1-share),55,widths[room]-55)
  }
 }

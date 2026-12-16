@@ -20,11 +20,11 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
    await click(x,y);await p.waitForFunction(id=>focusNPC===friends[id],id)
   }
   const won=async id=>p.waitForFunction(id=>friends[id].done&&!reward,id)
-  await p.waitForFunction(()=>scene==='title'&&typeof instruments!=='undefined')
+  await p.waitForFunction(()=>scene==='title'&&typeof saveKey!=='undefined')
   if(!process.argv[2]){
    const png=await p.evaluate(()=>{
     const sheet=document.createElement('canvas')
-    const names=[...Object.keys(lexicon.Garden),...Object.keys(instruments),...Object.keys(toolsForRepair)]
+    const names=[...Object.keys(lexicon.Garden),...Object.keys(lexicon.Instruments),...Object.keys(lexicon.Tools)]
     sheet.width=1260;sheet.height=Math.ceil(names.length/9)*160
     const old=c;c=sheet.getContext('2d');c.lineJoin=c.lineCap='round'
     c.fillStyle='#fff7dd';c.fillRect(0,0,sheet.width,sheet.height)
@@ -40,7 +40,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
   }
   await p.evaluate(()=>{localStorage[tutorialKey]='yes';taught=true;enterSchool()})
   await talk(8);await make('seed');await make('sun');await won(8)
-  await make('plant');await make('rain');await p.waitForFunction(()=>badges.has(4))
+  await make('plant');await make('rain');await p.waitForFunction(()=>badges.has('garden'))
   await talk(7);await make('violin');await p.waitForFunction(()=>objects.at(-1).grounded)
   await click(await p.evaluate(()=>objects.at(-1).x),556);await p.locator('.Play').click()
   await p.waitForFunction(()=>audioBus?.state==='running')
@@ -51,10 +51,10 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
   await p.locator('#ok').click();await won(10)
   await key('m');await key('Enter')
   await p.waitForFunction(()=>scene==='school')
-  assert(await p.evaluate(()=>count()===3&&badges.has(4)&&!objects.some(a=>loose(a)&&!a.bag)&&!has(friends[10],'broken')))
+  assert(await p.evaluate(()=>count()===3&&badges.has('garden')&&!objects.some(a=>loose(a)&&!a.bag)&&!has(friends[10],'broken')))
   await p.reload();await key('Enter');await key('Enter')
   await p.waitForFunction(()=>scene==='school')
-  assert(await p.evaluate(()=>count()===3&&badges.has(4)&&discovered.has('seed')))
+  assert(await p.evaluate(()=>count()===3&&badges.has('garden')&&discovered.has('seed')))
   await click(1102,55)
   const reset=()=>p.getByText('Reset stars',{exact:false}).click()
   await reset();await p.getByText('Cancel',{exact:false}).click()

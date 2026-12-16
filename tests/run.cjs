@@ -9,15 +9,16 @@ function element(){return {style:{},children:[],append(x){this.children.push(x)}
 const dom={canvas:createCanvas(1280,720)}
 const document={querySelector:s=>dom[s]??=element(),createElement:s=>s==='canvas'?createCanvas(1280,720):element()}
 const Path2D=createCanvas(1,1).toBuffer?require('@napi-rs/canvas').Path2D:class{}
-const context=vm.createContext({Path2D,window:{},document,requestAnimationFrame(){},assert,console,fs,localStorage:{}})
+const context=vm.createContext({createCanvas,Path2D,window:{},document,requestAnimationFrame(){},assert,console,fs,localStorage:{}})
 for(const [,file] of fs.readFileSync('index.html','utf8').matchAll(/<script src="([^"]+)"/g)){
  vm.runInContext(fs.readFileSync(file,'utf8'),context,{filename:file})
 }
+const load=file=>vm.runInContext(fs.readFileSync('tests/'+file,'utf8'),context,{filename:'tests/'+file})
+load('check.js')
 vm.runInContext(`
 assert.equal(scene,'title');showMap();beginLesson();taught=true;enterSchool()
 function tick(t){for(let i=0;i<60*t;i++)update(1/60)}
 function enter(w,o){notebook(o);input.value=w;$('form').onsubmit({preventDefault(){}});assert(!dialog.open)}
-assert.equal(goals.length,friends.length)
 for(const w of nouns){assert(baseFacts.has(w));assert.equal(parse(w).name,w);assert(japanese[w])}
 for(const w of adjectives){assert(japanese[w]);assert.equal(parse(w+' cat').mods[0],w)}
 assert.deepEqual(complete('a big ice c',false),['ice cream'])
@@ -26,11 +27,8 @@ assert.deepEqual(complete('おどる',true),[])
 assert.deepEqual(complete('ねこ',false),[])
 assert.equal(nouns.length,new Set(nouns).size)
 assert.equal(adjectives.length,new Set(adjectives).size)
-for(const key of Object.keys(families))inherited(key)
-for(const key of [...Object.keys(templates),...Object.keys(properties),...Object.values(aliases)])assert(nouns.includes(key),key)
 for(const key of Object.keys(effects))assert(axes.has(key))
-for(const name of [...Object.keys(coats),...Object.keys(pilotArt)]){
- assert(nouns.includes(name))
+for(const name of nouns){
  for(const mods of [[],['tiny','fast'],['huge','living','dancing','singing']])
   draw({name,x:300,y:floor,phase:0,mods})
 }
@@ -55,22 +53,23 @@ source.mods=['warm','singing'];assert.deepEqual(signal(),[false,true])
 source.mods=[];assert.deepEqual(signal(),[true,false])
 source.name='desk';assert.deepEqual(signal(),[false,false])
 source.mods=['cold','singing'];assert.deepEqual(signal(),[true,true])
-assert(facts({name:'peach',mods:[]}).has('rabbitFood'))
-assert(!facts({name:'milk',mods:[]}).has('rabbitFood'))
-assert(!facts({name:'bread',mods:['living']}).has('rabbitFood'))
-for(const name of Object.keys(coats)){
- assert(animals.includes(name))
+const bunny={name:'rabbit',mods:[]}
+assert(accepts(bunny,{name:'peach',mods:[]},'hungry'))
+assert(!accepts(bunny,{name:'milk',mods:[]},'hungry'))
+assert(!accepts(bunny,{name:'bread',mods:['living']},'hungry'))
+const fourLegs=nouns.filter(n=>catalog[n].rig)
+for(const name of fourLegs){
  const o={name,x:300,y:floor,phase:0,walk:true,mods:[]}
  for(const dir of [-1,1])for(let k=0;k<8;k++){
   o.dir=dir;o.phase=k/12;draw(o)
  }
 }
 const pathsBefore=cutouts.size
-for(const name of Object.keys(coats))draw({name,x:350,y:floor,phase:1,walk:true,mods:[]})
+for(const name of fourLegs)draw({name,x:350,y:floor,phase:1,walk:true,mods:[]})
 assert.equal(cutouts.size,pathsBefore)
 const boy=friends[3],buddy={name:'penguin',x:boy.x+100,y:floor,mods:['dancing']}
 function reacts(){return perceive([boy,buddy]).get(boy).has('dancing')}
-for(const n of nouns){buddy.name=n;assert(reacts())}
+for(const n of nouns){buddy.name=n;assert(reacts(),n)}
 buddy.mods=[];assert(!reacts())
 buddy.mods=['singing'];assert(reacts())
 buddy.x+=500;assert(!reacts())
@@ -87,7 +86,7 @@ for(let i=0;i<6;i++){
  const before=clock;tick(.6);snapshot(i);assert.equal(clock,before);tick(.7);assert(armSpin()>0);snapshot(i+10)
  tick(1.2);assert(!reward);assert(clock>before)
 }
-assert.equal(count(),6);assert.equal(JSON.parse(localStorage.eigoSchool).filter(Boolean).length,6)
+assert.equal(count(),6);assert.equal(JSON.parse(localStorage[saveKey]).stars.length,6)
 approach(doors);tick(4);assert.equal(room,0)
 assert(facts({name:'ice',mods:['hot']}).has('cooling')===false)
 const ladder=add('ladder',player.x,floor)
@@ -100,5 +99,7 @@ assert(fulfilled(girl,perceive([girl,ladder]),1/60))
 console.log('Passed pilot art, inheritance, dual reactions, climbing and aliases')
 console.log('Passed vocabulary, reactions, notebook, doors, six quests, reward freeze and resume')
 `,context)
-vm.runInContext(fs.readFileSync('tests/systems.js','utf8'),context,{filename:'tests/systems.js'})
-vm.runInContext(fs.readFileSync('tests/solutions.js','utf8'),context,{filename:'tests/solutions.js'})
+load('systems.js')
+load('expect.js')
+load('solutions.js')
+load('saves.js')

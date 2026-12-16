@@ -13,15 +13,15 @@ const schoolRoom=id=>exits.some(e=>e.from===id)
 const portalNear=(x,range)=>exits.find(e=>e.from===room&&Math.abs(x-e.x)<range)
 const portalNames={SCHOOL:'校舎',YARD:'校庭',MUSIC:'音楽室',GARDEN:'屋上',CLASS:'教室',LAB:'理科室',LUNCH:'食堂',GYM:'体育館',ART:'図工室'}
 let noteEnd=0,noteIndex=-1,rainEnd=0,audioBus
-const badges=new Set()
+const badges=new Set() // names, such as 'music'
 const activities={
- 3:{text:'３人で おどろう！',hint:'Dance together',test:state=>[...state.values()].filter(tags=>tags.has('alive')&&tags.has('dancing')).length>=3},
- 4:{text:'植物を２つ 育てよう！',hint:'Grow two plants',test:state=>[...state].filter(([o,tags])=>tags.has('plant')&&o.growth>=.95).length>=2}
+ 3:{id:'music',text:'３人で おどろう！',hint:'Dance together',test:state=>[...state.values()].filter(tags=>tags.has('alive')&&tags.has('dancing')).length>=3},
+ 4:{id:'garden',text:'植物を２つ 育てよう！',hint:'Grow two plants',test:state=>[...state].filter(([o,tags])=>tags.has('plant')&&o.growth>=.95).length>=2}
 }
 function checkActivity(state){
  const task=activities[room]
- if(!task||badges.has(room)||!task.test(state))return
- badges.add(room);burst(player.x,player.y-140);saveWorld()
+ if(!task||badges.has(task.id)||!task.test(state))return
+ badges.add(task.id);burst(player.x,player.y-140);saveWorld()
 }
 function rainAt(o){return room===4&&clock<rainEnd}
 function playKey(i){
@@ -31,9 +31,7 @@ function playKey(i){
 // Short, user-triggered motifs use the room keyboard's local audio context.
 function playInstrument(o){
  o.off=false
- const drum=/drum|bongo|castanet|maracas/.test(o.name)
- const wind=/horn|trumpet|saxophone|tuba|trombone|clarinet|oboe/.test(o.name)
- const plucked=/guitar|bass|harp|banjo|shamisen|koto|ukulele/.test(o.name)
+ const sound=catalog[o.name].sound,drum=sound==='drum',wind=sound==='wind',plucked=sound==='pluck'
  const pitch=drum?140:plucked?196:wind?220:330
  const notes=drum?[0,0,7,0]:wind?[0,4,7,12]:[0,7,12,16]
  notes.forEach((step,j)=>playTone(pitch*2**(step/12),j*.16,wind?'sawtooth':plucked?'triangle':'sine',drum))
@@ -86,13 +84,13 @@ function schoolSigns(){
  if(stamp>0||reward)return
  const task=activities[room]
  if(task){
-  const won=badges.has(room)
+  const won=badges.has(task.id)
   plaque(640,56,476,60,won?'★  '+task.hint+'    できた！':task.hint+'    '+task.text,won?gold:cream,21)
  }else if(room===1&&cam>680)plaque(640,52,560,48,'音楽室   ·   屋上   ·   理科室   ·   食堂   ·   体育館   ·   図工室   →',cream,19)
  if(room>=3){
   const local=friends.filter(here)
   for(let i=0;i<local.length;i++)star(977+49*i,52,21,local[i].done?gold:'#927c80')
-  const goal=goals[focusNPC?.id]
+  const goal=focusNPC&&goalOf(focusNPC)
   if(goal?.count&&!focusNPC.done){
    const state=new Map(objects.filter(a=>here(a)&&!a.arriving).map(a=>[a,facts(a)]))
    plaque(640,661,118,48,nearbySolutions(focusNPC,goal,state)+' / '+goal.count,gold,22)

@@ -6,7 +6,7 @@ function hitAt(x,y,exclude=null){
  function hit(a){
   const relY=y+((a===player||a===gear.hat||a===gear.hand)?lift:0)
   const scale=size(a)*(a===gear.hat?.46:1)
-  return a!==exclude&&here(a)&&Math.abs(a.x-x)<(coats[a.name]?.width||pilotArt[a.name]?.width||52)*scale&&
+  return a!==exclude&&here(a)&&Math.abs(a.x-x)<catalog[a.name].width*scale&&
    relY<a.y+9&&relY>(a.id!=null&&!exclude?marker(a)-31:a.y-rigHeight(a)*scale)
  }
  if(exclude&&hit(player))return player

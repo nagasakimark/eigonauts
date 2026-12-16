@@ -7,7 +7,7 @@ function toss(){
  if(!item)return
  detach('hand')
  item.y=player.y-75*size(player)
- item.vx=player.dir*clamp(520/Math.sqrt(mass(item)),180,600)
+ item.vx=player.dir*clamp(600/Math.sqrt(Math.max(1,mass(item))),180,600)
  item.vy=-365;item.fetchable=true
 }
 function discard(o){
@@ -31,7 +31,7 @@ function allows(o,slot){
  const tags=facts(o)
  if(slot==='hand')return mass(o)<=capacity(player)&&!tags.has('alive')&&!has(o,'hot')
  if(slot==='hat')return tags.has('wearable')&&!tags.has('alive')&&size(o)<=size(player)*1.6
- if(slot==='ride')return (tags.has('mount')||tags.has('surface')&&has(o,'flying'))&&
+ if(slot==='ride')return rideable(o)&&
   !o.phaseState&&size(o)>=.6&&capacity(o)>=mass(player)+(gear.hand?mass(gear.hand):0)
  return false
 }
@@ -42,7 +42,10 @@ function attach(o,slot){
  if(slot==='ride'){player.flight=null;player.x=o.x;player.y=o.y;player.vy=0}
  syncGear();return true
 }
-function seatHeight(o){return size(o)*(o.name==='bicycle'?35:o.name==='elephant'?82:rigHeight(o)-38)}
+function seatHeight(o){
+ const w=catalog[o.name]
+ return size(o)*(w.seat??(w.kind==='animal'?w.height*.5:rigHeight(o)-38))
+}
 function syncGear(){
  for(const slot of ['hand','hat','ride']){
   const o=gear[slot]
@@ -60,12 +63,12 @@ function release(){
 }
 // Resolve a pair at release. Ordinary Carry/Wear/Ride actions still use allows().
 function dropActions(item,target,add){
- const tags=facts(target),source=facts(item)
- if(tags.has('broken')&&source.has('repair'))add('Repair','直す',()=>repairObject(target))
- if(tags.has('plant')&&['water','irrigate','cultivate','rain','sunlight'].some(t=>source.has(t)))
-  add('Grow','育てる',()=>nourish(target))
+ const tags=facts(target)
+ if(would('mend',item,target))add('Repair','直す',()=>repairObject(target))
+ if(would('grow',item,target))add('Grow','育てる',()=>{target.growthBoost=3})
+ if(would('wash',item,target))add('Wash','洗う',()=>outcomes.wash(target))
  if(target!==player&&tags.has('alive')){
-  if(target!==gear.ride&&preferences.get(target.name)?.includes('toy')&&facts(item).has('toy')&&
+  if(target!==gear.ride&&catalog[target.name].likes?.includes('toy')&&facts(item).has('toy')&&
      !facts(item).has('alive')&&!has(target,'sleepy')&&!airborne(item)){
    add('Play fetch','取ってきて',()=>{
     item.fetchable=true;target.intent={kind:'return',item}

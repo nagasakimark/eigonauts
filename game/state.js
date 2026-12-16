@@ -1,4 +1,4 @@
-const $=s=>document.querySelector(s),canvas=$('canvas'),input=$('input'),dialog=$('dialog'),ink='#292534'
+const $=s=>document.querySelector(s),canvas=$('canvas'),input=$('input'),dialog=$('dialog')
 let c=canvas.getContext('2d')
 function add(name,x,y,mods=[]){let o={name,x,y,mods,phase:Math.random()*6,vy:0};objects.push(o);return o}
 const W=1280,H=720,floor=604,clamp=(n,a,b)=>Math.max(a,Math.min(b,n))

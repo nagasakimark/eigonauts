@@ -36,7 +36,7 @@ function render(){
  c.drawImage(maps[room],-cam,0)
  c.save();c.translate(-cam,0);roomEffects()
  for(const e of exits)if(e.from===room)doorCue(e)
- if(!room){let girl=friends[0]
+ if(!room){let girl=friend.kite
  if(!girl.done&&girl.met&&localBalloon())line([girl.x+28,girl.y-61,609,girl.y-170],2)
  part(girl.done?girl.x+81:588,girl.done?girl.y-222:208,Math.sin(clock*3)*.15,()=>{
  line([0,39,17,62,-8,85,7,105],2);path([0,-43,38,-6,0,47,-38,-6],red);path([-38,-6,0,-43,0,-6,38,-6,0,47,0,-6],gold,2)})

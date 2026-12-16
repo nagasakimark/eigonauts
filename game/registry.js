@@ -1,0 +1,39 @@
+// One entry per word. Start with docs/adding-words.md. tests/check.js rejects incomplete entries.
+const ink='#292534',cream='#fff9e9',gold='#ffcf42',red='#f7594b',mint='#57cfa9'
+const catalog={},lexicon={}
+function words(group,kind,entries){
+ const list=lexicon[group]??={}
+ for(const [name,entry] of Object.entries(entries)){
+  if(catalog[name])throw Error('Duplicate word '+name)
+  catalog[name]={kind,group,...entry};list[name]=entry.jp
+ }
+}
+// What every member of a kind can do before its own "does" list is added.
+const kinds={
+ animal:{does:['alive']},
+ person:{does:['alive'],eats:['edible']},
+ food:{does:['edible']},
+ plant:{does:['plant']},
+ instrument:{does:['instrument','music','switchable','mendable']},
+ tool:{does:['repair','mendable']},
+ thing:{does:['mendable']}
+}
+// What things are made of. Melting and freezing points are in degrees.
+const materials={
+ skin:{soaks:true},leaf:{soaks:true},fruit:{},bread:{soaks:true},
+ wood:{soaks:true},paper:{soaks:true},fabric:{soaks:true},
+ metal:{metal:true},plastic:{},rubber:{},stone:{},soil:{soaks:true},cloud:{},star:{},
+ ice:{melts:28,rest:0},cream:{melts:28,rest:0},liquid:{freezes:0}
+}
+// Every ability a word can have. The meaning is for people. The checker rejects any other spelling.
+const traits={
+ alive:'thinks, moves, dances and feels',plant:'grows with water, sun or care',edible:'food for most characters',
+ fruit:'food',root:'food',leaf:'food for grazing animals',seafood:'food',snack:'food',drink:'ends thirst',
+ music:'makes living things dance',instrument:'can be played',switchable:'has an on and off switch',
+ repair:'mends broken things',mendable:'can be mended with tools',helper:'cares for sick, sad and hurt characters',
+ cultivate:'helps plants',irrigate:'waters, washes and soaks',water:'waters, washes and soaks',rain:'rains on the room below',sunlight:'grows plants across the room',
+ sky:'floats high up',wings:'flies by itself while awake',lift:'floats and can pull a friend up',
+ climbable:'hold up to climb',surface:'solid, and things can stand on it',rolls:'rolls after a throw',
+ wearable:'can be worn',toy:'dogs and owls fetch it',flower:'a flower',
+ predator:'frightens prey',prey:'runs from predators'
+}

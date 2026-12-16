@@ -1,4 +1,8 @@
-# Eigonauts art direction
+# Working on Eigonauts
+
+To add words, read only docs/adding-words.md. Skip docs/inventory.csv, which is a very large planning list. Behaviour belongs in the reactions table as traits. Never add a check for one particular word to the engine. When something reacts oddly, add a line to tests/expectations.txt first, then fix the data or the rule.
+
+# Art direction
 
 Read docs/art-direction.md before drawing or changing a scene. Keep the crooked, layered, inked paper construction of the school across future areas. Inspect real gameplay captures with actors and controls visible before calling the art finished.
 

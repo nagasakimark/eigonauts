@@ -1,15 +1,6 @@
 // Ground-centred cutouts. Draw far legs behind the torso, near legs over it.
 // Coordinates are authored facing right. Mirroring and adjective scale live in draw().
-const coats={
- dog:     {color:'#edac52',accent:'#884732',scale:1,back:1,leg:1,head:1,ear:'flop',tail:'flag',height:116,width:86},
- cat:     {color:'#ff9946',accent:'#a6472e',scale:.85,back:.92,leg:.94,head:1,ear:'point',tail:'curl',height:106,width:78},
- fox:     {color:'#ed642d',accent:'#662f2a',scale:.92,back:1.04,leg:1,head:1,ear:'point',tail:'brush',height:114,width:101},
- pig:     {color:'#ff9cab',accent:'#df627a',scale:.95,back:1.05,leg:.73,head:1,ear:'fold',tail:'spring',height:91,width:78},
- bear:    {color:'#ab6944',accent:'#623527',scale:1.16,back:1.08,leg:.94,head:1.06,ear:'round',tail:'bob',height:132,width:93},
- panda:   {color:'#fff8df',accent:'#393449',scale:1.1,back:1,leg:.92,head:1.1,ear:'round',tail:'bob',height:130,width:85},
- rabbit:  {color:'#fff6dc',accent:'#ef9d9c',scale:.85,back:.85,leg:.66,head:1,ear:'long',tail:'puff',height:123,width:60},
- elephant:{color:'#87baca',accent:'#6594ad',scale:1.34,back:1.18,leg:1.14,head:1.09,ear:'fan',tail:'tassel',height:162,width:128}
-}
+// Profiles come from the "rig" line of each animal in game/content/animals.js.
 const cutouts=new Map()
 function cut(d,fill,w=3.5,stroke=ink){
  let p=cutouts.get(d)
@@ -86,7 +77,7 @@ function animalBody(n,f,a){
  c.restore()
 }
 function quadruped(o,t,f,dance){
- const n=o.name,r=coats[n],a=r.accent
+ const n=o.name,r=catalog[n].rig,a=r.accent
  const asleep=has(o,'sleepy'),stride=(o.walk?12*pace(o):dance?9:3)*t
  const pulse=Math.sin(stride),moving=o.walk||dance
  const rise=moving?Math.abs(pulse)*3:Math.sin(t*3)*1.1
@@ -114,7 +105,9 @@ function quadruped(o,t,f,dance){
  pair(false)
  const nod=o.chew>0?.35+.12*Math.sin(t*24):asleep?.25:dance?.22*pulse:.055*pulse
  part(33*r.back,spine-(n==='pig'?10:n==='elephant'?19:24),nod,()=>{
-  c.scale(r.head,r.head);animalHead(o,t,f,a,r.ear)
+  c.scale(r.head,r.head)
+  if(catalog[n].face)catalog[n].face(o,t,f,a)
+  else animalHead(o,t,f,a,r.ear)
  })
  c.restore()
 }

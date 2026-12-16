@@ -1,39 +1,68 @@
-const missions=[
- ['girl',538,'I want my kite!','たこをとりたい！','I got it!'],
- ['rabbit',1080,'I’m hungry!','おなかがすいた！','Yummy!'],
- ['penguin',1570,'I’m too hot!','暑いよ！','So cool!'],
- ['boy',2270,'I want to dance!','おどりたい！','Great music!'],
- ['teacher',710,'I need a red flower.','赤い花がほしい！','Thank you!'],
- ['doctor',1150,'My bag is too heavy!','かばんが重すぎる！','So light!'],
- ['owl',456,'Sing with me!','いっしょに歌って！','What a duet!',3],
- ['pig',1020,'Two instruments, please!','楽器を２つ集めて！','Let’s play!',3],
- ['farmer',423,'Grow a plant for me!','植物を育ててね！','It grew!',4],
- ['bird',985,'Find a flying friend!','空を飛ぶ仲間をよんで！','Hello up there!',4],
- ['robot',454,'Can you fix me?','こわれたぼくを直して！','Beep! I work!',5,['broken']],
- ['penguin',993,'Melt some ice!','氷をとかしてみよう！','It’s water!',5],
- ['cook',460,'Two kinds of fruit!','くだものを２種類集めて！','Fruit salad!',6],
- ['cat',988,'I need a drink!','のどがかわいたよ！','So refreshing!',6],
- ['dog',460,'Show me a bounce!','何かをはずませて！','Boing!',7],
- ['elephant',991,'Ride over to me!','何かに乗って来てね！','Nice ride!',7],
- ['girl',456,'Show me three colors!','ちがう色を３つ見せて！','So colorful!',8],
- ['fox',980,'Big and small together!','大きいものと小さいものを並べて！','What a pair!',8]]
-const friends=missions.map(([n,x,msg,jp,thanks,zone,mods=[]],id)=>Object.assign(add(n,x,floor,[...mods]),{id,msg,jp,thanks,room:zone??+(id>=4),dir:-1}))
+// One entry per request. Saves use the id, so quests can be added, moved or removed freely.
+// Never rename or reuse an id. jp, hint and tries are what the student sees.
+const visible=H
+const quests=[
+ {id:'kite',who:'girl',x:538,room:0,says:'I want my kite!',jp:'たこをとりたい！',thanks:'I got it!',
+  tries:['ladder','balloon'],goal:{action:'kite'},
+  hint:'高いところにとどくように、はしごや風船を使ってみよう。空を飛ぶ方法もあるよ。'},
+ {id:'snack',who:'rabbit',x:1080,room:0,says:'I’m hungry!',jp:'おなかがすいた！',thanks:'Yummy!',
+  tries:['carrot','apple','bread'],goal:{action:'eat',need:'hungry'},
+  hint:'うさぎの近くに、にんじんやくだものを置いてみよう。'},
+ {id:'cool',who:'penguin',x:1570,room:0,says:'I’m too hot!',jp:'暑いよ！',thanks:'So cool!',
+  tries:['fan','ice','cold pack'],goal:{self:'cooled'},
+  hint:'冷たいものを近くに置いたり、ペンギンに cold をつけたりしよう。'},
+ {id:'dance',who:'boy',x:2270,room:0,says:'I want to dance!',jp:'おどりたい！',thanks:'Great music!',
+  tries:['singer','piano','drum'],goal:{self:'dancing'},
+  hint:'楽器を鳴らしたり、近くで歌ったり、おどったりしてみよう。'},
+ {id:'red-flower',who:'teacher',x:710,room:1,says:'I need a red flower.',jp:'赤い花がほしい！',thanks:'Thank you!',
+  tries:['flower','rose','tulip'],goal:{near:['red','flower']},
+  hint:'花を作ってから、色を変えてもいいよ。'},
+ {id:'bag',who:'doctor',x:1150,room:1,says:'My bag is too heavy!',jp:'かばんが重すぎる！',thanks:'So light!',
+  goal:{bag:true},
+  hint:'かばんの heavy をはずすか、軽くしたり小さくしたりしよう。お医者さんを強くしてもいいよ。'},
+ {id:'duet',who:'owl',x:456,room:3,says:'Sing with me!',jp:'いっしょに歌って！',thanks:'What a duet!',
+  tries:['singer','singing'],goal:{near:['music'],test:a=>has(a,'singing')||facts(a).has('alive'),height:visible},
+  hint:'自分に歌うことばをつけたり、歌手をよんだりしてみよう。'},
+ {id:'band',who:'pig',x:1020,room:3,says:'Two instruments, please!',jp:'楽器を２つ集めて！',thanks:'Let’s play!',
+  tries:['piano','drum','violin','flute','trumpet','acoustic guitar'],goal:{near:['instrument'],count:2,radius:W,height:visible},
+  hint:'Words の Instruments から楽器を２つ作ろう。同じ楽器でもいいよ。'},
+ {id:'grow',who:'farmer',x:423,room:4,says:'Grow a plant for me!',jp:'植物を育ててね！',thanks:'It grew!',
+  goal:{near:['plant'],test:a=>a.growth>=.95,radius:W,height:visible},
+  hint:'seed（種）や plant（植物）を作り、雲をタップ。sun や water でも育つよ。'},
+ {id:'flyer',who:'bird',x:985,room:4,says:'Find a flying friend!',jp:'空を飛ぶ仲間をよんで！',thanks:'Hello up there!',
+  tries:['flying','bird','owl'],goal:{near:['alive','airborne'],height:visible},
+  hint:'自分や動物に空を飛ぶことばをつけてみよう。'},
+ {id:'fix',who:'robot',x:454,room:5,mods:['broken'],says:'Can you fix me?',jp:'こわれたぼくを直して！',thanks:'Beep! I work!',
+  tries:['wrench','mechanic','toolbox','screwdriver','robot'],goal:{without:'broken'},
+  hint:'ロボットをタップして broken をはずそう。道具や整備士も使えるよ。'},
+ {id:'melt',who:'penguin',x:993,room:5,says:'Melt some ice!',jp:'氷をとかしてみよう！',thanks:'It’s water!',
+  tries:['ice','sun','warm'],goal:{near:[],test:a=>a.phaseState==='melted'},
+  hint:'氷を温めよう。太陽や熱いものを近くに置くとどうなるかな？'},
+ {id:'fruit',who:'cook',x:460,room:6,says:'Two kinds of fruit!',jp:'くだものを２種類集めて！',thanks:'Fruit salad!',
+  tries:['apple','banana','grapes','pear','strawberry'],goal:{near:['fruit'],distinct:a=>a.name,count:2},
+  hint:'りんごの色を変えても、りんごは１種類。別のくだものも探そう。'},
+ {id:'drink',who:'cat',x:988,room:6,says:'I need a drink!',jp:'のどがかわいたよ！',thanks:'So refreshing!',
+  tries:['water','milk','juice'],goal:{action:'eat',need:'thirsty'},
+  hint:'牛乳か、氷がとけてできた水をあげよう。熱いものは飲めないよ。'},
+ {id:'bounce',who:'dog',x:460,room:7,says:'Show me a bounce!',jp:'何かをはずませて！',thanks:'Boing!',
+  tries:['bouncy','ball'],goal:{near:['bouncy'],test:a=>a.bounced,height:visible},
+  hint:'はずむことばをつけたものを、犬の近くで落としてみよう。'},
+ {id:'ride',who:'elephant',x:991,room:7,says:'Ride over to me!',jp:'何かに乗って来てね！',thanks:'Nice ride!',
+  tries:['bicycle','elephant','desk'],goal:{near:[],test:a=>gear.ride===a,height:visible},
+  hint:'自転車やゾウを作って、Ride で乗ろう。飛ぶ机にも乗れるよ。'},
+ {id:'colours',who:'girl',x:456,room:8,says:'Show me three colors!',jp:'ちがう色を３つ見せて！',thanks:'So colorful!',
+  tries:['red','green','blue','star'],goal:{near:[],includeSelf:true,distinct:a=>a.mods.find(m=>Object.hasOwn(colors,m)),count:3},
+  hint:'色のことばを３つ選んで、別々のものにつけてみよう。'},
+ {id:'sizes',who:'fox',x:980,room:8,says:'Big and small together!',jp:'大きいものと小さいものを並べて！',thanks:'What a pair!',
+  tries:['big','small','box'],goal:{near:[],includeSelf:true,distinct:a=>size(a)>1?'big':size(a)<1?'small':null,count:2},
+  hint:'同じものを２つ作って、大きさを変えてみよう。'}
+]
+const questBy=Object.fromEntries(quests.map(q=>[q.id,q]))
+const goalOf=o=>questBy[o.id]?.goal
+const friends=quests.map(q=>Object.assign(add(q.who,q.x,floor,[...q.mods||[]]),{id:q.id,msg:q.says,jp:q.jp,thanks:q.thanks,room:q.room,dir:-1}))
+const friend=Object.fromEntries(friends.map(o=>[o.id,o]))
 const bag=Object.assign(add('box',1000,floor,['heavy']),{room:1,bag:true})
 const doors=[1910,135],widths=[2640,3560,W,W,W,W,W,W,W],platforms=[[[729,990,392],[1000,1220,484],[2120,2500,496]],[[335,590,480],[853,1095,480]],[],[],[],[],[],[],[]]
-// Same order as the save slots. Generic goals read facts, bespoke actions handle motion.
-const goals=[
- {action:'kite'}, {action:'eat',requires:['rabbitFood']},
- {self:'cooled'}, {self:'dancing'}, {near:['red','flower']}, {target:bag,requires:['portable']},
- {near:['music'],test:a=>has(a,'singing')||facts(a).has('alive'),height:floor}, {near:['instrument'],count:2,radius:W,height:H},
- {near:['plant'],test:a=>a.growth>=.95,radius:W,height:H},
- {near:['alive','airborne'],height:floor},
- {without:'broken'}, {near:[],test:a=>a.phaseState==='melted'},
- {near:['fruit'],distinct:a=>a.name,count:2}, {action:'eat',need:'thirsty'},
- {near:['bouncy'],test:a=>a.bounced,height:floor},
- {near:[],test:a=>gear.ride===a,height:floor},
- {near:[],includeSelf:true,distinct:a=>a.mods.find(m=>Object.hasOwn(colors,m)),count:3},
- {near:[],includeSelf:true,distinct:a=>size(a)>1?'big':size(a)<1?'small':null,count:2}
-]
 function nearbySolutions(o,goal,state){
  const found=new Set()
  for(const [a,tags] of state){
@@ -45,11 +74,11 @@ function nearbySolutions(o,goal,state){
  return found.size
 }
 function fulfilled(o,state,dt){
- const goal=goals[o.id],own=state.get(o)
+ const goal=goalOf(o),own=state.get(o)
  const matches=(a,tags)=>a!==drag?.o&&tags.every(tag=>state.get(a)?.has(tag))
  if(goal.without)return !own.has(goal.without)
  if(goal.self)return own.has(goal.self)
- if(goal.target)return goal.target!==drag?.o&&(matches(goal.target,goal.requires)||!has(goal.target,'heavy')||has(o,'strong'))
+ if(goal.bag)return bag!==drag?.o&&(matches(bag,['portable'])||!has(bag,'heavy')||has(o,'strong'))
  if(goal.near)return nearbySolutions(o,goal,state)>=(goal.count||1)
  if(goal.action==='eat')return !!o.fed
  if(goal.action==='kite'){
@@ -60,7 +89,7 @@ function fulfilled(o,state,dt){
    o.walk=true
    o.y=Math.max(topOf(ladder)-32,o.y-dt*205)
   }else if(!own.has('airborne'))o.y=lift||own.has('tall')?o.y-dt*205:Math.min(floor,o.y+dt*205)
-  return o.y-145*size(o)<252||[...state.keys()].some(a=>a!==o&&matches(a,['airborne'])&&Math.abs(a.x-588)<130&&a.y<350)
+  return o.y-145*size(o)<252||[...state.keys()].some(a=>a!==o&&matches(a,['airborne'])&&!state.get(a).has('sky')&&Math.abs(a.x-588)<130&&a.y<350)
  }
  throw Error('Unknown goal '+o.id)
 }

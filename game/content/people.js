@@ -1,0 +1,21 @@
+// "looks" feeds the shared body. Hats and hair are in art.js.
+words('People','person',{
+ mechanic:{jp:'整備士',aka:['engineer','repairman'],made:'skin',kg:65,does:['repair'],
+  color:gold,height:184,width:52,looks:{shirt:'#367b9b'}},
+ gardener:{jp:'庭師',made:'skin',kg:60,does:['cultivate'],
+  color:gold,height:184,width:52,looks:{shirt:'#689844'}},
+ girl:{jp:'女の子',made:'skin',kg:32,
+  color:gold,height:184,width:52,looks:{shirt:'#ef6047',hair:'#833932'}},
+ boy:{jp:'男の子',made:'skin',kg:32,
+  color:gold,height:184,width:52,looks:{shirt:'#4a85bd',skin:'#b97550'}},
+ teacher:{jp:'先生',made:'skin',kg:60,
+  color:gold,height:184,width:52,looks:{shirt:'#965198'}},
+ doctor:{jp:'医者',made:'skin',kg:65,does:['helper'],
+  color:gold,height:184,width:52,looks:{hair:'#8a6952'}},
+ singer:{jp:'歌手',made:'skin',kg:55,does:['music'],
+  color:gold,height:184,width:52,looks:{shirt:'#d74d7e'}},
+ cook:{jp:'料理人',made:'skin',kg:60,
+  color:gold,height:184,width:52,looks:{}},
+ farmer:{jp:'農家の人',made:'skin',kg:65,
+  color:gold,height:184,width:52,looks:{shirt:'#6eaa48'}}
+})

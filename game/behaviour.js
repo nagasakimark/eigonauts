@@ -1,25 +1,22 @@
 // Fixed-step intentions. Reactions only read frame sources, never other reactions.
-const meals={
- rabbit:['rabbitFood'],elephant:['fruit','root'],cat:['seafood'],penguin:['seafood'],
- owl:['seafood'],panda:['fruit','root']
-}
+// What each character eats, likes and fears is in its entry in game/content.
+const eats=o=>catalog[o.name].eats||kinds[kindOf(o)].eats||['edible']
 function accepts(actor,item,need){
  const tags=facts(item)
  if(tags.has('alive')||tags.has('hot')||tags.has('frozen'))return false
  if(need==='thirsty')return tags.has('drink')
- return tags.has('edible')&&!tags.has('drink')&&
-  (!meals[actor.name]||meals[actor.name].some(key=>tags.has(key)))
+ return !tags.has('drink')&&eats(actor).some(key=>tags.has(key))
 }
 function consume(actor,item,need){
  if(!objects.includes(item)||!accepts(actor,item,need))return false
  discard(item)
  actor.mods=actor.mods.filter(m=>m!==need)
  actor.chew=.85;actor.joy=2;actor.intent=null
- if(goals[actor.id]?.action==='eat'&&need===(goals[actor.id].need||'hungry'))actor.fed=true
+ if(goalOf(actor)?.action==='eat'&&need===goalOf(actor).need)actor.fed=true
  return true
 }
 function want(o){
- if(!o.done&&goals[o.id]?.action==='eat'&&!o.fed)return goals[o.id].need||'hungry'
+ if(!o.done&&goalOf(o)?.action==='eat'&&!o.fed)return goalOf(o).need
  return has(o,'hungry')?'hungry':has(o,'thirsty')?'thirsty':null
 }
 function closest(o,list,test,radius){
@@ -27,7 +24,7 @@ function closest(o,list,test,radius){
  for(const a of list){
   if(a===o||a===drag?.o||a===gear.ride||!loose(a)||a.bag||has(a,'invisible')||a.arriving||a===gear.hand||a===gear.hat)continue
   const d=Math.abs(a.x-o.x)
-  if(d<radius&&(airborne(o)||Math.abs(o.y-a.y)<145)&&test(a)){best=a;radius=d}
+  if(d<radius&&(airborne(o)||a.flight?.roam||Math.abs(o.y-a.y)<145)&&test(a)){best=a;radius=d}
  }
  return best
 }
@@ -41,7 +38,7 @@ function planActors(list){
   }
   o.intent=null
   if(o.flight&&!o.flight.roam||!facts(o).has('alive')||o===player||o===gear.ride||o===drag?.o||o.bag||o.chew>0)continue
-  if(o.id!=null&&(!o.met||o.done||goals[o.id].action!=='eat'))continue
+  if(o.id!=null&&(!o.met||o.done||goalOf(o).action!=='eat'))continue
   const need=want(o)
   if(has(o,'sleepy')&&!need)continue
   if(need){
@@ -50,16 +47,15 @@ function planActors(list){
    continue
   }
   if(!loose(o))continue
-  if(o.afraid){
-   const item=closest(o,list,a=>facts(a).has('scary')&&!has(a,'invisible'),220)
-   if(item)o.intent={kind:'flee',item}
+  if(o.afraid&&o.threat){
+   o.intent={kind:'flee',item:o.threat}
    continue
   }
   if(has(o,'friendly')||facts(o).has('helper')){
    const item=closest(o,list,a=>facts(a).has('alive')&&(has(a,'sad')||has(a,'sick')&&facts(o).has('helper')),410)
    if(item){o.intent={kind:'comfort',item};continue}
   }
-  const likes=preferences.get(o.name)
+  const likes=catalog[o.name].likes
   if(likes?.includes('toy')){
    const toy=closest(o,list,a=>a.fetchable&&!reserved.has(a)&&facts(a).has('toy')&&!facts(a).has('alive'),650)
    if(toy){reserved.add(toy);o.intent={kind:'fetch',item:toy};continue}
@@ -74,7 +70,7 @@ function act(o,dt){
  if(o===drag?.o||o===gear.ride||o.arriving||o===gear.hand||o===gear.hat)return
  if(o.intent){
   const {kind,item}=o.intent
-  if(!facts(o).has('alive')||!objects.includes(item)||!here(item)||item===drag?.o||equipped(item)||Math.abs(o.x-item.x)>=660||(!airborne(o)&&!closeTo(o,item,660))||has(item,'invisible')){
+  if(!facts(o).has('alive')||!objects.includes(item)||!here(item)||item===drag?.o||equipped(item)||Math.abs(o.x-item.x)>=660||(!airborne(o)&&!airborne(item)&&!closeTo(o,item,660))||has(item,'invisible')){
    o.intent=null;return
   }
   if(kind==='return'){
@@ -89,7 +85,7 @@ function act(o,dt){
    walkTo(o,clamp(o.x+(o.x<item.x?-100:100),55,widths[room]-55),dt);return
   }
   const feeding=kind==='hungry'||kind==='thirsty'
-  if(!closeTo(o,item,feeding?45:68)){walkTo(o,item.x,dt);return}
+  if(airborne(item)?Math.abs(o.x-item.x)>=68:!closeTo(o,item,feeding?45:68)){walkTo(o,item.x,dt);return}
   if(kind==='fetch'&&item.fetchable)o.intent={kind:'return',item}
   if(feeding&&want(o)===kind)consume(o,item,kind)
   if(kind==='comfort'){

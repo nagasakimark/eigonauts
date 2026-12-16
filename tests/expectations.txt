@@ -1,0 +1,152 @@
+# What should happen when things meet. One line each, in the game's own English.
+#   things + things -> who does what
+# Add a line whenever a student finds something odd, then run: node tests/run.cjs
+# Outcomes: melts, freezes, gets wet, gets clean, grows, gets fixed, feels better, dances, is afraid,
+#   gets eaten, moves closer, moves away, cools down, warms up, floats, rolls
+# Player: carry, ride, wear, climb, stand on. Put "does not" or "cannot" in front for the opposite.
+
+# Weight
+player can carry an apple
+player can carry a toolbox
+player can carry a light piano
+player cannot carry a piano
+player cannot carry an organ
+player cannot carry a drum set
+player cannot carry a tree
+player cannot carry the sun
+player cannot carry a cloud
+player cannot carry a refrigerator
+player cannot carry a heavy apple
+strong player can carry a refrigerator
+
+# Riding, climbing and standing
+player can ride a bicycle
+player can ride an elephant
+player can ride a bear
+player can ride a giant dog
+player can ride a flying desk
+player cannot ride a dog
+player cannot ride a rabbit
+player cannot ride a tiny elephant
+player cannot ride a teacher
+player cannot ride a desk
+player can climb a ladder
+player can climb a tree
+player cannot climb a broken ladder
+player can stand on a box
+player can stand on a desk
+player can stand on a refrigerator
+player can stand on a piano
+player cannot stand on an apple
+player can wear a flower
+player cannot wear a piano
+
+# Magnets
+magnetic rock + hammer -> hammer moves closer
+magnetic rock + wrench -> wrench moves closer
+magnetic rock + trumpet -> trumpet moves closer
+magnetic rock + bicycle -> bicycle moves closer
+magnetic rock + apple -> apple does not move closer
+magnetic rock + ladder -> ladder does not move closer
+
+# Heat and cold
+sun + ice -> ice melts
+hot rock + ice -> ice melts
+warm rock + ice -> ice melts
+sun + ice cream -> ice cream melts
+hot rock + ice cream -> ice cream melts
+hot rock + apple -> apple does not melt
+ice -> ice does not melt
+fan + ice -> ice does not melt
+refrigerator + water -> water freezes
+refrigerator + milk -> milk freezes
+cold rock + juice -> juice freezes
+fan + water -> water does not freeze
+ice + water -> water does not freeze
+ice cream + juice -> juice does not freeze
+broken refrigerator + water -> water does not freeze
+hot apple + refrigerator -> hot apple cools down
+hot rock + fan -> hot rock does not cool down
+hot rock + ice -> hot rock does not cool down
+cold girl + sun -> cold girl warms up
+
+# Water and rain
+water + box -> box gets wet
+rain + cat -> cat gets wet
+rain + bread -> bread gets wet
+hose + dog -> dog gets wet
+rain + waterproof cat -> waterproof cat does not get wet
+rain + rock -> rock does not get wet
+water + dirty pig -> dirty pig gets clean
+rain + dirty dog -> dirty dog gets clean
+hose + dirty bicycle -> dirty bicycle gets clean
+juice + dirty pig -> dirty pig does not get clean
+
+# Plants
+rain + flower -> flower grows
+sun + seed -> seed grows
+watering can + tree -> tree grows
+gardener + rose -> rose grows
+rock + flower -> flower does not grow
+water + broken plant -> broken plant does not grow
+water + rock -> rock does not grow
+
+# Mending and caring
+wrench + broken bicycle -> broken bicycle gets fixed
+robot + broken piano -> broken piano gets fixed
+mechanic + broken robot -> broken robot gets fixed
+wrench + broken banana -> broken banana does not get fixed
+wrench + broken cat -> broken cat does not get fixed
+doctor + broken cat -> broken cat gets fixed
+gardener + broken flower -> broken flower gets fixed
+broken wrench + broken bicycle -> broken bicycle does not get fixed
+doctor + sick teacher -> sick teacher feels better
+teacher + sick girl -> sick girl does not feel better
+
+# Food and drink
+hungry rabbit + carrot -> carrot gets eaten
+hungry rabbit + grass -> grass gets eaten
+hungry rabbit + fish -> fish does not get eaten
+hungry elephant + grass -> grass gets eaten
+hungry panda + apple -> apple gets eaten
+hungry cat + fish -> fish gets eaten
+hungry cat + apple -> apple does not get eaten
+hungry bear + fish -> fish gets eaten
+hungry boy + hamburger -> hamburger gets eaten
+hungry boy + grass -> grass does not get eaten
+hungry boy + rock -> rock does not get eaten
+hungry dog + hot hamburger -> hot hamburger does not get eaten
+hungry boy + living apple -> living apple does not get eaten
+thirsty dog + water -> water gets eaten
+thirsty cat + milk -> milk gets eaten
+thirsty cat + fish -> fish does not get eaten
+
+# Music and feelings
+piano + dog -> dog dances
+piano + living hammer -> living hammer dances
+piano + sleepy dog -> sleepy dog does not dance
+broken guitar + dog -> dog does not dance
+box + dog -> dog does not dance
+scary robot + dog -> dog moves away
+scary robot + brave dog -> brave dog is not afraid
+invisible scary robot + dog -> dog is not afraid
+fox + rabbit -> rabbit is afraid
+fox + rabbit -> rabbit moves away
+cat + bird -> bird is afraid
+friendly fox + rabbit -> rabbit is not afraid
+fox + brave rabbit -> brave rabbit is not afraid
+fox + elephant -> elephant is not afraid
+cat + rabbit -> cat moves closer
+dog + ball -> dog moves closer
+
+# Sky
+bird -> bird floats
+owl -> owl floats
+cloud -> cloud floats
+sun -> sun floats
+balloon -> balloon floats
+penguin -> penguin does not float
+heavy bird -> heavy bird does not float
+heavy balloon -> heavy balloon does not float
+flying elephant -> flying elephant floats
+hammer -> hammer does not float

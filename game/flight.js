@@ -1,6 +1,6 @@
 // Hover is a persistent world point. Bobbing is a visual offset only.
 function piloting(){return has(player,'flying')||!!gear.ride&&has(gear.ride,'flying')}
-function airborne(o){return o===player?piloting():facts(o).has('airborne')||facts(o).has('lift')}
+function airborne(o){return o===player?piloting():facts(o).has('airborne')}
 function ceiling(o){
  const seat=o===player&&gear.ride?seatHeight(gear.ride):0
  return Math.min(floor-42,Math.max(100,rigHeight(o)*size(o)+seat+18))
@@ -11,8 +11,8 @@ function hover(o,x,y){
 function fly(o,dt){
  if(!o.flight){
   const launch=o.y>=floor-5
-  hover(o,o.x,launch?o.y-260:o.y)
-  o.flight.roam=o!==player&&loose(o)&&!o.bag&&has(o,'flying')&&facts(o).has('alive')
+  hover(o,o.x,facts(o).has('sky')?ceiling(o)+90:launch?o.y-260:o.y)
+  o.flight.roam=o!==player&&loose(o)&&!o.bag&&facts(o).has('alive')&&(has(o,'flying')||facts(o).has('wings'))
  }
  const aim=o.flight
  o.vx=o.vy=0;o.arriving=o.grounded=false
@@ -27,7 +27,10 @@ function fly(o,dt){
   aim.y=ceiling(o)+Math.random()*(floor-45-ceiling(o))
  }
  aim.y=clamp(aim.y,ceiling(o),floor)
- if(aim.roam&&o.intent?.item&&o!==player){aim.y=clamp(o.intent.item.y,ceiling(o),floor);aim.x=o.x}
+ if(aim.roam&&o.intent?.item&&o!==player){
+  if(o.intent.kind!=='flee')aim.y=clamp(o.intent.item.y,ceiling(o),floor)
+  aim.x=o.x
+ }
  const dx=aim.x-o.x,dy=aim.y-o.y,k=Math.min(1,speed*dt/Math.max(1,Math.hypot(dx,dy)))
  if(Math.abs(dx)>3)o.dir=Math.sign(dx)
  o.x+=dx*k;o.y+=dy*k

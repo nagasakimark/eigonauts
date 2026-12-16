@@ -1,3 +1,4 @@
+// An animal entry can bring its own head with face(o,t,f,accent). Otherwise the ear shape picks one here.
 function animalHead(o,t,f,a,ear){
  const n=o.name,blink=has(o,'sleepy')||Math.sin(t*1.55)>.995
  const happy=o.joy>0||has(o,'happy')||o.done||o.dance

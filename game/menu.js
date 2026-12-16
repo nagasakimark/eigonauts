@@ -21,7 +21,7 @@ function portrait(o,now=previewStart){
  c=thumb.getContext('2d')
  try{
   c.save();c.clearRect(0,0,480,270);c.lineJoin=c.lineCap='round'
-  const h=rigHeight(o),w=coats[o.name]?.width||pilotArt[o.name]?.width||60
+  const h=rigHeight(o),w=catalog[o.name].width
   const k=Math.min(192/(h+16),370/(2*w),2.45)/size(o)
   c.translate(240,144+h*k*size(o)/2)
   oval(0,0,Math.min(150,w*k*size(o)*.86),10,'#a460263b',0)
@@ -54,13 +54,13 @@ function menu(o,target=null){
  if(target)dropActions(o,target,add)
  contextual(o,add)
  if(loose(o)&&!o.bag){
-  if(has(o,'flying')&&!equipped(o)){
+  if(airborne(o)&&facts(o).has('alive')&&!equipped(o)){
    const moving=o.flight?.roam
    add(moving?'Hover here':'Fly around',moving?'ここでうかぶ':'飛びまわる',()=>{
     hover(o,o.x,o.y);o.flight.roam=!moving
    })
   }
-  if(animals.includes(o.name)&&closeTo(player,o,235))add('Pet','なでる',()=>{
+  if(kindOf(o)==='animal'&&closeTo(player,o,235))add('Pet','なでる',()=>{
    o.joy=3;o.mods=o.mods.filter(m=>m!=='sad');o.dir=player.x<o.x?-1:1
   })
   if(facts(o).has('instrument'))add('Play music','演奏する',()=>playInstrument(o))

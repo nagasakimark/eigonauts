@@ -5,7 +5,7 @@ try{
 const p=await b.newPage({viewport:{width:1280,height:720}})
 const errors=[];p.on('pageerror',e=>errors.push(e.message))
 await p.goto(process.argv[2]||require('url').pathToFileURL(require('path').resolve('index.html')).href)
-await p.waitForFunction(()=>typeof pilotArt==='object',null,{timeout:5000})
+await p.waitForFunction(()=>typeof saveKey==='string',null,{timeout:5000})
 const school=async()=>{
  await p.waitForFunction(()=>scene==='title')
  await p.keyboard.press('Enter');await p.keyboard.press('Enter')
@@ -71,7 +71,7 @@ await p.mouse.move(311,550);await p.mouse.down();await p.mouse.move(810,550,{ste
 await p.waitForFunction(()=>friends[3].done&&!reward,null,{timeout:6000})
 console.log('Both quests complete with one dragged fridge')
 await p.evaluate(()=>{notebook();dialog.style.display='none';clock=.12;c.fillStyle='#fff5de';c.fillRect(0,0,1280,720)
-;['elephant',...Object.keys(pilotArt)].forEach((name,i)=>{
+;[...nouns].slice(0,12).forEach((name,i)=>{
 let x=160+(i%4)*320,y=186+Math.floor(i/4)*235
 oval(x,y,58,7,'#eadcbf',0)
 draw({name,x,y,phase:0,mods:[]});label(name,x,y+33,22)

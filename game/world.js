@@ -1,7 +1,6 @@
 function burst(x,y){for(let i=0;i<17;i++)particles.push({x,y,vx:Math.random()*500-250,vy:-Math.random()*360,life:1})}
 function solve(o){
  o.done=true;focusNPC=o;reward={source:o,time:0};keys={};dest=route=drag=null;player.walk=false;
- try{localStorage.eigoSchool=JSON.stringify(friends.map(a=>!!a.done))}catch{}
  particles=[];saveWorld()
 }
 function walkTo(o,x,dt){
@@ -24,11 +23,6 @@ function approach(o){
  if(!o)return
  route=o;dest=o.to!=null?o.x:o.x+(player.x>o.x?132:-132)
 }
-try{
- let saved=JSON.parse(localStorage.eigoSchool||'[]')
- friends.forEach((o,i)=>{if(saved[i]===true)o.done=o.met=true})
- if(friends[5].done)bag.mods=['light']
-}catch{}
 function count(){return friends.filter(o=>o.done).length}
 function update(dt){
  if(scene==='map'){clock+=dt;return}
@@ -57,7 +51,7 @@ function update(dt){
  simulate(state,dt)
  if(scene==='school')checkActivity(state)
  for(const o of state.keys())if(!objects.includes(o))state.delete(o)
- for(const [o,tags] of state)o.dance=tags.has("dancing")||o.done&&goals[o.id]?.self==="dancing"
+ for(const [o,tags] of state)o.dance=tags.has("dancing")||o.done&&goalOf(o)?.self==="dancing"
  if(inLesson())lessonUpdate()
  for(let o of friends.filter(here)){
  if(o.done)continue
@@ -68,9 +62,9 @@ function update(dt){
  if(fulfilled(o,state,dt)){solve(o);return}
  }
  for(let o of local){
- if(o.id===0&&o.done&&!airborne(o))o.y=Math.min(floor,o.y+dt*165)
- if(scene==='school'&&loose(o)&&!equipped(o)&&o!==drag?.o&&!has(o,'flying')&&o.name==='balloon'&&friends[0].met&&!friends[0].done&&Math.abs(o.x-538)<188){o.x=609;o.y=friends[0].y-145}
- if(o.bag&&!airborne(o)&&friends[5].done&&drag?.o!==o){o.x=1102;o.y=573}
+ if(o.id==='kite'&&o.done&&!airborne(o))o.y=Math.min(floor,o.y+dt*165)
+ if(scene==='school'&&loose(o)&&!equipped(o)&&o!==drag?.o&&!has(o,'flying')&&o.name==='balloon'&&friend.kite.met&&!friend.kite.done&&Math.abs(o.x-538)<188){o.x=609;o.y=friend.kite.y-145}
+ if(o.bag&&!airborne(o)&&friend.bag.done&&drag?.o!==o){o.x=1102;o.y=573}
  }
  for(let p of particles){p.life-=dt;p.x+=p.vx*dt;p.vy+=dt*725;p.y+=p.vy*dt}
  particles=particles.filter(p=>p.life>0)
