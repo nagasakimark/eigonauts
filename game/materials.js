@@ -16,7 +16,7 @@ function environment(list){
  const sources=list.filter(o=>o!==drag?.o)
  for(const o of sources){
   const self=facts(o),mat=material(o)
-  let heat=0,chill=0,water=false,clean=false,danger=false
+  let heat=0,chill=0,water=rainAt(o),clean=false,danger=false
   for(const a of sources){
    if(a===o||!closeTo(o,a,185))continue
    const f=facts(a),gap=Math.abs(o.x-a.x)

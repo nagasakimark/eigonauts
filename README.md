@@ -28,3 +28,13 @@ START opens the Windmill Town area of the world map. 世界地図 zooms out to t
 Keyboard route from the title — Enter, Enter, Right, Space, Enter, N, type dog and press Enter, Enter to inspect, Enter to edit, type dancing and press Enter, Right to deliver the dog. Wait for the celebration, then Enter twice to reach the school.
 
 Run node tests/journey.cjs in a fresh Playwright Chrome context. The first optional argument selects the test URL and the second an existing output directory for screenshots. This test completes the required lesson. The separate school regression suite seeds the completion flag to test legacy saves independently.
+
+## Colour, flight and school extensions
+
+The title sandbox starts with just the player. Its logo moves out of the way on first interaction. Press Start or Enter to open the map. Sandbox changes stay separate from school.
+
+- Colour adjectives use a shared value-based palette in game/palette.js. Draw local pigments with the standard drawing primitives and static hex colours. Use ink for linework, translucent overlays for shade and highlights. Do not read colour adjectives in individual rigs. Status labels and scenery stay outside the tint scope.
+- Apply flying to the player, or ride a flying mount. Use the arrow keys or WASD to steer. Tap a point to move or drag a flying object to leave it hovering. Fly around enables roaming. Hover here stops it. Removing flying restores normal physics unless an independent lift source remains.
+- Follow the classroom to the right. Music and Garden have paired exits to the classroom. Tap the wall keys to play notes and get three living actors dancing. On the roof, place plants beneath the cloud and tap it for rain. Growing two plants also works with existing water interactions. These activities save their own badges independently of the six friend quests.
+- To add a room, register a paired link, bounds, platforms, artwork and optional activity. Keep existing numeric save identifiers stable. The meadow is reserved as room 2.
+- Run node tests/campus.cjs with Playwright and Chrome to check rendered colour coverage, original colour restoration, hovering, taps, school activities and save restoration. Pass the deployed URL as the first argument for a live check.

@@ -1,9 +1,9 @@
 const cream='#fff9e9',gold='#ffcf42',red='#f7594b',mint='#57cfa9'
-function paint(f,w){if(f){c.fillStyle=f;c.fill()}if(w){c.lineWidth=w;c.strokeStyle=ink;c.stroke()}}
+function paint(f,w){if(f){c.fillStyle=tint(f);c.fill()}if(w){c.lineWidth=w;c.strokeStyle=ink;c.stroke()}}
 function oval(x,y,a,b,f,w=4,r=0){c.beginPath();c.ellipse(x,y,a,b,r,0,7);paint(f,w)}
 function box(x,y,a,b,f,r=6,w=4){c.beginPath();c.roundRect(x,y,a,b,r);paint(f,w)}
 function path(points,f,w=4){c.beginPath();for(let i=0;i<points.length;i+=2)c.lineTo(points[i],points[i+1]);if(f)c.closePath();paint(f,w)}
-function label(t,x,y,s=24,f=ink){c.font='900 '+s+'px Trebuchet MS,sans-serif';c.textAlign='center';c.fillStyle=f;c.fillText(t,x,y)}
+function label(t,x,y,s=24,f=ink){c.font='900 '+s+'px Trebuchet MS,sans-serif';c.textAlign='center';c.fillStyle=tint(f);c.fillText(t,x,y)}
 function face(o,y,smile){
  for(let i of [-1,1]){
  let x=17*i
@@ -43,16 +43,19 @@ function city(){
  box(x,y,51,70,'#c4eef0',2,3);path([x+3,y+45,x+46,y+6,x+46,y+23,x+3,y+63],cream,0);line([x,y+20,x+50,y+20],2)}
  })
 }
-function door(x,y){
+function door(x,y,sign=x===135?'YARD':'SCHOOL'){
  box(x-61,y-211,122,211,'#945737',3);box(x-48,y-198,96,198,'#4a9caf',2);box(x-37,y-182,74,88,'#d2f6ed',2)
  line([x,y-181,x,y-95]);oval(x+33,y-68,7,7,gold,2)
- box(x-78,y-264,156,44,cream,4);label(x===135?'← PARK':'SCHOOL',x,y-233,26)
+ box(x-78,y-264,156,44,cream,4);label(portalNames[sign],x,y-233,24)
 }
 function outside(){
  for(let x=0;x<2700;x+=55){path([x,577,x,457,x+16,442,x+32,457,x+32,577],'#ffedc3',2)}
  box(0,481,2650,19,'#f7cb91',2,2)
- for(let x of [20,350,1240,1460,2540])tree(x,571,x===350?.82:1.21)
+ for(let x of [350,1240,1460,2540])tree(x,571,x===350?.82:1.21)
+ campus()
  box(1748,206,325,373,'#f2ad67',2);path([1710,224,1910,103,2110,224],'#bc4944');oval(1910,189,33,33,cream);line([1910,165,1910,190,1926,197])
+ for(const x of [1775,1990])windowsAt(x,376,1)
+ bunting(1748,227,323)
  door(1910,580)
  box(0,565,2700,200,'#abe050',0,3)
  for(let i=0;i<155;i++){let x=i*109%2640,y=586+i*63%133
@@ -61,7 +64,10 @@ function outside(){
  // Playground slide, rope bridge and stage
  path([778,390,715,390,564,541,441,551,441,580,590,577,762,423,801,423],'#f55837')
  for(let x of [755,960,1170])box(x,368+(x>990?95:0),17,x>990?135:227,'#459eac')
- for(let i=0;i<5;i++)box(849,401+i*40,110,10,cream,3,3)
+ for(const z of climbingZones){
+  for(const x of [z.left,z.right])box(x-4,z.top,8,z.bottom-z.top,'#885936',3,2)
+  for(let y=z.top+22;y<z.bottom;y+=34)box(z.left,y,z.right-z.left,10,cream,3,3)
+ }
  path([691,316,859,211,1022,316],'#ed5544')
  for(let x of [746,957])box(x,316,15,79,'#ebad45')
  for(let j=0;j<8;j++)box(696+40*j,311,40,28,j%2?cream:red,9,3)
@@ -79,14 +85,16 @@ function inside(){
  for(let i=0;i<15;i++)box(i*100,0,42,575,'#f6ce8b',0,0)
  for(let x of [290,967]){
  box(x,68,328,334,cream);box(x+12,84,304,298,'#96daef')
+ c.save();c.beginPath();c.rect(x+13,85,302,296);c.clip()
  for(let j=0;j<4;j++)oval(x+52+j*69,364,47,91-j*12,'#a9cc5f',0)
+ c.restore()
  for(let j=1;j<4;j++)box(x+80*j,81,10,303,cream,0,2)
  box(x+10,190,306,11,cream,0,2);box(x-13,384,354,23,cream,1)}
  box(645,113,295,227,'#a3643e');box(656,125,273,201,'#306560')
  label('English',794,185,42,cream);label('I like …',793,245,33,cream);star(873,282,19)
  box(0,571,1500,160,'#9ebfd8',0)
  for(let j=0;j<13;j++)path([j*130,575,j*130+65,575,j*130+5,720,j*130-60,720],'#bad4de',0)
- door(135,574)
+ corridor();door(135,574)
  for(let [a,b,y] of platforms[1]){for(let x of [a+9,b-24])box(x,y,16,118,'#835644');box(a,y,b-a,24,'#e9aa63');box(a+12,y+25,b-a-25,45,'#ce9056')}
  oval(439,416,44,44,'#6dbcf3');path([407,393,421,380,453,385,462,403,437,413,429,431,411,420],mint,2);box(434,459,11,21,ink)
 }
@@ -96,11 +104,11 @@ function cache(w,fn){
  for(let i=0;i<w;i+=W){c.clearRect(0,0,W,H);part(-i,0,0,fn);a.getContext('2d').drawImage(canvas,i,0)}
  return a
 }
-const skyline=cache(2200,city),maps=[cache(2640,outside),cache(1450,inside)]
+const skyline=cache(2200,city),maps=[cache(widths[0],outside),cache(widths[1],inside)]
 // Shared cut-paper rig. Joint coordinates are local to the parent part.
 function human(o,t,dance){
  let me=o===player,n=o.name,skin=me?'#ffd69a':n==='boy'?'#b97550':'#ffe0aa',hair=n==='doctor'?'#8a6952':n==='girl'?'#833932':ink
- let shirt=colors[o.mods.find(a=>colors[a])]||(me?'#109fa9':({girl:'#ef6047',teacher:'#965198',boy:'#4a85bd',singer:'#d74d7e',farmer:'#6eaa48'}[n]||cream))
+ let shirt=(me?'#109fa9':({girl:'#ef6047',teacher:'#965198',boy:'#4a85bd',singer:'#d74d7e',farmer:'#6eaa48'}[n]||cream))
  let stride=o.walk?Math.sin(t*15):dance?Math.sin(t*10):0,air=me&&o.y<floor&&!o.grounded
  function leg(i){part(i*12,-44,me&&gear.ride?-1.05+i*stride*.52:air?i*.75:i*stride*.69,()=>{
  box(-9,-4,18,35,'#3d536b',3,3)
@@ -149,12 +157,17 @@ function smallBird(o,t,f){
  part(-27,-60,step,()=>box(-8,0,16,34,f,8,3))
 }
 function draw(o){
+ const previous=pigment
+ pigment=pigmentFor(o)
+ try{drawEntity(o)}finally{pigment=previous}
+}
+function drawEntity(o){
  let n=o.name,s=size(o),t=clock+o.phase,p=people.includes(n),a=animals.includes(n),live=facts(o).has('alive'),dance=has(o,'dancing')||o.dance
- let f=colors[o.mods.find(m=>colors[m])]||coats[n]?.color||pilotArt[n]?.color||({penguin:ink,bird:gold,ball:'#ee6852',ice:'#93efff',apple:red,carrot:'#ff9036',strawberry:red,fish:'#7cbcee',rock:'#99a3ae',box:'#cb8756',balloon:red}[n]||gold)
+ let f=coats[n]?.color||pilotArt[n]?.color||({penguin:ink,bird:gold,ball:'#ee6852',ice:'#93efff',apple:red,carrot:'#ff9036',strawberry:red,fish:'#7cbcee',rock:'#99a3ae',box:'#cb8756',balloon:red}[n]||gold)
  let bob=coats[n]&&!dance?0:dance?Math.abs(Math.sin(t*8))*17:live?2+2*Math.sin(4*t):0
  c.save();c.translate(o.x,o.y-(o===player?rewardHop():0));c.scale(s*(o.dir||1),s)
  actionPose(o,t)
- c.translate(0,-bob);c.rotate(dance?Math.sin(t*8)*.18:0)
+ c.translate(0,-bob-flightBob(o)/s);c.rotate(dance?Math.sin(t*8)*.18:0)
  if(has(o,'flying'))for(let i of [-1,1])part(i*28,-64,i*Math.sin(t*12)*.62,()=>path([0,0,58*i,-40,53*i,-6,39*i,7,37*i,17,6*i,21],cream,3))
  if(o.phaseState==='melted'){
   oval(0,-6,48,8,'#7ddaf5',2);oval(10,-8,15,2,cream,0)
@@ -194,6 +207,7 @@ function draw(o){
  }
  if(live)face(o,-31,true)
  }
+ pigment=null
  conditionArt(o,t)
  if(o.dir===-1)c.scale(-1,1)
  let y=-rigHeight(o)-8

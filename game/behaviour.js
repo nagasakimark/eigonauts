@@ -27,7 +27,7 @@ function closest(o,list,test,radius){
  for(const a of list){
   if(a===o||a===drag?.o||a===gear.ride||!loose(a)||a.bag||has(a,'invisible')||a.arriving||a===gear.hand||a===gear.hat)continue
   const d=Math.abs(a.x-o.x)
-  if(d<radius&&Math.abs(o.y-a.y)<145&&test(a)){best=a;radius=d}
+  if(d<radius&&(airborne(o)||Math.abs(o.y-a.y)<145)&&test(a)){best=a;radius=d}
  }
  return best
 }
@@ -40,7 +40,7 @@ function planActors(list){
    reserved.add(o.intent.item);continue
   }
   o.intent=null
-  if(!facts(o).has('alive')||o===player||o===gear.ride||o===drag?.o||o.bag||o.chew>0)continue
+  if(o.flight&&!o.flight.roam||!facts(o).has('alive')||o===player||o===gear.ride||o===drag?.o||o.bag||o.chew>0)continue
   if(o.id!=null&&(!o.met||o.done||goals[o.id].action!=='eat'))continue
   const need=want(o)
   if(has(o,'sleepy')&&!need)continue
@@ -74,7 +74,7 @@ function act(o,dt){
  if(o===drag?.o||o===gear.ride||o.arriving||o===gear.hand||o===gear.hat)return
  if(o.intent){
   const {kind,item}=o.intent
-  if(!facts(o).has('alive')||!objects.includes(item)||!here(item)||item===drag?.o||equipped(item)||!closeTo(o,item,660)||has(item,'invisible')){
+  if(!facts(o).has('alive')||!objects.includes(item)||!here(item)||item===drag?.o||equipped(item)||Math.abs(o.x-item.x)>=660||(!airborne(o)&&!closeTo(o,item,660))||has(item,'invisible')){
    o.intent=null;return
   }
   if(kind==='return'){
@@ -98,7 +98,7 @@ function act(o,dt){
   }
   return
  }
- if(loose(o)&&!o.bag&&has(o,'living')&&!has(o,'sleepy')&&!o.chew){
+ if(loose(o)&&!airborne(o)&&!o.bag&&has(o,'living')&&!has(o,'sleepy')&&!o.chew){
   o.x=clamp(o.x+Math.sin(clock*2+o.phase)*dt*70*pace(o),55,widths[room]-55);o.walk=true
  }
 }

@@ -21,6 +21,7 @@ function detach(slot){
  const o=gear[slot]
  if(!o)return
  gear[slot]=null
+ if(airborne(o))hover(o,player.x+player.dir*95,player.y)
  o.x=clamp(player.x+player.dir*95,55,widths[room]-55)
  o.y=Math.min(floor,player.y);o.vy=0;o.arriving=true;o.grounded=false
  player.grounded=false
@@ -38,7 +39,7 @@ function attach(o,slot){
  if(equipped(o)||!allows(o,slot)||Math.abs(player.x-o.x)>=235)return false
  detach(slot)
  gear[slot]=o;o.intent=null;o.vx=0;o.fetchable=false;o.arriving=false;o.vy=0
- if(slot==='ride'){player.x=o.x;player.y=o.y;player.vy=0}
+ if(slot==='ride'){player.flight=null;player.x=o.x;player.y=o.y;player.vy=0}
  syncGear();return true
 }
 function seatHeight(o){return size(o)*(o.name==='bicycle'?35:o.name==='elephant'?82:rigHeight(o)-38)}
@@ -47,7 +48,7 @@ function syncGear(){
   const o=gear[slot]
   if(!o)continue
   if(!allows(o,slot)){detach(slot);continue}
-  o.dir=player.dir;o.room=room;o.walk=player.walk
+  o.flight=null;o.dir=player.dir;o.room=room;o.walk=player.walk
   o.x=player.x+(slot==='hand'?player.dir*64*size(player):0)
   o.y=player.y-(slot==='hat'?155:slot==='hand'?55:0)*size(player)
  }

@@ -18,9 +18,13 @@ function floorAt(o,previous,list){
 function physics(list,dt){
  for(const o of list){
   o.walk=false
-  if(equipped(o)||drag?.o===o&&drag.moved||o.id!=null)continue
-  if(o!==player&&(has(o,'flying')||facts(o).has('lift'))){
-   o.y=318+18*Math.sin(clock*3+o.phase);o.vy=0;o.arriving=false;o.grounded=false;continue
+  if(equipped(o)||drag?.o===o&&drag.moved)continue
+  if(airborne(o)){fly(o,dt);continue}
+  const wasFlying=!!o.flight
+  o.flight=null
+  if(o.id!=null){
+   if(wasFlying)o.y=floor
+   continue
   }
   if(o.vx){
    o.x=clamp(o.x+o.vx*dt,55,widths[room]-55)

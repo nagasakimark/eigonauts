@@ -69,6 +69,12 @@ function perceive(list,held){
   cells.get(i).push(o)
  }
  const state=new Map()
+ if(room===3&&noteEnd>clock){
+  const key={name:'piano',x:462+76*noteIndex,y:470,mods:[]}
+  const i=Math.floor(key.x/span)
+  if(!cells.has(i))cells.set(i,[])
+  cells.get(i).push(key)
+ }
  for(const o of list){
   const base=facts(o)
   let result=base
@@ -89,6 +95,8 @@ function perceive(list,held){
  return state
 }
 function supportAt(actor,list){
+ const fixed=climbingZones.find(z=>room===z.room&&actor.x>=z.left&&actor.x<=z.right&&actor.y>=z.top&&actor.y<=z.bottom)
+ if(fixed)return fixed
  return list.find(a=>here(a)&&!equipped(a)&&a!==drag?.o&&!a.arriving&&a.grounded&&facts(a).has('climbable')&&
   Math.abs(a.x-actor.x)<44*size(a)&&actor.y>=topOf(a)-8&&actor.y<=a.y+10)
 }

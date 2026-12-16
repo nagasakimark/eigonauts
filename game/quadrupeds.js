@@ -14,7 +14,7 @@ const cutouts=new Map()
 function cut(d,fill,w=3.5,stroke=ink){
  let p=cutouts.get(d)
  if(!p){p=new Path2D(d);cutouts.set(d,p)}
- if(fill){c.fillStyle=fill;c.fill(p)}
+ if(fill){c.fillStyle=tint(fill);c.fill(p)}
  if(w){c.lineWidth=w;c.strokeStyle=stroke;c.stroke(p)}
 }
 const shade='#35193536',rim='#fffcecce'

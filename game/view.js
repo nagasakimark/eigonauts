@@ -13,7 +13,8 @@ function hud(){
  part(14,-4,.65,()=>{box(-10,-45,20,64,gold,1);box(-10,-49,20,13,red);path([-10,19,0,38,10,19],cream,3)})})
  if(inLesson()&&step!==1)return
  oval(1213,661,40,39,'#fffbeaab',3);path([1190,659,1213,633,1236,659,1221,659,1221,681,1205,681,1205,659],mint,3)
- if(hint>0&&!gear.hand){box(350,644,580,50,'#fffbeaee',19,3);label('Click to walk    •    Space to jump    •    N for words',640,677,22)}
+ if(piloting()&&!gear.hand)plaque(scene==='title'?986:635,665,scene==='title'?340:465,54,'↑ ↓  飛ぶ高さ  ·  タップで移動',cream,scene==='title'?18:22)
+ if(hint>0&&!gear.hand&&!piloting()){box(350,644,580,50,'#fffbeaee',19,3);label('Click to walk    •    Space to jump    •    N for words',640,677,22)}
  if(!reward&&gear.hand){
   box(100,650,328,47,cream,16,3);label('T  Throw 投げる    X  Drop はなす',264,681,18)
  }else if(!reward&&(gear.ride||gear.hat)){
@@ -26,9 +27,11 @@ function render(){
  c.clearRect(0,0,W,H)
  if(scene==='map')return atlas()
  if(scene!=='school')return fieldScene()
- if(!room){c.globalAlpha=.75;c.fillStyle='#fff4d7';c.fillRect(0,0,W,H);c.globalAlpha=1;c.drawImage(skyline,-cam*.48,0);c.fillStyle='#fff4db66';c.fillRect(0,0,W,H)}
+ if(!room){c.globalAlpha=.75;c.fillStyle='#fff4d7';c.fillRect(0,0,W,H);c.globalAlpha=1;c.drawImage(skyline,-cam*.48,0);c.fillStyle='#fff4db77';c.fillRect(0,0,W,H)}
+ if(!maps[room])maps[room]=cache(W,room===3?musicRoom:roofGarden)
  c.drawImage(maps[room],-cam,0)
- c.save();c.translate(-cam,0);doorCue()
+ c.save();c.translate(-cam,0);roomEffects()
+ for(const e of exits)if(e.from===room)doorCue(e)
  if(!room){let girl=friends[0]
  if(!girl.done&&girl.met&&localBalloon())line([girl.x+28,girl.y-61,609,girl.y-170],2)
  part(girl.done?girl.x+81:588,girl.done?girl.y-222:208,Math.sin(clock*3)*.15,()=>{
@@ -51,7 +54,7 @@ function render(){
  label(o.done?o.thanks:o.msg,x,y-4,26);label(o.done?'★':o.jp,x,y+23,18,'#74503c')
  }
  for(let p of particles)star(p.x,p.y,p.life*13+2)
- c.restore();hud();drawReward()
+ c.restore();hud();schoolSigns();drawReward()
 }
 bootJourney()
 render()

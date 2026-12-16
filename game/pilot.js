@@ -54,7 +54,7 @@ const pilotArt={
    box(-6,-84,12,62,'#935a40',2,3);box(-11,-98,22,25,f,5,3)
    for(const i of [-1,1])for(let j=0;j<3;j++)oval(i*13,-93+j*7,3,3,cream,2)
    oval(0,-9,12,12,ink,0);box(-13,9,26,6,ink,2,0)
-   for(const x of [-3,0,3]){c.fillStyle=cream;c.fillRect(x,-84,1,94)}
+   for(const x of [-3,0,3]){c.fillStyle=tint(cream);c.fillRect(x,-84,1,94)}
   })
  }},
  peach:{color:'#ff9189',height:80,draw(o,t,f){

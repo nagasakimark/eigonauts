@@ -1,5 +1,6 @@
 // School is parked as a complete save while the player experiments in room 2.
 const tutorialKey='eigonauts.lesson.dance.1'
+let sandboxActive=false
 let mapNote='',noteUntil=0
 let scene='school',taught=false,schoolSave,step=0,pupil,puppy,meadowLayer,atlasLayer,lessonStart=0
 try{taught=localStorage[tutorialKey]==='yes'}catch{}
@@ -11,18 +12,13 @@ function newField(){
  resetInput()
  for(const k in gear)gear[k]=null
  objects=[player];room=2;cam=0;thinkIn=0
- Object.assign(player,{x:175,y:floor,dir:1,mods:[],room,vy:0,vx:0,grounded:true,walk:false,dance:false,chew:0,joy:0,afraid:false,warmth:0,wet:false,growth:0,intent:null})
+ Object.assign(player,{flight:null,x:175,y:floor,dir:1,mods:[],room,vy:0,vx:0,grounded:true,walk:false,dance:false,chew:0,joy:0,afraid:false,warmth:0,wet:false,growth:0,intent:null})
 }
 function fieldObject(name,x,mods=[],dir=-1){
  return Object.assign(add(name,x,floor,mods),{room:2,dir,grounded:true})
 }
 function showTitle(){
- newField();scene='title'
- fieldObject('elephant',950,['pink','big'])
- fieldObject('owl',1157,['singing'])
- fieldObject('dog',362,[],1)
- fieldObject('robot',669,['dancing'])
- fieldObject('ball',520)
+ newField();scene='title';sandboxActive=false
 }
 function showMap(){
  if(scene==='school'){saveWorld();schoolSave=snapshotWorld()}
@@ -161,5 +157,5 @@ function fieldScene(){
  for(const p of particles)star(p.x,p.y,p.life*13+2)
  hud()
  if(inLesson())lessonOverlay()
- else{titleArt();startTab()}
+ else{if(!sandboxActive)titleArt();startTab()}
 }

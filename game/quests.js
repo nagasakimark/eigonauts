@@ -7,7 +7,7 @@ const missions=[
  ['doctor',1150,'My bag is too heavy!','かばんが重すぎる！','So light!']]
 const friends=missions.map(([n,x,msg,jp,thanks],id)=>Object.assign(add(n,x,floor),{id,msg,jp,thanks,room:+(id>=4),dir:-1}))
 const bag=Object.assign(add('box',1000,floor,['heavy']),{room:1,bag:true})
-const doors=[1910,135],widths=[2640,1450],platforms=[[[729,990,392],[1000,1220,484],[2120,2500,496]],[[335,590,480],[853,1095,480]]]
+const doors=[1910,135],widths=[2640,2048,W,W,W],platforms=[[[729,990,392],[1000,1220,484],[2120,2500,496]],[[335,590,480],[853,1095,480]],[],[],[]]
 // Same order as the save slots. Generic goals read facts, bespoke actions handle motion.
 const goals=[
  {action:'kite'}, {action:'eat',requires:['rabbitFood']},
@@ -27,7 +27,7 @@ function fulfilled(o,state,dt){
    if(!walkTo(o,ladder.x,dt)){o.y=Math.min(floor,o.y+dt*205);return false}
    o.walk=true
    o.y=Math.max(topOf(ladder)-32,o.y-dt*205)
-  }else o.y=own.has('airborne')||lift||own.has('tall')?o.y-dt*205:Math.min(floor,o.y+dt*205)
+  }else if(!own.has('airborne'))o.y=lift||own.has('tall')?o.y-dt*205:Math.min(floor,o.y+dt*205)
   return o.y-145*size(o)<252||[...state.keys()].some(a=>a!==o&&matches(a,['airborne'])&&Math.abs(a.x-588)<130&&a.y<350)
  }
  throw Error('Unknown goal '+o.id)

@@ -92,7 +92,7 @@ $('form').onsubmit=e=>{
 function help(){
  notebook();$('#title').textContent='How to play';$('#tabs').hidden=$('#matches').hidden=true;$('form').style.display='none';$('p').textContent='Eigonauts   •   Windmill School'
  let d=$('div');d.replaceChildren()
- for(let msg of ['Click to walk or use ← → / A D • クリックで移動','Space / ↑ to jump • ジャンプ','Click ! to talk. Click a character for actions. • キャラクターをクリック','N opens the notebook • ノートで作ろう','Drag objects • ドラッグで移動','Click a nearby object for actions • 物をクリック','X to drop or get off • X ではなす・おりる','T to throw • T で投げる','Try a hungry cat and fish • おなかがすいたねこに魚','Hold ↑ on a ladder • はしごで ↑ を長押し','Click the school door • ドアから出入り']){
+ for(let msg of ['Click to walk or use ← → / A D • クリックで移動','Space / ↑ to jump • ジャンプ','Click ! to talk. Click a character for actions. • キャラクターをクリック','N opens the notebook • ノートで作ろう','Drag objects • ドラッグで移動','Click a nearby object for actions • 物をクリック','X to drop or get off • X ではなす・おりる','T to throw • T で投げる','Try a hungry cat and fish • おなかがすいたねこに魚','Flying • ↑ ↓ / W S または 空をタップ','Drag to hover • 飛ぶものをドラッグして止めよう','Hold ↑ on a ladder • はしごで ↑ を長押し','Click the school door • ドアから出入り']){
  let p=document.createElement('p');p.textContent=msg;d.append(p)}
  if(scene==='title'){let back=document.createElement('button');back.textContent='もどる';back.onclick=()=>dialog.close();d.append(back);return}
  let reset=document.createElement('button');reset.textContent='Play again ↻';reset.onclick=()=>{

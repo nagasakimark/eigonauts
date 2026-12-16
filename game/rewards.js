@@ -28,13 +28,13 @@ function drawReward(){
  star(x1+(145-x1)*q,(Math.max(55,y-104))*(1-q)+53*q,39-14*q)
  }
 }
-function doorCue(){
- const x=doors[room],near=Math.abs(player.x-x)<155
+function doorCue(exit){
+ const x=exit.x,near=Math.abs(player.x-x)<155
  const y=266+Math.sin(clock*4)*6
  box(x-69,359,138,223,near?'#ffee7066':'#fffbb92b',7,0)
  c.save();c.strokeStyle=near?'#fff68a':cream;c.lineWidth=5;c.strokeRect(x-60,365,120,211);c.restore()
  part(x,y,0,()=>{
  box(-68,-30,136,42,near?gold:cream,11,3)
- label(room?'EXIT 出る':'ENTER 入る',0,-2,19)
+ label(exit.label,0,-2,19)
  path([-22,18,22,18,0,40],gold,3)})
 }

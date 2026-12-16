@@ -51,6 +51,12 @@ function menu(o){
  if(o.id!=null)add('Talk','話す',()=>approach(o))
  contextual(o,add)
  if(loose(o)&&!o.bag){
+  if(has(o,'flying')&&!equipped(o)){
+   const moving=o.flight?.roam
+   add(moving?'Hover here':'Fly around',moving?'ここでうかぶ':'飛びまわる',()=>{
+    hover(o,o.x,o.y);o.flight.roam=!moving
+   })
+  }
   if(animals.includes(o.name)&&closeTo(player,o,235))add('Pet','なでる',()=>{
    o.joy=3;o.mods=o.mods.filter(m=>m!=='sad');o.dir=player.x<o.x?-1:1
   })
