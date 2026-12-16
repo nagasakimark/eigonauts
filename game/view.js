@@ -1,0 +1,47 @@
+function hud(){
+ part(56,55,-.1,()=>{
+ box(-15,-40,30,26,cream,10);box(-34,-29,68,64,'#4fc0c7',15);box(-24,-4,48,32,'#3597b0',8);label('?',0,22,29,cream)})
+ star(145,53,34);label((count()-(reward&&reward.time<1?1:0))+'/'+friends.length,145,62,19)
+ part(1210,59,.1,()=>{
+ box(-40,-40,74,85,'#83c644',6);box(-31,-33,57,68,cream,3)
+ for(let j=-2;j<3;j++)box(-46,12*j,14,5,cream,2,2)
+ part(14,-4,.65,()=>{box(-10,-45,20,64,gold,1);box(-10,-49,20,13,red);path([-10,19,0,38,10,19],cream,3)})})
+ oval(1213,661,40,39,'#fffbeaab',3);path([1190,659,1213,633,1236,659,1221,659,1221,681,1205,681,1205,659],mint,3)
+ if(hint>0){box(350,644,580,50,'#fffbeaee',19,3);label('Click to walk    •    Space to jump    •    N for words',640,677,22)}
+ if(stamp>0){box(460,24,360,64,cream,18);star(500,55,24);label(count()===friends.length?'All six friends helped!':'Thank you!',661,65,25)}
+}
+function localBalloon(){return objects.some(o=>here(o)&&o.name==='balloon'&&o.x===609&&!has(o,'heavy'))}
+function render(){
+ c.clearRect(0,0,W,H)
+ if(!room){c.globalAlpha=.75;c.fillStyle='#fff4d7';c.fillRect(0,0,W,H);c.globalAlpha=1;c.drawImage(skyline,-cam*.48,0);c.fillStyle='#fff4db66';c.fillRect(0,0,W,H)}
+ c.drawImage(maps[room],-cam,0)
+ c.save();c.translate(-cam,0);doorCue()
+ if(!room){let girl=friends[0]
+ if(!girl.done&&girl.met&&localBalloon())line([girl.x+28,girl.y-61,609,girl.y-170],2)
+ part(girl.done?girl.x+81:588,girl.done?girl.y-222:208,Math.sin(clock*3)*.15,()=>{
+ line([0,39,17,62,-8,85,7,105],2);path([0,-43,38,-6,0,47,-38,-6],red);path([-38,-6,0,-43,0,-6,38,-6,0,47,0,-6],gold,2)})
+ }
+ if(dest!=null){oval(dest,floor,17,6,gold,2)}
+ let local=objects.filter(here)
+ for(let o of local)oval(o.x,floor+2,42*size(o),7,'#28243736',0)
+ for(let o of local)draw(o)
+ for(let o of friends.filter(here)){
+ if(focusNPC===o)continue
+ let y=marker(o)+5*Math.sin(clock*3+o.phase)
+ if(o.done)star(o.x,y,19)
+ else{oval(o.x,y,22,24,cream,3);label('!',o.x,y+12,34,red)}
+ }
+ if(focusNPC&&!reward){
+ let o=focusNPC,x=clamp(o.x,cam+195,cam+1085),y=Math.max(145,marker(o)-31)
+ box(x-184,y-42,368,82,cream,20,3)
+ path([x-12,y+38,x,y+55,x+14,y+38],cream,0);line([x-12,y+40,x,y+55,x+14,y+40])
+ label(o.done?o.thanks:o.msg,x,y-4,26);label(o.done?'★':o.jp,x,y+23,18,'#74503c')
+ }
+ for(let p of particles)star(p.x,p.y,p.life*13+2)
+ c.restore();hud();drawReward()
+}
+function frame(now){
+ if(!dialog.open){update(Math.min(.035,(now-last)/1000));render()}
+ last=now;requestAnimationFrame(frame)
+}
+requestAnimationFrame(frame)
