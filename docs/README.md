@@ -1,5 +1,7 @@
 # Eigonauts • Vocabulary and simulation plan
 
+**Location planning** — [The Postcard Atlas](world-atlas.md) lists 48 proposed destinations and a build queue.
+
 **Current build** — See the [simulation guide](runtime.md) for implemented systems and controls. The tables and pilot below are historical planning snapshots.
 
 **Start with the six existing quests.** Make one new word change what a child can do in several of them. A cold singing refrigerator should cool the penguin and get the boy dancing. Removing singing should stop the music while cooling continues. This is a useful acceptance test before adding another room.
