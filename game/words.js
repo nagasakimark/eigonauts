@@ -80,7 +80,7 @@ function complete(text,editing){
  const words=clean.split(' '),found=new Set()
  for(;;){
   const prefix=words.join(' ')
-  if(!editing)for(const form of nearest)if(form.startsWith(prefix))found.add(aliases[form]||form)
+  if(!editing)for(const form of nearest)if(form.startsWith(prefix)&&(catalog[form]||prefix.length>2))found.add(aliases[form]||form)
   for(const a of adjectives)if(a.startsWith(prefix))found.add(a)
   if(words.length===1||!axes.has(words[0]))break
   words.shift()
