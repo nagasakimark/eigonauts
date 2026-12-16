@@ -14,3 +14,9 @@ Run a static server at the repo root or use GitHub Pages. No build or online dic
 
 For example, a dancing penguin has rhythm from dancing. The boy inherits alive from People. A proximity rule produces dancing, and the boy's goal reads that result. Singing, music and a direct adjective can reach the same outcome.
 Optional browser smoke test with Playwright and Chrome installed — run node tests/browser.cjs from the repository root. Optional arguments are a test URL and a PNG contact sheet destination. Use a fresh browser context.
+
+## Animal drawings
+
+The shared side-view rig in game/quadrupeds.js draws far legs, tail, torso, near legs and head in order. Keep the feet at local y = 0 and draw facing right. Choose proportions, markings, gait, ears and tail from the species profile. Head details belong in game/animal-heads.js. Use static path strings so the Path2D cache stays bounded. Check picking width, overlay height and any seat offset at normal and modified scales.
+
+Run `node tests/animals.cjs animals.png` with @napi-rs/canvas installed to compare the eight profiles. Test both directions and inspect walking, dancing and eating at gameplay size.

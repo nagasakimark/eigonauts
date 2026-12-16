@@ -16,7 +16,7 @@ canvas.onpointerdown=e=>{
  function hit(a){
   const relY=y+((a===player||a===gear.hat||a===gear.hand)?lift:0)
   const scale=size(a)*(a===gear.hat?.46:1)
-  return here(a)&&Math.abs(a.x-x)<(pilotArt[a.name]?.width||52)*scale&&
+  return here(a)&&Math.abs(a.x-x)<(coats[a.name]?.width||pilotArt[a.name]?.width||52)*scale&&
    relY<a.y+9&&relY>(a.id!=null?marker(a)-31:a.y-rigHeight(a)*scale)
  }
  const o=[gear.hat,gear.hand].find(a=>a&&hit(a))||objects.slice().reverse().find(hit)

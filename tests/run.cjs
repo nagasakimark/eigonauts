@@ -8,7 +8,8 @@ try{createCanvas=require('@napi-rs/canvas').createCanvas}catch{
 function element(){return {style:{},children:[],append(x){this.children.push(x)},replaceChildren(){this.children=[]},focus(){},showModal(){this.open=true},close(){this.open=false},click(){this.onclick()}}}
 const dom={canvas:createCanvas(1280,720)}
 const document={querySelector:s=>dom[s]??=element(),createElement:s=>s==='canvas'?createCanvas(1280,720):element()}
-const context=vm.createContext({window:{},document,requestAnimationFrame(){},assert,console,fs,localStorage:{}})
+const Path2D=createCanvas(1,1).toBuffer?require('@napi-rs/canvas').Path2D:class{}
+const context=vm.createContext({Path2D,window:{},document,requestAnimationFrame(){},assert,console,fs,localStorage:{}})
 for(const [,file] of fs.readFileSync('index.html','utf8').matchAll(/<script src="([^"]+)"/g)){
  vm.runInContext(fs.readFileSync(file,'utf8'),context,{filename:file})
 }
@@ -27,7 +28,7 @@ assert.equal(adjectives.length,new Set(adjectives).size)
 for(const key of Object.keys(families))inherited(key)
 for(const key of [...Object.keys(templates),...Object.keys(properties),...Object.values(aliases)])assert(nouns.includes(key),key)
 for(const key of Object.keys(effects))assert(axes.has(key))
-for(const name of Object.keys(pilotArt)){
+for(const name of [...Object.keys(coats),...Object.keys(pilotArt)]){
  assert(nouns.includes(name))
  for(const mods of [[],['tiny','fast'],['huge','living','dancing','singing']])
   draw({name,x:300,y:floor,phase:0,mods})
@@ -56,6 +57,16 @@ source.mods=['cold','singing'];assert.deepEqual(signal(),[true,true])
 assert(facts({name:'peach',mods:[]}).has('rabbitFood'))
 assert(!facts({name:'milk',mods:[]}).has('rabbitFood'))
 assert(!facts({name:'bread',mods:['living']}).has('rabbitFood'))
+for(const name of Object.keys(coats)){
+ assert(animals.includes(name))
+ const o={name,x:300,y:floor,phase:0,walk:true,mods:[]}
+ for(const dir of [-1,1])for(let k=0;k<8;k++){
+  o.dir=dir;o.phase=k/12;draw(o)
+ }
+}
+const pathsBefore=cutouts.size
+for(const name of Object.keys(coats))draw({name,x:350,y:floor,phase:1,walk:true,mods:[]})
+assert.equal(cutouts.size,pathsBefore)
 const boy=friends[3],buddy={name:'penguin',x:boy.x+100,y:floor,mods:['dancing']}
 function reacts(){return perceive([boy,buddy]).get(boy).has('dancing')}
 for(const n of nouns){buddy.name=n;assert(reacts())}

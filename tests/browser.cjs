@@ -13,6 +13,12 @@ const create=async words=>{
 const choose=async (y,verb)=>{
  const x=await p.evaluate(()=>objects.at(-1).x-cam);await p.mouse.click(x,y);await p.locator('.action').filter({hasText:verb}).click({timeout:2500})
 }
+await create('elephant')
+await p.mouse.click(286,538)
+await p.locator('.action').filter({hasText:'Ride'}).click({timeout:3000})
+assert(await p.evaluate(()=>gear.ride?.name==='elephant'&&seatHeight(gear.ride)===82))
+await p.keyboard.press('x')
+await p.evaluate(()=>{discard(objects.at(-1));player.x=255;player.dir=1;focusNPC=null})
 await create('bike')
 await choose(575,'Ride')
 await p.keyboard.down('a');await p.waitForFunction(()=>player.x<225);await p.keyboard.up('a');await create('flower')
@@ -26,7 +32,7 @@ await p.waitForFunction(()=>gear.ride&&gear.hand&&gear.hat,null,{timeout:3000})
 assert(await p.evaluate(()=>gear.ride.name==='bicycle'&&gear.hand.name==='apple'&&gear.hat.name==='flower'))
 await p.keyboard.press('n')
 await p.getByText('My words',{exact:false}).click()
-assert.equal(await p.locator('div button').count(),3)
+assert.equal(await p.locator('div button').count(),4)
 await p.keyboard.press('Escape')
 for(let i=0;i<3;i++)await p.keyboard.press('x')
 assert(await p.evaluate(()=>Object.values(gear).every(x=>!x)))
@@ -48,7 +54,7 @@ await p.mouse.move(311,550);await p.mouse.down();await p.mouse.move(810,550,{ste
 await p.waitForFunction(()=>friends[3].done&&!reward,null,{timeout:6000})
 console.log('Both quests complete with one dragged fridge')
 await p.evaluate(()=>{notebook();dialog.style.display='none';clock=.12;c.fillStyle='#fff5de';c.fillRect(0,0,1280,720)
-Object.keys(pilotArt).forEach((name,i)=>{
+;['elephant',...Object.keys(pilotArt)].forEach((name,i)=>{
 let x=160+(i%4)*320,y=186+Math.floor(i/4)*235
 oval(x,y,58,7,'#eadcbf',0)
 draw({name,x,y,phase:0,mods:[]});label(name,x,y+33,22)

@@ -1,32 +1,8 @@
 // Local coordinates use a ground anchor. Heights also drive picking and overlays.
 function rigHeight(o){
- return pilotArt[o.name]?.height||(people.includes(o.name)?184:animals.includes(o.name)?146:84)
+ return coats[o.name]?.height||pilotArt[o.name]?.height||(people.includes(o.name)?184:animals.includes(o.name)?146:84)
 }
 const pilotArt={
- elephant:{width:68,color:'#92b7cf',height:138,draw(o,t,f,dance){
-  const swing=Math.sin(t*9)*(dance?.62:o.walk?.4:.05)
-  for(const i of [-1,1])part(i*28,-42,swing*i,()=>{
-   box(-13,-8,27,49,f,8);box(-10,29,22,10,cream,4,2)
-  })
-  part(-44,-70,swing,()=>line([0,0,-15,26,-23,21]))
-  oval(-7,-65,48,38,f)
-  part(8,-88,swing*.28,()=>{
-   oval(0,-8,43,39,f)
-   part(-28,-17,-.16+swing*.4,()=>{
-    oval(-9,9,27,34,f);oval(-9,9,17,23,'#f6acac',0)
-   })
-   oval(32,-5,18,28,f)
-   for(const x of [3,32])oval(x,-12,4,6,ink,0)
-   path([21,12,46,26,31,6],cream,3)
-   part(19,0,-.2+swing*.5,()=>{
-    box(-9,0,21,33,f,9,3)
-    part(1,24,-.45+Math.sin(4*t)*.35,()=>{
-     path([-9,0,-8,18,4,30,27,28,26,12,10,15,9,0],f,3)
-     line([-6,8,3,8],2)
-    })
-   })
-  })
- }},
  owl:{color:'#bb7856',height:112,draw(o,t,f,dance){
   for(const i of [-1,1])oval(i*15,-6,13,6,gold,3)
   oval(0,-40,35,35,f);oval(0,-34,24,24,cream,0)

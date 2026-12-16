@@ -41,7 +41,7 @@ function attach(o,slot){
  if(slot==='ride'){player.x=o.x;player.y=o.y;player.vy=0}
  syncGear();return true
 }
-function seatHeight(o){return size(o)*(o.name==='bicycle'?35:o.name==='elephant'?58:rigHeight(o)-38)}
+function seatHeight(o){return size(o)*(o.name==='bicycle'?35:o.name==='elephant'?82:rigHeight(o)-38)}
 function syncGear(){
  for(const slot of ['hand','hat','ride']){
   const o=gear[slot]

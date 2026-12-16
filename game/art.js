@@ -137,36 +137,29 @@ function human(o,t,dance){
  line([5,-12,13,-12+(smile?4:has(o,'sad')?-4:1),20,-13],2.7)
  })
 }
-function beast(o,t,f){
- let n=o.name,bird=['penguin','bird'].includes(n),rabbit=n==='rabbit',step=Math.sin(t*14)*(o.walk?.65:.06)
- for(let i of [-1,1])part(17*i,-26,i*step,()=>path([-8,0,8,0,10,12,20,19,16,26,-9,26],bird?gold:f,3))
- if(!bird)part(-28,-46,Math.sin(t*5)*.28,()=>path([0,0,-28,-17,-36,-43,-21,-37,-13,-22,8,-21],f,3))
+function smallBird(o,t,f){
+ const step=Math.sin(t*14)*(o.walk?.65:.06)
+ for(const i of [-1,1])part(17*i,-26,i*step,()=>path([-8,0,8,0,10,12,20,19,16,26,-9,26],gold,3))
  box(-36,-78,68,60,f,22,3);oval(8,-44,21,22,cream,0)
  part(5,-60,.07*Math.sin(t*4),()=>{
- for(let i of [-1,1])part(i*21,-41,i*(.33+step*.4),()=>{
- if(rabbit){box(-10,-58,21,64,f,11,3);box(-5,-50,10,44,'#fd9fa6',6,0)}
- else if(['cat','fox','pig'].includes(n))path([-16,0,2,-30,16,6],f,3)
- else if(!bird)oval(0,n==='dog'?9:-4,14,n==='dog'?24:13,n==='panda'?ink:'#87583d',3)})
- path([-39,-15,-35,-46,-14,-59,23,-54,39,-36,40,-7,22,5,-22,5],f,3)
- if(bird)oval(5,-21,30,23,cream,0)
- if(n==='panda')for(let i of [-1,1])oval(17*i,-27,10,10,null,4)
- face(o,-27,o.done)
- if(bird)path([1,-19,18,-15,5,-9],gold,2)
- else oval(3,-22,n==='pig'?10:4,4,n==='pig'?red:ink,0)
+  path([-39,-15,-35,-46,-14,-59,23,-54,39,-36,40,-7,22,5,-22,5],f,3)
+  oval(5,-21,30,23,cream,0);face(o,-27,o.done)
+  path([1,-19,18,-15,5,-9],gold,2)
  })
  part(-27,-60,step,()=>box(-8,0,16,34,f,8,3))
 }
 function draw(o){
  let n=o.name,s=size(o),t=clock+o.phase,p=people.includes(n),a=animals.includes(n),live=facts(o).has('alive'),dance=has(o,'dancing')||o.dance
- let f=colors[o.mods.find(m=>colors[m])]||pilotArt[n]?.color||({rabbit:cream,penguin:ink,cat:'#ffa253',dog:'#eab477',pig:'#ffa6ad',fox:'#ff8241',bear:'#b17955',panda:cream,bird:gold,ball:'#ee6852',ice:'#93efff',apple:red,carrot:'#ff9036',strawberry:red,fish:'#7cbcee',rock:'#99a3ae',box:'#cb8756',balloon:red}[n]||gold)
- let bob=dance?Math.abs(Math.sin(t*8))*17:live?2+2*Math.sin(4*t):0
+ let f=colors[o.mods.find(m=>colors[m])]||coats[n]?.color||pilotArt[n]?.color||({penguin:ink,bird:gold,ball:'#ee6852',ice:'#93efff',apple:red,carrot:'#ff9036',strawberry:red,fish:'#7cbcee',rock:'#99a3ae',box:'#cb8756',balloon:red}[n]||gold)
+ let bob=coats[n]&&!dance?0:dance?Math.abs(Math.sin(t*8))*17:live?2+2*Math.sin(4*t):0
  c.save();c.translate(o.x,o.y-(o===player?rewardHop():0));c.scale(s*(o.dir||1),s)
  actionPose(o,t)
  c.translate(0,-bob);c.rotate(dance?Math.sin(t*8)*.18:0)
  if(has(o,'flying'))for(let i of [-1,1])part(i*28,-64,i*Math.sin(t*12)*.62,()=>path([0,0,58*i,-40,53*i,-6,39*i,7,37*i,17,6*i,21],cream,3))
  if(o.phaseState==='melted'){
   oval(0,-6,48,8,'#7ddaf5',2);oval(10,-8,15,2,cream,0)
- }else if(pilotArt[n]){
+ }else if(coats[n])quadruped(o,t,f,dance)
+ else if(pilotArt[n]){
   if(live&&!a&&n!=='robot'){
    for(const i of [-1,1])part(i*15,-12,i*Math.sin(t*10)*.35,()=>oval(0,5,12,7,f))
    c.translate(0,-14)
@@ -175,7 +168,7 @@ function draw(o){
   if(live&&!a&&n!=='robot')face(o,-32,true)
  }
  else if(p)human(o,t,dance)
- else if(a)beast(o,t,f)
+ else if(a)smallBird(o,t,f)
  else if(o.bag){box(-22,-72,44,24,'#a56544');box(-43,-59,86,58,'#a76542');box(-42,-58,84,29,'#d89655');box(-7,-34,14,15,gold)}
  else{
  if(live){for(let i of [-1,1])oval(i*15,-7,12,7,f);c.translate(0,-14)}
