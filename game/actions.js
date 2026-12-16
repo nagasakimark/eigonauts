@@ -58,6 +58,28 @@ function release(){
  else if(gear.ride)detach('ride')
  else detach('hat')
 }
+// Resolve a pair at release. Ordinary Carry/Wear/Ride actions still use allows().
+function dropActions(item,target,add){
+ const tags=facts(target)
+ if(target!==player&&tags.has('alive')){
+  if(target!==gear.ride&&preferences.get(target.name)?.includes('toy')&&facts(item).has('toy')&&
+     !facts(item).has('alive')&&!has(target,'sleepy')&&!airborne(item)){
+   add('Play fetch','取ってきて',()=>{
+    item.fetchable=true;target.intent={kind:'return',item}
+   })
+  }
+  const need=want(target)||['hungry','thirsty'].find(n=>accepts(target,item,n))
+  if(need&&accepts(target,item,need)){
+   add('Give to '+target.name,(japanese[target.name]||target.name)+'にあげる',()=>consume(target,item,need))
+  }
+ }
+ if(tags.has('surface')&&target.grounded&&!equipped(target)&&!has(target,'broken')&&!airborne(item)){
+  add('Place on '+target.name,(japanese[target.name]||target.name)+'の上に置く',()=>{
+   item.x=target.x;item.y=topOf(target);item.vx=item.vy=0;item.arriving=false
+  })
+ }
+ add('Drop here','ここに置く',()=>{})
+}
 function contextual(o,add){
  if(o===player){
   if(gear.hand)add('Throw','投げる',toss)

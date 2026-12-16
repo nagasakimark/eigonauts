@@ -13,6 +13,7 @@ const icons={
  Turn:'<circle cx="18" cy="19" r="13" fill="#fff"/><path stroke="#2aab85" d="M18 3v15" stroke-width="5"/>',
  Go:'<path fill="#fff" d="M3 13h15V4l15 14-15 14v-9H3z"/>'
 }
+icons.Give=icons.Carry
 let previewStart=0
 function portrait(o,now=previewStart){
  const thumb=$('#portrait'),world=c,paused=clock
@@ -27,7 +28,7 @@ function portrait(o,now=previewStart){
   c.scale(k,k);c.translate(-o.x,-o.y);draw(o)
  }finally{c.restore();c=world;clock=paused}
 }
-function menu(o){
+function menu(o,target=null){
  if(!objects.includes(o))return
  selected=o;keys={};drag=route=dest=null
  dialog.className='picking'
@@ -49,6 +50,7 @@ function menu(o){
  if(!inLesson()){
  if(o===player)add('Use notebook','ノートを開く',()=>notebook())
  if(o.id!=null)add('Talk','話す',()=>approach(o))
+ if(target)dropActions(o,target,add)
  contextual(o,add)
  if(loose(o)&&!o.bag){
   if(has(o,'flying')&&!equipped(o)){

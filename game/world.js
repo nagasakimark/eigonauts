@@ -11,6 +11,7 @@ function walkTo(o,x,dt){
 function jump(){if(player.grounded){player.vy=-875;player.grounded=false}}
 function goDoor(exit=exits.find(e=>e.from===room)){
  if(!exit||exit.from!==room)return
+ cancelPointer()
  detach('ride')
  room=exit.to;player.room=room
  player.x=exit.arrival+(exit.arrival<widths[room]/2?90:-95)
@@ -34,6 +35,7 @@ function update(dt){
  if(reward){advanceReward(dt);return}
  clock+=dt;hint-=dt;stamp-=dt
  let local=objects.filter(here)
+ aimPointer()
  physics(local,dt)
  let move=Number(!!(keys.ArrowRight||keys.d))-Number(!!(keys.ArrowLeft||keys.a))
  const support=!piloting()&&(keys.ArrowUp||keys.w)&&supportAt(player,local)

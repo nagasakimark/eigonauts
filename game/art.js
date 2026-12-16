@@ -106,23 +106,24 @@ function cache(w,fn){
 }
 const skyline=cache(2200,city),maps=[cache(widths[0],outside),cache(widths[1],inside)]
 // Shared cut-paper rig. Joint coordinates are local to the parent part.
-function human(o,t,dance){
+function human(o,t,dance,layer){
  let me=o===player,n=o.name,skin=me?'#ffd69a':n==='boy'?'#b97550':'#ffe0aa',hair=n==='doctor'?'#8a6952':n==='girl'?'#833932':ink
  let shirt=(me?'#109fa9':({girl:'#ef6047',teacher:'#965198',boy:'#4a85bd',singer:'#d74d7e',farmer:'#6eaa48'}[n]||cream))
  let stride=o.walk?Math.sin(t*15):dance?Math.sin(t*10):0,air=me&&o.y<floor&&!o.grounded
- function leg(i){part(i*12,-44,me&&gear.ride?-1.05+i*stride*.52:air?i*.75:i*stride*.69,()=>{
+ function leg(i){part(i*12,-44,me&&gear.ride?-.83+i*stride*.15:air?i*.75:i*stride*.69,()=>{
  box(-9,-4,18,35,'#3d536b',3,3)
- part(0,23,Math.max(0,stride*i)*.55,()=>{path([-10,0,9,0,10,7,20,11,19,20,-11,20],me?red:'#53403b',3);box(-10,15,30,5,cream,1,2)})})}
+ part(0,23,me&&gear.ride?.92:Math.max(0,stride*i)*.55,()=>{path([-10,0,9,0,10,7,20,11,19,20,-11,20],me?red:'#53403b',3);box(-10,15,30,5,cream,1,2)})})}
  function arm(i){part(i*23,-78,me&&reward?i*armSpin():me&&(gear.hand||gear.ride)?-1.3+i*.15:o.chew>0?-2.3:air?i*1.7:dance?i*(2+stride*.7):-i*stride*.92+i*-.16,()=>{
  box(-9,-4,18,29,shirt,6,3);part(0,21,-.24-Math.abs(stride)*.38,()=>{box(-8,0,16,23,skin,7,3);box(-9,-1,18,7,cream,2,2)})})}
- leg(1);leg(-1);arm(1)
+ if(layer!=='near')leg(1)
+ if(layer==='far')return
+ leg(-1);arm(1)
  if(me)box(-42,-84,32,47,'#dd8734',9,3)
  path([-19,-91,17,-89,26,-45,16,-37,-24,-41],shirt,3)
  path([-23,-53,23,-50,24,-43,-24,-45],'#0002',0)
  if(me)path([-21,-91,-65,-99,-56,-86,-68,-81,-18,-79,13,-70,24,-89],gold,3)
  else if(n==='boy')label('23',4,-55,21,cream)
  else path([-12,-88,2,-73,14,-88],cream,2)
- arm(-1)
  part(0,-88,.04*Math.sin(t*3)+stride*.09,()=>{
  if(n==='girl')path([-44,3,-46,-54,-28,-82,19,-79,41,-52,47,5],hair,3)
  box(-35,-66,74,67,skin,23,3)
@@ -144,6 +145,7 @@ function human(o,t,dance){
  let smile=o.done||o.joy>0||dance||has(o,'happy')
  line([5,-12,13,-12+(smile?4:has(o,'sad')?-4:1),20,-13],2.7)
  })
+ arm(-1)
 }
 function smallBird(o,t,f){
  const step=Math.sin(t*14)*(o.walk?.65:.06)
@@ -156,18 +158,19 @@ function smallBird(o,t,f){
  })
  part(-27,-60,step,()=>box(-8,0,16,34,f,8,3))
 }
-function draw(o){
+function draw(o,layer='full'){
  const previous=pigment
  pigment=pigmentFor(o)
- try{drawEntity(o)}finally{pigment=previous}
+ try{drawEntity(o,layer)}finally{pigment=previous}
 }
-function drawEntity(o){
+function drawEntity(o,layer){
  let n=o.name,s=size(o),t=clock+o.phase,p=people.includes(n),a=animals.includes(n),live=facts(o).has('alive'),dance=has(o,'dancing')||o.dance
  let f=coats[n]?.color||pilotArt[n]?.color||({penguin:ink,bird:gold,ball:'#ee6852',ice:'#93efff',apple:red,carrot:'#ff9036',strawberry:red,fish:'#7cbcee',rock:'#99a3ae',box:'#cb8756',balloon:red}[n]||gold)
  let bob=coats[n]&&!dance?0:dance?Math.abs(Math.sin(t*8))*17:live?2+2*Math.sin(4*t):0
  c.save();c.translate(o.x,o.y-(o===player?rewardHop():0));c.scale(s*(o.dir||1),s)
  actionPose(o,t)
  c.translate(0,-bob-flightBob(o)/s);c.rotate(dance?Math.sin(t*8)*.18:0)
+ if(layer==='far'){human(o,t,dance,layer);c.restore();return}
  if(has(o,'flying'))for(let i of [-1,1])part(i*28,-64,i*Math.sin(t*12)*.62,()=>path([0,0,58*i,-40,53*i,-6,39*i,7,37*i,17,6*i,21],cream,3))
  if(o.phaseState==='melted'){
   oval(0,-6,48,8,'#7ddaf5',2);oval(10,-8,15,2,cream,0)
@@ -180,7 +183,7 @@ function drawEntity(o){
   pilotArt[n].draw(o,t,f,dance)
   if(live&&!a&&n!=='robot')face(o,-32,true)
  }
- else if(p)human(o,t,dance)
+ else if(p)human(o,t,dance,layer)
  else if(a)smallBird(o,t,f)
  else if(o.bag){box(-22,-72,44,24,'#a56544');box(-43,-59,86,58,'#a76542');box(-42,-58,84,29,'#d89655');box(-7,-34,14,15,gold)}
  else{

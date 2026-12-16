@@ -38,15 +38,27 @@ function conditionArt(o,t){
  }
 }
 function drawSceneActors(local){
- for(const o of local)if(!equipped(o)&&o!==player)draw(o)
- if(gear.ride)draw(gear.ride)
- c.save()
- if(gear.ride)c.translate(0,-seatHeight(gear.ride))
- draw(player)
+ const held=drag?.moved?drag.o:null
+ for(const o of local)if(!equipped(o)&&o!==player&&o!==held)draw(o)
+ const lift=gear.ride?seatHeight(gear.ride):0
+ if(gear.ride){
+  c.save();c.translate(0,-lift);draw(player,'far');c.restore()
+  draw(gear.ride)
+ }
+ c.save();c.translate(0,-lift)
+ draw(player,gear.ride?'near':'full')
  if(gear.hand)draw(gear.hand)
  if(gear.hat){
   const hat=gear.hat
   part(hat.x,hat.y,0,()=>{c.scale(.46,.46);c.translate(-hat.x,-hat.y);draw(hat)})
  }
  c.restore()
+ if(held){
+  const target=drag.target
+  if(target&&local.includes(target)){
+   const y=topOf(target)-(target===player?lift:0)-12
+   path([target.x-14,y-16,target.x+14,y-16,target.x,y],gold,3)
+  }
+  draw(held)
+ }
 }

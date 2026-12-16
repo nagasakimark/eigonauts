@@ -52,4 +52,4 @@ function restoreWorld(data){
 }
 try{restoreWorld(JSON.parse(localStorage[saveKey]||'null'))}catch{}
 window.onpagehide=saveWorld
-window.onblur=()=>{keys={};drag=null;saveWorld()}
+window.onblur=()=>{keys={};cancelPointer();saveWorld()}

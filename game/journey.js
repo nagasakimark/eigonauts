@@ -73,7 +73,7 @@ function lessonPoint(e,x,y){
  if(step===3&&y<135&&x>1120)return notebook()
  if(step===4&&puppy.grounded&&Math.abs(x-puppy.x)<108&&y>420&&y<633)return menu(puppy)
  if(step===5&&Math.abs(x-puppy.x)<106&&Math.abs(y-puppy.y+60)<110){
-  drag={x,y,o:puppy,ox:puppy.x,oy:puppy.y};canvas.setPointerCapture(e.pointerId)
+  drag={id:e.pointerId,x,y,o:puppy,ox:puppy.x,oy:puppy.y};canvas.setPointerCapture(e.pointerId)
  }
  if(step===6&&Math.abs(x-640)<210&&y>610&&clock-lessonStart>.8)showMap()
 }
