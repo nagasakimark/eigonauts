@@ -30,74 +30,6 @@ function tree(x,y,s){
  for(let j=0;j<6;j++)oval(-81+j*29,-244+Math.sin(j*31)*48,7,15,'#e9ef8d',0,.78)
  })
 }
-function city(){
- let sky=c.createLinearGradient(0,0,0,480);sky.addColorStop(0,'#8fd1ef');sky.addColorStop(1,'#fff7c1');box(0,0,3000,H,sky,0,0)
- for(let i=0;i<9;i++)cloud(100+i*264,72+55*Math.sin(i*7))
- for(let i=0;i<22;i++){
- let x=i*101,y=148+64*Math.sin(i*71)
- box(x+14,y-23,55,28,'#85c6d9',1,2);box(x,y,105,410,'#9ed3dd',1,2)
- for(let j=0;j<4;j++)box(x+13,y+18+34*j,74,17,'#c2e4e5',1,0)}
- for(let i=0;i<12;i++)part(i*207,252+Math.cos(i*29)*60,.035*Math.sin(i),()=>{
- box(0,0,209,390,['#f4c28e','#8dcbbb','#f5db93'][i%3],1,3);box(-6,-8,220,18,'#fff4cc',1,2)
- for(let k=0;k<3;k++)for(let j=0;j<3;j++){let x=14+j*63,y=28+k*94
- box(x,y,51,70,'#c4eef0',2,3);path([x+3,y+45,x+46,y+6,x+46,y+23,x+3,y+63],cream,0);line([x,y+20,x+50,y+20],2)}
- })
-}
-function door(x,y,sign=x===135?'YARD':'SCHOOL'){
- box(x-61,y-211,122,211,'#945737',3);box(x-48,y-198,96,198,'#4a9caf',2);box(x-37,y-182,74,88,'#d2f6ed',2)
- line([x,y-181,x,y-95]);oval(x+33,y-68,7,7,gold,2)
- box(x-78,y-264,156,44,cream,4);label(portalNames[sign],x,y-233,24)
-}
-function outside(){
- for(let x=0;x<2700;x+=55){path([x,577,x,457,x+16,442,x+32,457,x+32,577],'#ffedc3',2)}
- box(0,481,2650,19,'#f7cb91',2,2)
- for(let x of [350,1240,1460,2540])tree(x,571,x===350?.82:1.21)
- campus()
- box(1748,206,325,373,'#f2ad67',2);path([1710,224,1910,103,2110,224],'#bc4944');oval(1910,189,33,33,cream);line([1910,165,1910,190,1926,197])
- for(const x of [1775,1990])windowsAt(x,376,1)
- bunting(1748,227,323)
- door(1910,580)
- box(0,565,2700,200,'#abe050',0,3)
- for(let i=0;i<155;i++){let x=i*109%2640,y=586+i*63%133
- if(i%6){path([x,y,x-4,y-10,x+4,y-4,x+10,y-12,x+7,y],'#73b741',0)}
- else{for(let r=0;r<6;r++)oval(x+6*Math.cos(r),y+6*Math.sin(r),5,5,i%4?'#ff94aa':cream,1);oval(x,y,4,4,gold,1)}}
- // Playground slide, rope bridge and stage
- path([778,390,715,390,564,541,441,551,441,580,590,577,762,423,801,423],'#f55837')
- for(let x of [755,960,1170])box(x,368+(x>990?95:0),17,x>990?135:227,'#459eac')
- for(const z of climbingZones){
-  for(const x of [z.left,z.right])box(x-4,z.top,8,z.bottom-z.top,'#885936',3,2)
-  for(let y=z.top+22;y<z.bottom;y+=34)box(z.left,y,z.right-z.left,10,cream,3,3)
- }
- path([691,316,859,211,1022,316],'#ed5544')
- for(let x of [746,957])box(x,316,15,79,'#ebad45')
- for(let j=0;j<8;j++)box(696+40*j,311,40,28,j%2?cream:red,9,3)
- for(let x of [2130,2470])box(x,239,20,266,'#995537')
- box(2110,214,403,56,'#71354d')
- for(let j=0;j<10;j++)box(2120+38*j,227,38,57,j%2?'#ef5d58':'#c44145',13,3)
- box(2120,503,380,92,'#b56a41')
- for(let j=0;j<6;j++)star(2150+j*60,552,18)
- for(let [a,b,y] of platforms[0]){
- 
- box(a,y,b-a,19,'#ffd050',3)}
-}
-function inside(){
- box(0,0,1500,H,'#ffdc9a',0,0)
- for(let i=0;i<15;i++)box(i*100,0,42,575,'#f6ce8b',0,0)
- for(let x of [290,967]){
- box(x,68,328,334,cream);box(x+12,84,304,298,'#96daef')
- c.save();c.beginPath();c.rect(x+13,85,302,296);c.clip()
- for(let j=0;j<4;j++)oval(x+52+j*69,364,47,91-j*12,'#a9cc5f',0)
- c.restore()
- for(let j=1;j<4;j++)box(x+80*j,81,10,303,cream,0,2)
- box(x+10,190,306,11,cream,0,2);box(x-13,384,354,23,cream,1)}
- box(645,113,295,227,'#a3643e');box(656,125,273,201,'#306560')
- label('English',794,185,42,cream);label('I like …',793,245,33,cream);star(873,282,19)
- box(0,571,1500,160,'#9ebfd8',0)
- for(let j=0;j<13;j++)path([j*130,575,j*130+65,575,j*130+5,720,j*130-60,720],'#bad4de',0)
- corridor();door(135,574)
- for(let [a,b,y] of platforms[1]){for(let x of [a+9,b-24])box(x,y,16,118,'#835644');box(a,y,b-a,24,'#e9aa63');box(a+12,y+25,b-a-25,45,'#ce9056')}
- oval(439,416,44,44,'#6dbcf3');path([407,393,421,380,453,385,462,403,437,413,429,431,411,420],mint,2);box(434,459,11,21,ink)
-}
 function cache(w,fn){
  let a=document.createElement('canvas');a.width=w;a.height=H
  c.clearRect(0,0,W,H)
@@ -122,7 +54,7 @@ function human(o,t,dance,layer){
  path([-19,-91,17,-89,26,-45,16,-37,-24,-41],shirt,3)
  path([-23,-53,23,-50,24,-43,-24,-45],'#0002',0)
  if(me)path([-21,-91,-65,-99,-56,-86,-68,-81,-18,-79,13,-70,24,-89],gold,3)
- else if(n==='boy')label('23',4,-55,21,cream)
+ else if(n==='boy')part(4,-55,0,()=>{c.scale(o.dir||1,1);label('23',0,0,21,cream)})
  else path([-12,-88,2,-73,14,-88],cream,2)
  part(0,-88,.04*Math.sin(t*3)+stride*.09,()=>{
  if(n==='girl')path([-44,3,-46,-54,-28,-82,19,-79,41,-52,47,5],hair,3)

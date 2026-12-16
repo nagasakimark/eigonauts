@@ -34,11 +34,10 @@ function doorCue(exit){
   const tasks=friends.filter(o=>o.room===exit.to)
   tasks.forEach((o,i)=>star(x-21+42*i,202,17,o.done?gold:'#a28479'))
  }
- const y=266+Math.sin(clock*4)*6
- box(x-69,359,138,223,near?'#ffee7066':'#fffbb92b',7,0)
- c.save();c.strokeStyle=near?'#fff68a':cream;c.lineWidth=5;c.strokeRect(x-60,365,120,211);c.restore()
- part(x,y,0,()=>{
- box(-68,-30,136,42,near?gold:cream,11,3)
+ const y=250+Math.sin(clock*4)*4
+ if(near)part(x,563,0,()=>cut('M-59 0L-61 -208 60 -212 57 0Z','#ffe97740',4,'#ffec79'))
+ part(x,y,-.027,()=>{
+ strip(-68,-30,136,42,near?gold:cream,2,3)
  label(exit.label,0,-2,19)
  path([-22,18,22,18,0,40],gold,3)})
 }

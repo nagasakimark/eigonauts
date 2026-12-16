@@ -10,6 +10,10 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
   const click=(x,y)=>p.mouse.click(x,y)
   const shot=async name=>{
    if(process.argv[2])return
+   if(process.env.SCHOOL_PREVIEWS){
+    const png=await p.evaluate(()=>{render();return canvas.toDataURL().split(',')[1]})
+    require('fs').writeFileSync(require('path').join(process.env.SCHOOL_PREVIEWS,name+'.png'),Buffer.from(png,'base64'))
+   }
    const png=await p.evaluate(()=>{
     render()
     const a=document.createElement('canvas');a.width=640;a.height=360
@@ -27,7 +31,10 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
   await p.locator('summary').first().click()
   assert.equal(await p.locator('details[open]').count(),1)
   await p.locator('#close').click()
+  await p.evaluate(()=>{player.x=1840;cam=1320})
+  await shot('front')
   await p.evaluate(()=>goDoor())
+  await shot('classroom')
   for(let id=3;id<=8;id++){
    const x=await p.evaluate(id=>{
     const door=exits.find(e=>e.from===1&&e.to===id)
