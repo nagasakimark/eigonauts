@@ -10,6 +10,13 @@
  }
  clear()
  assert.equal(nouns.length,47)
+ assert.equal(corrections('flying elefant',false)[0].text,'flying elephant')
+ assert.equal(corrections('dancng dog',false)[0].text,'dancing dog')
+ assert.equal(corrections('ねこ',false).length,0)
+ const device={name:'fan',mods:[]}
+ assert(facts(device).has('cooling'));device.off=true;assert(!facts(device).has('cooling'))
+ device.mods=['cold'];assert(facts(device).has('cooling'))
+ device.mods=[];device.off=false;assert(facts(device).has('cooling'))
  assert.equal(parse('dirty clean broken fixed hungry thirsty cat').mods.join(' '),'clean fixed hungry thirsty')
  for(const name of nouns)for(const word of adjectives){
   const o={name,mods:[word],x:200,y:floor,phase:0,dir:1}

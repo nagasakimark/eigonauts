@@ -1,4 +1,6 @@
 function notebook(o=null){
+ dialog.className='writing'
+ $('#title').textContent=o?'Add adjectives':'Create an object'
  selected=o;keys={};dest=route=drag=null
  const editing=!!o,d=$('div'),matches=$('#matches'),tabs=$('#tabs')
  $('form').style.display='flex';tabs.hidden=matches.hidden=false
@@ -11,6 +13,8 @@ function notebook(o=null){
   if(gloss){let s=document.createElement('small');s.textContent=gloss;b.append(s)}
   parent.append(b);return b
  }
+ let browsing=false
+ $('#browse').onclick=()=>{browsing=!browsing;refresh();input.focus()}
  let groups=Object.keys(lexicon).slice(editing?4:0),active=editing?'Actions':'Animals',options=[],cursor=-1
  function choose(word,fromList=false){
   const raw=normalize(input.value).trim(),form=nounForm(raw)
@@ -26,19 +30,21 @@ function notebook(o=null){
   const typed=input.value.trim(),parsed=parse(typed)
   let found=complete(input.value,editing)
   if(!typed)found=editing?['big','flying','dancing','cold']:['apple','penguin','balloon','flower']
+  const fixes=typed&&!found.length&&!parsed?corrections(typed,editing):[]
   options=found.slice(0,6).map(w=>button(matches,w,()=>choose(w),japanese[w]))
-  $('p').textContent=typed&&parsed?parsed.mods.concat(parsed.name).map(w=>japanese[w]).join(' · '):
+  for(const fix of fixes)options.push(button(matches,fix.text,()=>{input.value=fix.text;refresh();input.focus()},fix.gloss))
+  $('p').textContent=fixes.length?'Did you mean…?   このことばかな？':typed&&parsed?parsed.mods.concat(parsed.name).map(w=>japanese[w]).join(' · '):
     typed&&!found.length?'Try English words • 英語で入力してね':'Suggestions • 英語で入力、または下から選ぼう'
   if(parsed&&localVoice())button(matches,'Listen',()=>pronounce(parsed),'聞く')
-  if(knownWords(editing).length)button(tabs,'My words ★ '+knownWords(editing).length,()=>{active='My words';refresh()}).className=active==='My words'?'active':''
+  if(knownWords(editing).length)button(tabs,'My words ★ '+knownWords(editing).length,()=>{active='My words';browsing=true;refresh()}).className=active==='My words'?'active':''
+  $('#browse').textContent=browsing?'Hide ▴':'Words ▾'
+  if(!browsing)return
   for(const group of groups)button(tabs,group,()=>{active=group;refresh()}).className=group===active?'active':''
-  if(editing)contextual(o,(en,jp,fn)=>button(d,en,()=>{fn();dialog.close()},jp).className='action')
   const entries=active==='My words'?knownWords(editing).map(w=>[w,japanese[w]]):Object.entries(lexicon[active])
   for(const [word,gloss] of entries){
    const b=button(d,word,()=>choose(word,true),gloss)
    if(parsed?.mods.includes(word)||parsed?.name===word)b.className='active'
   }
-  if(editing&&loose(o)&&!o.bag)button(d,'Remove ×',()=>{discard(o);dialog.close()}).className='remove'
  }
  input.oninput=refresh
  input.onkeydown=e=>{
@@ -68,9 +74,9 @@ $('form').onsubmit=e=>{
  recordWords(p);dialog.close()
 }
 function help(){
- notebook();$('#tabs').hidden=$('#matches').hidden=true;$('form').style.display='none';$('p').textContent='Eigonauts   •   Windmill School'
+ notebook();$('#title').textContent='How to play';$('#tabs').hidden=$('#matches').hidden=true;$('form').style.display='none';$('p').textContent='Eigonauts   •   Windmill School'
  let d=$('div');d.replaceChildren()
- for(let msg of ['Click to walk or use ← → / A D • クリックで移動','Space / ↑ to jump • ジャンプ','Click ! to talk. Click again to change. • もう一度クリックで変更','N opens the notebook • ノートで作ろう','Drag objects • ドラッグで移動','Click a nearby object for actions • 物をクリック','X to drop or get off • X ではなす・おりる','T to throw • T で投げる','Try a hungry cat and fish • おなかがすいたねこに魚','Hold ↑ on a ladder • はしごで ↑ を長押し','Click the school door • ドアから出入り']){
+ for(let msg of ['Click to walk or use ← → / A D • クリックで移動','Space / ↑ to jump • ジャンプ','Click ! to talk. Click a character for actions. • キャラクターをクリック','N opens the notebook • ノートで作ろう','Drag objects • ドラッグで移動','Click a nearby object for actions • 物をクリック','X to drop or get off • X ではなす・おりる','T to throw • T で投げる','Try a hungry cat and fish • おなかがすいたねこに魚','Hold ↑ on a ladder • はしごで ↑ を長押し','Click the school door • ドアから出入り']){
  let p=document.createElement('p');p.textContent=msg;d.append(p)}
  let reset=document.createElement('button');reset.textContent='Play again ↻';reset.onclick=()=>{
  if(reset.textContent==='Play again ↻'){reset.textContent='Reset world and stars?';return}

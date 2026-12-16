@@ -21,9 +21,9 @@ canvas.onpointerdown=e=>{
  }
  const o=[gear.hat,gear.hand].find(a=>a&&hit(a))||objects.slice().reverse().find(hit)
  if((!o||!loose(o))&&Math.abs(x-doors[room])<70&&y>225&&y<580)return approach(doors)
- if(!o&&gear.ride&&Math.abs(x-player.x)<55&&y>topOf(player)-seatHeight(gear.ride)&&y<player.y)return notebook(player)
+ if(!o&&gear.ride&&Math.abs(x-player.x)<55&&y>topOf(player)-seatHeight(gear.ride)&&y<player.y)return menu(player)
  if(!o){dest=clamp(x,50,widths[room]-50);route=null;return}
- if(o.id!=null&&(!o.met||focusNPC!==o||Math.abs(o.x-player.x)>260))return approach(o)
+ if(o.id!=null&&y<topOf(o))return approach(o)
  drag={x,y,o,ox:o.x,oy:o.y};canvas.setPointerCapture(e.pointerId)
 }
 canvas.onpointermove=e=>{
@@ -32,7 +32,7 @@ canvas.onpointermove=e=>{
  if(Math.hypot(x-d.x,y-d.y)>7)d.moved=true
  if(d.moved){d.o.fetchable=false;d.o.vx=0;d.o.grounded=false;d.o.x=clamp(d.ox+x-d.x,55,widths[room]-55);d.o.y=clamp(d.oy+y-d.y,120,floor);d.o.vy=0}
 }
-canvas.onpointerup=()=>{if(drag&&!drag.moved)notebook(drag.o);drag=null}
+canvas.onpointerup=()=>{if(drag&&!drag.moved)menu(drag.o);drag=null}
 canvas.onpointercancel=()=>drag=null
 window.onkeydown=e=>{
  if(dialog.open||reward)return
@@ -46,6 +46,6 @@ window.onkeydown=e=>{
  if(e.key==='e'){
  if(Math.abs(player.x-doors[room])<125)return goDoor()
  let o=friends.filter(here).sort((a,b)=>Math.abs(a.x-player.x)-Math.abs(b.x-player.x))[0]
- if(focusNPC===o)notebook(o);else approach(o)}
+ if(focusNPC===o)menu(o);else approach(o)}
 }
 window.onkeyup=e=>keys[e.key]=false

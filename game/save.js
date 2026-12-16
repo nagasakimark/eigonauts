@@ -4,7 +4,7 @@ let resetting=false
 function snapshotWorld(){
  function record(o){
   return {name:o.name,mods:o.mods,x:o.x,y:o.y,room:o.room||0,dir:o.dir||1,
-   phaseState:o.phaseState||null,growth:o.growth||0,wet:!!o.wet,fed:!!o.fed,met:!!o.met,done:!!o.done}
+   phaseState:o.phaseState||null,growth:o.growth||0,off:!!o.off,wet:!!o.wet,fed:!!o.fed,met:!!o.met,done:!!o.done}
  }
  const looseItems=objects.filter(o=>loose(o)&&!o.bag)
  return {version:1,words:[...discovered],room,player:record(player),friends:friends.map(record),bag:record(bag),
@@ -32,7 +32,7 @@ function restoreWorld(data){
  if(new Set(active).size!==active.length)return false
  function apply(o,r){
   o.mods=[...r.mods];o.room=o===player?room:r.room;o.x=clamp(r.x,50,widths[o.room]-50);o.y=clamp(r.y,100,floor)
-  o.dir=r.dir;o.growth=r.growth;o.wet=r.wet===true;o.phaseState=r.phaseState
+  o.dir=r.dir;o.growth=r.growth;o.off=r.off===true&&baseFacts.get(o.name).includes('switchable');o.wet=r.wet===true;o.phaseState=r.phaseState
   o.vy=0;o.intent=null;o.fed=r.fed===true;o.arriving=false;o.grounded=o.y===floor
   if(o.id!=null){o.done=r.done===true;o.met=o.done||r.met===true}
  }

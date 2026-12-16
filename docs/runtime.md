@@ -4,7 +4,7 @@ This is the current implementation record. The original CSV files are the planni
 
 ## Try it in the notebook
 
-Press N, enter an English phrase and press Enter. Click a nearby object for green action buttons above the modifiers. Drag distant objects closer or choose Walk closer. Use H for controls.
+Press N, enter an English phrase and press Enter. Click an object or character to see its portrait and available actions. Add adjectives always comes first. Click ! to talk directly. Use the arrow keys and Enter to select an action, or Escape to close the menu. The Words button expands vocabulary categories. Spelling suggestions preserve valid words and require a selection before creation. Drag distant objects closer or choose Walk closer. Use H for controls.
 
 | Experiment | Expected result |
 |---|---|
@@ -21,6 +21,8 @@ Press N, enter an English phrase and press Enter. Click a nearby object for gree
 | scary robot + dog | The dog retreats. Try brave on the dog or invisible on the robot. |
 | magnetic rock + fan | The nearby metal fan moves toward the magnet. |
 | dirty box + clean ball | Contact removes dirt. Melted water can wash the box too. Waterproof prevents soaking. |
+
+Pet cheers up nearby animals. Turn off pauses an instrument, fan or refrigerator's built-in effect and survives reload. A separately added singing or cold adjective still works. Quest characters and the doctor's bag cannot be removed.
 
 The My words tab records successful English creations and edits on this browser. Listen appears when the browser reports an installed local English voice. Words and progress stay on the device. Play again resets both after confirmation.
 

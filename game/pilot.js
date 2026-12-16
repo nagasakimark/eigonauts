@@ -37,7 +37,7 @@ const pilotArt={
   line([-43,-96,43,-96],4)
   for(const y of [-123,-84])box(-33,y,8,22,cream,3,2)
   part(10,-64,.16,()=>{box(-13,-16,26,34,cream,1,2);oval(0,-12,5,5,red,2);star(0,4,8)})
-  if(!has(o,'warm')&&!has(o,'hot'))for(const i of [-1,1])oval(12*i,-120+3*Math.sin(t*3+i),3,3,cream,0)
+  if(facts(o).has('cooling'))for(const i of [-1,1])oval(12*i,-120+3*Math.sin(t*3+i),3,3,cream,0)
  }},
  desk:{color:'#df9954',height:91,draw(o,t,f){
   for(const i of [-1,1])box(i*37-6,-75,12,75,'#96afb8',3)

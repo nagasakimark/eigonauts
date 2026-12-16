@@ -1,7 +1,7 @@
 // Single parent prototypes. Independent capabilities compose across families.
 const families={
  Entity:[],Actor:['Entity','alive'],Animals:['Actor'],People:['Actor'],
- Food:['Entity','edible'],Things:['Entity'],Instrument:['Things','music'],
+ Food:['Entity','edible'],Things:['Entity'],Instrument:['Things','music','switchable'],
  Cooler:['Things','cooling'],Machine:['Things','mechanical'],
  Performer:['Machine','alive'],Climber:['Things','climbable'],
  Fruit:['Food','fruit'],Vehicle:['Things','wheeled']
@@ -20,7 +20,7 @@ function inherited(key,seen=new Set()){
 }
 const properties={
  doctor:['helper'],robot:['repair'],tree:['plant'],star:['wearable'],bicycle:['mount'],
- singer:['music'],'ice cream':['cooling'],milk:['drink'],desk:['surface'],
+ singer:['music'],fan:['switchable'],refrigerator:['switchable'],'ice cream':['cooling'],milk:['drink'],desk:['surface'],
  elephant:['likes:fruit','mount'],owl:['likes:toy'],
  balloon:['lift'],flower:['flower','plant','wearable'],ball:['toy'],fish:['seafood'],carrot:['root'],
  cat:['likes:seafood'],dog:['likes:toy'],rabbit:['likes:root']
@@ -36,8 +36,9 @@ for(const group of ['Animals','People','Things','Food']){
 const cacheFacts=new WeakMap()
 function facts(o){
  const old=cacheFacts.get(o)
- if(old&&old.phaseState===o.phaseState&&old.name===o.name&&old.mods.length===o.mods.length&&old.mods.every((m,i)=>m===o.mods[i]))return old.tags
+ if(old&&old.off===o.off&&old.phaseState===o.phaseState&&old.name===o.name&&old.mods.length===o.mods.length&&old.mods.every((m,i)=>m===o.mods[i]))return old.tags
  const tags=new Set(baseFacts.get(o.name))
+ if(o.off){tags.delete('music');tags.delete('cooling')}
  for(const m of o.mods){
   tags.add(m)
   for(const effect of effects[m]||[])tags.add(effect)
@@ -48,7 +49,7 @@ function facts(o){
  if(tags.has('hot')||tags.has('warm'))tags.delete('cooling')
  if(tags.has('heavy'))tags.delete('lift')
  if(tags.has('edible')&&!tags.has('hot')&&!tags.has('seafood')&&!tags.has('drink')&&!tags.has('alive'))tags.add('rabbitFood')
- cacheFacts.set(o,{phaseState:o.phaseState,name:o.name,mods:o.mods.slice(),tags})
+ cacheFacts.set(o,{off:o.off,phaseState:o.phaseState,name:o.name,mods:o.mods.slice(),tags})
  return tags
 }
 const music=o=>facts(o).has('music')

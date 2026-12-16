@@ -45,9 +45,11 @@ function render(){
  for(let p of particles)star(p.x,p.y,p.life*13+2)
  c.restore();hud();drawReward()
 }
-let saveAt=0
+render()
+let saveAt=0,previewAt=0
 function frame(now){
  if(!dialog.open){update(Math.min(.035,(now-last)/1000));render()}
+ else if(dialog.className==='picking'&&now>previewAt){previewAt=now+50;portrait(selected,now)}
  if(now>saveAt&&!drag&&!reward){saveWorld();saveAt=now+5000}
  last=now;requestAnimationFrame(frame)
 }

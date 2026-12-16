@@ -65,3 +65,39 @@ function complete(text,editing){
  }
  return [...found]
 }
+
+// Suggest a single local edit. Preserve valid adjectives and multiword nouns.
+function corrections(raw,editing){
+ const s=normalize(raw).trim()
+ if(!/^[a-z '-]+$/.test(s)||s.length<3)return []
+ const tokens=s.split(' '),out=new Map()
+ function distance(a,b){
+  let row=Array.from({length:b.length+1},(_,i)=>i)
+  for(const char of a){
+   const next=[row[0]+1]
+   for(let i=0;i<b.length;i++)next.push(Math.min(next[i]+1,row[i+1]+1,row[i]+Number(char!==b[i])))
+   row=next
+  }
+  return row[b.length]
+ }
+ function consider(bad,candidates,before,after){
+  const limit=bad.length<4?1:2
+  for(const w of candidates){
+   if(Math.abs(w.length-bad.length)>limit)continue
+   const score=distance(bad,w)
+   if(!score||score>limit)continue
+   const key=aliases[w]||w,text=[...before,key,...after].join(' ')
+   if(!parse(text)&&!axes.has(key))continue
+   if(!out.has(text)||out.get(text).score>score)out.set(text,{text,score,gloss:japanese[key]})
+  }
+ }
+ for(let i=0;i<tokens.length;i++){
+  const prefix=tokens.slice(0,i)
+  if(!editing)consider(tokens.slice(i).join(' '),forms,prefix,[])
+  if(!axes.has(tokens[i])){
+   consider(tokens[i],adjectives,prefix,tokens.slice(i+1))
+   break
+  }
+ }
+ return [...out.values()].sort((a,b)=>a.score-b.score).slice(0,4)
+}

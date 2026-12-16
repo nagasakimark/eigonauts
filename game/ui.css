@@ -1,0 +1,48 @@
+*{box-sizing:border-box}
+body{margin:0;background:#192131;overflow:hidden;display:grid;place-items:center;height:100dvh;color:#30293a;font:bold 18px "Trebuchet MS",sans-serif}
+body>canvas{width:min(100vw,177.7778dvh);aspect-ratio:16/9;touch-action:none;cursor:pointer}
+dialog{--ink:#382738;--gold:#ffc244;--paper:#fff5d1;--edge:4px solid var(--ink);width:min(810px,98vw);max-width:100vw;max-height:99dvh;padding:22px 19px;background:none;border:0;color:inherit;overscroll-behavior:contain;scrollbar-width:thin}
+dialog::backdrop{background:#14223799;backdrop-filter:saturate(.48)}
+button,input{font:inherit;color:inherit;border:3px solid var(--ink);border-radius:12px;padding:8px 13px;background:#fff8dc;min-height:44px;cursor:pointer;box-shadow:inset 0 3px #ffffffa1,inset 0 -4px #76330020,0 3px var(--ink)}
+button:active{transform:translateY(2px)}
+button:hover,button.active,button:focus-visible{background:#ffdd60;outline:3px solid white;outline-offset:1px}
+small{display:block;font:700 13px "Yu Gothic",sans-serif;color:#574635}
+#picker,.picking #book,[hidden]{display:none!important}
+dialog.picking{width:min(426px,98vw)}
+.picking #picker{display:grid!important;position:relative;gap:10px}
+#card,#book{position:relative;background:var(--gold);border:var(--edge);border-radius:22px;box-shadow:inset 0 5px #fff2ac,0 6px var(--ink),0 11px #15112445}
+#card{padding:8px 9px 9px;text-align:center}
+#stage{border-radius:14px 14px 6px 6px;background:repeating-conic-gradient(from 12deg,#fff5c536 0deg 14deg,transparent 14deg 28deg),radial-gradient(#fff9cb,#ffd051);overflow:hidden}
+#portrait{display:block;height:clamp(96px,24dvh,185px);width:100%;object-fit:contain}
+#caption{font-size:23px;line-height:1.12;overflow-wrap:anywhere}
+#meaning{font-size:14px}
+#tag{background:var(--paper);border-radius:5px 5px 12px 12px;padding:6px}
+#close,#dismiss{position:absolute;right:-15px;top:-17px;background:#fc5c53;color:white;border-radius:50%;padding:0;width:45px;height:45px;line-height:32px;font-size:34px;text-shadow:0 2px #8a302f;z-index:3}
+#choices{display:grid;gap:10px;margin-top:3px}
+.action{display:grid;grid-template-columns:55px 1fr auto;align-items:center;gap:10px;padding:0 12px 0 0;min-height:54px;font-size:21px;text-align:left;overflow:hidden;background:linear-gradient(#ffe68a,#ffc949);border-width:4px;border-radius:15px}
+.action svg{width:55px;height:100%;min-height:48px;padding:5px 9px;background:#ffac39;border-right:3px solid var(--ink)}
+.action.Add{background:linear-gradient(#cbf97d,#8dd945)}
+.Add svg{background:#57c8b1}
+.action.Remove{background:#ffdbb8}
+.action.Remove svg{background:#ff9e77}
+.action:hover{background:#fff4b2}
+#book{padding:16px 18px;background:repeating-linear-gradient(#fff8d9 0 31px,#e7e3bf 31px 33px);border-bottom:7px solid var(--ink);box-shadow:0 6px #168e8a,0 10px var(--ink)}
+#heading{display:flex;align-items:center;gap:12px;margin:-16px -18px 14px;padding:10px 24px 10px 16px;border-radius:17px 17px 0 0;background:#ffca45;border-bottom:var(--edge);box-shadow:inset 0 5px #ffe58c}
+#heading strong{font-size:22px}
+#subject{font-size:16px}
+form{display:flex;gap:9px;position:sticky;top:0;z-index:1}
+input{background:#fffef3;box-shadow:inset 0 4px #9f621d22;cursor:text;min-width:0;flex:1;font-size:clamp(18px,3.2vw,28px);height:62px}
+input:focus{outline:3px solid #2baa9c;outline-offset:-6px}
+#ok,#browse{background:#aae958}
+#browse{background:#87dfcc}
+#book p{margin:13px 0 9px;font-size:16px}
+#matches,#tabs,#book div{display:flex;gap:8px;flex-wrap:wrap}
+#matches button{flex:1 1 auto;background:#ffe699}
+#matches button:is(:hover,.active){background:#ffbc3d}
+#tabs{border-top:3px dashed #c9aa6b;margin:16px 0 12px;padding-top:12px;gap:6px}
+#tabs button{font-size:14px;padding:5px 9px;min-height:34px}
+#book div button{font-size:16px}
+#book div p{width:100%;margin:0}
+#book div:empty,#tabs:empty{display:none}
+@media(max-height:570px){#portrait{height:88px}.action{min-height:42px}.action svg{min-height:38px;height:38px}#choices{gap:7px}}
+@media(max-width:550px){#book{padding:12px}#heading{margin:-12px -12px 12px;flex-wrap:wrap}#heading strong{font-size:18px}form{flex-wrap:wrap}input{flex-basis:100%;height:51px}form button{flex:1}button{padding:6px 10px;font-size:16px}.action{font-size:18px;gap:6px}.action small{font-size:11px}}

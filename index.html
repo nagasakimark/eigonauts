@@ -1,23 +1,23 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Eigonauts • Windmill School</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#192131;overflow:hidden;display:grid;place-items:center;height:100dvh;color:#302937;font:bold 18px Trebuchet MS,sans-serif}
-canvas{width:min(100vw,177.7778dvh);aspect-ratio:16/9;touch-action:none;cursor:pointer}
-dialog{width:min(700px,95vw);max-height:92dvh;background:repeating-linear-gradient(#fffbea 0 31px,#b6d7dc 31px 32px);border:5px solid #302937;border-radius:14px;color:inherit;box-shadow:-9px 7px #399ba0;padding:18px}
-dialog::backdrop{background:#18223888}
-button,input{font:inherit;border:2px solid #302937;border-radius:7px;background:#fffef5;padding:7px;margin:3px;color:inherit;cursor:pointer}
-button:hover,.active{background:#ffdf67}form{display:flex;position:sticky;top:-18px;background:#fffbea;z-index:1}input{min-width:0;flex:1;cursor:text}#ok{background:#b2e575}h3{margin:12px 4px 4px}p{margin:10px 5px}
-dialog{width:min(760px,96vw);min-height:min(460px,86dvh)}
-small{display:block;color:#42636e;font-size:13px;margin-top:3px}
-#matches button{background:#e0f4ea}#matches .active,#matches button:hover{background:#ffdb60}
-#tabs{margin:16px 0 8px;border-top:2px dashed #ad976e;padding-top:8px}
-#tabs button{font-size:15px}#subject{align-self:center;margin-right:6px}
-.action{background:#b2e575;border-bottom-width:4px}.remove{display:block;background:#ffd3c7;margin-top:15px}button{font-size:17px}
-@media(max-width:550px){dialog{padding:7px}form{top:-7px;flex-wrap:wrap}#subject:not(:empty){width:100%}button{font-size:15px;padding:5px}}
-</style>
+<link rel="stylesheet" href="game/ui.css">
 <canvas width="1280" height="720" aria-label="Eigonauts. Click to walk. Space to jump. N opens the notebook. H for help." tabindex="0"></canvas>
-<dialog><form><span id="subject"></span><input maxlength="74" autocomplete="off" aria-label="English words"><button id="ok">Create</button><button id="close" type="button">×</button></form><p></p><section id="matches"></section><nav id="tabs"></nav><div></div></dialog>
+<dialog aria-label="Eigonauts">
+ <section id="picker">
+  <section id="card"><button id="dismiss" aria-label="Close">×</button>
+   <section id="stage"><canvas id="portrait" width="480" height="270" aria-hidden="true"></canvas></section>
+   <section id="tag"><strong id="caption"></strong><small id="meaning"></small></section>
+  </section>
+  <section id="choices"></section>
+ </section>
+ <section id="book">
+  <button id="close" aria-label="Close">×</button>
+  <header id="heading"><strong id="title"></strong><span id="subject"></span></header>
+  <form><input maxlength="74" autocomplete="off" spellcheck="false" aria-label="English words"><button id="ok">Create</button><button type="button" id="browse">Words ▾</button></form>
+  <p aria-live="polite"></p><section id="matches"></section><nav id="tabs"></nav><div></div>
+ </section>
+</dialog>
 <script src="game/words.js"></script>
 <script src="game/rules.js"></script>
 <script src="game/state.js"></script>
@@ -34,6 +34,7 @@ small{display:block;color:#42636e;font-size:13px;margin-top:3px}
 <script src="game/behaviour.js"></script>
 <script src="game/physics.js"></script>
 <script src="game/world.js"></script>
+<script src="game/menu.js"></script>
 <script src="game/controls.js"></script>
 <script src="game/save.js"></script>
 <script src="game/pose.js"></script>
