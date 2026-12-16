@@ -72,6 +72,7 @@
   win(9,[(live?'':'living ')+'flying '+name])
   win(14,[(name==='balloon'?'heavy ':'')+'bouncy '+name])
   for(const mod of adjectives){
+   if(catalog[mod+' '+name])continue // hot dog is a food of its own
    const trial=parse(mod+' '+name)
    assert.equal(trial.name,name);assert(facts(trial).has(mod),mod+' '+name)
   }
@@ -83,7 +84,7 @@
  base.stars.length=0
  win(0,['ladder']);win(0,['balloon']);win(0,['flying dog'],()=>hover(objects.at(-1),588,295))
  for(const mod of ['giant','huge','flying'])win(0,[],a=>enter(mod,a))
- for(const word of food.filter(w=>!['milk','juice','fish'].includes(w)))win(1,[word])
+ for(const word of food.filter(w=>accepts({name:'rabbit',mods:[]},{name:w,mods:[]},'hungry')))win(1,[word])
  reject(1,['fish']);reject(1,['hot carrot'])
  for(const word of ['ice','cold pack','ice cream','fridge','fan'])win(2,[word])
  reject(2,['hot fan']);win(2,[],a=>enter('cold',a))

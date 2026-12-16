@@ -5,7 +5,7 @@ function solve(o){
 }
 function walkTo(o,x,dt){
  if(Math.abs(x-o.x)<5)return true
- o.dir=Math.sign(x-o.x);o.walk=true;o.x+=o.dir*Math.min(dt*pace(o)*(o===player?355*(gear.ride?1.35*pace(gear.ride):1):180),Math.abs(x-o.x))
+ o.dir=Math.sign(x-o.x);o.walk=true;o.x+=o.dir*Math.min(dt*pace(o)*(o===player?355*(gear.ride?(catalog[gear.ride.name].speed||1.35)*pace(gear.ride):1):180),Math.abs(x-o.x))
 }
 function jump(){if(player.grounded){player.vy=-875;player.grounded=false}}
 function goDoor(exit=exits.find(e=>e.from===room)){

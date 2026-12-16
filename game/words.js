@@ -1,18 +1,29 @@
-const colors={red:'#ff544a',blue:'#549dff',pink:'#ff92c4',green:'#88ce4b',yellow:'#ffd63c',purple:'#ad86ef',orange:'#ff953c',white:'#fffdf2',black:'#49516a'}
+const colors={red:'#ff544a',blue:'#549dff',pink:'#ff92c4',green:'#88ce4b',yellow:'#ffd63c',purple:'#ad86ef',orange:'#ff953c',white:'#fffdf2',black:'#49516a',brown:'#a9683f',gray:'#a9adb8',gold:'#f4b92c',silver:'#cfd9e2',colorful:'#ffffff'}
 const has=(o,a)=>o.mods.includes(a)
 const scales={tiny:.4,small:.6,big:1.5,huge:1.88,giant:2.2}
+// Shape words stretch the picture sideways and upward.
+const shapes={long:[1.55,.95],short:[1.04,.62],tall:[.95,1.45],round:[1.34,1.02]}
+const stretch=o=>shapes[o.mods.find(m=>shapes[m])]||[1,1]
+const widthOf=o=>catalog[o.name].width*stretch(o)[0]
 const size=o=>(scales[o.mods.find(m=>scales[m])]||1)*(1+.5*(o.growth||0))
-const pace=o=>(has(o,'fast')?1.65:has(o,'slow')?.5:1)*(has(o,'sick')?.65:1)
+const pace=o=>(has(o,'fast')?1.65:has(o,'slow')?.5:1)*(has(o,'sick')||has(o,'tired')?.6:1)*(has(o,'active')||has(o,'excited')?1.35:1)*(has(o,'old')?.8:1)
 // English is the only lookup key. Nouns come from game/content. These are the adjectives.
 Object.assign(lexicon,{
- Colours:{red:'赤い',blue:'青い',pink:'ピンクの',green:'緑の',yellow:'黄色い',purple:'むらさきの',orange:'オレンジ色の',white:'白い',black:'黒い'},
+ Colours:{red:'赤い',blue:'青い',pink:'ピンクの',green:'緑の',yellow:'黄色い',purple:'むらさきの',orange:'オレンジ色の',white:'白い',black:'黒い',brown:'茶色の',gray:'灰色の',gold:'金色の',silver:'銀色の',colorful:'カラフルな'},
  Size:{tiny:'とても小さい',huge:'とても大きい',big:'大きい',small:'小さい',giant:'巨大な'},
+ Shape:{long:'長い',short:'短い・背が低い',tall:'背が高い',round:'丸い'},
+ Age:{new:'新しい',old:'古い・年をとった',young:'若い'},
  Speed:{fast:'速い',slow:'遅い'},
  Temperature:{warm:'暖かい',hot:'熱い・暑い',cold:'冷たい・寒い'},
- Feelings:{happy:'うれしい',sad:'悲しい',sleepy:'ねむい',hungry:'おなかがすいた'},
+ Feelings:{happy:'うれしい',sad:'悲しい',angry:'おこった',tired:'つかれた',excited:'わくわくした',surprised:'おどろいた',nervous:'きんちょうした',sleepy:'ねむい',hungry:'おなかがすいた',full:'おなかがいっぱいの'},
  Weight:{heavy:'重い',light:'軽い'},
  Needs:{thirsty:'のどがかわいた',sick:'具合が悪い'},
  Traits:{strong:'力の強い',friendly:'やさしい',scary:'こわい',brave:'勇気のある',invisible:'見えない',magnetic:'磁石の力がある',waterproof:'水を通さない'},
+ Character:{kind:'親切な',gentle:'おだやかな',funny:'おもしろい',smart:'かしこい',active:'活発な',shy:'はずかしがりの'},
+ Looks:{cute:'かわいい',beautiful:'美しい',great:'すばらしい・すごい',amazing:'おどろくほどすごい',wonderful:'すてきな',fantastic:'とてもすばらしい'},
+ Touch:{soft:'やわらかい',hard:'かたい',shiny:'ぴかぴかの',furry:'ふわふわの毛の'},
+ Taste:{sweet:'あまい',sour:'すっぱい',bitter:'にがい',spicy:'からい',salty:'しょっぱい',delicious:'とてもおいしい'},
+ Weather:{rainy:'雨ふりの',snowy:'雪のふる',windy:'風の強い'},
  Condition:{dirty:'よごれた',clean:'きれいな',broken:'こわれた',fixed:'直った'},
  Actions:{growing:'育っている',flying:'飛んでいる',singing:'歌っている',dancing:'おどっている',living:'生きている',bouncy:'よくはずむ'}
 })
@@ -24,7 +35,7 @@ const adjectives=Object.values(lexicon).slice(nounGroups).flatMap(Object.keys)
 const axes=new Map()
 for(const [group,entries] of Object.entries(lexicon).slice(nounGroups)){
  for(const word of Object.keys(entries)){
-  axes.set(word,['Actions','Needs','Traits'].includes(group)||word==='hungry'||word==='sleepy'?word:
+  axes.set(word,word==='hungry'||word==='full'?'appetite':['Actions','Needs','Traits','Character'].includes(group)||['sleepy','shiny','furry'].includes(word)?word:
    group==='Condition'?(['dirty','clean'].includes(word)?'dirt':'repair'):group)
  }
 }
@@ -46,7 +57,8 @@ function combine(list,word,toggle=false){
  if(!toggle||!list.includes(word))out.push(word)
  return out
 }
-const adjectiveNames={repaired:'fixed',working:'fixed',repair:'fixed',fix:'fixed',grown:'growing',grow:'growing',sprouting:'growing'}
+const adjectiveNames={repaired:'fixed',working:'fixed',repair:'fixed',fix:'fixed',grown:'growing',grow:'growing',sprouting:'growing',little:'small',large:'big',enormous:'giant',quick:'fast',grey:'gray',golden:'gold',colourful:'colorful',pretty:'beautiful',tasty:'delicious',yummy:'delicious',
+ scared:'nervous',mad:'angry',clever:'smart',fluffy:'furry',elderly:'old'}
 function parse(text){
  const s=normalize(text).trim(),form=selected&&axes.has(s.split(' ').at(-1))?null:nounForm(s)
  const name=form?(aliases[form]||form):selected?.name

@@ -150,3 +150,69 @@ heavy bird -> heavy bird does not float
 heavy balloon -> heavy balloon does not float
 flying elephant -> flying elephant floats
 hammer -> hammer does not float
+
+# Fire
+fire + ice -> ice melts
+fire + table -> table catches fire
+fire + book -> book burns up
+fire + rock -> rock does not catch fire
+fire + apple -> apple does not catch fire
+fire + waterproof book -> waterproof book does not catch fire
+fire + hard table -> hard table does not catch fire
+fire + water -> fire goes out
+rain + fire -> fire goes out
+fire fighter + fire -> fire goes out
+fire + snow -> snow melts
+fire + dog -> dog does not catch fire
+
+# Home, clothes and vehicles
+sleepy girl + bed -> sleepy girl wakes up
+sleepy girl + table -> sleepy girl does not wake up
+bath + dirty dog -> dirty dog gets clean
+player can wear a hat
+player can wear an umbrella
+player can stand on a chair
+player can stand on a bed
+player can ride a car
+player can ride a bus
+player can ride a ship
+player can ride an airplane
+player can ride a horse
+player can ride a dragon
+player cannot ride a broken car
+player cannot ride a house
+player cannot ride a chicken
+player cannot carry a house
+player can carry a key
+magnetic rock + key -> key moves closer
+magnetic rock + book -> book does not move closer
+
+# More animals
+lion + sheep -> sheep is afraid
+wolf + sheep -> sheep moves away
+cat + mouse -> mouse is afraid
+horse + sheep -> sheep is not afraid
+hungry mouse + cheese -> cheese gets eaten
+hungry lion + meat -> meat gets eaten
+hungry lion + carrot -> carrot does not get eaten
+hungry horse + carrot -> carrot gets eaten
+hungry cow + grass -> grass gets eaten
+hungry monkey + banana -> banana gets eaten
+dragon -> dragon floats
+
+# Describing words
+fan + card -> card blows away
+windy dog + hat -> hat blows away
+fan + car -> car does not blow away
+fan + heavy card -> heavy card does not blow away
+rainy dog + flower -> flower grows
+angry wolf + man -> man is afraid
+angry chicken + man -> man is afraid
+dog + shy girl -> shy girl is afraid
+kind dog + shy girl -> shy girl is not afraid
+smart girl + broken car -> broken car gets fixed
+smart rock + broken car -> broken car does not get fixed
+hungry boy + delicious rock -> delicious rock gets eaten
+hungry boy + spicy pizza -> hungry boy gets hot
+hungry boy + sweet cake -> hungry boy gets happy
+hungry boy + salty egg -> hungry boy gets thirsty

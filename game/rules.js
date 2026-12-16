@@ -1,19 +1,22 @@
 // Turns a word and its adjectives into facts. Everything else in the game reads facts, never names.
 const kindOf=o=>catalog[o.name].kind
 const effects={singing:['music'],dancing:['rhythm'],living:['alive'],flying:['airborne','portable'],
- small:['portable'],light:['portable'],tiny:['portable'],giant:['tall'],huge:['tall']}
+ small:['portable'],light:['portable'],tiny:['portable'],giant:['tall'],huge:['tall'],
+ kind:['friendly'],gentle:['friendly'],funny:['friendly'],smart:['repair'],angry:['scary'],round:['rolls'],
+ delicious:['edible','snack'],rainy:['rain'],windy:['wind']}
 const breaks=['instrument','music','repair','irrigate','cultivate','rain','sunlight','lift','climbable','rhythm']
-const materialTraits=['soaks','metal']
+const materialTraits=['soaks','metal','burns']
 const baseFacts=new Map(Object.entries(catalog).map(([name,w])=>
  [name,Object.freeze([...kinds[w.kind].does,...w.does||[],...materialTraits.filter(t=>materials[w.made][t])])]))
 
 // Degrees added to or taken from the things nearby. Room temperature is 20.
 const roomHeat=20
-const heatWords={hot:60,warm:20,cold:-40}
+const heatWords={hot:60,warm:20,cold:-40,snowy:-18}
 function heatOf(o,tags){
  const word=o.mods.find(m=>heatWords[m])
  if(word)return heatWords[word]
  if(o.phaseState)return o.phaseState==='frozen'?-18:0
+ if(o.burning)return 40
  const own=catalog[o.name].heat||0
  return own&&(o.off||tags.has('broken')&&(tags.has('switchable')||own>0))?0:own
 }
@@ -21,7 +24,7 @@ function heatOf(o,tags){
 const cacheFacts=new WeakMap()
 function compiled(o){
  const old=cacheFacts.get(o)
- if(old&&old.off===o.off&&old.phaseState===o.phaseState&&old.name===o.name&&old.mods.length===o.mods.length&&old.mods.every((m,i)=>m===o.mods[i]))return old
+ if(old&&old.off===o.off&&old.phaseState===o.phaseState&&old.burning===!!o.burning&&old.wet===!!o.wet&&old.name===o.name&&old.mods.length===o.mods.length&&old.mods.every((m,i)=>m===o.mods[i]))return old
  const tags=new Set(baseFacts.get(o.name))
  if(o.off)tags.delete('music')
  for(const m of o.mods){
@@ -35,6 +38,13 @@ function compiled(o){
   if(catalog[o.name].made==='ice')tags.add('water')
  }
  if(o.phaseState==='frozen'){tags.delete('water');tags.add('frozen')}
+ if(tags.has('smart')&&!tags.has('alive'))tags.delete('repair')
+ if(tags.has('hard'))tags.delete('burns')
+ if(tags.has('broken')&&tags.has('rainy'))tags.add('rain')
+ // Light enough for the wind to carry.
+ if(catalog[o.name].kg<=1&&!tags.has('heavy')&&!tags.has('alive'))tags.add('airy')
+ if(o.burning)tags.add('flame')
+ if(o.wet)tags.add('wet')
  const heat=heatOf(o,tags)
  if(heat<0)tags.add('cooling')
  if(tags.has('cold'))tags.add('cooled')
@@ -42,7 +52,7 @@ function compiled(o){
  // Story characters wait at their posts. Anything heavy or bouncy comes down to the ground.
  if((tags.has('lift')||tags.has('sky')||tags.has('wings')&&!tags.has('sleepy')&&!tags.has('broken'))&&
   !tags.has('heavy')&&!tags.has('bouncy')&&o.id==null)tags.add('airborne')
- const made={off:o.off,phaseState:o.phaseState,name:o.name,mods:o.mods.slice(),tags,heat}
+ const made={off:o.off,phaseState:o.phaseState,burning:!!o.burning,wet:!!o.wet,name:o.name,mods:o.mods.slice(),tags,heat}
  cacheFacts.set(o,made)
  return made
 }
@@ -53,7 +63,7 @@ const music=o=>facts(o).has('music')
 const material=o=>materials[catalog[o.name].made]
 function mass(o){
  const kg=catalog[o.name].kg
- return (has(o,'heavy')?Math.max(60,kg*8):has(o,'light')?Math.min(5,kg*.1):kg)*size(o)**3*(o.wet?1.1:1)
+ return (has(o,'heavy')?Math.max(60,kg*8):has(o,'light')?Math.min(5,kg*.1):kg)*size(o)**3*(has(o,'soft')?.7:has(o,'hard')?1.4:1)*(o.wet?1.1:1)
 }
 function capacity(o){
  const w=catalog[o.name]

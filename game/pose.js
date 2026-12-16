@@ -5,8 +5,10 @@ function actionPose(o,t){
   c.translate(0,-3);c.scale(1+.04*bite,1-.04*bite)
  }
  if(o.warmth>0&&!has(o,'hot'))c.translate(0,Math.sin(t*8)*1.5)
- if(o.afraid)c.translate(2*Math.sin(t*34),0)
- if(has(o,'sleepy')&&o!==player&&!o.walk)c.scale(1,.91+.02*Math.sin(3*t))
+ if(o.afraid||has(o,'nervous'))c.translate((o.afraid?2:1)*Math.sin(t*34),0)
+ if(has(o,'excited'))c.translate(0,-7*Math.abs(Math.sin(t*9)))
+ if(has(o,'soft'))c.scale(1+.05*Math.sin(t*4),1-.05*Math.sin(t*4))
+ if((has(o,'sleepy')||has(o,'tired'))&&o!==player&&!o.walk)c.scale(1,.91+.02*Math.sin(3*t))
  if(has(o,'invisible'))c.globalAlpha*=.32
 }
 function conditionArt(o,t){
@@ -19,6 +21,7 @@ function conditionArt(o,t){
   box(-34,-h,68,h,'#b8f6ff94',8,3)
   line([-19,-h+26,-7,-h+13],2)
  }
+ if(o.burning)for(const x of [-18,2,20])flame(x,-4,.5+.06*Math.sin(t*9+x),t+x)
  if(o.wet)for(const x of [-15,18])oval(x,-8+5*Math.sin(t*4+x),3,6,'#57bbeb',1)
  if(has(o,'dirty'))for(const x of [-19,-10,15])oval(x,y+x*.42,7,5,'#885335',1)
  if(has(o,'broken'))line([-7,y-17,5,y-8,-2,y,8,y+13],4)
@@ -32,6 +35,7 @@ function conditionArt(o,t){
  if(has(o,'waterproof'))oval(0,y,43,h*.53,'#85eafa26',1)
  if(has(o,'clean')||has(o,'fixed'))star(22,y-12+Math.sin(t*4)*4,7,cream)
  if(has(o,'sick')){box(-24,-h*.8,22,14,cream,2,2);label('+',-13,-h*.8+13,16,red)}
+ wordArt(o,t,h)
  if(o.afraid||has(o,'scary'))label(o.afraid?'!':'!!',-23,-h-10,24,red)
  if(has(o,'hungry')||has(o,'thirsty')){
   part(0,-h-28+3*Math.sin(t*4),0,()=>{
@@ -41,16 +45,68 @@ function conditionArt(o,t){
   })
  }
 }
+// One small sign per describing word. Sides and heights differ so several can show together.
+const bubble=(x,y,draw)=>part(x,y,0,()=>{oval(0,0,17,15,cream,2);draw()})
+const twinkle=(x,y,r,f=cream)=>path([x,y-r,x+r*.28,y-r*.28,x+r,y,x+r*.28,y+r*.28,x,y+r,x-r*.28,y+r*.28,x-r,y,x-r*.28,y-r*.28],f,2)
+const wordSigns={
+ new(t,h,w){part(w*.8,-h*.9,.25,()=>{crest(0,0,17,gold,12);label('NEW',0,4,11)});twinkle(-w*.8,-h*.85,7+Math.sin(t*4)*2)},
+ old(t,h,w){line([-w*.9,-h*.98,-w*.35,-h*.98],1.6);line([-w*.9,-h*.98,-w*.85,-h*.7],1.6);line([-w*.9,-h*.98,-w*.45,-h*.72],1.6);cut(`M${-w*.6} ${-h*.98}Q${-w*.68} ${-h*.86} ${-w*.87} ${-h*.82}`,null,1.6)
+  for(const [x,y] of [[w*.3,-h*.2],[w*.5,-h*.45]])line([x-6,y-4,x,y+2,x+3,y-2,x+8,y+5],2)},
+ young(t,h,w){part(w*.1,-h-4,.08*Math.sin(t*3),()=>{line([0,0,0,-13],3);leafPair(0,-11,.34)})},
+ angry(t,h,w){part(w*.6,-h*.95,.1*Math.sin(t*9),()=>{for(let i=0;i<4;i++)part(0,0,i*Math.PI/2,()=>cut('M4 -13Q4 -4 13 -4',null,4,red))})},
+ tired(t,h,w){const y=(t*18)%22;path([w*.62,-h*.95+y,w*.62-6,-h*.82+y,w*.62,-h*.77+y,w*.62+6,-h*.82+y],'#74c4ea',2)},
+ nervous(t,h,w){for(const i of [-1,1])path([i*w*.6,-h*.98,i*w*.6-5,-h*.9,i*w*.6,-h*.86,i*w*.6+5,-h*.9],'#74c4ea',1.8)},
+ excited(t,h,w){for(const i of [-1,0,1])part(i*w*.5,-h-6,i*.5,()=>line([0,-4,0,-15-4*Math.sin(t*9)],4))},
+ surprised(t,h){bubble(0,-h-20+2*Math.sin(t*5),()=>label('!?',0,7,19,red))},
+ full(t,h,w){bubble(w*.4,-h-18,()=>{oval(0,1,11,8,'#dfe6ea',2);line([-4,1,4,1],2)})},
+ kind(t,h,w){part(-w*.6,-h-4,-.2,()=>path([0,9,-10,-2,-9,-8,-3,-9,0,-5,5,-10,11,-6,10,0],'#ff9ac4',2))},
+ gentle(t,h,w){for(const i of [0,1])part(-w*.5+i*15,-h-5-i*8+2*Math.sin(t*2+i),.5,()=>cut('M0 7Q-8 0 0 -9Q8 0 0 7Z','#bfe3a0',1.8))},
+ funny(t,h,w){part(w*.4,-h-12,.12*Math.sin(t*7),()=>label('Ha ha!',0,0,17,'#c75a2c'))},
+ smart(t,h){part(0,-h-22,0,()=>{cut('M-5 8Q-13 -1 -10 -9Q0 -20 10 -9Q13 -1 5 8Z',gold,2.2);path([-5,8,5,8,4,15,-4,15],'#9fb2c0',2);for(const a of [-1,0,1])part(0,-4,a*.8,()=>line([0,-17,0,-22],2.2))})},
+ active(t,h,w){for(const y of [.3,.5,.7])line([-w-6,-h*y,-w-20-5*Math.sin(t*9+y*9),-h*y],3)},
+ shy(t,h,w){bubble(-w*.4,-h-18,()=>{for(const x of [-6,6]){line([x-3,-3,x+3,-3],2.2);oval(x*1.5,3,4,2.6,'#ff8f95',0)}line([-2,5,2,5],2)})},
+ cute(t,h,w){for(const [x,y,k] of [[-.7,-.95,.8],[.75,-1.02,1]])part(w*x,h*y+2*Math.sin(t*3+x),x*.3,()=>{c.scale(k,k);path([0,8,-9,-1,-8,-7,-3,-8,0,-4,4,-8,9,-5,9,0],'#ff8fb5',2)})},
+ beautiful(t,h,w){part(-w*.55,-h-2,.2*Math.sin(t*2),()=>{for(let j=0;j<5;j++)part(0,0,j*1.257,()=>oval(0,-7,4.5,6,'#ffb3c8',1.6));oval(0,0,4,4,gold,1.4)});twinkle(w*.7,-h*.8,8+2*Math.sin(t*4));twinkle(-w*.8,-h*.4,6-2*Math.sin(t*4))},
+ great(t,h,w){part(w*.7,-h*.95,0,()=>{path([-7,-2,-11,17,-3,13,0,17,4,-2],red,2);crest(0,-6,12,gold,11);star(0,-6,6,cream)})},
+ amazing(t,h){for(let i=0;i<7;i++)part(0,-h*.55,-1.5+i*.5,()=>path([-4,-h*.62-8,4,-h*.62-8,0,-h*.62-24-4*Math.sin(t*6+i)],i%2?gold:'#ff9a30',1.8))},
+ wonderful(t,h,w){['#ff6b5b',gold,'#5bc27a','#4fa8e8'].forEach((f,i)=>cut(`M${-34+i*5} ${-h+2}Q0 ${-h-46+i*9} ${34-i*5} ${-h+2}`,null,i?4.5:8,i?f:ink));cut(`M-34 ${-h+2}Q0 ${-h-46} 34 ${-h+2}`,null,4.5,'#ff6b5b')},
+ fantastic(t,h,w){for(const [x,y,r] of [[-.75,-.9,9],[0,-1.12,12],[.75,-.9,9]])star(w*x,h*y+3*Math.sin(t*5+x*4),r)},
+ shiny(t,h,w){twinkle(w*.45,-h*.8,11+3*Math.sin(t*5));twinkle(-w*.5,-h*.35,8-3*Math.sin(t*5));twinkle(w*.2,-h*.2,6+2*Math.sin(t*5+2))},
+ hard(t,h,w){part(w*.55,-h*.75,.3,()=>{for(let i=0;i<3;i++)part(0,0,-.7+i*.7,()=>line([0,-8,0,-17],3.4))})},
+ soft(t,h,w){for(const i of [-1,1])cut(`M${i*w*.9} ${-h*.2}Q${i*w*1.15} ${-h*.35} ${i*w*.95} ${-h*.5}`,null,2.6)},
+ furry(t,h,w,o){
+  const word=o.mods.find(m=>colors[m]),fur=colors[word]||catalog[o.name].color
+  for(let i=0;i<13;i++){
+   const a=i*.483+.1,x=Math.cos(a)*w*.74,y=-h*.5+Math.sin(a)*h*.46
+   part(x,y,a+1.57+.06*Math.sin(t*3+i),()=>{path([-9,4,-11,-9,-4,-4,-1,-13,3,-4,9,-10,8,4],fur,0);line([-9,3,-11,-9,-4,-4,-1,-13,3,-4,9,-10,8,3],2.4)})
+  }
+ },
+ sweet(t,h,w){bubble(-w*.4,-h-18,()=>{path([-13,-6,-6,0,-13,6],red,1.6);path([13,-6,6,0,13,6],red,1.6);oval(0,0,7,7,'#ff9ac4',1.8)})},
+ sour(t,h,w){bubble(-w*.4,-h-18,()=>{oval(0,0,11,8,'#ffe14d',2);path([5,-6,12,-10,10,-3],mint,1.4)})},
+ bitter(t,h,w){bubble(-w*.4,-h-18,()=>{oval(0,0,8,10,'#7c4a32',2,.5);cut('M-3 -8Q4 0 2 8',null,1.8,cream)})},
+ spicy(t,h,w){bubble(-w*.4,-h-18,()=>{cut('M-8 -7Q-2 -10 2 -5Q6 4 11 8Q-4 9 -9 -2Z',red,2);line([-7,-7,-10,-12],3)})},
+ salty(t,h,w){bubble(-w*.4,-h-18,()=>{path([-5,-9,5,-9,7,9,-7,9],'#eef4f5',2);path([-6,-9,6,-9,4,-13,-4,-13],'#9fb2c0',1.6)})},
+ delicious(t,h,w){bubble(-w*.4,-h-18,()=>{line([-5,-9,-5,9],3);line([-9,-9,-9,-3,-1,-3,-1,-9],2);cut('M6 9L6 -9Q12 -4 6 1',null,2.6)})},
+ rainy(t,h){weatherCloud(h,'#a3c6da');for(let i=0;i<4;i++)cutRainDrop(-22+i*15,-h-12+(t*60+i*13)%34)},
+ snowy(t,h){weatherCloud(h,cream);for(let i=0;i<4;i++)oval(-22+i*15+3*Math.sin(t*2+i),-h-12+(t*24+i*11)%36,3.4,3.4,'#ffffff',1.4)},
+ windy(t,h,w){for(const [y,k] of [[.85,1],[.6,.8],[.35,1]])part(-w-8+6*Math.sin(t*4+y*9),-h*y,0,()=>{c.scale(k,k);cut('M-26 4Q-2 8 10 0Q18 -10 8 -13Q0 -12 3 -6',null,3)})}
+}
+function weatherCloud(h,f){part(0,-h-26,0,()=>cut('M-32 8Q-40 -8 -22 -11Q-12 -28 6 -18Q26 -20 27 -5Q38 6 26 9Z',f,2.8))}
+function wordArt(o,t,h){
+ const w=Math.max(26,Math.min(80,widthOf(o)))
+ for(const m of o.mods)wordSigns[m]?.(t,h,w,o)
+}
 function drawSceneActors(local){
  const held=drag?.moved?drag.o:null
  for(const o of local)if(!equipped(o)&&o!==player&&o!==held)draw(o)
  const lift=gear.ride?seatHeight(gear.ride):0
+ const inside=!!gear.ride&&!!catalog[gear.ride.name].inside // drawn behind the bodywork
  if(gear.ride){
-  c.save();c.translate(0,-lift);draw(player,'far');c.restore()
+  c.save();c.translate(0,-lift);draw(player,inside?'full':'far');c.restore()
   draw(gear.ride)
  }
  c.save();c.translate(0,-lift)
- draw(player,gear.ride?'near':'full')
+ if(!inside)draw(player,gear.ride?'near':'full')
  if(gear.hand)draw(gear.hand)
  if(gear.hat){
   const hat=gear.hat

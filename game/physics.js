@@ -10,7 +10,7 @@ function floorAt(o,previous,list){
  for(const a of list){
   if(a===o||a===drag?.o||equipped(a)||!a.grounded||a.arriving||
    Math.abs(o.x-a.x)>Math.max(50,catalog[a.name].width)*size(a)||!facts(a).has('surface')||has(a,'broken'))continue
-  const y=topOf(a)
+  const y=standOn(a)
   if(previous<=y)ground=Math.min(ground,y)
  }
  return ground

@@ -12,6 +12,12 @@ function face(o,y,smile){
  let f=smile||has(o,'happy')?6:has(o,'sad')?-5:3
  path([-5,y+7,0,y+7+f,5,y+7],null,3)
 }
+// Clothes that several people share.
+function suit(tie,coat){
+ path([-13,-89,2,-58,15,-89],cream,2);path([-2,-79,6,-79,8,-58,3,-51,-3,-58],tie,2)
+ if(coat){path([-19,-90,-13,-90,1,-56,0,-40,-23,-42],coat,2.4);path([17,-89,14,-90,4,-56,5,-40,18,-39,25,-45],coat,2.4)}
+}
+function moustache(f){cut('M3 -18Q-9 -24 -13 -12Q-4 -13 5 -13Q16 -10 24 -14Q19 -24 8 -19Z',f,2)}
 function part(x,y,r,draw){c.save();c.translate(x,y);c.rotate(r);draw();c.restore()}
 const line=(pts,w=3)=>path(pts,null,w)
 function star(x,y,r,f=gold){
@@ -38,11 +44,11 @@ function cache(w,fn){
 const skyline=cache(2200,city),maps=[cache(widths[0],outside),cache(widths[1],inside)]
 // Shared cut-paper rig. Joint coordinates are local to the parent part.
 function human(o,t,dance,layer){
- let me=o===player,n=o.name,looks=catalog[n].looks||{},skin=me?'#ffd69a':looks.skin||'#ffe0aa',hair=me?ink:looks.hair||ink
+ let me=o===player,looks=me?{}:catalog[o.name].looks||{},skin=me?'#ffd69a':looks.skin||'#ffe0aa',hair=me?ink:looks.hair||ink
  let shirt=me?'#109fa9':looks.shirt||cream
  let stride=o.walk?Math.sin(t*15):dance?Math.sin(t*10):0,air=me&&o.y<floor&&!o.grounded
  function leg(i){part(i*12,-44,me&&gear.ride?-.83+i*stride*.15:air?i*.75:i*stride*.69,()=>{
- box(-9,-4,18,35,'#3d536b',3,3)
+ box(-9,-4,18,35,looks.trousers||'#3d536b',3,3)
  part(0,23,me&&gear.ride?.92:Math.max(0,stride*i)*.55,()=>{path([-10,0,9,0,10,7,20,11,19,20,-11,20],me?red:'#53403b',3);box(-10,15,30,5,cream,1,2)})})}
  function arm(i){part(i*23,-78,me&&reward?i*armSpin():me&&(gear.hand||gear.ride)?-1.3+i*.15:o.chew>0?-2.3:air?i*1.7:dance?i*(2+stride*.7):-i*stride*.92+i*-.16,()=>{
  box(-9,-4,18,29,shirt,6,3);part(0,21,-.24-Math.abs(stride)*.38,()=>{box(-8,0,16,23,skin,7,3);box(-9,-1,18,7,cream,2,2)})})}
@@ -53,10 +59,13 @@ function human(o,t,dance,layer){
  path([-19,-91,17,-89,26,-45,16,-37,-24,-41],shirt,3)
  path([-23,-53,23,-50,24,-43,-24,-45],'#0002',0)
  if(me)path([-21,-91,-65,-99,-56,-86,-68,-81,-18,-79,13,-70,24,-89],gold,3)
- else if(n==='boy')part(4,-55,0,()=>{c.scale(o.dir||1,1);label('23',0,0,21,cream)})
- else path([-12,-88,2,-73,14,-88],cream,2)
+ else{
+  if(looks.skirt)path([-21,-52,22,-50,36,-19,-34,-17],looks.skirt,3)
+  if(looks.chest)looks.chest(o,t)
+  else path([-12,-88,2,-73,14,-88],cream,2)
+ }
  part(0,-88,.04*Math.sin(t*3)+stride*.09,()=>{
- if(n==='girl')path([-44,3,-46,-54,-28,-82,19,-79,41,-52,47,5],hair,3)
+ if(looks.longHair)path([-44,3,-46,-54,-28,-82,19,-79,41,-52,47,5],hair,3)
  box(-35,-66,74,67,skin,23,3)
  path([-32,-39,-22,-14,-8,-4,22,-2,-19,-1,-34,-12],'#b3542d44',0)
  oval(-32,-23,8,10,skin,2)
@@ -68,16 +77,8 @@ function human(o,t,dance,layer){
  star(-9,-76,11)
  }else{
  path([-35,-19,-45,-36,-41,-61,-49,-67,-25,-71,-12,-83,7,-78,27,-82,34,-68,46,-61,41,-40,23,-44,13,-53,9,-45,-17,-39,-26,-15],hair,3)
- if(n==='doctor'||n==='teacher'){for(let x of [-8,26])box(x-12,-36,24,20,'#ffffff33',6,3);line([4,-27,14,-27])}
- if(n==='farmer'){box(-34,-93,60,30,gold);box(-55,-70,110,12,gold)}
- if(n==='cook')for(let i=-1;i<=1;i++)oval(i*22,-77-i*i*-7,22,25,cream,3)
- if(n==='singer')star(-29,-52,13)
- if(n==='gardener'||n==='mechanic'){
-  cut('M-43 -58Q-37 -99 4 -93Q37 -91 42 -59Z',n==='gardener'?gold:'#568ba4',3)
-  strip(n==='gardener'?-63:-39,-67,n==='gardener'?122:96,14,n==='gardener'?'#e4a64b':'#397998',-3)
-  if(n==='gardener')star(-28,-70,10,red)
-  else strip(-5,-87,21,16,cream,2)
- }
+ if(looks.glasses){for(let x of [-8,26])box(x-12,-36,24,20,'#ffffff33',6,3);line([4,-27,14,-27])}
+ looks.hat?.(o,t)
  }
  for(let x of [-7,26])oval(x,-26,3,has(o,'sleepy')||Math.sin(t*2.1)>.993?1:5,ink,0)
  let smile=o.done||o.joy>0||dance||has(o,'happy')
@@ -111,11 +112,16 @@ function drawEntity(o,layer){
  c.translate(0,-bob-flightBob(o)/s);c.rotate(dance?Math.sin(t*8)*.18:0)
  if(layer==='far'){human(o,t,dance,layer);c.restore();return}
  if(has(o,'flying'))for(let i of [-1,1])part(i*28,-64,i*Math.sin(t*12)*.62,()=>path([0,0,58*i,-40,53*i,-6,39*i,7,37*i,17,6*i,21],cream,3))
+ const [wide,high]=stretch(o)
+ c.save();c.scale(wide,high)
  if(o.phaseState==='melted'){
   oval(0,-6,48,8,word.made==='ice'?'#7ddaf5':f,2);oval(10,-8,15,2,cream,0)
  }else if(o.bag){box(-22,-72,44,24,'#a56544');box(-43,-59,86,58,'#a76542');box(-42,-58,84,29,'#d89655');box(-7,-34,14,15,gold)
  }else if(word.rig)quadruped(o,t,f,dance)
- else if(p)human(o,t,dance,layer)
+ else if(p){
+  const k=o!==player&&word.looks.size||1
+  c.save();c.scale(k,k);human(o,t,dance,layer);c.restore()
+ }
  else{
   // Any living object grows feet and a face.
   if(body){
@@ -125,6 +131,7 @@ function drawEntity(o,layer){
   if(!stillPicture(o,f))word.draw(o,t,f,dance)
   if(body)face(o,-32,true)
  }
+ c.restore()
  pigment=null
  conditionArt(o,t)
  if(o.dir===-1)c.scale(-1,1)
@@ -139,7 +146,7 @@ function drawEntity(o,layer){
 }
 // Local coordinates use a ground anchor. Heights also drive picking and overlays.
 function rigHeight(o){
- return o.name==='seed'&&o.growth?60+o.growth*61:catalog[o.name].height
+ return (o.name==='seed'&&o.growth?60+o.growth*61:catalog[o.name].height)*stretch(o)[1]
 }
 // Words without moves:true look the same every frame, so paint each one once and reuse the picture.
 const stills=new Map(),world2d=c

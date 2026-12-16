@@ -20,12 +20,14 @@
   [/dances?$/,o=>!!o.dance],[/(?:is|be) (?:not )?afraid$/,o=>!!o.afraid],[/gets? eaten$/,o=>!objects.includes(o)],
   [/moves? closer$/,(o,s)=>Math.abs(o.x-s.other.x)<s.gap-25],[/moves? away$/,(o,s)=>Math.abs(o.x-s.from)>s.gap+45],
   [/cools? down$/,o=>!has(o,'hot')&&!has(o,'warm')],[/warms? up$/,o=>!has(o,'cold')],
+  [/catch(?:es)? fire$/,o=>!!o.burning],[/burns? up$/,o=>!objects.includes(o)],[/goes out$|go out$/,o=>!objects.includes(o)||!facts(o).has('flame')],
+  [/wakes? up$/,o=>!has(o,'sleepy')],[/blows? away$/,(o,s)=>Math.abs(o.x-s.start)>60],[/(?:gets|feels?) (?:happy|hot|sad|thirsty|surprised)$/,(o,s)=>has(o,s.word)],
   [/floats?$/,(o,s)=>s.time>1&&o.y<floor-100]
  ]
  const powers={
   carry:o=>allows(o,'hand'),ride:o=>allows(o,'ride'),wear:o=>allows(o,'hat'),
   climb:o=>{keys.ArrowUp=true;tick(.5);return player.y<floor-60},
-  'stand on':o=>{player.y=300;player.grounded=false;tick(1.5);return player.y<floor-20&&player.y===topOf(o)}
+  'stand on':o=>{player.y=300;player.grounded=false;tick(1.5);return player.y<floor-20&&player.y===standOn(o)}
  }
  function check(line){
   stage()
@@ -45,7 +47,7 @@
   const o=cast.find(a=>a.label===who)
   if(!o)throw Error('"'+who+'" is not on the left side')
   const scene={other:cast.find(a=>a!==o)||player,gap,time:0}
-  scene.from=scene.other.x
+  scene.from=scene.other.x;scene.start=o.x;scene.word=right.split(' ').at(-1)
   for(let i=0;i<360;i++){
    update(1/60);scene.time=i/60
    if(rule[1](o,scene))return !not

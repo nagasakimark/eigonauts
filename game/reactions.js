@@ -19,6 +19,13 @@ const reactionTable=[
  {does:'mend',on:'broken plant',near:'cultivate',within:185},
  {does:'scare',on:'alive',not:'brave',near:'scary',unless:'invisible',within:185},
  {does:'scare',on:'alive prey',not:'brave',near:'predator',unless:'friendly invisible sleepy',within:185},
+ {does:'burn',on:'burns',not:'alive wet waterproof flame',near:'flame',within:touching},
+ {does:'douse',on:'flame',near:'water irrigate',within:touching},
+ {does:'douse',on:'flame',near:'rain',within:185},
+ {does:'rest',on:'alive sleepy',near:'restful',within:touching},
+ {does:'rest',on:'alive tired',near:'restful',within:touching},
+ {does:'scare',on:'alive shy',not:'brave',near:'alive',unless:'friendly invisible',within:150},
+ {does:'blow',on:'airy',not:'surface',near:'wind',within:300},
  {does:'pull',on:'metal',not:'magnetic',near:'magnetic',within:185}
 ]
 // What each result does to the thing (o), and what caused it (source).
@@ -31,6 +38,18 @@ const outcomes={
  soak(o){if(!(o.warmth>0))o.wet=80},
  wash(o){o.mods=o.mods.filter(m=>m!=='dirty')},
  mend(o){repairObject(o)},
+ burn(o){if(loose(o)&&!o.bag)o.burning=50},
+ douse(o){
+  if(o.burning){o.burning=0;o.wet=80}
+  else if(loose(o)){burst(o.x,o.y-40);discard(o)}
+ },
+ blow(o,source){
+  if(!loose(o)||o.bag||equipped(o))return
+  const move=(Math.sign(o.x-source.x)||source.dir||1)*9
+  o.x=clamp(o.x+move,55,widths[room]-55)
+  if(o.flight)o.flight.x=o.x
+ },
+ rest(o){o.mods=o.mods.filter(m=>m!=='sleepy'&&m!=='tired');o.joy=2},
  scare(o,source){o.afraid=true;o.threat=source},
  pull(o,source){
   const gap=Math.abs(o.x-source.x)
@@ -43,7 +62,7 @@ const reactions=reactionTable.map(r=>({...r,on:list(r.on),not:list(r.not),near:l
 const feelings=reactions.filter(r=>r.feels),changes=reactions.filter(r=>!r.feels)
 const applies=(r,self)=>r.on.every(t=>self.has(t))&&!r.not.some(t=>self.has(t))
 const causes=(r,tags)=>r.near.some(t=>tags.has(t))&&!r.unless.some(t=>tags.has(t))
-const halfWidth=o=>catalog[o.name].width*size(o)
+const halfWidth=o=>widthOf(o)*size(o)
 // Sound, rain and heat reach the ground below anything in the air.
 function reaches(source,o,within){
  if(source.everywhere||within==='room')return true
@@ -102,8 +121,12 @@ function environment(list){
   }
   results.push([o,null,heat+chill])
  }
- for(const o of sources){o.afraid=false;o.threat=null}
- for(const [o,does,source] of results)does?outcomes[does](o,source):temperature(o,source)
+ for(const o of sources){
+  o.afraid=false;o.threat=null
+  // Something on fire burns for five seconds, then it is gone.
+  if(o.burning&&--o.burning<=0){burst(o.x,o.y-30);discard(o)}
+ }
+ for(const [o,does,source] of results)if(objects.includes(o))does?outcomes[does](o,source):temperature(o,source)
 }
 // Things drift toward the temperature around them. Cold air and hot rocks act at different strengths.
 function temperature(o,outside){
@@ -120,7 +143,7 @@ function temperature(o,outside){
  if(now!==before){o.phaseState=now;burst(o.x,o.y-30)}
  if(o.wet)o.wet=o.warmth>0?0:o.wet-1
  // A strong opposite wears the adjective off. A fan cannot cool a hot rock, but a refrigerator can.
- const fading=word==='hot'&&outside<=-25||word==='warm'&&outside<=-15||word==='cold'&&outside>=20
+ const fading=word==='hot'&&outside<=-25||word==='warm'&&outside<=-15||(word==='cold'||word==='snowy')&&outside>=20
  o.fade=fading?(o.fade||0)+1:0
  if(o.fade>=15){o.fade=0;o.mods=o.mods.filter(m=>m!==word);burst(o.x,o.y-30)}
 }

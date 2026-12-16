@@ -7,10 +7,15 @@ function accepts(actor,item,need){
  if(need==='thirsty')return tags.has('drink')
  return !tags.has('drink')&&eats(actor).some(key=>tags.has(key))
 }
+const tasteResult={sweet:'happy',delicious:'happy',spicy:'hot',sour:'surprised',bitter:'sad',salty:'thirsty'}
 function consume(actor,item,need){
  if(!objects.includes(item)||!accepts(actor,item,need))return false
  discard(item)
- actor.mods=actor.mods.filter(m=>m!==need)
+ const wakes=facts(item).has('wakes')
+ actor.mods=actor.mods.filter(m=>m!==need&&!(wakes&&(m==='sleepy'||m==='tired')))
+ // The taste of the food shows on the eater.
+ const taste=item.mods.find(m=>tasteResult[m])
+ if(taste&&!actor.id)actor.mods=combine(actor.mods,tasteResult[taste])
  actor.chew=.85;actor.joy=2;actor.intent=null
  if(goalOf(actor)?.action==='eat'&&need===goalOf(actor).need)actor.fed=true
  return true
@@ -51,7 +56,7 @@ function planActors(list){
    o.intent={kind:'flee',item:o.threat}
    continue
   }
-  if(has(o,'friendly')||facts(o).has('helper')){
+  if(facts(o).has('friendly')||facts(o).has('helper')){
    const item=closest(o,list,a=>facts(a).has('alive')&&(has(a,'sad')||has(a,'sick')&&facts(o).has('helper')),410)
    if(item){o.intent={kind:'comfort',item};continue}
   }
@@ -94,7 +99,7 @@ function act(o,dt){
   }
   return
  }
- if(loose(o)&&!airborne(o)&&!o.bag&&has(o,'living')&&!has(o,'sleepy')&&!o.chew){
+ if(loose(o)&&!airborne(o)&&!o.bag&&(has(o,'living')||has(o,'active'))&&facts(o).has('alive')&&!has(o,'sleepy')&&!o.chew){
   o.x=clamp(o.x+Math.sin(clock*2+o.phase)*dt*70*pace(o),55,widths[room]-55);o.walk=true
  }
 }

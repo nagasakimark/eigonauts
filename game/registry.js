@@ -8,6 +8,8 @@ function words(group,kind,entries){
   catalog[name]={kind,group,...entry};list[name]=entry.jp
  }
 }
+// The spelling a student should see. Keys stay lower case.
+const spell=word=>catalog[word]?.write||word
 // What every member of a kind can do before its own "does" list is added.
 const kinds={
  animal:{does:['alive']},
@@ -20,20 +22,23 @@ const kinds={
 }
 // What things are made of. Melting and freezing points are in degrees.
 const materials={
- skin:{soaks:true},leaf:{soaks:true},fruit:{},bread:{soaks:true},
- wood:{soaks:true},paper:{soaks:true},fabric:{soaks:true},
- metal:{metal:true},plastic:{},rubber:{},stone:{},soil:{soaks:true},cloud:{},star:{},
+ skin:{soaks:true},leaf:{soaks:true,burns:true},fruit:{},meat:{},bread:{soaks:true},
+ wood:{soaks:true,burns:true},paper:{soaks:true,burns:true},fabric:{soaks:true,burns:true},
+ metal:{metal:true},glass:{},plastic:{},rubber:{},stone:{},soil:{soaks:true},cloud:{},star:{},
  ice:{melts:28,rest:0},cream:{melts:28,rest:0},liquid:{freezes:0}
 }
 // Every ability a word can have. The meaning is for people. The checker rejects any other spelling.
 const traits={
  alive:'thinks, moves, dances and feels',plant:'grows with water, sun or care',edible:'food for most characters',
- fruit:'food',root:'food',leaf:'food for grazing animals',seafood:'food',snack:'food',drink:'ends thirst',
+ fruit:'food',root:'food',leaf:'food for grazing animals',seafood:'food',snack:'food',meat:'food',dairy:'food mice and cats love',drink:'ends thirst',
  music:'makes living things dance',instrument:'can be played',switchable:'has an on and off switch',
  repair:'mends broken things',mendable:'can be mended with tools',helper:'cares for sick, sad and hurt characters',
  cultivate:'helps plants',irrigate:'waters, washes and soaks',water:'waters, washes and soaks',rain:'rains on the room below',sunlight:'grows plants across the room',
  sky:'floats high up',wings:'flies by itself while awake',lift:'floats and can pull a friend up',
  climbable:'hold up to climb',surface:'solid, and things can stand on it',rolls:'rolls after a throw',
  wearable:'can be worn',toy:'dogs and owls fetch it',flower:'a flower',
+ flame:'sets fire to wood, paper, cloth and leaves',restful:'wakes sleepy and tired characters up fresh',
+ wakes:'a drink that ends sleepiness',
+ wind:'blows light things along',
  predator:'frightens prey',prey:'runs from predators'
 }

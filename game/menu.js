@@ -34,7 +34,7 @@ function menu(o,target=null){
  dialog.className='picking'
  const list=$('#choices')
  list.replaceChildren()
- $('#caption').textContent=[...o.mods,o.name].join(' ')
+ $('#caption').textContent=[...o.mods,spell(o.name)].join(' ')
  $('#meaning').textContent=[...o.mods,o.name].map(w=>japanese[w]).join(' · ')
  previewStart=performance.now();portrait(o)
  function add(en,jp,fn){

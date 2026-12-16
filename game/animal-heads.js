@@ -1,6 +1,6 @@
 // An animal entry can bring its own head with face(o,t,f,accent). Otherwise the ear shape picks one here.
 function animalHead(o,t,f,a,ear){
- const n=o.name,blink=has(o,'sleepy')||Math.sin(t*1.55)>.995
+ const n=o.name
  const happy=o.joy>0||has(o,'happy')||o.done||o.dance
  const tilt=Math.sin(t*4)*.1
  if(ear==='point')cut('M4 -19 L20 -40 27 -9Z',a)
@@ -79,10 +79,13 @@ function animalHead(o,t,f,a,ear){
    if(n==='panda')oval(11,-5,10,13,a,0,.52)
   }
  }
- const x=n==='dog'?12:n==='elephant'?17:11,y=n==='dog'?-9:-5
- if(blink)line([x-4,y,x,y+3,x+4,y],2.4)
+ animalEye(o,t,n==='dog'?12:n==='elephant'?17:11,n==='dog'?-9:-5,n==='panda')
+}
+// Shared eye, so every animal blinks, sleeps, worries and glares the same way.
+function animalEye(o,t,x,y,patch){
+ if(has(o,'sleepy')||Math.sin(t*1.55)>.995)line([x-4,y,x,y+3,x+4,y],2.4)
  else{
-  if(n==='panda')oval(x,y,5.6,6.5,cream,0)
+  if(patch)oval(x,y,5.6,6.5,cream,0)
   oval(x,y,3.4,4,ink,0)
  }
  if(has(o,'sad')||o.afraid)line([x-5,y-7,x+3,y-11],2.5)

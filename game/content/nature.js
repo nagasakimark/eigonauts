@@ -1,0 +1,37 @@
+// The outdoors, and buildings.
+words('Nature','thing',{
+ fire:{jp:'火',aka:['flame','campfire','bonfire'],made:'star',kg:30,does:['flame'],heat:60,
+  color:'#ff7a35',height:108,width:46,moves:true,draw(o,t,f){
+  part(0,-8,.2,()=>strip(-42,-7,84,14,'#8d5738'));part(0,-8,-.2,()=>strip(-42,-7,84,14,'#a9683f'))
+  flame(-17,-12,.62+.05*Math.sin(t*8),t+2);flame(17,-12,.56+.05*Math.sin(t*7+1),t+4);flame(0,-10,.92+.05*Math.sin(t*9),t)
+ }},
+ snow:{jp:'雪',aka:['snowball'],made:'ice',kg:3,heat:-18,
+  color:'#fbfdff',height:76,width:56,draw(o,t,f){
+  cut('M-54 -2Q-58 -18 -40 -22Q-38 -38 -20 -36Q-8 -54 10 -44Q26 -48 30 -30Q50 -28 54 -2Z',f);cut('M-50 -6Q-20 -14 -2 -8Q24 -20 48 -14L54 -2 -54 -2Z','#a9cfe6',0)
+  cut('M-54 -2Q-58 -18 -40 -22Q-38 -38 -20 -36Q-8 -54 10 -44Q26 -48 30 -30Q50 -28 54 -2Z',null)
+  for(const [x,y,k] of [[-30,-60,.8],[26,-64,1]])for(let j=0;j<3;j++)part(x,y,j*Math.PI/3+.2,()=>{line([0,-11*k,0,11*k],5.5);c.strokeStyle=cream;c.lineWidth=2.2;c.stroke()})
+ }},
+ moon:{jp:'月',made:'stone',kg:1000,does:['sky'],
+  color:'#ffe27a',height:100,width:46,moves:true,draw(o,t,f){
+  part(0,-48,-.22+.04*Math.sin(t),()=>{
+   cut('M12 -46Q-40 -42 -42 2Q-38 46 14 45Q32 43 40 32Q4 34 -6 4Q-10 -28 12 -46Z',f);cut('M-38 12Q-26 44 14 45Q32 43 40 32Q0 38 -20 8Z',shade,0)
+   oval(-25,-8,5,6,'#e8bd55',1.8);oval(-13,22,6,5,'#e8bd55',1.8);oval(-27,10,2.6,3,'#e8bd55',1.4)
+  });star(29,-70+2*Math.sin(t*3),8,cream)
+ }},
+ house:{jp:'家',aka:['home'],made:'wood',kg:9000,does:['surface','restful'],
+  color:'#f3d5a0',height:212,width:112,draw(o,t,f){
+  path([46,-168,48,-204,70,-205,70,-150],'#b5694a')
+  path([-88,-112,84,-118,90,0,-84,0],f);path([50,-117,84,-118,90,0,56,0],shade,0)
+  path([-110,-104,-70,-186,64,-192,110,-110],'#d9573f');path([64,-192,110,-110,84,-109,46,-190],'#a83d33',3);path([-64,-178,30,-182,32,-176,-68,-171],'#ffffff44',0)
+  for(const [x,y] of [[-70,-140],[-36,-128],[-4,-148],[30,-132]])cut(`M${x} ${y}Q${x+11} ${y+9} ${x+22} ${y-1}`,null,2.4)
+  path([-70,-88,-26,-90,-25,-46,-69,-45],'#a5dcec',3.4);line([-48,-89,-47,-46],3);line([-70,-67,-26,-68],3);path([-76,-45,-19,-46,-20,-36,-75,-35],'#b5694a',2.6)
+  path([6,-76,46,-78,48,0,8,0],'#4f8f8c');path([14,-66,38,-67,39,-42,15,-41],'#ffe9a8',2.6);oval(40,-34,3.6,4,gold,2)
+  path([0,-2,54,-3,58,4,-4,4],'#c9b294',2.4);for(const [x,f2] of [[-62,red],[-50,gold],[-37,red]]){oval(x,-50,5,5,f2,2)}
+ }},
+ gate:{jp:'門',made:'metal',kg:80,does:['surface'],
+  color:'#5f7f96',height:124,width:74,draw(o,t,f){
+  for(const x of [-70,52]){path([x,-104,x+17,-105,x+19,0,x-1,0],'#c98a5e');path([x-5,-116,x+22,-118,x+23,-103,x-5,-102],'#e0a878',3)}
+  for(let i=0;i<7;i++){const x=-44+i*14.5,h=78+14*Math.sin((i+.5)/7*3.14);path([x-3,-h,x,-h-9,x+3,-h,x+3,-6,x-3,-6],f,2.4)}
+  cut('M-50 -66Q0 -92 52 -68',null,9);cut('M-50 -66Q0 -92 52 -68',null,4,f);strip(-50,-26,102,8,f);oval(5,-48,5,5,gold,2)
+ }}
+})

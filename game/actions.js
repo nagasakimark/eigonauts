@@ -81,7 +81,7 @@ function dropActions(item,target,add){
  }
  if(tags.has('surface')&&target.grounded&&!equipped(target)&&!has(target,'broken')&&!airborne(item)){
   add('Place on '+target.name,(japanese[target.name]||target.name)+'の上に置く',()=>{
-   item.x=target.x;item.y=topOf(target);item.vx=item.vy=0;item.arriving=false
+   item.x=target.x;item.y=standOn(target);item.vx=item.vy=0;item.arriving=false
   })
  }
  add('Drop here','ここに置く',()=>{})

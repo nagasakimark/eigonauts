@@ -63,3 +63,10 @@ function fruitTop(){
  leafPair(0,-63,.52)
  oval(-16,-42,6,3,cream,0,-.65)
 }
+// One tongue of fire. Used by the word fire and by anything that is burning.
+function flame(x,y,k,t){
+ vignette(x,y,k,.05*Math.sin(t*7),()=>{
+  cut('M-4 2Q-44 -8 -34 -48Q-29 -38 -22 -38Q-28 -74 4 -100Q4 -78 18 -66Q22 -74 21 -82Q46 -52 36 -24Q28 2 -4 2Z','#ff7a35')
+  cut('M0 0Q-24 -6 -18 -34Q-11 -28 -8 -30Q-8 -50 6 -62Q8 -44 18 -34Q26 -4 0 0Z',gold,0)
+ })
+}

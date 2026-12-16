@@ -1,0 +1,579 @@
+word,type,japanese,frequency,textbooks,note
+new,adjective,新しい,6.25,NH5,
+good,adjective,良い,6.12,NH5 NH6,no clear picture: decide
+great,adjective,素晴らしい,5.88,NH5 NH6,no clear picture: decide
+man,noun,男性,5.82,NH5,
+long,adjective,長い,5.81,LT1 NH5,
+same,adjective,同じ,5.8,picture dictionary,no clear picture: decide
+high,adjective,高い,5.75,NH5,needs a look or behaviour
+old,adjective,古い,5.75,NH5,
+house,noun,家,5.71,NH5 NH6,
+school,place,学校,5.71,picture dictionary,building or place
+big,adjective,大きい,5.67,LT1 NH5,
+city,place,都市,5.61,picture dictionary,building or place
+different,adjective,違う,5.59,picture dictionary,no clear picture: decide
+full,adjective,満腹,5.54,picture dictionary,
+bad,adjective,悪い,5.53,NH5 NH6,no clear picture: decide
+hard,adjective,硬い,5.53,picture dictionary,
+water,noun,水をやる,5.52,NH5,
+head,noun,頭,5.51,LT1,body part: decide how it should appear
+small,adjective,小さい,5.51,LT1 NH5,
+white,adjective,白,5.51,LT1 LT2,
+open,adjective,開いている,5.48,picture dictionary,needs a look or behaviour
+black,adjective,黒,5.46,LT1 LT2,
+car,noun,車,5.45,picture dictionary,
+face,noun,顔,5.45,picture dictionary,body part: decide how it should appear
+kind,adjective,優しい,5.45,NH5,
+president,noun,社長,5.45,picture dictionary,
+book,noun,本,5.43,picture dictionary,
+young,adjective,若い,5.43,picture dictionary,
+hand,noun,手,5.41,picture dictionary,body part: decide how it should appear
+body,noun,体,5.4,picture dictionary,body part: decide how it should appear
+room,noun,部屋,5.39,picture dictionary,
+girl,noun,女の子,5.38,NH5,
+nice,adjective,素敵な,5.37,NH5 NH6,no clear picture: decide
+international,adjective,国際的な,5.36,NH5 NH6,no clear picture: decide
+happy,adjective,嬉しい,5.35,LT1,
+woman,noun,女性,5.35,NH5,
+special,adjective,特別な,5.34,picture dictionary,no clear picture: decide
+watch,noun,時計,5.34,NH5 NH6,
+light,adjective,軽い,5.33,picture dictionary,
+low,adjective,低い,5.33,NH5,needs a look or behaviour
+red,adjective,赤,5.32,LT1 LT2,
+heart,noun,ハート,5.31,LT1,
+fire,noun,火,5.3,picture dictionary,
+fun,adjective,楽しい,5.3,NH5 NH6,needs a look or behaviour
+easy,adjective,簡単,5.29,picture dictionary,no clear picture: decide
+street,place,道,5.28,picture dictionary,building or place
+baby,noun,赤ちゃん,5.26,NH5,
+father,noun,父,5.26,picture dictionary,
+mother,noun,母,5.24,picture dictionary,
+town,place,町,5.24,NH5 NH6,building or place
+fine,adjective,,5.23,picture dictionary,no clear picture: decide
+school office,place,事務室,5.23,LT2,building or place
+space,place,宇宙,5.23,picture dictionary,building or place
+beautiful,adjective,美しい,5.22,NH5 NH6,
+strong,adjective,強い,5.22,NH5,
+TV,noun,テレビ,5.2,NH5 NH6,
+star,noun,星形,5.19,LT1,
+present,noun,プレゼント,5.18,NH5 NH6,
+boy,noun,男の子,5.17,NH5,
+gold,adjective,金,5.17,LT2,
+king,noun,王,5.17,picture dictionary,
+bank,place,銀行,5.16,picture dictionary,building or place
+church,place,教会,5.16,NH5 NH6,building or place
+hot,adjective,暑い,5.16,LT2 NH6,
+park,place,公園,5.16,NH5 NH6,building or place
+cool,adjective,かっこいい,5.15,NH5 NH6,needs a look or behaviour
+music room,place,音楽室,5.15,LT2,building or place
+round,adjective,丸い,5.14,LT1,
+blue,adjective,青,5.13,LT1 LT2,
+fast,adjective,速い,5.13,NH5,
+green,adjective,緑,5.13,LT1 LT2,
+picture,noun,絵,5.13,picture dictionary,
+key,noun,鍵,5.12,picture dictionary,
+brother,noun,兄弟,5.11,picture dictionary,
+cup,noun,カップ,5.11,picture dictionary,
+post office,place,郵便局,5.11,NH5 NH6,building or place
+amazing,adjective,驚くべき,5.1,NH5 NH6,
+dog,noun,犬,5.1,LT1 NH6,
+door,noun,ドア,5.08,picture dictionary,
+hair,noun,髪,5.08,picture dictionary,body part: decide how it should appear
+bed,noun,ベッド,5.07,NH5 NH6,
+difficult,adjective,難しい,5.07,picture dictionary,no clear picture: decide
+hospital,place,病院,5.07,NH5 NH6,building or place
+popular,adjective,人気のある,5.07,NH5 NH6,no clear picture: decide
+table,noun,テーブル,5.05,picture dictionary,
+ball,noun,ボール,5.04,picture dictionary,
+box,noun,箱,5.04,picture dictionary,
+card,noun,カード,5.04,picture dictionary,
+wall,noun,壁,5.04,picture dictionary,
+river,place,川,5.03,NH6,building or place
+rock,noun,岩,5.03,picture dictionary,
+album,noun,アルバム,5.02,picture dictionary,
+cold,adjective,寒い,5.02,LT2 NH6,
+eye,noun,目,5.02,LT1,body part: decide how it should appear
+funny,adjective,面白い,5.02,NH5,
+brown,adjective,茶色,5.01,LT1 LT2,
+island,place,島,5.01,picture dictionary,building or place
+station,place,駅,5.01,NH5 NH6,building or place
+ice,noun,氷,5.0,picture dictionary,
+interesting,adjective,面白い,5.0,NH5 NH6,no clear picture: decide
+clean,adjective,掃除する,4.97,NH6,
+computer,noun,コンピューター,4.97,NH5 NH6,
+favorite,adjective,お気に入り,4.97,NH5 NH6,no clear picture: decide
+sun,noun,太陽,4.97,picture dictionary,
+heavy,adjective,重い,4.96,picture dictionary,
+train,noun,電車,4.96,NH5 NH6,
+hotel,place,ホテル,4.95,picture dictionary,building or place
+sister,noun,姉妹,4.95,picture dictionary,
+active,adjective,活動的,4.93,NH5,
+science room,place,理科室,4.93,LT2,building or place
+ship,noun,船,4.93,picture dictionary,
+beach,place,海岸,4.92,picture dictionary,building or place
+fan,noun,扇子,4.92,picture dictionary,
+light blue,adjective,水色,4.92,picture dictionary,two-word colour: needs parser support
+sweet,adjective,甘い,4.91,picture dictionary,
+closed,adjective,閉まっている,4.9,picture dictionary,needs a look or behaviour
+doctor,noun,医者,4.9,NH5 NH6,
+fish,noun,魚,4.9,NH5 NH6,
+plant,noun,植物,4.89,picture dictionary,
+shop,place,店,4.88,picture dictionary,building or place
+sick,adjective,病気,4.88,picture dictionary,
+teacher,noun,先生,4.88,NH5 NH6,
+camera,noun,カメラ,4.87,picture dictionary,
+coffee,noun,コーヒー,4.86,NH5,
+library,place,図書室,4.86,LT2 NH5 NH6,building or place
+queen,noun,女王,4.86,picture dictionary,
+glass,noun,グラス,4.85,NH5 NH6,
+police officer,noun,警察官,4.85,NH5 NH6,
+slow,adjective,遅い,4.85,NH5,
+tree,noun,木,4.85,LT1,
+wonderful,adjective,素晴らしい,4.85,NH5 NH6,
+airport,place,空港,4.84,picture dictionary,building or place
+famous,adjective,有名な,4.84,NH5 NH6,no clear picture: decide
+police station,place,警察署,4.84,NH5 NH6,building or place
+sad,adjective,悲しい,4.84,LT1,
+square,noun,四角,4.84,LT1,shape
+bus,noun,バス,4.83,NH5 NH6,
+computer room,place,コンピュータ室,4.83,LT2,building or place
+fire station,place,消防署,4.83,NH5 NH6,building or place
+hot dog,noun,ホットドッグ,4.83,NH5,
+lake,place,湖,4.83,NH6,building or place
+mouth,noun,口,4.83,LT1,body part: decide how it should appear
+smart,adjective,賢い,4.83,NH5,
+rose,noun,バラ,4.82,picture dictionary,
+department store,place,デパート,4.81,picture dictionary,building or place
+ring,noun,指輪,4.81,picture dictionary,
+silver,adjective,銀,4.81,LT2,
+artist,noun,芸術家,4.8,NH5 NH6,
+city hall,place,市役所,4.8,picture dictionary,building or place
+window,noun,窓,4.8,picture dictionary,
+bag,noun,かばん,4.79,NH5 NH6,
+cat,noun,猫,4.78,LT1 NH6,
+van,noun,バン,4.78,picture dictionary,
+bridge,place,橋,4.77,picture dictionary,building or place
+garden,place,庭,4.77,picture dictionary,building or place
+apple,noun,りんご,4.76,LT2,
+horse,noun,馬,4.76,LT1 NH6,
+map,noun,地図,4.76,picture dictionary,
+bus stop,place,バス停,4.75,NH5 NH6,building or place
+busy,adjective,忙しい,4.75,picture dictionary,no clear picture: decide
+farm,place,農場,4.75,picture dictionary,building or place
+excited,adjective,興奮した,4.74,LT1,
+arm,noun,腕,4.73,picture dictionary,body part: decide how it should appear
+mountain,place,山,4.73,NH6,building or place
+tea,noun,お茶,4.73,NH5,
+hot spring,place,温泉,4.72,picture dictionary,building or place
+sky,place,空,4.72,picture dictionary,building or place
+bear,noun,熊,4.71,NH6,
+boat,noun,ボート,4.71,picture dictionary,
+cheap,adjective,安い,4.71,picture dictionary,needs a look or behaviour
+fantastic,adjective,素晴らしい,4.71,NH5 NH6,
+gas station,place,ガソリンスタンド,4.71,picture dictionary,building or place
+museum,place,博物館,4.71,NH5 NH6,building or place
+rain,noun,雨,4.71,picture dictionary,
+tired,adjective,疲れた,4.71,LT1,
+warm,adjective,暖かい,4.71,NH6,
+forest,place,森,4.7,NH6,building or place
+moon,noun,三日月,4.7,LT1,
+ocean,place,海,4.7,picture dictionary,building or place
+chair,noun,椅子,4.69,NH5 NH6,
+expensive,adjective,高い,4.69,picture dictionary,needs a look or behaviour
+writer,noun,作家,4.69,NH5 NH6,
+yellow,adjective,黄色,4.69,LT1 LT2,
+restaurant,place,レストラン,4.68,NH5 NH6,building or place
+soft,adjective,柔らかい,4.68,picture dictionary,
+sugar,noun,砂糖,4.68,picture dictionary,
+surprised,adjective,驚いた,4.68,LT1,
+lawyer,noun,弁護士,4.67,picture dictionary,
+shoes,noun,靴,4.67,NH6,
+angry,adjective,怒っている,4.66,LT1,
+fox,noun,狐,4.66,NH6,
+leg,noun,脚,4.66,picture dictionary,body part: decide how it should appear
+milk,noun,牛乳,4.66,NH5,
+snow,noun,雪,4.66,picture dictionary,
+cook,noun,料理する,4.65,NH5 NH6,
+cute,adjective,かわいい,4.65,LT1 NH5 NH6,
+friendly,adjective,友好的,4.64,NH5,
+truck,noun,トラック,4.64,picture dictionary,
+bird,noun,鳥,4.63,NH6,
+chicken,noun,鶏肉,4.63,LT1 NH6,
+meat,noun,肉,4.63,NH6,
+neck,noun,首,4.63,picture dictionary,body part: decide how it should appear
+shirt,noun,シャツ,4.63,LT2 NH6,
+stadium,place,スタジアム,4.63,NH5 NH6,building or place
+orange,adjective,オレンジ,4.62,LT1 LT2,
+orange fruit,noun,オレンジ,4.62,LT2,
+ticket,noun,チケット,4.61,NH5 NH6,
+salt,noun,塩,4.6,picture dictionary,
+lunch room,place,給食室,4.59,LT2,building or place
+green tea,noun,緑茶,4.58,NH5,
+teeth,noun,歯,4.58,picture dictionary,body part: decide how it should appear
+T-shirt,noun,Tシャツ,4.57,NH6,
+cheese,noun,チーズ,4.57,NH6,
+yellow green,adjective,黄緑,4.56,picture dictionary,two-word colour: needs parser support
+circle,noun,丸,4.55,LT1,shape
+dirty,adjective,汚い,4.55,picture dictionary,
+factory,place,工場,4.55,picture dictionary,building or place
+rice,noun,ご飯,4.55,NH5,
+exciting,adjective,わくわくする,4.54,NH5 NH6,no clear picture: decide
+bike,noun,自転車,4.53,NH5 NH6,
+cake,noun,ケーキ,4.53,picture dictionary,
+hat,noun,帽子,4.53,LT2 NH6,
+pilot,noun,パイロット,4.52,NH5 NH6,
+pink,adjective,桃色,4.52,LT1 LT2,
+singer,noun,歌手,4.52,NH5 NH6,
+tall,adjective,背が高い,4.52,picture dictionary,
+cap,noun,キャップ,4.51,NH6,
+nose,noun,鼻,4.51,LT1,body part: decide how it should appear
+voice actor,noun,声優,4.51,picture dictionary,
+bread,noun,パン,4.5,NH5,
+shoulder,noun,肩,4.5,LT1,body part: decide how it should appear
+tower,place,塔,4.5,picture dictionary,building or place
+chocolate,noun,チョコレート,4.49,picture dictionary,
+guitar,noun,ギター,4.48,NH5,
+pants,noun,ズボン,4.48,LT2 NH6,
+gate,noun,門,4.47,picture dictionary,
+ice cream,noun,アイスクリーム,4.47,picture dictionary,
+cloud,noun,雲,4.46,picture dictionary,
+egg,noun,卵,4.46,NH6,
+baseball player,noun,野球選手,4.45,NH5 NH6,
+castle,place,城,4.45,NH5 NH6,building or place
+gray,adjective,灰色,4.45,LT1 LT2,
+hungry,adjective,お腹空いた,4.45,LT1,
+temple,place,お寺,4.45,NH5 NH6,building or place
+uncle,noun,叔父,4.45,picture dictionary,
+bath,noun,風呂,4.44,picture dictionary,
+junior high school,place,中学校,4.44,NH5 NH6,building or place
+clock,noun,時計,4.43,picture dictionary,
+desk,noun,机,4.43,NH5 NH6,
+ear,noun,耳,4.43,LT1,body part: decide how it should appear
+gym,place,体育館,4.43,LT2,building or place
+pizza,noun,ピザ,4.43,NH5,
+rice ball,noun,おにぎり,4.43,NH5,
+designer,noun,デザイナー,4.42,picture dictionary,
+diamond,noun,菱形,4.42,LT1,shape
+flower,noun,花,4.42,picture dictionary,
+nervous,adjective,緊張している,4.42,picture dictionary,
+cousin,noun,いとこ,4.41,picture dictionary,
+dragon,noun,竜,4.41,LT1,
+telephone,noun,電話,4.41,picture dictionary,
+cooking room,place,調理室,4.4,LT2,building or place
+desert,place,砂漠,4.4,NH6,building or place
+nurse,noun,看護師,4.4,NH5 NH6,
+pot,noun,鍋,4.4,picture dictionary,
+rain forest,place,熱帯雨林,4.4,NH6,building or place
+soccer player,noun,サッカー選手,4.4,picture dictionary,
+entrance,place,玄関,4.39,LT2,building or place
+office worker,noun,会社員,4.39,NH5 NH6,
+comic book,noun,漫画,4.38,NH5 NH6,
+pen,noun,ペン,4.38,LT2,
+scary,adjective,怖い,4.37,LT1,
+tongue,noun,舌,4.37,picture dictionary,body part: decide how it should appear
+coat,noun,コート,4.36,picture dictionary,
+juice,noun,ジュース,4.36,NH5,
+reporter,noun,記者,4.35,picture dictionary,
+theater,place,劇場,4.35,picture dictionary,building or place
+wolf,noun,狼,4.35,picture dictionary,
+delicious,adjective,美味しい,4.34,picture dictionary,
+glasses,noun,眼鏡,4.34,picture dictionary,
+boots,noun,ブーツ,4.33,LT2,
+brave,adjective,勇敢,4.33,NH5,
+knee,noun,膝,4.33,picture dictionary,body part: decide how it should appear
+plastic bag,noun,プラスチック袋,4.33,picture dictionary,
+uniform,noun,制服,4.33,NH6,
+jacket,noun,ジャケット,4.32,LT2,
+purple,adjective,紫,4.32,LT1 LT2,
+elementary school,place,小学校,4.31,NH5 NH6,building or place
+mouse,noun,鼠,4.31,LT1 NH6,
+piano,noun,ピアノ,4.31,NH5,
+bat,noun,バット,4.3,NH5 NH6,
+calendar,noun,カレンダー,4.3,LT2,
+tiger,noun,虎,4.3,LT1 NH6,
+beef,noun,牛肉,4.29,NH6,
+candy,noun,キャンディー,4.29,picture dictionary,
+flower shop,place,花屋,4.29,picture dictionary,building or place
+fire fighter,noun,消防士,4.28,NH5 NH6,
+pin,noun,ピン,4.28,picture dictionary,
+soccer shoes,noun,サッカーシューズ,4.26,NH5 NH6,
+lion,noun,ライオン,4.25,NH6,
+spider,noun,蜘蛛,4.25,LT1,
+grandfather,noun,祖父,4.24,picture dictionary,
+baker,noun,パン屋さん,4.23,NH5 NH6,
+brush,noun,筆,4.23,picture dictionary,
+snake,noun,蛇,4.23,LT1 NH6,
+swimming pool,place,プール,4.23,picture dictionary,building or place
+bitter,adjective,苦い,4.21,picture dictionary,
+dish,noun,皿,4.21,picture dictionary,
+duck,noun,鴨,4.21,picture dictionary,
+nail,noun,爪,4.21,picture dictionary,body part: decide how it should appear
+phoenix,noun,鳳凰,4.21,picture dictionary,
+scientist,noun,科学者,4.21,NH5 NH6,
+corn,noun,とうもろこし,4.19,LT2,
+pie,noun,パイ,4.19,NH5,
+sheep,noun,羊,4.19,LT1,
+taxi,noun,タクシー,4.19,NH5 NH6,
+cherry,noun,さくらんぼ,4.18,LT2,
+garbage,noun,ゴミ,4.18,picture dictionary,
+dam,place,ダム,4.17,picture dictionary,building or place
+gentle,adjective,穏やか,4.17,NH5,
+jam,noun,ジャム,4.17,picture dictionary,
+treasure,noun,宝物,4.17,NH5 NH6,
+aunt,noun,叔母,4.16,picture dictionary,
+shy,adjective,内気,4.16,NH5,
+bacon,noun,ベーコン,4.15,NH6,
+classroom,place,教室,4.15,LT2,building or place
+farmer,noun,農家,4.15,NH5 NH6,
+salad,noun,サラダ,4.15,NH5,
+soup,noun,スープ,4.15,NH5,
+cow,noun,牛,4.14,LT1,
+grandmother,noun,祖母,4.14,picture dictionary,
+pig,noun,豚,4.14,picture dictionary,
+shopping mall,place,ショッピングモール,4.14,picture dictionary,building or place
+thunder,noun,雷,4.14,picture dictionary,
+zoo,place,動物園,4.14,NH5 NH6,building or place
+beef bowl,noun,牛丼,4.13,NH5,
+sandwich,noun,サンドイッチ,4.13,NH5,
+deer,noun,鹿,4.12,picture dictionary,
+ham,noun,ハム,4.12,NH6,
+drum,noun,ドラム,4.11,NH5,
+potato,noun,じゃがいも,4.11,LT2,
+green pepper,noun,ピーマン,4.1,LT1 LT2,
+lemon,noun,レモン,4.1,picture dictionary,
+shark,noun,サメ,4.1,NH5 NH6,
+jeans,noun,ジーンズ,4.09,NH6,
+olive,noun,オリーブ,4.09,picture dictionary,
+elephant,noun,象,4.08,LT1 NH6,
+basket,noun,かご,4.07,picture dictionary,
+bucket,noun,バケツ,4.07,picture dictionary,
+cookie,noun,クッキー,4.07,picture dictionary,
+ink,noun,インク,4.07,picture dictionary,
+monkey,noun,猿,4.07,LT1 NH6,
+nest,noun,巣,4.07,LT1,
+rainbow,noun,虹,4.07,picture dictionary,
+shorts,noun,短パン,4.07,LT2,
+sunny,adjective,晴れ,4.07,LT2 NH6,already means sun
+toe,noun,足の指,4.07,picture dictionary,body part: decide how it should appear
+doll,noun,人形,4.06,picture dictionary,
+smartphone,noun,スマートフォン,4.06,NH5 NH6,
+lamp,noun,ランプ,4.05,picture dictionary,
+rabbit,noun,兎,4.05,LT1 NH6,
+subway,noun,地下鉄,4.05,picture dictionary,
+tablet,noun,タブレット,4.05,NH5 NH6,
+gloves,noun,手袋,4.04,NH6,
+nut,noun,ナッツ,4.04,picture dictionary,
+soda,noun,ソーダ,4.04,NH5,
+fork,noun,フォーク,4.03,picture dictionary,
+pork,noun,豚肉,4.03,NH6,
+socks,noun,靴下,4.03,NH6,
+dictionary,noun,辞書,4.02,NH5 NH6,
+goat,noun,山羊,4.02,picture dictionary,
+mineral water,noun,ミネラルウォーター,4.02,NH5,
+musician,noun,音楽家,4.01,picture dictionary,
+salmon,noun,鮭,4.01,NH6,
+thumb,noun,親指,4.01,picture dictionary,body part: decide how it should appear
+banana,noun,バナナ,4.0,LT1 LT2,
+bean,noun,豆,3.98,picture dictionary,
+convenience store,place,コンビニ,3.98,NH5 NH6,building or place
+pond,place,池,3.98,picture dictionary,building or place
+whale,noun,鯨,3.98,NH5 NH6,
+steak,noun,ステーキ,3.97,NH5,
+comedian,noun,芸人,3.96,NH5 NH6,
+fried chicken,noun,唐揚げ,3.96,NH5,
+skirt,noun,スカート,3.96,picture dictionary,
+toast,noun,トースト,3.96,picture dictionary,
+blue whale,noun,,3.95,picture dictionary,
+elevator,noun,エレベーター,3.95,picture dictionary,
+pencil,noun,鉛筆,3.95,LT2,
+idol,noun,アイドル,3.94,picture dictionary,
+pencil case,noun,筆箱,3.94,LT2,
+butterfly,noun,蝶,3.93,picture dictionary,
+airplane,noun,飛行機,3.92,picture dictionary,
+researcher,noun,研究者,3.92,NH5 NH6,
+fried egg,noun,目玉焼き,3.91,picture dictionary,
+vet,noun,獣医,3.9,NH5 NH6,
+frog,noun,蛙,3.89,NH6,
+onion,noun,玉ねぎ,3.89,LT1 LT2,
+polar bear,noun,,3.89,picture dictionary,
+umbrella,noun,傘,3.89,NH5 NH6,
+sea turtle,noun,海亀,3.88,NH5 NH6,
+shiny,adjective,光る,3.88,LT1,
+sour,adjective,酸っぱい,3.88,picture dictionary,
+spoon,noun,スプーン,3.88,picture dictionary,
+marker,noun,マーカー,3.87,LT2,
+owl,noun,梟,3.87,LT1,
+ant,noun,蟻,3.86,picture dictionary,
+curry and rice,noun,カレーライス,3.86,NH5,
+dentist,noun,歯医者,3.86,picture dictionary,
+potato chips,noun,ポテトチップス,3.86,picture dictionary,
+wheelchair,noun,車椅子,3.86,picture dictionary,
+tomato,noun,トマト,3.85,LT1 LT2,
+elbow,noun,肘,3.84,picture dictionary,body part: decide how it should appear
+nursery school teacher,noun,保育士,3.84,picture dictionary,
+ruler,noun,もの刺し,3.84,LT2,
+pumpkin,noun,かぼちゃ,3.83,picture dictionary,
+cube,noun,立方体,3.82,picture dictionary,shape
+yacht,noun,ヨット,3.82,picture dictionary,
+hawk,noun,鷹,3.81,picture dictionary,
+ribbon,noun,リボン,3.81,picture dictionary,
+sofa,noun,ソファ,3.81,picture dictionary,
+colorful,adjective,カラフル,3.8,NH5 NH6,
+glue,noun,のり,3.8,picture dictionary,
+sausage,noun,ソーセージ,3.8,NH5,
+spicy,adjective,辛い,3.8,picture dictionary,
+french fries,noun,フライドポテト,3.79,NH5,
+kindergarten,place,幼稚園,3.79,picture dictionary,building or place
+playground,place,運動場,3.79,LT2,building or place
+shrimp,noun,エビ,3.79,picture dictionary,
+penguin,noun,ペンギン,3.78,NH5 NH6,
+supermarket,place,スーパー,3.78,NH5 NH6,building or place
+sweater,noun,セーター,3.78,NH6,
+dinosaur,noun,恐竜,3.77,picture dictionary,
+jelly,noun,ゼリー,3.77,picture dictionary,
+peach,noun,桃,3.77,LT1 LT2,
+textbook,noun,教科書,3.77,NH5 NH6,
+crab,noun,蟹,3.76,NH5 NH6,
+glue stick,noun,のり,3.76,LT2,
+kindergarten teacher,noun,幼稚園の先生,3.76,picture dictionary,
+colored pencil,noun,色鉛筆,3.75,picture dictionary,
+cereal,noun,シリアル,3.74,picture dictionary,
+cola,noun,コーラ,3.74,picture dictionary,
+notebook,noun,ノート,3.74,LT2,
+rainy,adjective,雨,3.74,LT2 NH6,
+salty,adjective,塩辛い,3.74,picture dictionary,
+thirsty,adjective,喉が渇いた,3.74,picture dictionary,
+violin,noun,バイオリン,3.74,NH5,
+aurora,noun,オーロラ,3.73,picture dictionary,
+glove,noun,グローブ,3.73,NH5 NH6,
+grapes,noun,ぶどう,3.73,picture dictionary,
+magnet,noun,磁石,3.73,LT2,
+popcorn,noun,ポップコーン,3.73,picture dictionary,
+shrine,place,神社,3.73,NH5 NH6,building or place
+vest,noun,ベスト,3.73,picture dictionary,
+amusement park,place,遊園地,3.72,NH5 NH6,building or place
+rug,noun,敷物,3.72,picture dictionary,
+strawberry,noun,いちご,3.72,LT1 LT2,
+mug,noun,マグカップ,3.71,NH5 NH6,
+recorder,noun,リコーダー,3.71,NH5,
+sticker,noun,シール,3.71,NH5 NH6,
+arts and crafts room,place,図工室,3.68,LT2,building or place
+grilled fish,noun,焼き魚,3.68,NH5,
+sleepy,adjective,眠い,3.68,LT1,
+sushi,noun,寿司,3.68,NH5,
+dolphin,noun,イルカ,3.67,NH5 NH6,
+snail,noun,カタツムリ,3.67,picture dictionary,
+panda,noun,パンダ,3.65,LT1 NH6,
+spaghetti,noun,スパゲッティ,3.65,NH5,
+camel,noun,ラクダ,3.64,NH6,
+shaved ice,noun,かき氷,3.64,picture dictionary,
+tuna,noun,マグロ,3.64,picture dictionary,
+Eco-friendly bag,noun,エコバッグ,3.63,picture dictionary,
+mushroom,noun,きのこ,3.63,LT2,
+yogurt,noun,ヨーグルト,3.63,picture dictionary,
+carrot,noun,にんじん,3.62,LT1 LT2,
+gorilla,noun,ゴリラ,3.62,LT1 NH6,
+mosquito,noun,蚊,3.61,picture dictionary,
+pudding,noun,プリン,3.61,picture dictionary,
+astronaut,noun,宇宙飛行士,3.6,NH5 NH6,
+tuna bowl,noun,まぐろ丼,3.6,picture dictionary,
+flight attendant,noun,客室乗務員,3.58,NH5 NH6,
+pineapple,noun,パイナップル,3.58,LT1 LT2,
+windy,adjective,風が強い,3.57,NH6,
+aquarium,place,水族館,3.56,NH5 NH6,building or place
+furry,adjective,毛だらけ,3.56,LT1,
+game programmer,noun,ゲームプログラマー,3.56,picture dictionary,
+lettuce,noun,レタス,3.56,picture dictionary,
+mango,noun,マンゴー,3.56,picture dictionary,
+programmer,noun,プログラマー,3.56,NH5 NH6,
+cabbage,noun,キャベツ,3.55,LT2,
+cloudy,adjective,曇り,3.55,LT2 NH6,needs a look or behaviour
+fried noodles,noun,焼きそば,3.54,NH5,
+unicorn,noun,ユニコーン,3.54,picture dictionary,
+waterfall,place,滝,3.54,picture dictionary,building or place
+beetle,noun,甲虫,3.53,picture dictionary,
+cream puff,noun,シュークリーム,3.51,picture dictionary,
+broccoli,noun,ブロッコリー,3.5,picture dictionary,
+humid,adjective,蒸し暑い,3.5,NH6,no clear picture: decide
+kangaroo,noun,カンガルー,3.5,picture dictionary,
+moth,noun,蛾,3.5,LT1,
+crocodile,noun,ワニ,3.49,NH6,
+spinach,noun,ほうれん草,3.48,picture dictionary,
+barley tea,noun,麦茶,3.47,picture dictionary,
+pear,noun,梨,3.47,picture dictionary,
+octopus,noun,蛸,3.46,NH6,
+snowy,adjective,雪,3.46,LT2 NH6,
+hamburger,noun,ハンバーガー,3.45,NH5,
+squid,noun,イカ,3.44,picture dictionary,
+bookstore,place,本屋,3.42,NH5 NH6,building or place
+cucumber,noun,きゅうり,3.41,LT1 LT2,
+teacher's office,place,職員室,3.41,LT2,building or place
+zebra,noun,シマウマ,3.4,NH6,
+restroom,place,お手洗い,3.39,LT2,building or place
+apron,noun,エプロン,3.36,picture dictionary,
+sea otter,noun,ラッコ,3.36,picture dictionary,
+pancake,noun,パンケーキ,3.35,NH5,
+ramen,noun,ラーメン,3.35,NH5,
+watermelon,noun,スイカ,3.35,picture dictionary,
+pharmacist,noun,薬剤師,3.34,picture dictionary,
+racket,noun,ラケット,3.33,NH5 NH6,
+celery,noun,セロリ,3.32,picture dictionary,
+giraffe,noun,キリン,3.32,NH6,
+melon,noun,メロン,3.32,LT2,
+donut,noun,ドーナツ,3.31,picture dictionary,
+figure skater,noun,フィギュアスケーター,3.31,picture dictionary,
+hamster,noun,ハムスター,3.31,picture dictionary,
+kiwi fruit,noun,キウイ,3.31,LT2,
+footprints,noun,足跡,3.29,LT1,
+wild boar,noun,猪,3.29,picture dictionary,
+jellyfish,noun,クラゲ,3.25,NH5 NH6,
+quilt,noun,掛け布団,3.25,picture dictionary,
+rectangle,noun,長方形,3.24,LT1,shape
+eel,noun,鰻,3.23,picture dictionary,
+sweatshirt,noun,トレーナー,3.19,NH6,
+shellfish,noun,貝,3.15,picture dictionary,
+firefly,noun,蛍,3.13,picture dictionary,
+hippo,noun,カバ,3.13,picture dictionary,
+grilled eel,noun,うなぎ,3.11,NH5,
+mantis,noun,カマキリ,3.11,picture dictionary,
+cartoonist,noun,漫画家,3.07,picture dictionary,
+stag beetle,noun,クワガタ,3.07,picture dictionary,
+koala,noun,コアラ,3.04,NH6,
+dragonfly,noun,トンボ,3.03,picture dictionary,
+grasshopper,noun,バッタ,3.03,picture dictionary,
+eggplant,noun,なす,3.01,picture dictionary,
+florist,noun,花屋さん,3.01,picture dictionary,
+starfish,noun,ヒトデ,3.0,picture dictionary,
+harmonica,noun,ハーモニカ,2.97,NH5,
+eraser,noun,消しゴム,2.94,LT2,
+keyboard harmonica,noun,鍵盤ハーモニカ,2.94,NH5,
+crepe,noun,クレープ,2.87,picture dictionary,
+savanna,place,サバンナ,2.83,NH6,building or place
+orangutan,noun,オランウータン,2.8,NH6,
+radish,noun,大根,2.78,picture dictionary,
+mountaineer,noun,登山家,2.76,NH5 NH6,
+miso soup,noun,味噌汁,2.75,picture dictionary,
+iguana,noun,イグアナ,2.74,picture dictionary,
+manatee,noun,,2.74,picture dictionary,
+nurse's office,place,保健室,2.73,LT2,building or place
+ladybug,noun,てんとう虫,2.67,picture dictionary,
+principal's office,place,校長室,2.64,LT2,building or place
+omelet,noun,オムレツ,2.63,NH5,
+cheese fondue,noun,チーズフォンデュ,2.59,picture dictionary,
+persimmon,noun,柿,2.54,picture dictionary,
+stapler,noun,ホッチキス,2.53,LT2,
+ballpoint pen,noun,ボールペン,2.52,picture dictionary,
+pencil sharpener,noun,鉛筆削り,2.51,LT2,
+seahorse,noun,タツノオトシゴ,2.5,LT1,
+cicada,noun,蝉,2.49,picture dictionary,
+tempura,noun,天ぷら,2.49,NH5,
+parfait,noun,パフェ,2.48,picture dictionary,
+soba,noun,そば,2.48,NH5,
+zookeeper,noun,飼育員,2.44,NH5 NH6,
+earthworm,noun,ミミズ,2.42,picture dictionary,
+oolong,noun,ウーロン茶,2.38,picture dictionary,
+unicycle,noun,一輪車,2.37,picture dictionary,
+xylophone,noun,木琴,2.37,NH5,
+gyoza,noun,餃子,1.92,picture dictionary,
+okonomiyaki,noun,お好み焼き,1.82,picture dictionary,
+patissier,noun,パティシエ,1.47,picture dictionary,

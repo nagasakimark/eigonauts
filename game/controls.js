@@ -1,12 +1,14 @@
 function pos(e){let b=canvas.getBoundingClientRect();return [(e.clientX-b.left)*W/b.width,(e.clientY-b.top)*H/b.height]}
 function topOf(o){return o.y-size(o)*(rigHeight(o))}
+// Chairs and beds are stood on at the seat, not at the top of the back.
+function standOn(o){return o.y-size(o)*(catalog[o.name].top??rigHeight(o))}
 function marker(o){return Math.max(120,topOf(o)-42)}
 function hitAt(x,y,exclude=null){
  const lift=gear.ride?seatHeight(gear.ride):0
  function hit(a){
   const relY=y+((a===player||a===gear.hat||a===gear.hand)?lift:0)
   const scale=size(a)*(a===gear.hat?.46:1)
-  return a!==exclude&&here(a)&&Math.abs(a.x-x)<catalog[a.name].width*scale&&
+  return a!==exclude&&here(a)&&Math.abs(a.x-x)<widthOf(a)*scale&&
    relY<a.y+9&&relY>(a.id!=null&&!exclude?marker(a)-31:a.y-rigHeight(a)*scale)
  }
  if(exclude&&hit(player))return player

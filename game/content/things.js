@@ -75,7 +75,7 @@ words('Things','thing',{
   color:'#93efff',height:84,width:52,draw(o,t,f,dance){
   box(-32,-64,64,64,f);path([-22,-27,4,-53,-22,-27,-22,-39],null,3);path([23,-37,-3,-11],null,3)
  }},
- fan:{jp:'せんぷうき',made:'metal',kg:4,does:['switchable'],heat:-6,
+ fan:{jp:'せんぷうき',made:'metal',kg:4,does:['switchable','wind'],heat:-6,
   color:gold,height:84,width:52,moves:true,draw(o,t,f,dance){
   box(-18,-12,36,12,f);oval(0,-44,34,34,cream);for(let j=0;j<3;j++){let r=(o.off||has(o,'broken')?0:t*12)+j*2.094;oval(15*Math.cos(r),-44+15*Math.sin(r),13,6,f,2,r)}
  }},

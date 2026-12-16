@@ -1,7 +1,7 @@
 // Rejects incomplete or misspelled words, rules and quests before they can reach a student. Loaded by run.cjs.
 {
  const faults=[],say=(who,what)=>faults.push(' ✗ '+who+': '+what)
- const fields=new Set('group kind jp aka made kg does eats likes heat carries seat sound color height width moves draw rig face looks'.split(' '))
+ const fields=new Set('group kind jp aka made kg does eats likes heat carries seat sound color height width moves draw rig face looks write speed inside top'.split(' '))
  const meanings={}
  for(const [name,w] of Object.entries(catalog)){
   const bad=what=>say(name,what)
@@ -32,6 +32,7 @@
   if(w.kind==='person'&&(w.does||[]).filter(t=>['repair','cultivate','helper','music'].includes(t)).length>1)bad('has two jobs')
   if(w.heat&&['person','animal'].includes(w.kind))bad('characters do not heat or cool a room')
  }
+ for(const [alias,name] of Object.entries(aliases))if(alias.includes(' ')&&axes.has(alias.split(' ')[0])&&!catalog[name.startsWith(alias.split(' ')[0])?name:''])say(name,'alias "'+alias+'" starts with an adjective, so that adjective would stop working')
  for(const [alias,name] of Object.entries(aliases))if(axes.has(alias)&&alias!=='orange')say(name,'alias "'+alias+'" is also an adjective')
  // Every trait, material and rule must connect to something real.
  const engine=fs.readdirSync('game').filter(f=>f.endsWith('.js')&&f!=='registry.js').map(f=>fs.readFileSync('game/'+f,'utf8')).join('\n')
@@ -39,7 +40,7 @@
   if(!new RegExp("['\" ]"+t+"['\" ]").test(engine)&&!Object.values(catalog).some(w=>[...w.eats||[],...w.likes||[]].includes(t)))say('trait '+t,'nothing in the game reads it')
   if(!['alive'].includes(t)&&!Object.keys(catalog).some(n=>baseFacts.get(n).includes(t)))say('trait '+t,'no word has it')
  }
- const derived=new Set(['soaks','metal','rhythm','cooling','cooled','frozen','airborne','portable','tall'])
+ const derived=new Set(['soaks','metal','burns','wet','airy','rhythm','cooling','cooled','frozen','airborne','portable','tall'])
  for(const r of reactionTable){
   for(const t of [r.on,r.not,r.near,r.unless].flatMap(s=>s?s.split(' '):[]))if(!traits[t]&&!axes.has(t)&&!derived.has(t))say('rule '+r.does,'unknown trait "'+t+'"')
   if(!r.feels&&!outcomes[r.does])say('rule '+r.does,'has no outcome')

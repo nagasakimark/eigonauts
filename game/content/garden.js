@@ -34,7 +34,7 @@ words('Garden','thing',{
   cut('M-26 -27Q-25 -50 -4 -62L-15 -31Z',cream,0)
   cut('M-16 -9Q17 -8 29 -36Q33 -5 1 -5Z',shade,0)
  }},
- rain:{jp:'雨',aka:['rain cloud','raincloud','rainfall','rainy cloud','rainstorm'],made:'cloud',kg:200,does:['sky','rain'],
+ rain:{jp:'雨',aka:['rain cloud','raincloud','rainfall','rainstorm'],made:'cloud',kg:200,does:['sky','rain'],
   color:'#a3c6da',height:128,width:65,moves:true,draw:(...a)=>cloudRig(...a)},
  sun:{jp:'太陽',aka:['sunlight','sunshine','sunny'],made:'star',kg:1000,does:['sky','sunlight'],heat:25,
   color:gold,height:102,width:53,moves:true,draw(o,t,f,dance){

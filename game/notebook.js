@@ -14,7 +14,7 @@ function notebook(o=null){
  const editing=!!o,d=$('div'),matches=$('#matches'),tabs=$('#tabs')
  $('form').style.display='flex';tabs.hidden=matches.hidden=false
  $('#ok').textContent=editing?'Change':'Create'
- $('#subject').textContent=editing?o.name+' · '+japanese[o.name]:''
+ $('#subject').textContent=editing?spell(o.name)+' · '+japanese[o.name]:''
  input.placeholder=editing?'e.g. dancing':'e.g. a flying cat'
  input.value=editing?o.mods.join(' '):''
  function button(parent,text,action,gloss){
@@ -46,7 +46,7 @@ function notebook(o=null){
   let attrs=(form?raw.slice(0,-form.length):raw).split(' ').filter(a=>axes.has(a))
   if(nouns.includes(word))name=word
   else attrs=combine(attrs,word,fromList)
-  input.value=[...attrs,name].join(' ')
+  input.value=[...attrs,spell(name)].join(' ')
   input.focus();refresh()
  }
  function refresh(){
@@ -60,7 +60,7 @@ function notebook(o=null){
    },'はずす')
   }
   const fixes=typed&&!found.length&&!parsed?corrections(typed,editing):[]
-  options=found.slice(0,6).map(w=>button(matches,w,()=>choose(w),japanese[w]))
+  options=found.slice(0,6).map(w=>button(matches,spell(w),()=>choose(w),japanese[w]))
   for(const fix of fixes)options.push(button(matches,fix.text,()=>{input.value=fix.text;refresh();input.focus()},fix.gloss))
   $('p').textContent=fixes.length?'Did you mean…?   このことばかな？':typed&&parsed?parsed.mods.concat(parsed.name).map(w=>japanese[w]).join(' · '):
     typed&&!found.length?'Try English words • 英語で入力してね':editing?'ことばなしで決定すると、もとの姿にもどるよ。':
@@ -72,7 +72,7 @@ function notebook(o=null){
   for(const group of groups)button(tabs,group,()=>{active=group;refresh()}).className=group===active?'active':''
   const entries=active==='My words'?knownWords(editing).map(w=>[w,japanese[w]]):Object.entries(lexicon[active])
   for(const [word,gloss] of entries){
-   const b=button(d,word,()=>choose(word,true),gloss)
+   const b=button(d,spell(word),()=>choose(word,true),gloss)
    if(parsed?.mods.includes(word)||parsed?.name===word)b.className='active'
   }
  }
