@@ -72,6 +72,10 @@ const clothes={
  randoseru(f=red){path([-30,-88,-14,-90,-14,-46,-30,-44],f,2.6);path([-30,-88,-14,-90,-15,-66,-29,-64],f,2);line([15,-89,18,-52],5);line([15,-89,18,-52],2.4)},
  skates(){for(const x of [-11,13]){path([x-11,-14,x+13,-15,x+18,-3,x-11,-3],cream,2.4);line([x-12,1,x+20,1],3.2)}},
  shorts(f=cream){path([-21,-50,24,-51,28,-26,3,-27,0,-32,-3,-26,-27,-25],f,3)},
+ // Father Christmas: white fur down the front and round the hem, and a wide belt.
+ santaCoat(f=red,fur='#fffaf2'){path([-21,-92,20,-91,31,-26,-30,-25],f,3);path([-5,-90,9,-90,10,-30,-6,-30],fur,0);path([-33,-34,34,-35,35,-21,-34,-20],fur,2.8);path([-27,-58,27,-59,28,-47,-28,-46],'#3a3648',2.2);strip(-7,-60,18,15,gold,0,2.2)},
+ // a mummy's bandages, on the body and down the legs
+ wraps(f='#fbf4de'){for(const [y,k] of [[-84,0],[-72,4],[-60,-3],[-48,3]])path([-22,y,23,y-k,24,y-k+8,-23,y+8],f,2);for(const x of [-11,13])for(const y of [-34,-24,-14])line([x-9,y,x+9,y-3],2);path([20,-50,36,-38,31,-33,18,-43],f,2)},
  // costumes
  horse(f='#b5713f'){for(const [x,k] of [[-62,0],[-50,1],[-2,0],[10,1]]){path([x-7,-34,x+7,-34,x+6,-6,x-6,-6],k?f:'#8a5230',2.6);path([x-8,-8,x+8,-8,x+9,0,x-9,0],'#4a3430',2.4)}cut('M-70 -40Q-90 -36 -86 -6Q-76 -10 -72 -22Z','#4a3430',2.8);cut('M24 -52Q30 -24 6 -20Q-40 -14 -66 -22Q-84 -40 -62 -52Q-40 -58 -24 -54Z',f,3)},
  goatLegs(f='#8a6248'){path([-22,-52,24,-52,28,-34,24,-16,14,-22,8,-14,-2,-22,-10,-14,-18,-22,-26,-18],f,2.8)},
@@ -106,6 +110,7 @@ const clothes={
 }
 // Pieces that sit behind the body.
 const backs={
+ sack(f='#b9834f'){cut('M-22 -96Q-40 -92 -62 -74Q-84 -44 -62 -18Q-40 -8 -16 -22Z',f,3.2);cut('M-66 -60Q-74 -42 -62 -28',null,3,rim);line([-30,-92,-18,-82],5);line([-30,-92,-18,-82],2,gold)},
  cape(f=red,t=0){cut(`M-18 -92Q-52 -58 -${60+4*Math.sin(t*4)} -14Q-30 -24 -14 -12L26 -18Q22 -58 18 -92Z`,f,3)},
  randoseru(f=red){path([-46,-90,-18,-92,-18,-44,-44,-42],f,3)},
  backpack(f='#4f8a6f'){path([-44,-96,-18,-98,-18,-40,-44,-38],f,3);path([-48,-106,-18,-108,-18,-96,-48,-94],gold,2.6)},
@@ -144,6 +149,8 @@ const hairBacks={
 // Each style is a front, and sometimes a back as well.
 const styles={long:['messy','long'],bob:['bob','bob'],straight:['fringe','waist'],bun:['side','bun'],topBun:['swept','topBun'],ponytail:['side','ponytail'],pigtails:['fringe','pigtails'],wild:['none','fluffy']}
 const hats={
+ santa(f=red,fur='#fffaf2'){cut('M-38 -60Q-36 -104 4 -112Q-30 -124 -62 -92L-54 -82Q-44 -88 -40 -60L42 -62Q40 -100 4 -112Z',f,3.4);cut('M-38 -60Q-34 -104 6 -110Q40 -102 42 -62Z',f,3.4);cut('M-28 -108Q-54 -108 -62 -84L-48 -78Q-42 -92 -22 -90Z',f,3.2);oval(-56,-78,10,10,fur,3);box(-46,-68,94,18,fur,8,3.2)},
+ wraps(f='#fbf4de'){cut('M-40 -34Q-46 -88 2 -90Q48 -88 45 -40Q26 -50 4 -44Q-18 -40 -26 -30Z',f,3.2);for(const d of ['M-41 -48Q0 -74 46 -50','M-38 -64Q4 -86 43 -64','M-24 -80Q10 -84 30 -80'])cut(d,null,2.2);path([-38,-44,-60,-30,-54,-20,-36,-34],f,2.4);path([-30,-8,36,-12,32,-1,-22,0],f,2.2)},
  cap(f='#3f62a8',peak=f){cut('M-39 -54Q-42 -94 2 -96Q40 -94 41 -56Z',f,3.4);path([6,-57,52,-62,62,-52,20,-47],peak,3);cut('M-28 -70Q-22 -84 -8 -88',null,3,rim)},
  officer(f='#3a64a8',trim='#243655',badge=gold){path([-42,-62,-48,-86,4,-98,50,-85,42,-60],f,3.4);path([-41,-63,43,-62,41,-53,-40,-54],trim,2.6);path([6,-54,54,-54,58,-45,14,-47],ink,2);star(3,-77,9,badge)},
  hardhat(f=gold){cut('M-40 -56Q-38 -98 3 -98Q42 -96 42 -56Z',f,3.4);path([-5,-99,11,-99,13,-58,-7,-58],f,2.4);path([-46,-60,50,-62,60,-52,44,-49,-43,-49],f,3);cut('M-29 -66Q-27 -84 -14 -90',null,3,rim)},
@@ -206,6 +213,7 @@ const hats={
  mask(f='#3a3f5c'){cut('M-34 -38Q-10 -42 38 -40L40 -18Q26 -12 14 -20Q4 -12 -12 -14Q-28 -16 -34 -38Z',f,2.6)}
 }
 const faces={
+ santaBeard(f='#f7f4ee'){for(const [x,y] of [[-20,-14],[33,-14]])oval(x,y,5,3.6,'#f58982',0);cut('M-33 -24Q-36 10 -14 18Q4 28 22 18Q42 8 40 -22Q32 -10 20 -11Q4 -6 -8 -10Q-24 -10 -33 -24Z',f,2.8);cut('M4 -14Q-10 -20 -15 -7Q-4 -3 5 -8Q16 -3 25 -8Q20 -20 4 -14Z',f,2.4);cut('M0 2Q6 6 12 1',null,2.2)},
  glasses(f){for(const x of [-8,26])box(x-12,-36,24,20,'#ffffff33',6,3);line([4,-27,14,-27])},
  roundGlasses(){for(const x of [-7,26])oval(x,-26,12,12,'#ffffff33',2.8);line([5,-27,14,-27],2.4)},
  moustache(f='#3b3342'){cut('M3 -18Q-9 -24 -13 -12Q-4 -13 5 -13Q16 -10 24 -14Q19 -24 8 -19Z',f,2)},

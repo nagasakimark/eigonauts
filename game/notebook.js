@@ -1,22 +1,16 @@
-// Follow-up suggestions adapt to objects already in the room.
-function starters(){
- const defaults=['apple','penguin','balloon','flower']
- if(scene!=='school')return defaults
- const nearby=objects.filter(here),quest=focusNPC&&!focusNPC.done?questBy[focusNPC.id]:null
- if(quest?.id==='grow'||room===4&&!quest)return nearby.some(a=>facts(a).has('plant')&&!a.did?.grow)
-  ?['water','rain','sun','watering can','fertilizer','seed']:['seed','plant','sapling','flower','tree','sunflower']
- return quest?.tries||(room===3&&!quest?questBy.band.tries:defaults)
-}
+// True while a student has pressed Create and still has to say which meaning.
+let asking=false
 function notebook(o=null){
+ asking=false
  dialog.className='writing'
  $('#title').textContent=o?'Add adjectives':'Create an object'
  selected=o;keys={};dest=route=drag=null
  const editing=!!o,d=$('div'),matches=$('#matches'),tabs=$('#tabs')
  $('form').style.display='flex';tabs.hidden=true;matches.hidden=false
  $('#ok').textContent=editing?'Change':'Create'
- $('#subject').textContent=editing?spell(o.name)+' · '+japanese[o.name]:''
+ $('#subject').textContent=editing?[...keptWords(o).map(spell),nameOf(o)].join(' ')+' · '+[...keptWords(o),o.name].map(w=>japanese[w]).join('・'):''
  input.placeholder=editing?'e.g. dancing':'e.g. a flying cat'
- input.value=editing?o.mods.map(spell).join(' '):''
+ input.value=editing?ownWords(o).map(spell).join(' '):''
  function button(parent,text,action,gloss){
   let b=document.createElement('button');b.textContent=text;b.onclick=action
   if(gloss){let s=document.createElement('small');s.textContent=gloss;b.append(s)}
@@ -37,39 +31,50 @@ function notebook(o=null){
   dialog.showModal();input.focus();return
  }
  // Students think of the words. The only help is the short row of suggestions.
- let options=[],cursor=-1
- function choose(word){
+ let options=[],cursor=-1,meanings=0
+ function choose(word,text){
   const raw=normalize(input.value).trim(),form=editing||axes.has(raw)?null:nounForm(raw)
-  let name=form?(aliases[form]||form):''
+  let name=form?form.includes('(')||asksWhich[form]?form:written(aliases[form]||form):''
   let attrs=(form?raw.slice(0,-form.length):raw).split(' ').filter(a=>axes.has(a))
-  if(nouns.includes(word))name=word
+  if(nouns.includes(word))name=text||written(word)
   else attrs=combine(twoWords[word]?attrs.filter(a=>a!==twoWords[word].split(' ')[0]):attrs,word)
-  input.value=[...attrs,name].map(spell).join(' ')
+  input.value=[...attrs.map(spell),name].filter(Boolean).join(' ')
+  const decided=asking&&!whichWord(input.value)
   input.focus();refresh()
+  if(decided)$('form').requestSubmit()
  }
  function refresh(){
-  cursor=-1;matches.replaceChildren();d.replaceChildren()
-  const typed=input.value.trim(),parsed=parse(typed)
-  let found=complete(input.value,editing)
-  if(!typed)found=editing?['big','flying','dancing','cold']:starters()
+  cursor=-1;asking=false;matches.className='';matches.replaceChildren();d.replaceChildren()
+  const typed=input.value.trim(),parsed=parse(typed),which=editing?null:whichWord(typed)
+  // An empty page suggests nothing: the idea has to come from the student.
+  const found=typed?complete(input.value,editing):[]
   if(editing&&parsed)for(const word of parsed.mods){
    button(matches,'× '+spell(word),()=>{
     input.value=parsed.mods.filter(m=>m!==word).map(spell).join(' ');refresh();input.focus()
    },'はずす')
   }
   const fixes=typed&&!found.length&&!parsed?corrections(typed,editing):[]
-  options=found.slice(0,6).map(w=>button(matches,spell(w),()=>choose(w),japanese[w]))
+  // A word with more than one meaning shows all of them, such as bow (かざり) and bow (ぶき).
+  meanings=which?senses[which].length:0
+  const offers=new Map((which?senses[which]:[]).map(([name,tag])=>[name,tagged(which,tag)]))
+  for(const w of found){
+   const word=spell(w),list=typed&&!editing&&senses[word]?.some(s=>s[0]===w)?senses[word]:[]
+   for(const [name,tag] of list)if(!offers.has(name))offers.set(name,tagged(word,tag))
+   if(!offers.has(w))offers.set(w,editing||axes.has(w)?word:written(w))
+  }
+  options=[...offers].slice(0,6).map(([w,text])=>button(matches,text,()=>choose(w,text),japanese[w]))
+  options.slice(0,meanings).forEach(b=>b.className='meaning')
   for(const fix of fixes)options.push(button(matches,fix.text,()=>{input.value=fix.text;refresh();input.focus()},fix.gloss))
-  $('p').textContent=fixes.length?'Did you mean…?   このことばかな？':typed&&parsed?parsed.mods.concat(parsed.name).map(w=>japanese[w]).join(' · '):
-    typed&&!found.length?'Try English words • 英語で入力してね':editing?'ことばなしで決定すると、もとの姿にもどるよ。':
-    room===4?'種や植物を作って、雨・水・太陽で育てよう。':room===3?'知っている楽器を英語で書いてみよう！':'作りたいものを英語で書いてみよう！'
+  $('p').textContent=fixes.length?'Did you mean…?   このことばかな？':which?'Which '+which+'?   どの「'+which+'」かな？':typed&&parsed?parsed.mods.concat(parsed.name).map(w=>japanese[w]).join(' · '):
+    typed&&!found.length?'Try English words • 英語で入力してね':editing?ownWords(o).length?'自分で書いたことばを消すと、もとの姿にもどるよ。':'どんなようすにしたい？ 英語で書いてみよう！':'作りたいものを英語で書いてみよう！'
  }
  input.oninput=refresh
  input.onkeydown=e=>{
   if(e.isComposing||!options.length)return
+  if(asking)options=options.slice(0,meanings)
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){
    e.preventDefault();cursor=(cursor+(e.key==='ArrowDown'?1:cursor<0?0:-1)+options.length)%options.length
-   options.forEach((b,i)=>b.className=i===cursor?'active':'')
+   options.forEach((b,i)=>b.className=(i<meanings?'meaning':'')+(i===cursor?' active':''))
   }else if(e.key==='Enter'&&(cursor>=0||input.value.trim()&&!parse(input.value))){
    e.preventDefault();options[Math.max(cursor,0)].click()
   }
@@ -81,10 +86,13 @@ $('form').onsubmit=e=>{
  e.preventDefault();if(inLesson())return lessonSubmit()
  let p=parse(input.value)
  if(!p||selected&&selected.name!==p.name){$('p').textContent='Choose words below • 下の言葉を選んでね';return}
+ if(!selected&&whichWord(input.value)){asking=true;$('#matches').className='ask';$('p').textContent='Which '+whichWord(input.value)+'?   下から えらんでね';return}
  if(selected){
   if(selected.id!=null)selected.met=true
-  if(has(selected,'broken')&&!p.mods.includes('broken'))repairObject(selected)
-  selected.mods=p.mods;selected.intent=null;syncGear();attempt(selected)
+  const wasBroken=has(selected,'broken')
+  describe(selected,p.mods)
+  if(wasBroken&&!has(selected,'broken'))mended(selected)
+  selected.intent=null;syncGear();attempt(selected)
  }
  else{
  if(objects.filter(a=>loose(a)&&!a.bag).length>=40){$('p').textContent='Remove something first!';return}
@@ -94,7 +102,8 @@ $('form').onsubmit=e=>{
  const spots=[80,-80,160,-160].map(dx=>clamp(focusNPC.x+side*dx,58,widths[room]-58))
  x=spots.find(pos=>!objects.some(a=>here(a)&&Math.abs(a.x-pos)<65))??spots[0]
  }
- let o=add(p.name,x,Math.max(210,player.y-220),p.mods);o.arriving=true;o.room=room;o.dir=-player.dir;burst(o.x,o.y);attempt(o)}
+ const form=nounForm(normalize(input.value).trim())
+ let o=add(p.name,x,Math.max(210,player.y-220),p.mods);o.written=[...p.mods];o.arriving=true;o.room=room;o.call=form.includes(' (')?form.split(' (')[0]:null;o.dir=-player.dir;burst(o.x,o.y);attempt(o)}
  recordWords(p);dialog.close()
 }
 function starBook(){
@@ -135,7 +144,7 @@ function starBook(){
 function help(){
  notebook();$('#title').textContent='How to play';$('#tabs').hidden=$('#matches').hidden=true;$('form').style.display='none';$('p').textContent='Eigonauts   •   Windmill School'
  let d=$('div');d.replaceChildren()
- for(let msg of ['★ School stars and hints • 星をタップしてヒントを見よう','Click to walk or use ← → / A D • クリックで移動','Space / ↑ to jump • ジャンプ','Click ! to talk. Click a character for actions. • キャラクターをクリック','N opens the notebook • ノートで作ろう','B opens the dictionary • 赤い本は辞書。日本語でもさがせるよ','Rope: drop it on one thing, then drag the end to another • ロープで２つのものをつなごう','Glue: drop it on something, then stick things together • のりでくっつけよう','Drag objects • ドラッグで移動','Click a nearby object for actions • 物をクリック','X to drop or get off • X ではなす・おりる','T to throw • T で投げる','Try a hungry cat and fish • おなかがすいたねこに魚','Flying • ↑ ↓ / W S または 空をタップ','Drag to hover • 飛ぶものをドラッグして止めよう','Hold ↑ on a ladder • はしごで ↑ を長押し','Click the school door • ドアから出入り']){
+ for(let msg of ['★ Stars and hints • 星をタップしてヒントを見よう','Click to walk or use ← → / A D • クリックで移動','Space / ↑ to jump • ジャンプ','Click ! to talk. Click a character for actions. • キャラクターをクリック','N opens the notebook • ノートで作ろう','B opens the dictionary • 赤い本は辞書。日本語でもさがせるよ','Rope: drop it on one thing, then drag the end to another • ロープで２つのものをつなごう','Glue: drop it on something, then stick things together • のりでくっつけよう','Drag objects • ドラッグで移動','Click a nearby object for actions • 物をクリック','X to drop or get off • X ではなす・おりる','T to throw • T で投げる','Try a hungry cat and fish • おなかがすいたねこに魚','Flying • ↑ ↓ / W S または 空をタップ','Drag to hover • 飛ぶものをドラッグして止めよう','Hold ↑ on a ladder • はしごで ↑ を長押し','Click the school door • ドアから出入り']){
  let p=document.createElement('p');p.textContent=msg;d.append(p)}
  const b=document.createElement('button');b.textContent='Settings  設定';b.onclick=()=>{dialog.close();settings()};d.append(b)
 }

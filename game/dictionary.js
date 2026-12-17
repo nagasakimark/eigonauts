@@ -20,7 +20,9 @@ const hiragana=s=>s.replace(/[ァ-ヶ]/g,ch=>String.fromCharCode(ch.charCodeAt(0
 const plainJapanese=s=>hiragana(s.toLowerCase()).replace(/[ 　（）()〜～]/g,'')
 const splitJapanese=s=>s.split(/[・（）／]/).map(plainJapanese).filter(Boolean)
 const otherNames={}
-for(const [name,word] of [...Object.entries(aliases),...Object.entries(adjectiveNames)])(otherNames[word]??=[]).push(name)
+for(const [name,word] of [...Object.entries(aliases),...Object.entries(adjectiveNames)])if(!name.includes('('))(otherNames[word]??=[]).push(name)
+// "bow" also makes a ribbon, though only one of them is its usual meaning.
+for(const [word,list] of Object.entries(senses))for(const [name] of list)if(spell(name)!==word&&!otherNames[name]?.includes(word))(otherNames[name]??=[]).unshift(word)
 // Plurals can be searched, but are not shown as other names.
 const isPlural=(name,all)=>name.endsWith('s')&&all.some(a=>a!==name&&!a.endsWith('s')&&a.length<=name.length&&name.length-a.length<4&&name.startsWith(a.slice(0,Math.max(2,a.length-2)).toLowerCase()))
 const searchIndex=allWords.map(word=>({word,english:[spell(word).toLowerCase(),...otherNames[word]||[]],
@@ -99,7 +101,7 @@ function dictionary(){
  function card(word){
   const e=node('article','entry'),b=node('button','open'),picture=node('canvas')
   picture.width=196;picture.height=140;picture.dataset.word=word
-  b.append(picture,node('strong','',spell(word)),node('small','',japanese[word]))
+  b.append(picture,node('strong','',written(word)),node('small','',japanese[word]))
   b.onclick=()=>show(word)
   e.dataset.entry=word;e.append(b,starButton(word))
   bookObserver?bookObserver.observe(picture):paintWord(picture,word)
@@ -114,7 +116,7 @@ function dictionary(){
   const back=node('button','back','← もどる'),picture=node('canvas'),place=pageOf.get(word)
   back.onclick=()=>show(null)
   picture.id='plate';picture.width=520;picture.height=360
-  const head=node('header');head.append(node('h2','',spell(word)),starButton(word))
+  const head=node('header');head.append(node('h2','',written(word)),starButton(word))
   page.append(back,picture,head,node('p','meaning',japanese[word]))
   if(readings[word])page.append(node('p','reading',readings[word]))
   page.append(node('p','place',place.en+'  '+place.jp))

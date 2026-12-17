@@ -35,6 +35,16 @@
  for(const [alias,name] of Object.entries(aliases))if(alias.includes(' ')&&axes.has(alias.split(' ')[0])&&!(name.includes(' ')&&name.split(' ')[0]===alias.split(' ')[0]))say(name,'alias "'+alias+'" starts with an adjective, so that adjective would stop working')
  for(const [alias,name] of Object.entries(aliases))if(axes.has(alias)&&!['orange','light'].includes(alias))say(name,'alias "'+alias+'" is also an adjective')
  for(const [book,list] of Object.entries(textbook))for(const w of list)if(!catalog[w]&&!axes.has(w))say(book,'lists "'+w+'", which is not in the game')
+ // Words with more than one meaning.
+ for(const [word,list] of Object.entries(senses)){
+  if(list.length<2||list.length>3)say(word,'needs two or three meanings')
+  if(new Set(list.map(s=>s[1])).size!==list.length)say(word,'has the same Japanese in brackets twice')
+  for(const [name,tag] of list)if(!catalog[name])say(word,'could mean "'+name+'", which is not in the game')
+   else if(!tag||/[A-Za-z()]/.test(tag))say(word,'needs Japanese in brackets for '+name)
+  if(!list.some(s=>s[0]===(aliases[word]||word)))say(word,'already makes '+(aliases[word]||word)+', which is not one of its meanings')
+ }
+ const said={}
+ for(const name of nouns){const w=written(name).toLowerCase();if(said[w])say(name,'is written the same as '+said[w]);said[w]=name}
  // The dictionary: one page for each word, and a reading when the meaning has kanji.
  const placed=bookGroups.flatMap(g=>g.pages.flatMap(p=>p.words))
  for(const w of [...nouns,...adjectives]){
@@ -102,7 +112,8 @@
   ids.add(q.id)
   for(const key of ['who','x','room','says','jp','thanks','hint','goal'])if(q[key]==null)say('quest '+q.id,'needs '+key)
   if(!catalog[q.who])say('quest '+q.id,'unknown character '+q.who)
-  for(const word of q.tries||[])if(!catalog[word]&&!axes.has(word))say('quest '+q.id,'suggests unknown word "'+word+'"')
+  if(/[A-Za-z]/.test(q.hint))say('quest '+q.id,'gives away an English word in its hint')
+  if(!moods[q.needs])say('quest '+q.id,'has no picture for needs "'+q.needs+'"')
  }
  for(const id of firstQuests)if(!questBy[id])say('quest '+id,'was renamed or removed, so old stars would disappear')
  // With a real canvas, look at the pictures themselves.

@@ -2,36 +2,26 @@
 
 Two kinds of words need a decision: names, and words with more than one meaning. Nothing here is broken. Each word below either works with one meaning or is left out.
 
-## A way to fix words with several meanings
+## Already done
 
-When a student types **bow**, show two or three small pictures and let them pick: 弓, リボン or a bow tie. Scribblenauts does the same thing. Each meaning would be its own entry with its own picture, for example `bow` and `hair bow`, plus a list of spellings that open the choice. Verbs such as "to train" need no entry, because the notebook only makes things.
+The notebook asks which one a student means, such as bow (かざり) or bow (ぶき), for: bow, bat, mouse, keyboard, crane, kiwi, cricket, mummy, fan, letter, glasses, chip, chips, pepper, straw, nut, bolt, bulb, torch, pool, top, tablet, diamond, pitcher, drumstick, trainer, coach, conductor, score, siren, sage, charger. The list is in `game/content/meanings.js`.
 
-Until then, two-word names already work for some of them: computer mouse, crane truck, folding fan, golf club, train conductor, bow tie.
+## Words still with one meaning
+
+Some of these need a new picture first. Others are verbs or rare meanings and may be best left alone.
 
 ### Most likely to surprise a student
 
 | Word | Makes now | Other meaning |
 |---|---|---|
-| mummy | mother お母さん | the monster ミイラ |
-| cricket | cricket bat クリケットのバット | the insect コオロギ |
-| chip | motherboard 電子回路・基板 | potato chip ポテトチップス; chips in the UK are fries |
-| charger | horse 馬 | phone charger 充電器 |
-| pitcher | measuring cup 計量カップ | a baseball pitcher 投手 |
-| siren | mermaid 人魚・マーメイド | an alarm サイレン |
 | squash | pumpkin かぼちゃ | the sport スカッシュ; a drink in the UK |
-| bolt | lightning かみなり | a metal bolt ボルト |
 | driver | bus driver バスの運転手 | a screwdriver ドライバー (Japanese use) |
 | engineer | mechanic 整備士 | a computer engineer エンジニア |
-| drumstick | chicken leg とりのもも肉 | a drummer's stick ばち |
 | shell | shellfish 貝 | a tortoise shell こうら; an egg shell から |
-| bulb | lamp ランプ | flower bulb 球根 |
 | mint | herbs ハーブ | the colour ミント色; a sweet |
 | rubber | eraser 消しゴム | the material ゴム |
 | model | supermodel スーパーモデル | a small copy 模型 |
-| trainer | coach コーチ・監督 | trainers, the shoes in the UK スニーカー |
 | scout | forest ranger 森林レンジャー | a Boy or Girl Scout スカウト |
-| sage | philosopher 哲学者 | the herb セージ |
-| torch | flashlight 懐中電灯 | a burning torch たいまつ |
 | count | nobleman 貴族 | to count 数える |
 | plug | extension cord えん長コード | a bath plug せん |
 | glass | glass コップ | the material ガラス |
@@ -40,20 +30,13 @@ Until then, two-word names already work for some of them: computer mouse, crane 
 
 | Word | Makes now | Other meaning |
 |---|---|---|
-| bow | bow 弓 | ribbon リボン; to bow おじぎ |
-| bat | bat バット | animal bat コウモリ |
 | orange | orange fruit オレンジ / orange オレンジ色の | the colour. "orange" alone makes the fruit, "orange cat" makes an orange cat |
 | watch | watch 腕時計 | to watch 見る |
-| glasses | glasses めがね | drinking glasses コップ |
 | ring | ring 指輪 | boxing ring リング; to ring 鳴る |
 | light | lamp ランプ / light 軽い | not heavy 軽い; not dark 明るい |
-| mouse | mouse ねずみ | computer mouse マウス |
-| keyboard | keyboard キーボード | computer keyboard キーボード |
-| crane | crane ツル | lifting machine クレーン車 |
 | seal | seal アザラシ | sticker or stamp シール・はんこ |
 | scale | scale はかり・てんびん | fish scale うろこ; map scale |
 | nail | nail くぎ | fingernail つめ |
-| fan | fan せんぷうき | a supporter ファン; folding fan うちわ |
 | chicken | chicken にわとり | the meat 鶏肉 |
 | fish | fish 魚 | the food 魚料理; to fish つりをする |
 | turkey | turkey 七面鳥 | the country トルコ (place, so leave out) |
@@ -62,7 +45,6 @@ Until then, two-word names already work for some of them: computer mouse, crane 
 | star | star 星 | a famous person スター; a shape 星形 |
 | present | present プレゼント | now 今 |
 | kid | child 子ども | young goat 子ヤギ |
-| letter | envelope ふうとう・手紙 | a letter of the alphabet 文字 |
 | train | train 電車 | to train 練習する |
 | ruler | ruler 定規・ものさし | a king or queen 支配者 |
 | tie | tie ネクタイ | to tie むすぶ; a draw 引き分け |
@@ -70,7 +52,6 @@ Until then, two-word names already work for some of them: computer mouse, crane 
 | pen | pen ペン | a place for animals さく |
 | football | soccer ball サッカーボール | American football アメフト |
 | ball | ball ボール | a dance party 舞踏会 |
-| kiwi | kiwi キウイ | the bird キーウィ |
 | jam | jam ジャム | traffic jam 渋滞; paper jam |
 | cold | cold 冷たい・寒い | an illness かぜ |
 | hot | hot 熱い・暑い | spicy からい |
@@ -89,11 +70,8 @@ Until then, two-word names already work for some of them: computer mouse, crane 
 | card | card カード | playing card, birthday card, credit card |
 | chalk | chalk チョーク | the soft rock |
 | clip | paperclip クリップ | hair clip; video clip |
-| coach | coach コーチ・監督 | a long-distance bus 長距離バス |
 | column | pillar 柱 | newspaper column |
-| conductor | conductor 指揮者 | train conductor 車掌 (works as "train conductor") |
 | cracker | cracker クラッカー・せんべい | party popper クラッカー (Japanese use) |
-| diamond | diamond ひし形 | the jewel ダイヤモンド (typing it makes the shape) |
 | die | dice サイコロ | to die 死ぬ |
 | dish | dish お皿 | a meal 料理 |
 | drill | drill 電動ドリル | a practice worksheet ドリル (Japanese use) |
@@ -117,18 +95,15 @@ Until then, two-word names already work for some of them: computer mouse, crane 
 | marble | marble ビー玉 | the stone 大理石 |
 | mole | mole モグラ | a spot on the skin ほくろ |
 | net | net あみ | the internet ネット |
-| nut | nut ナッツ・木の実 | a metal nut ナット |
 | organ | organ オルガン | part of the body 臓器 |
 | palm tree | palm tree ヤシの木 | palm of the hand 手のひら |
 | pants | pants ズボン | underwear in the UK パンツ |
-| pepper | pepper こしょう | a bell pepper ピーマン |
 | pick | pickaxe つるはし | to choose 選ぶ; a guitar pick ピック |
 | pipe | pipe パイプ・管 | a smoker's pipe; a musical pipe 笛 |
 | plane | airplane 飛行機 | a carpenter's plane かんな |
 | plant | plant 植物 | a factory 工場; to plant 植える |
 | plaster | bandage ばんそうこう・包帯 | wall plaster しっくい |
 | pole | stick 木のえだ・ぼう | the North Pole 北極 |
-| pool | pool プール | the table game ビリヤード |
 | post | envelope ふうとう・手紙 | a fence post 柱; a post online |
 | purse | wallet さいふ | a handbag in the US ハンドバッグ |
 | racket | racket ラケット | a loud noise |
@@ -137,7 +112,6 @@ Until then, two-word names already work for some of them: computer mouse, crane 
 | recorder | recorder リコーダー | a voice recorder 録音機 |
 | rock | rock 岩 | the music ロック |
 | saw | saw のこぎり | the past of "see" 見た |
-| score | sheet music 楽ふ | points 得点 |
 | shake | milkshake ミルクシェイク・スムージー | to shake 振る |
 | shower | shower シャワー | light rain にわか雨 |
 | slide | slide すべり台 | a slide in a presentation スライド |
@@ -145,16 +119,13 @@ Until then, two-word names already work for some of them: computer mouse, crane 
 | staff | stick 木のえだ・ぼう | people who work somewhere スタッフ |
 | stamp | stamp 切手・スタンプ | a rubber stamp スタンプ・はんこ (Japanese use) |
 | stick | stick 木のえだ・ぼう | to stick くっつく |
-| straw | straw ストロー | dry grass わら |
 | suit | suit スーツ | a playing-card suit |
 | swallow | swallow ツバメ | to swallow 飲みこむ |
 | switch | light switch 電気のスイッチ | to switch |
-| tablet | tablet タブレット | a pill 錠剤 |
 | tap | faucet じゃ口 | to tap 軽くたたく |
 | tape | tape テープ | a cassette tape |
 | tire | tire タイヤ | to get tired つかれる |
 | toast | toast トースト | a toast with drinks 乾杯 |
-| top | top こま | clothing トップス; the highest part 頂上 |
 | trailer | camper van キャンピングカー | a film trailer 予告編 |
 | tube | pipe パイプ・管 | the London Underground 地下鉄 |
 | vault | safe 金庫 | to vault とびこえる |
@@ -212,7 +183,7 @@ The rule is no proper nouns. These are the ones to think about again.
 
 | Word | Idea |
 |---|---|
-| Santa, Santa Claus, Mrs Claus | The most likely name a student will type. santa hat, sleigh, reindeer, elf and stocking already work. Could be one new person with a red suit and a sack. |
+| Mrs Claus | Santa is in the game now. She could follow. |
 | Mars, Venus, Jupiter, Mercury, Neptune, Uranus, Pluto | saturn already makes the ringed planet, and earth makes the globe, so the others are missing by accident of the rule. |
 | Medusa, Pied Piper, Headless Horseman, Mothman, chupacabra | Story characters. The first two suit the age group best. |
 | Lincoln, Washington, Edison | Real people. Suggest leaving them out. |
@@ -224,7 +195,7 @@ The rule is no proper nouns. These are the ones to think about again.
 
 | Group | Words | Question |
 |---|---|---|
-| Characters and legends | cerberus, pegasus, cupid, dracula, rudolph, excalibur, holy grail, aladdin's lamp, kraken, scylla, loch ness monster, jabberwock | If these are fine, Santa probably is too. |
+| Characters and legends | cerberus, pegasus, cupid, dracula, rudolph, excalibur, holy grail, aladdin's lamp, kraken, scylla, loch ness monster, jabberwock | Santa is in the game as well. Suggest keeping them all. |
 | Planets | saturn, earth | Add the rest, or take these out? |
 | Brand names | coke, sprite soda, tabasco, hoover, jacuzzi, jello, kleenex, band-aid, q-tip, frisbee, slinky, chapstick, biro, guitar hero, formula one | All but frisbee are only nicknames for an ordinary word, so they are easy to remove. |
 | Place names inside ordinary words | french fries, hawaiian shirt, swiss roll, brussels sprout, belgian waffle, chinese lantern, guinea pig, komodo dragon, venus flytrap, dutch windmill | Ordinary English. Suggest keeping them. The capital letter is missing (French fries, Hawaiian shirt). |

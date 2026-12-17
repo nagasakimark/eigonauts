@@ -3,7 +3,8 @@ function burst(x,y){for(let i=0;i<17;i++)particles.push({x,y,vx:Math.random()*50
 function solve(o){
  const again=o.star
  questBy[o.id].finish?.(o,belongings[o.id])
- o.mood=o.trying=null
+ o.mood=o.trying=o.covered=null
+ if(belongings[o.id])belongings[o.id].covered=null
  o.done=o.star=true;focusNPC=o;
  if(again){o.joy=3;stamp=2;stampText='Another way!';burst(o.x,topOf(o));return}
  stampText='';reward={source:o,time:0};keys={};dest=route=drag=null;player.walk=false;

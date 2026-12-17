@@ -315,7 +315,7 @@ words('Home','thing',{
    if(on){for(let j=0;j<3;j++)for(let i=0;i<2;i++)box(-13+i*15,-66+j*16,11,11,[red,gold,mint,'#b283ec',cream,'#ff9a3c'][j*2+i],3,1.6);if(Math.sin(t*3)>.6)oval(13,-66,3.4,3.4,red,1.4)}
    oval(0,-5,3.4,3,'#c9d3dc',1.4);line([-5,-77,5,-77],2.4)})
  }},
- lamp:{jp:'ランプ',aka:['sconce','lampshade','nightlight','light','lights','bulb','night light'],made:'metal',fits:['alarm'],is:['yellow'],kg:2,does:['switchable','glow'],
+ lamp:{jp:'ランプ',aka:['sconce','lampshade','nightlight','light','lights','night light'],made:'metal',fits:['alarm'],is:['yellow'],kg:2,does:['switchable','glow'],
   color:gold,height:108,width:44,moves:true,draw(o,t,f){
   const on=!o.off&&!has(o,'broken');if(on)path([-34,-62,36,-64,52,-6,-50,-4],'#fff3a866',0)
   path([-4,-64,5,-64,6,-8,-5,-8],'#b4703c',2.8);path([-24,-9,24,-10,29,0,-28,0],'#b4703c',3)
@@ -455,7 +455,7 @@ words('Home','thing',{
   color:'#f2604a',height:104,width:36,draw(o,t,f){
   line([0,-104,0,-88],3);path([-13,-90,13,-91,14,-82,-13,-81],'#3a3038',3);cut('M-13 -82Q-40 -70 -36 -44Q-36 -22 -13 -12L13 -12Q36 -22 36 -44Q40 -70 13 -82Z',f);cut('M-6 -80Q-18 -48 -6 -14L6 -14Q18 -48 6 -80Z','#ffd98a',0);for(const y of [-68,-54,-40,-26])cut(`M${-33+Math.abs(y+47)*.35} ${y}Q0 ${y+6} ${33-Math.abs(y+47)*.35} ${y}`,null,2);path([-13,-13,13,-14,12,-5,-12,-4],'#3a3038',3);for(const x of [-5,0,5])line([x,-4,x,3],1.8)
  }},
- flashlight:{jp:'懐中電灯',aka:['headlight','torch','flash light'],made:'metal',fits:['alarm'],is:['yellow'],kg:0.3,does:['glow','switchable'],
+ flashlight:{jp:'懐中電灯',aka:['headlight','flash light'],made:'metal',fits:['alarm'],is:['yellow'],kg:0.3,does:['glow','switchable'],
   color:gold,height:52,width:76,draw(o,t,f){
   c.save();if(!o.off){c.globalAlpha*=.5;path([24,-38,76,-52,76,2,24,-12],'#fff3a0',0)}c.restore();path([-70,-34,2,-34,2,-14,-70,-14],f);path([0,-38,24,-44,25,-5,0,-11],'#4a4558');path([22,-45,31,-46,31,-3,22,-4],cream,3);path([-40,-39,-22,-39,-22,-32,-40,-32],red,2.4);for(const x of [-60,-52])line([x,-31,x,-17],2)
  }},
@@ -583,7 +583,7 @@ words('Home','thing',{
   color:'#b9c6d2',height:94,width:52,moves:true,draw(o,t,f){path([-50,-34,-38,-34,-38,-76,-50,-76],f,3);cut('M-38 -66L6 -66Q32 -64 32 -38L32 -32 14 -32 14 -40Q14 -48 4 -48L-38 -48Z',f);path([-14,-66,-12,-80,-2,-80,0,-66],f,3);path([-28,-92,16,-92,16,-80,-28,-80],red,3);if(!o.off){const u=(t*1.4)%1;cut(`M23 ${-28+u*18}Q15 ${-16+u*18} 23 ${-10+u*18}Q31 ${-16+u*18} 23 ${-28+u*18}Z`,'#6fc4ee',2.4)}oval(23,-2,18,4,'#8ed3ea',2)}},
  shower:{jp:'シャワー',aka:['shower head','shower chair','showers'],made:'metal',is:['silver','clean'],fits:['refreshing'],kg:20,does:['water','irrigate','rain','switchable'],
   color:'#b9c6d2',height:173,width:54,moves:true,draw(o,t,f){path([-52,0,-52,-12,52,-12,52,0],'#e9f2f7',3);path([-46,-12,-46,-156,-36,-156,-36,-12],f,3);cut('M-42 -152Q-38 -170 -10 -168Q14 -166 16 -148',null,10);cut('M-42 -152Q-38 -170 -10 -168Q14 -166 16 -148',null,4.6,f);cut('M-8 -134Q-4 -152 16 -152Q36 -152 40 -134Z',f,3);oval(-41,-86,9,9,red,2.6);if(!o.off)for(let i=0;i<9;i++){const u=(t*1.5+i*.37)%1,x=-2+i*4.6;line([x+(x-16)*u*.3,-128+u*108,x+(x-16)*u*.3,-118+u*108],3);c.strokeStyle=tint('#5fb8ec');c.stroke()}}},
- 'light bulb':{jp:'電球',aka:['lightbulb','light bulbs','idea'],made:'glass',is:['yellow','glowing'],fits:['clever'],kg:.05,does:['glow','switchable'],
+ 'light bulb':{jp:'電球',aka:['lightbulb','bulb','bulbs','light bulbs','idea'],made:'glass',is:['yellow','glowing'],fits:['clever'],kg:.05,does:['glow','switchable'],
   color:'#ffe27a',height:112,width:53,moves:true,draw(o,t,f){if(!o.off)for(let i=0;i<7;i++)part(0,-58,-1.8+i*.6,()=>{line([0,-40,0,-50-2*Math.sin(t*5)],3.4);c.strokeStyle=tint(gold);c.stroke()});cut('M-13 -26Q-14 -38 -26 -48Q-38 -90 0 -92Q38 -90 26 -48Q14 -38 13 -26Z',o.off?'#e2e6ea':f);cut('M-6 -28L-10 -54 -3 -48 0 -56 3 -48 10 -54 6 -28',null,2.4,'#b5672f');path([-13,-28,13,-28,12,-8,-12,-8],'#9fb2c0',3);line([-13,-20,13,-22],2.4);line([-12,-13,12,-15],2.4);path([-6,-8,6,-8,3,0,-3,0],ink,0);cut('M-20 -62Q-20 -78 -8 -83',null,3.6,'#ffffff')}},
  matches:{jp:'マッチ',aka:['matchbook','match','matchstick'],made:'wood',is:['red'],fits:['warming'],kg:.02,does:['flame','glow'],heat:20,
   color:'#e8554a',height:98,width:50,moves:true,draw(o,t,f){path([-48,0,-48,-30,18,-30,18,0],f);path([-48,-22,18,-22,18,-8,-48,-8],'#6a4a3a',0);star(-15,-15,8);path([18,-28,36,-28,36,-2,18,-2],cream,3);for(const y of [-22,-15,-8]){line([18,y,40,y],3);oval(41,y,4,3.4,red,1.8)}part(-14,-30,.3,()=>{path([-2.6,0,2.6,0,2.6,-38,-2.6,-38],'#e8c48a',2.2);flame(0,-34,.36,t)})}},
@@ -623,7 +623,7 @@ words('Home','thing',{
   color:cream,height:69,width:42,draw(o,t,f){path([-40,0,-40,-30,40,-32,40,0],'#4f8a6f');path([-40,-12,40,-12,40,0,-40,0],shade,0);for(const [x,q,h] of [[-28,f,56],[-10,'#ffb0c8',64],[9,'#ffe27a',52],[27,'#a9dcf2',60]]){path([x-7,-28,x-7,-h,x+7,-h-2,x+7,-28],q,2.8);oval(x,-h-1,7,2.6,q,2)}path([-40,-30,40,-32,40,-20,-40,-18],'#4f8a6f',3)}},
  globe:{jp:'地球ぎ',aka:['globes','earth','the earth','world'],made:'plastic',is:['blue','round'],fits:['clever','space'],kg:1.5,does:['rolls'],
   color:'#5fb6e8',height:110,width:44,draw(o,t,f){path([-28,0,-22,-10,22,-10,28,0],'#8a5c40',3);line([0,-10,0,-22],7);cut('M-20 -22Q46 -20 40 -72Q36 -96 14 -106',null,8);cut('M-20 -22Q46 -20 40 -72Q36 -96 14 -106',null,3.6,gold);oval(-2,-62,35,35,f);cut('M-30 -80Q-18 -92 -6 -84Q-2 -74 -12 -68Q-10 -58 -20 -56Q-30 -66 -30 -80Z','#7fc45a',2.2);cut('M6 -74Q18 -84 28 -74Q32 -58 20 -50Q18 -38 10 -40Q10 -54 4 -60Z','#7fc45a',2.2);cut('M-22 -42Q-12 -46 -8 -38Q-12 -30 -18 -32Z','#7fc45a',2);cut('M-28 -72Q-24 -86 -12 -92',null,3.4,rim)}},
- envelope:{jp:'ふうとう・手紙',aka:['birthday card','invitation','valentine','envelopes','letter','letters','mail','post','message'],made:'paper',is:['white'],fits:['lovely'],kg:.02,
+ envelope:{jp:'ふうとう・手紙',aka:['birthday card','invitation','valentine','envelopes','mail','post','message'],made:'paper',is:['white'],fits:['lovely'],kg:.02,
   color:'#fff8ea',height:63,width:50,draw(o,t,f){part(0,-30,-.06,()=>{path([-46,-28,46,-28,46,28,-46,28],f);line([-46,28,-10,-2],2.4);line([46,28,10,-2],2.4);path([-46,-28,46,-28,0,10],f,3);cut('M0 12Q-16 0 -11 -9Q-4 -14 0 -5Q4 -14 11 -9Q16 0 0 12Z',red,2.4)})}},
  stamp:{jp:'切手・スタンプ',aka:['stamps','postage stamp'],made:'paper',is:['red'],fits:['lovely'],kg:.001,
   color:'#f7766a',height:76,width:32,draw(o,t,f){const p=[];for(let i=0;i<7;i++)p.push(-30+i*10,-74+(i%2)*4);for(let i=1;i<8;i++)p.push(30-(i%2)*4,-74+i*10);for(let i=1;i<7;i++)p.push(30-i*10,-4+(i%2)*-4+4);for(let i=1;i<7;i++)p.push(-30+(i%2)*4,-4-i*10);path(p,cream,3);path([-20,-64,20,-64,20,-14,-20,-14],f,2.4);path([-20,-26,-6,-46,4,-34,10,-42,20,-28,20,-14,-20,-14],'#5fa0d8',2);path([-11,-40,-6,-46,-1,-40],cream,1);oval(11,-54,5,5,gold,1.6);label('84',-10,-52,12,cream)}},

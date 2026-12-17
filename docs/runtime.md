@@ -1,6 +1,6 @@
 # Simulation guide
 
-This is the current implementation record. The original CSV files are the planning baseline. There are **1,586 nouns and 121 adjectives**, plus about 4,500 nicknames. The school has 18 star requests and two activity badges. Lantern Lane has 12 requests and Pocket Park has 15. See [School solutions](school-solutions.md) for the room guide, vocabulary rules and test coverage.
+This is the current implementation record. The original CSV files are the planning baseline. There are **1,597 nouns and 122 adjectives**, plus about 4,500 nicknames. The school has 18 star requests and two activity badges. Lantern Lane has 12 requests and Pocket Park has 15. See [School solutions](school-solutions.md) for the room guide, vocabulary rules and test coverage.
 
 ## Try it in the notebook
 
@@ -32,12 +32,14 @@ Words and progress stay on the device. Use the gear icon for Settings. Reset sta
 
 ## Runtime boundaries
 
-- **words and discovery** resolve aliases to canonical English keys, combine conflict axes and display Japanese only as confirmation. Canonical keys are save identifiers. Migrate stored keys before renaming. Multiple authored senses for one spelling are still a future parser feature.
+- **words and discovery** resolve aliases to canonical English keys, combine conflict axes and display Japanese only as confirmation. Canonical keys are save identifiers. Migrate stored keys before renaming.
 - **registry and content** hold one entry per word, with its meaning, material, weight, abilities and drawing. Nothing else in the game names a word to decide behaviour.
 - **rules** compiles each entry and its adjectives into facts and caches them. Treat facts and the result of perceive as read-only. Derived dancing never becomes a fresh music source. Held, worn, dragged, inactive-room and arriving emitters are excluded.
 - **world and physics** advance the active room. Feet cross one-way surfaces from above. The world freezes during rewards and while the notebook is open. Gravity, throwing, jumping, flying and climbable supports share the same coordinates.
 - **actions** owns hand, accessory and mount slots. Carrying checks mass, wearing checks compatibility and riding checks load. Equipment follows its owner. Only hand and accessory cross doors. Dragging, removal and replacement must release or invalidate any dependent intent.
 - **behaviour** chooses targets about ten times per second. Stable creation order breaks ties. Eating and drinking use exclusive claims. Movement runs each frame and rechecks targets before commit. The rabbit quest reads the completed meal. Created actors can roam. Story characters stay at their posts except for authored quest movement.
+- **whose word is it** Students can only delete words they wrote (`written`). What a character was like at the start, or what happened to it, is `keptWords` and only changes when something is added: `healthy` for a sick duck, a wrench for a broken robot. A word hidden under its opposite is remembered in `covered` and comes back if the student deletes theirs. All of this is in `describe` in words.js.
+- **meanings** `whichWord` finds words that need a choice, `written(name)` gives the spelling that means only that thing, and `nameOf(o)` is the name the student used for it.
 - **idle life** is in behaviour. Anything alive that has nothing to do wanders near its own spot, and people asking for help only shift a few steps. Nobody is hurt in a chase: the one that is caught hops away and both rest. Tests that need everyone still set `restless=false`.
 - **flight** sends living flyers back into the air two to four seconds after they are dropped. Choosing Hover here in the menu makes them stay.
 - **links** holds ropes and glue. A link joins two things. Pulling shares the work between what drives and what is dragged, by weight. Glue keeps things at a fixed distance. Links are cut by fire and by anything with cuts, and joined things come through doors together.
@@ -55,9 +57,9 @@ Words and progress stay on the device. Use the gear icon for Settings. Reset sta
 
 Run `node tests/run.cjs` from the root. It first rejects incomplete words, rules and quests (tests/check.js), plays every line of tests/expectations.txt, and tests old saves. It also checks parser and quest regressions, every noun and modifier pair for tag application and removal, interrupted actions, ownership, saves, social responses, transformations and a full room. It does not establish that every adjective has a special interaction with every noun.
 
-With local Playwright and Chrome, run `node tests/browser.cjs`. Optional arguments are the game URL, contact sheet path and equipment screenshot path. `tests/alive.js` runs with the others and covers pacing, chasing, flying, ropes, glue and trying a star again. `tests/dictionary.cjs` opens the dictionary in Chrome. The isolated test context exercises keyboard, pointer, reload, discovery, legacy progress, reset, two quests and fetching. The timing sample measures JavaScript update and draw submission, excluding display latency and GPU completion.
+With local Playwright and Chrome, run `node tests/browser.cjs`. Optional arguments are the game URL, contact sheet path and equipment screenshot path. `tests/alive.js` runs with the others and covers pacing, chasing, flying, ropes, glue and trying a star again. `tests/meanings.cjs` tries words with several meanings, and `tests/dictionary.cjs` opens the dictionary in Chrome. The isolated test context exercises keyboard, pointer, reload, discovery, legacy progress, reset, two quests and fetching. The timing sample measures JavaScript update and draw submission, excluding display latency and GPU completion.
 
-Pending work includes school Chromebook profiling, more complex terrain navigation, deeper swimming and underwater physics, multi-sense vocabulary, progression unlocks and more animation clips. Keep the vocabulary freeze until the project owner reopens content development.
+Pending work includes school Chromebook profiling, more complex terrain navigation, deeper swimming and underwater physics, progression unlocks and more animation clips. Keep the vocabulary freeze until the project owner reopens content development.
 
 ## Mouse and touch
 

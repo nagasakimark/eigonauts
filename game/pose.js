@@ -52,6 +52,7 @@ const wordSigns={
  gentle(t,h,w){for(const i of [0,1])part(-w*.5+i*15,-h-5-i*8+2*Math.sin(t*2+i),.5,()=>cut('M0 7Q-8 0 0 -9Q8 0 0 7Z','#bfe3a0',1.8))},
  funny(t,h,w){part(w*.4,-h-12,.12*Math.sin(t*7),()=>label('Ha ha!',0,0,17,'#c75a2c'))},
  smart(t,h){part(0,-h-22,0,()=>{cut('M-5 8Q-13 -1 -10 -9Q0 -20 10 -9Q13 -1 5 8Z',gold,2.2);path([-5,8,5,8,4,15,-4,15],'#9fb2c0',2);for(const a of [-1,0,1])part(0,-4,a*.8,()=>line([0,-17,0,-22],2.2))})},
+ healthy(t,h,w){part(w*.6,-h-4,.08*Math.sin(t*3),()=>{path([0,10,-12,-2,-10,-9,-4,-10,0,-5,5,-11,12,-7,12,0],'#8fd6a4',2.2);path([-2,-6,2,-6,2,-2,6,-2,6,2,2,2,2,6,-2,6,-2,2,-6,2,-6,-2,-2,-2],cream,0)})},
  active(t,h,w){for(const y of [.3,.5,.7])line([-w-6,-h*y,-w-20-5*Math.sin(t*9+y*9),-h*y],3)},
  bad(t,h,w){part(0,-h+14,.06*Math.sin(t*6),()=>{for(const i of [-1,1])cut(i<0?'M-21 2Q-31 -12 -21 -23Q-18 -11 -8 -2Z':'M21 2Q31 -12 21 -23Q18 -11 8 -2Z','#a24ac0',2.6)})},
  cute(t,h,w){for(const [x,y,k] of [[-.7,-.95,.8],[.75,-1.02,1]])part(w*x,h*y+2*Math.sin(t*3+x),x*.3,()=>{c.scale(k,k);path([0,8,-9,-1,-8,-7,-3,-8,0,-4,4,-8,9,-5,9,0],'#ff8fb5',2)})},

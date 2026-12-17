@@ -148,7 +148,7 @@ function stick(a,b){
 }
 // Choices when something is dropped on something else.
 function linkDropActions(item,target,add){
- const tool=facts(item),name=target===player?'me':target.name,jp=target===player?'自分':japanese[target.name]
+ const tool=facts(item),name=target===player?'me':nameOf(target),jp=target===player?'自分':japanese[target.name]
  const own=ropeLink(item)
  if(tool.has('cuts')&&ropeLink(target))add('Cut '+target.name,'切る',()=>{untie(ropeLink(target));burst(target.x,target.y-20);discard(target)})
  if(ropeLink(target)||has(target,'melted'))return
@@ -163,7 +163,7 @@ function linkActions(o,add){
  if(facts(o).has('ties')&&near&&o!==gear.hat)add('Tie to me','自分にむすぶ',()=>tie(o,player))
  const all=linksOn(o)
  if(all.some(l=>l.kind==='glue'))add('Pull apart','はがす',()=>all.filter(l=>l.kind==='glue').forEach(untie))
- for(const l of all)if(l.item)add('Untie '+l.item.name,japanese[l.item.name]+'をほどく',()=>untie(l))
+ for(const l of all)if(l.item)add('Untie '+nameOf(l.item),japanese[l.item.name]+'をほどく',()=>untie(l))
 }
 // Through a door: whatever is joined to the player comes too, if the player can pull it.
 function followers(){

@@ -114,6 +114,9 @@ function perceive(list,held){
 function repairObject(o){
  if(!has(o,'broken'))return
  o.mods=o.mods.filter(m=>m!=='broken')
+ mended(o)
+}
+function mended(o){
  if(o.id!=null)o.met=true
  o.joy=2;burst(o.x,o.y-55)
 }

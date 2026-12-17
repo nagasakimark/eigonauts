@@ -288,7 +288,7 @@ bucket wheel excavator,nickname,excavator
 buckle,nickname,belt
 buffalo,nickname,bison
 bug spray,nickname,spray bottle
-bulb,nickname,lamp
+bulb,nickname,light bulb
 bull,its own drawing,bull
 bulldog,nickname,pug
 bulldozer,its own drawing,bulldozer
@@ -576,7 +576,7 @@ crayon,nickname,colored pencil
 cream,nickname,whipped cream
 cream puff,its own drawing,cream puff
 credit card,nickname,money
-cricket,nickname,cricket bat
+cricket,its own drawing,cricket
 cricket bat,its own drawing,cricket bat
 crockpot,nickname,pot
 crocodile,its own drawing,crocodile
@@ -692,7 +692,7 @@ drum,its own drawing,drum
 drum stool,nickname,stool
 drummer,nickname,musician
 drums,nickname,drum set
-drumstick,nickname,chicken leg
+drumstick,nickname,drumsticks
 dry ice,its own drawing,dry ice
 dryad,its own drawing,dryad
 dryer,nickname,hair dryer
@@ -1451,7 +1451,7 @@ mudskipper,its own drawing,mudskipper
 muffin,its own drawing,muffin
 mug,its own drawing,mug
 mulberry tree,nickname,tree
-mummy,nickname,mother
+mummy,its own drawing,mummy
 mushroom,its own drawing,mushroom
 music stand,its own drawing,music stand
 musical saw,adjective + word,saw
@@ -1916,6 +1916,7 @@ sandpaper,nickname,paper
 sandstone,nickname,rock
 sandwich,its own drawing,sandwich
 sandwich board,nickname,sign
+santa,its own drawing,santa
 santa hat,its own drawing,santa hat
 sapling,its own drawing,sapling
 sapphire,nickname,gem
@@ -2327,7 +2328,7 @@ toothpaste,its own drawing,toothpaste
 toothpick,its own drawing,toothpick
 top hat,its own drawing,top hat
 topiary,nickname,hedge
-torch,nickname,flashlight
+torch,its own drawing,torch
 tornado,its own drawing,tornado
 tortilla,its own drawing,tortilla
 tortoise,nickname,turtle

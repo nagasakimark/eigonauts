@@ -23,7 +23,7 @@ Object.assign(lexicon,{
  Cooking:{cooked:'料理した'},
  Volume:{quiet:'静かな',loud:'うるさい'},
  Weight:{heavy:'重い',light:'軽い'},
- Needs:{thirsty:'のどがかわいた',sick:'具合が悪い'},
+ Needs:{thirsty:'のどがかわいた',sick:'具合が悪い',healthy:'元気な・健康な'},
  Pattern:{striped:'しまもようの',spotted:'水玉もようの'},
  Material:{wooden:'木でできた',metal:'金属でできた'},
  Power:{glowing:'光っている',electric:'電気の'},
@@ -46,7 +46,7 @@ const adjectives=Object.values(lexicon).slice(nounGroups).flatMap(Object.keys)
 const axes=new Map()
 for(const [group,entries] of Object.entries(lexicon).slice(nounGroups)){
  for(const word of Object.keys(entries)){
-  axes.set(word,word==='awake'?'sleepy':word==='weak'?'strong':word==='hungry'||word==='full'?'appetite':['Actions','Needs','Traits','Character'].includes(group)||['sleepy','shiny','sticky','slippery','glowing','electric'].includes(word)?word:
+  axes.set(word,word==='awake'?'sleepy':word==='healthy'?'sick':word==='weak'?'strong':word==='hungry'||word==='full'?'appetite':['Actions','Needs','Traits','Character'].includes(group)||['sleepy','shiny','sticky','slippery','glowing','electric'].includes(word)?word:
    group==='Condition'?(['dirty','clean'].includes(word)?'dirt':'repair'):group)
  }
 }
@@ -60,32 +60,59 @@ for(const word of nouns){
  const plural=word.endsWith('y')&&!/[aeiou]y$/.test(word)?word.slice(0,-1)+'ies':word+(/(sh|ch|x)$/.test(word)?'es':'s')
  if(!aliases[plural]&&!catalog[plural])aliases[plural]=word
 }
+// "bow (かざり)" is written like any other word, so adjectives work with it too.
+const tagged=(word,tag)=>word+' ('+tag+')'
+const asksWhich={}
+for(const [word,list] of Object.entries(senses)){
+ asksWhich[word]=word
+ for(const form of [word+'s',word+'es'])if(!senses[form]&&aliases[form]&&aliases[form]===(aliases[word]||word))asksWhich[form]=word
+ for(const [name,tag] of list)aliases[tagged(word,tag)]=name
+}
 const forms=[...nouns,...Object.keys(aliases)].sort((a,b)=>b.length-a.length)
 // Suggestions list textbook words first, then words before their nicknames, then the shortest match.
 const schoolWords=new Set(Object.values(textbook).flat())
-const nearest=[...forms].reverse().sort((a,b)=>schoolWords.has(aliases[b]||b)-schoolWords.has(aliases[a]||a)||!!catalog[b]-!!catalog[a])
+const nearest=forms.filter(f=>!f.includes('(')).reverse().sort((a,b)=>schoolWords.has(aliases[b]||b)-schoolWords.has(aliases[a]||a)||!!catalog[b]-!!catalog[a])
 // "yellow green tea" is green tea that is yellow, not yellow-green tea.
 const twoWordColour=(pattern,second)=>new RegExp('\\b'+pattern+'[ -]'+second+'\\b(?! (?:'+forms.filter(f=>f.startsWith(second+' ')).map(f=>f.slice(second.length+1)).join('|')+')\\b)','g')
 const yellowGreen=twoWordColour('yellow','green'),lightBlue=twoWordColour('(?:light|sky)','blue')
 const normalize=text=>text.toLowerCase().replace(/[’]/g,"'").replace(/[,.!\s]+/g,' ').trimStart().replace(/^(?:an?|the) /,'')
  .replace(lightBlue,'lightblue').replace(yellowGreen,'yellowgreen')
 const nounForm=s=>forms.find(n=>s===n||s.endsWith(' '+n))
+// The word a student must choose a meaning for, if what they wrote has more than one.
+const whichWord=text=>asksWhich[nounForm(normalize(text).trim())]
+// How to write a word so that it means only this one.
+function written(name){
+ const word=spell(name),sense=senses[word]?.find(s=>s[0]===name)
+ return sense?tagged(word,sense[1]):word
+}
+// Something made by writing "crane" is still called a crane, whichever one was chosen.
+const nameOf=o=>senses[o.call]?.some(s=>s[0]===o.name)?o.call:spell(o.name)
 function combine(list,word,toggle=false){
  const out=list.filter(m=>axes.get(m)!==axes.get(word))
  if(!toggle||!list.includes(word))out.push(word)
  return out
 }
+// A student can take back the words they wrote. Every other word belongs to the thing itself: what it was like
+// at the start, or what happened to it. Those only change when something is added, like "healthy" for a sick duck.
+const ownWords=o=>(o.written||[]).filter(m=>has(o,m))
+const keptWords=o=>[...o.covered||[],...o.mods.filter(m=>!(o.written||[]).includes(m))].reduce((list,m)=>combine(list,m),[])
+// covered remembers a word that is hidden under its opposite, so it comes back if the student takes theirs away.
+function describe(o,words){
+ const kept=keptWords(o)
+ o.mods=words.reduce((list,m)=>combine(list,m),kept)
+ o.covered=kept.filter(m=>!has(o,m));o.written=words.filter(m=>!kept.includes(m))
+}
 const adjectiveNames={repaired:'fixed',working:'fixed',repair:'fixed',fix:'fixed',grown:'growing',grow:'growing',sprouting:'growing',little:'small',large:'big',enormous:'giant',quick:'fast',grey:'gray',golden:'gold',colourful:'colorful',pretty:'beautiful',tasty:'delicious',yummy:'delicious',
  scared:'nervous',mad:'angry',clever:'smart',naughty:'bad',mischievous:'bad',elderly:'old',icy:'frozen',soaked:'wet',sing:'singing',dance:'dancing',fly:'flying',jump:'bouncy',jumping:'bouncy',bounce:'bouncy',bouncing:'bouncy',run:'fast',running:'fast',melting:'melted',melt:'melted',freeze:'frozen',burn:'burning',smile:'happy',cry:'sad',crying:'sad',mini:'tiny',muscle:'strong',noisy:'loud',silent:'quiet',bright:'shiny',colour:'colorful',color:'colorful',rainbow:'colorful',
  miniature:'tiny',teeny:'tiny',massive:'giant',gigantic:'giant',lightweight:'light',freezing:'cold',chilly:'cold',boiling:'hot',speedy:'fast',rapid:'fast',sluggish:'slow',winged:'flying',floating:'flying',hopping:'bouncy',springy:'bouncy',
  musical:'singing',alive:'living',cheerful:'happy',glad:'happy',joyful:'happy',unhappy:'sad',upset:'sad',grumpy:'angry',cross:'angry',afraid:'nervous',frightened:'nervous',worried:'nervous',shocked:'surprised',sleeping:'sleepy',asleep:'sleepy',exhausted:'tired',
- helpful:'kind',nice:'kind',playful:'active',energetic:'active',silly:'funny',frightening:'scary',spooky:'scary',creepy:'scary',powerful:'strong',hidden:'invisible',muddy:'dirty',messy:'dirty',damp:'wet',dark:'black',ill:'sick',unwell:'sick',
+ helpful:'kind',nice:'kind',playful:'active',energetic:'active',silly:'funny',frightening:'scary',spooky:'scary',creepy:'scary',powerful:'strong',hidden:'invisible',muddy:'dirty',messy:'dirty',damp:'wet',dark:'black',ill:'sick',unwell:'sick',well:'healthy',fine:'healthy',better:'healthy',cured:'healthy',healed:'healthy',fit:'healthy',
  stripy:'striped',stripey:'striped',dotted:'spotted',spotty:'spotted',wood:'wooden',metallic:'metal',steel:'metal',glow:'glowing',gooey:'sticky',smooth:'slippery',skinny:'thin',narrow:'thin',fat:'round',gorgeous:'beautiful',lovely:'cute',adorable:'cute',superb:'great',excellent:'great',awesome:'amazing',magnificent:'fantastic'}
 function parse(text){
- const s=normalize(text).trim(),form=selected&&axes.has(s.split(' ').at(-1))?null:nounForm(s)
+ const s=normalize(text).trim(),last=s.split(' ').at(-1),form=selected&&(axes.has(last)||adjectiveNames[last])?null:nounForm(s)
  const name=form?(aliases[form]||form):selected?.name
  if(!name||selected&&name!==selected.name)return
- if(selected&&s==='not broken')return {name,mods:selected.mods.filter(m=>m!=='broken')}
+ if(selected&&s==='not broken')return {name,mods:combine(ownWords(selected).filter(m=>m!=='broken'),'fixed')}
  let mods=[]
  for(const word of (form?s.slice(0,-form.length):s).trim().split(' ').filter(Boolean)){
   const mod=adjectiveNames[word]||word
@@ -137,9 +164,9 @@ function corrections(raw,editing){
    const gap=distance(bad,w)
    if(!gap||gap>limit)continue
    const score=gap+(aliases[w]?.5:0)-(w.startsWith(bad)||w.endsWith(bad)?.3:0)
-   const key=aliases[w]||w,text=[...before,key,...after].join(' ')
+   const key=asksWhich[w]||aliases[w]||w,text=[...before,key,...after].join(' ')
    if(!parse(text)&&!axes.has(key))continue
-   if(!out.has(text)||out.get(text).score>score)out.set(text,{text,score,gloss:japanese[key]})
+   if(!out.has(text)||out.get(text).score>score)out.set(text,{text,score,gloss:senses[key]?.map(s=>s[1]).join('・')||japanese[key]})
   }
  }
  for(let i=0;i<tokens.length;i++){

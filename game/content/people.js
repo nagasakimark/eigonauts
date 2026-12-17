@@ -27,7 +27,7 @@ words('People','person',{
   looks:{size:.62,hair:['none','#8a6952'],top:'#f9d56c',legs:'#f9d56c',shoes:'#f9d56c',wear:['round'],hat:['curl'],face:['blush','dummy']}},
  father:{jp:'お父さん',aka:['dad','daddy','papa'],made:'skin',is:['friendly','strong'],kg:72,color:gold,height:190,width:54,
   looks:{size:1.05,hair:['short','#3b3342'],top:'#c4573f',wear:['collar',['band',gold,-62]],face:['glasses','moustache']}},
- mother:{jp:'お母さん',aka:['mom','mum','mommy','mummy','mama'],made:'skin',fits:['song'],is:['friendly'],kg:54,color:gold,height:190,width:54,
+ mother:{jp:'お母さん',aka:['mom','mum','mommy','mama'],made:'skin',fits:['song'],is:['friendly'],kg:54,color:gold,height:190,width:54,
   looks:{hair:['bun','#4f3430'],top:'#7a8fd0',skirt:'#5d6fae',legs:'#e8c39c',wear:[['apron',cream,'#f2c9bd']],hat:['ribbon',red]}},
  brother:{jp:'兄・弟',made:'skin',is:['friendly','strong'],kg:40,color:gold,height:188,width:54,
   looks:{hair:['spiky','#4a352f'],top:'#63a64f',legs:'#c49a5c',wear:[['round','#3f7a3a'],['text','B',gold,24]],face:['freckles']}},

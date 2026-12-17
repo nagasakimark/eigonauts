@@ -38,6 +38,8 @@ input:focus{outline:3px solid #2baa9c;outline-offset:-6px}
 #matches,#tabs,#book div{display:flex;gap:8px;flex-wrap:wrap}
 #matches button{flex:1 1 auto;background:#ffe699}
 #matches button.active{background:#ffbc3d}
+/* Create was pressed, but the word has more than one meaning: show only those. */
+#matches.ask button:not(.meaning){display:none}#matches.ask .meaning{background:#b4ee78;animation:pick .35s}@keyframes pick{50%{transform:scale(1.06)}}
 @media(hover:hover){button:hover{background:#ffdd60;outline:3px solid white;outline-offset:1px}.action:hover{background:#fff4b2}#matches button:hover{background:#ffbc3d}}
 #tabs{border-top:3px dashed #c9aa6b;margin:16px 0 12px;padding-top:12px;gap:6px}
 #tabs button{font-size:14px;padding:5px 9px;min-height:34px}

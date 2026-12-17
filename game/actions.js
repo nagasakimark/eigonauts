@@ -79,11 +79,11 @@ function dropActions(item,target,add){
   }
   const need=want(target)||['hungry','thirsty'].find(n=>accepts(target,item,n))
   if(need&&accepts(target,item,need)){
-   add('Give to '+target.name,(japanese[target.name]||target.name)+'にあげる',()=>consume(target,item,need))
+   add('Give to '+nameOf(target),(japanese[target.name]||target.name)+'にあげる',()=>consume(target,item,need))
   }
  }
  if(tags.has('surface')&&target.grounded&&!equipped(target)&&!has(target,'broken')&&!airborne(item)){
-  add('Place on '+target.name,(japanese[target.name]||target.name)+'の上に置く',()=>{
+  add('Place on '+nameOf(target),(japanese[target.name]||target.name)+'の上に置く',()=>{
    item.x=target.x;item.y=standOn(target);item.vx=item.vy=0;item.arriving=false
   })
  }

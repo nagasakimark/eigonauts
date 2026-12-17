@@ -47,6 +47,20 @@ Every word is in the students' dictionary. Two lines in `game/dictionary-data.js
 `node tests/run.cjs` names any word that has no page, two pages or no reading. Nicknames are found by search without any work.
 A word with more than one meaning, or a name, goes in `docs/words-to-fix.md` too.
 
+## Words with more than one meaning
+
+List them in `senses` in `game/content/meanings.js`. The notebook then offers "bow (かざり)" and "bow (ぶき)", and Create waits until the student chooses.
+
+```js
+ bow:[['ribbon','かざり'],['bow','ぶき']],
+```
+
+- Each choice is a word in the game and its kind in short, easy Japanese. Use two choices, or three at most.
+- One of them must be what the word already makes. A word of its own, such as `ribbon`, keeps its own name too.
+- If both have the same English name, give the second its own key and `write`: `'fruit bat':{write:'bat', ...}`.
+
+Only use this when both meanings are things. "to train" or "to watch" need nothing.
+
 ## Drawing
 
 Draw each word for itself. A student learns the word from the picture, so do not recolour another object.
@@ -148,6 +162,8 @@ Pictures are only checked when `@napi-rs/canvas` is installed (`npm install --no
 while a student is typing. It has no word lists to browse, so students think of words themselves. When a textbook word is added to the game, add it to its book there too.
 
 ## Adding a quest
+
+**Never give the answer away.** `needs` shows the problem, not a solution: dirt and not soap. `hint` is a question in Japanese that helps a student think, with no English word in it. An empty notebook suggests nothing.
 
 Add one entry to `game/quests.js` with a new `id`. Stars are saved by id, so quests can be added or moved freely.
 Never rename an id. `needs` names the picture in the asker's bubble. `towards` lists facts that are a good start, so the asker looks

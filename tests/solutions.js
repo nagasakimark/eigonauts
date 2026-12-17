@@ -28,6 +28,8 @@
   start(id);for(const w of words)enter(w)
   tick(2);assert(!reward,'false reward '+id+' via '+words)
  }
+ // Taking words away never answers a request. Only the words a student added can go.
+ function untouched(id,extra){const actor=start(id);extra(actor);tick(2);assert(!reward,'solved '+id+' by taking a word away')}
  win(6,['singer']);win(6,[],()=>enter('singing',player))
  win(6,['living guitar']);reject(6,['piano'])
  for(const a of Object.keys(instruments))win(7,[a,'drum'])
@@ -44,7 +46,7 @@
  win(9,['living flying desk']);win(9,['flying box']);win(9,['airplane']);reject(9,['moon'])
  win(10,[],a=>enter('fixed',a));win(10,['robot'])
  reject(10,['broken robot'])
- for(const mod of ['','working','repaired','fix','not broken'])win(10,[],a=>enter(mod,a))
+ for(const mod of ['working','repaired','fix','not broken'])win(10,[],a=>enter(mod,a))
  for(const a of [...Object.keys(toolsForRepair),'mechanic','repair kit'])win(10,[a])
  reject(11,['water'])
  for(const heat of ['hot','warm']){
@@ -95,7 +97,7 @@
  win(3,[],a=>enter('dancing',a))
  for(const n of ['rose','flower','tulip','sunflower'])win(4,['red '+n]);reject(4,['red tree'])
  win(4,['rose']);win(4,['tulip']);reject(4,['sunflower']);reject(4,['blue rose'])
- win(5,[],a=>enter('strong',a));win(5,[],()=>enter('',bag))
+ win(5,[],a=>enter('strong',a));untouched(5,()=>enter('',bag))
  for(const w of ['strong man','elephant','car','superhero','cart'])win(5,[w]);reject(5,['cat']);win(5,['man']);reject(5,['rock'])
  for(const mod of ['tiny','small','flying','light'])win(5,[],()=>enter(mod,bag))
  for(const name of nouns){
@@ -115,9 +117,9 @@
  for(const [id,w] of [['hill','cat'],['hill','apple'],['lights','apple'],['lights','broken lamp'],['laundry','water'],['laundry','apple'],['photo','rock'],['big-dog','desk'],['ghost','apple'],['bath','apple'],['bath','dirty dog'],['warm-up','ice'],['warm-up','fan'],['noise','apple'],['baby','rock'],['bake','rock'],['photo','desk'],['duet','apple'],['fix','apple'],['dance','apple'],['cool','rock'],['drink','rock'],['laundry','wet t-shirt'],['birthday','cake']])reject(at(id),[w])
  reject(at('birthday'),['cake','cake']);start(at('baby'));enter('angry',friend.baby);tick(2);assert(!reward,'an angry baby is not cheered up')
  const props=belongings
- for(const [id,w] of [['laundry','dry'],['laundry','hot'],['big-dog','friendly'],['big-dog',''],['big-dog','sleepy'],['big-dog','small'],['bath','clean'],['bath',''],['noise','quiet'],['noise','broken'],['noise','silent']])win(at(id),[],()=>enter(w,props[id]))
+ for(const [id,w] of [['laundry','dry'],['laundry','hot'],['big-dog','friendly'],['big-dog','sleepy'],['big-dog','small'],['bath','clean'],['noise','quiet'],['noise','broken'],['noise','silent']])win(at(id),[],()=>enter(w,props[id]))
  win(at('noise'),[],()=>{props.noise.off=true});win(at('noise'),[],()=>{props.noise.x=300});win(at('big-dog'),[],()=>{props['big-dog'].x=2600})
- for(const [id,w] of [['hill','young'],['hill','strong'],['hill','flying'],['lights','shiny'],['photo','cute'],['big-dog','brave'],['warm-up','hot'],['warm-up',''],['baby','happy'],['baby',''],['cool','windy'],['fix','new'],['hill','bouncy'],['kite','bouncy']])win(at(id),[],a=>enter(w,a))
+ for(const [id,w] of [['hill','young'],['hill','strong'],['hill','flying'],['lights','shiny'],['photo','cute'],['big-dog','brave'],['warm-up','hot'],['baby','happy'],['cool','windy'],['fix','new'],['hill','bouncy'],['kite','bouncy']])win(at(id),[],a=>enter(w,a))
  // Pocket Park, by name.
  const park={'lost-ball':'ball|soccer ball|toy|basketball|frisbee',see:'chair|ladder|box|stairs|giraffe|elephant|telescope|binoculars|trampoline|father|desk|helicopter|tree',
   bored:'game|ball|music|book|friend|cat|puzzle|piano|bicycle|clown|tv|kite|bubbles|comic book|swing|fishing rod',fast:'car|skateboard|bicycle|rocket|horse|rabbit|wind|shoes|train|swimmer',
@@ -129,8 +131,12 @@
  for(const [id,list] of Object.entries(park))for(const w of list.split('|'))win(at(id),[w])
  for(const t of [['sandwich','juice','apple'],['pizza','milk','cake'],['rice ball','tea','banana']])win(at('picnic'),t)
  for(const [id,w] of [['lost-ball','apple'],['see','apple'],['bored','rock'],['fast','rock'],['wake','flower'],['picnic','apple'],['fancy','rock'],['sports','apple'],['sick-duck','rock'],['tired','umbrella'],['hide','apple'],['space','apple'],['rainy','fan'],['catch','apple'],['island','rock']])reject(at(id),[w])
- for(const [id,w] of [['see','tall'],['see','giant'],['see','flying'],['bored','happy'],['bored','singing'],['fast','fast'],['fast','flying'],['fancy','beautiful'],['fancy','cute'],['tired',''],['tired','strong'],['hide','invisible'],['hide','tiny'],['space','flying'],['rainy','wet'],['island','flying']])win(at(id),[],a=>enter(w,a))
- for(const [id,w] of [['wake',''],['wake','loud'],['wake','hungry'],['sick-duck',''],['sick-duck','happy']])win(at(id),[],()=>enter(w,props[id]))
+ for(const [id,w] of [['see','tall'],['see','giant'],['see','flying'],['bored','happy'],['bored','singing'],['fast','fast'],['fast','flying'],['fancy','beautiful'],['fancy','cute'],['tired','strong'],['hide','invisible'],['hide','tiny'],['space','flying'],['rainy','wet'],['island','flying']])win(at(id),[],a=>enter(w,a))
+ for(const [id,w] of [['wake','loud'],['wake','hungry'],['sick-duck','healthy'],['sick-duck','well'],['sick-duck','happy']])win(at(id),[],()=>enter(w,props[id]))
+ for(const id of ['big-dog','bath','wake','sick-duck','noise','laundry'])untouched(at(id),()=>{const p=props[id],was=[...p.mods];enter('',p);assert.deepEqual([...p.mods],was)})
+ for(const id of ['warm-up','baby','tired','fix'])untouched(at(id),a=>{const was=[...a.mods];enter('',a);assert.deepEqual([...a.mods],was)})
+ // A word that was covered up comes back when the student takes theirs away again.
+ untouched(at('baby'),a=>{enter('angry',a);assert.deepEqual([...a.mods],['angry']);enter('',a);assert.deepEqual([...a.mods],['sad'])})
  // The lost ball can be carried all the way to its owner, but never removed.
  {const a=start(at('lost-ball')),b=props['lost-ball'];player.x=b.x-60;assert(attach(b,'hand'));player.x=a.x+400;tick(.5);assert(!reward);player.x=a.x+90;for(let i=0;i<60&&!reward;i++)update(1/60);assert.equal(reward?.source,a);assert(!gear.hand&&here(b))}
  // A finished request stays finished after leaving, with its belongings put right.
