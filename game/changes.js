@@ -12,11 +12,11 @@ const changeEvents={
  hatch:{drops:['broken']},
  grow:{drops:[]}
 }
-const resultOf=(name,event)=>catalog[name].becomes?.[event]??materials[catalog[name].made].becomes?.[event]
+const resultOf=(name,event,o)=>o&&madeNow(o)&&!facts(o).has('alive')?materials[madeNow(o)].becomes?.[event]:catalog[name].becomes?.[event]??materials[catalog[name].made].becomes?.[event]
 const gain=(o,word)=>{o.mods=combine(o.mods,word)}
 const lose=(o,...words)=>{if(o.mods.some(m=>words.includes(m)))o.mods=o.mods.filter(m=>!words.includes(m))}
 function become(o,event){
- const result=resultOf(o.name,event),fixed=!loose(o)||o.bag
+ const result=resultOf(o.name,event,o),fixed=!loose(o)||o.bag
  if(!result||result===o.name||changeEvents[event].hurts&&facts(o).has('alive'))return false
  if(result[0]==='+'){
   if(has(o,result.slice(1))||inborn(o).includes(result.slice(1)))return false
@@ -55,10 +55,10 @@ function temperature(o,outside){
  o.warmth=Math.sign(aim-roomHeat)
  // "melted ice" is water and "frozen water" is ice, however they came about.
  for(const [state,event] of [['melted','melt'],['frozen','freeze']])
-  if(has(o,state)&&resultOf(o.name,event)&&resultOf(o.name,event)[0]!=='+')become(o,event)
+  if(has(o,state)&&resultOf(o.name,event,o)&&resultOf(o.name,event,o)[0]!=='+')become(o,event)
  for(const [state,ends] of Object.entries(stateEnds))if(has(o,state)&&ends(o.temp))lose(o,state)
  for(const r of heatTriggers){
-  if(!resultOf(o.name,r.event)||!r.when(o.temp,mat)||r.outside&&!outside){if(r.wait)o.waited=0;continue}
+  if(!resultOf(o.name,r.event,o)||!r.when(o.temp,mat)||r.outside&&!outside){if(r.wait)o.waited=0;continue}
   if(r.wait&&(o.waited=(o.waited||0)+1)<r.wait)continue
   if(become(o,r.event))break
  }

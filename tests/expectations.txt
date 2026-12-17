@@ -441,3 +441,25 @@ player can wear goggles
 player can stand on stool
 player cannot carry fireplace
 wrench + broken printer -> broken printer gets fixed
+
+# Seasons, streets and clothes
+fire hydrant + fire -> fire goes out
+wind chime + cat -> cat dances
+player can wear raincoat
+player can wear cowboy hat
+player can wear wings
+player can ride sleigh
+player can stand on bench
+jack-o-lantern + candle -> candle does not bounce
+
+# Newer adjectives
+magnet + metal apple -> metal apple moves closer
+magnet + wooden car -> wooden car does not move closer
+hungry rabbit + metal carrot -> metal carrot does not get eaten
+fire + wooden car -> wooden car becomes ash
+electric fish + cat -> cat gets surprised
+sticky rock + feather -> feather moves closer
+slippery rock + dog -> dog moves away
+weak elephant + boy -> boy does not bounce
+grumpy monster + girl -> girl is afraid
+player cannot carry a metal piano

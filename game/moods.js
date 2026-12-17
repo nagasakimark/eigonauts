@@ -83,7 +83,7 @@ function moodBubble(kind,x,y,k=1,lean=.04){
 }
 // Reactions last a few seconds and win over ordinary feelings.
 function react(o,kind,time=2.6){o.mood={kind,time,full:time}}
-const feelingWords=['angry','sad','surprised','excited','nervous','shy','tired','sleepy','hungry','thirsty','full','sick','happy','scary']
+const feelingWords=['angry','sad','surprised','excited','nervous','shy','bored','tired','sleepy','hungry','thirsty','full','sick','happy','scary']
 function moodsOf(o){
  if(o.plain)return []
  if(o.mood)return [o.mood.kind]

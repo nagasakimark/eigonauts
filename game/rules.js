@@ -3,7 +3,11 @@ const kindOf=o=>catalog[o.name].kind
 const effects={singing:['music'],dancing:['rhythm'],living:['alive'],flying:['airborne','portable'],
  small:['portable'],light:['portable'],tiny:['portable'],giant:['tall'],huge:['tall'],
  kind:['friendly'],gentle:['friendly'],funny:['friendly'],smart:['repair'],angry:['scary'],round:['rolls'],
- delicious:['edible','snack'],shiny:['glow'],burning:['glow'],high:['airborne'],fun:['friendly'],sunny:['sunlight'],rainy:['rain'],windy:['wind']}
+ delicious:['edible','snack'],shiny:['glow'],burning:['glow'],high:['airborne'],fun:['friendly'],sunny:['sunlight'],rainy:['rain'],windy:['wind'],glowing:['glow'],electric:['glow','shock']}
+// A material word changes what a thing is made of, so a wooden car burns and a metal apple cannot be eaten.
+const madeWords={wooden:'wood',metal:'metal'}
+const madeNow=o=>madeWords[o.mods.find(m=>madeWords[m])]
+const foodTraits=['edible','snack','drink','fruit','root','leaf','seafood','meat','dairy']
 const breaks=['instrument','music','repair','irrigate','cultivate','rain','sunlight','lift','climbable','rhythm','glow']
 // What a thing is like without being told, such as a red apple or a tiny ant.
 // These count for quests and reactions but never show as its adjectives.
@@ -42,6 +46,11 @@ function compiled(o){
  if(o.off)for(const key of ['music','glow'])tags.delete(key)
  for(const w of inborn(o))tags.add(w)
  for(const w of o===player?[]:catalog[o.name].fits||[])if(!tags.has('broken')&&(!o.off&&!tags.has('quiet')||w!=='song'&&w!=='media'))tags.add(w)
+ const stuff=madeNow(o)
+ if(stuff&&!tags.has('alive')){
+  for(const key of [...materialTraits,...foodTraits])tags.delete(key)
+  for(const key of materialTraits)if(materials[stuff][key])tags.add(key)
+ }
  for(const m of o.mods){
   tags.add(m)
   for(const effect of effects[m]||[])tags.add(effect)
@@ -77,7 +86,7 @@ const facts=o=>compiled(o).tags
 const music=o=>facts(o).has('music')
 
 // Weights are in kilograms. Size adjectives scale all three dimensions.
-const material=o=>materials[catalog[o.name].made]
+const material=o=>materials[madeNow(o)||catalog[o.name].made]
 function mass(o){
  const kg=catalog[o.name].kg
  return (has(o,'heavy')?Math.max(60,kg*8):has(o,'light')?Math.min(5,kg*.1):kg)*size(o)**3*(has(o,'soft')?.7:has(o,'hard')?1.4:1)*(has(o,'wet')?1.1:1)
@@ -85,7 +94,7 @@ function mass(o){
 function capacity(o){
  const w=catalog[o.name]
  const base=w.carries??(w.kind==='animal'?w.kg:facts(o).has('surface')?Math.max(60,w.kg):20)
- return base*size(o)**3*(has(o,'strong')?25:1)
+ return base*size(o)**3*(has(o,'strong')?25:has(o,'weak')?.04:1)
 }
 // Could it carry this for somebody? Vehicles, big animals and anyone strong.
 const canCarry=(a,item)=>!has(a,'broken')&&!has(a,'sleepy')&&(rideable(a)||facts(a).has('strong')&&facts(a).has('alive'))&&

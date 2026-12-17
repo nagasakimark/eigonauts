@@ -2,7 +2,7 @@ const colors={red:'#ff544a',blue:'#549dff',pink:'#ff92c4',green:'#88ce4b',yellow
 const has=(o,a)=>o.mods.includes(a)
 const scales={tiny:.4,small:.6,big:1.5,huge:1.88,giant:2.2}
 // Shape words stretch the picture sideways and upward.
-const shapes={long:[1.55,.95],short:[1.04,.62],tall:[.95,1.45],round:[1.34,1.02],low:[1.12,.7]}
+const shapes={long:[1.55,.95],short:[1.04,.62],tall:[.95,1.45],round:[1.34,1.02],flat:[1.26,.36],thin:[.6,1.05],wide:[1.5,1],low:[1.12,.7]}
 const stretch=o=>shapes[o.mods.find(m=>shapes[m])]||[1,1]
 const widthOf=o=>catalog[o.name].width*stretch(o)[0]
 const size=o=>(scales[o.mods.find(m=>scales[m])]||1)*(1+.5*(o.growth||0))
@@ -11,22 +11,25 @@ const pace=o=>(has(o,'fast')?1.65:has(o,'slow')?.5:1)*(has(o,'sick')||has(o,'tir
 Object.assign(lexicon,{
  Colours:{red:'赤い',blue:'青い',pink:'ピンクの',green:'緑の',yellow:'黄色い',purple:'むらさきの',orange:'オレンジ色の',white:'白い',black:'黒い',brown:'茶色の',gray:'灰色の',gold:'金色の',silver:'銀色の',colorful:'カラフルな',lightblue:'水色の',yellowgreen:'黄緑の'},
  Size:{tiny:'とても小さい',huge:'とても大きい',big:'大きい',small:'小さい',giant:'巨大な'},
- Shape:{long:'長い',short:'短い・背が低い',tall:'背が高い',round:'丸い'},
+ Shape:{long:'長い',short:'短い・背が低い',tall:'背が高い',round:'丸い',flat:'平らな・ぺちゃんこの',thin:'細い・うすい',wide:'はばの広い'},
  Age:{new:'新しい',old:'古い・年をとった',young:'若い'},
  Height:{high:'高いところの',low:'低い'},
  Price:{cheap:'（ねだんが）安い',expensive:'（ねだんが）高い'},
  Sign:{open:'開いている',closed:'閉まっている'},
  Speed:{fast:'速い',slow:'遅い'},
  Temperature:{warm:'暖かい',hot:'熱い・暑い',cold:'冷たい・寒い'},
- Feelings:{happy:'うれしい',sad:'悲しい',angry:'おこった',tired:'つかれた',excited:'わくわくした',surprised:'おどろいた',nervous:'きんちょうした',sleepy:'ねむい',hungry:'おなかがすいた',full:'おなかがいっぱいの'},
+ Feelings:{happy:'うれしい',sad:'悲しい',angry:'おこった',tired:'つかれた',excited:'わくわくした',surprised:'おどろいた',nervous:'きんちょうした',sleepy:'ねむい',bored:'たいくつな',awake:'目がさめている',hungry:'おなかがすいた',full:'おなかがいっぱいの'},
  Cooking:{cooked:'料理した'},
  Volume:{quiet:'静かな',loud:'うるさい'},
  Weight:{heavy:'重い',light:'軽い'},
  Needs:{thirsty:'のどがかわいた',sick:'具合が悪い'},
- Traits:{strong:'力の強い',friendly:'やさしい',scary:'こわい',brave:'勇気のある',invisible:'見えない',magnetic:'磁石の力がある',waterproof:'水を通さない'},
+ Pattern:{striped:'しまもようの',spotted:'水玉もようの'},
+ Material:{wooden:'木でできた',metal:'金属でできた'},
+ Power:{glowing:'光っている',electric:'電気の'},
+ Traits:{strong:'力の強い',weak:'力の弱い',friendly:'やさしい',scary:'こわい',brave:'勇気のある',invisible:'見えない',magnetic:'磁石の力がある',waterproof:'水を通さない'},
  Character:{kind:'親切な',gentle:'おだやかな',funny:'おもしろい',smart:'かしこい',active:'活発な',shy:'はずかしがりの',bad:'わるい・いたずらな'},
  Looks:{cute:'かわいい',beautiful:'美しい',great:'すばらしい・すごい',amazing:'おどろくほどすごい',wonderful:'すてきな',fantastic:'とてもすばらしい',cool:'かっこいい',fun:'楽しい'},
- Touch:{soft:'やわらかい',hard:'かたい',shiny:'ぴかぴかの'},
+ Touch:{soft:'やわらかい',hard:'かたい',shiny:'ぴかぴかの',sticky:'ねばねばの・べたべたの',slippery:'つるつるすべる'},
  Taste:{sweet:'あまい',sour:'すっぱい',bitter:'にがい',spicy:'からい',salty:'しょっぱい',delicious:'とてもおいしい'},
  Weather:{sunny:'晴れの',cloudy:'くもりの',rainy:'雨ふりの',snowy:'雪のふる',windy:'風の強い'},
  State:{frozen:'こおった',melted:'とけた',burning:'もえている'},
@@ -42,7 +45,7 @@ const adjectives=Object.values(lexicon).slice(nounGroups).flatMap(Object.keys)
 const axes=new Map()
 for(const [group,entries] of Object.entries(lexicon).slice(nounGroups)){
  for(const word of Object.keys(entries)){
-  axes.set(word,word==='hungry'||word==='full'?'appetite':['Actions','Needs','Traits','Character'].includes(group)||['sleepy','shiny'].includes(word)?word:
+  axes.set(word,word==='awake'?'sleepy':word==='weak'?'strong':word==='hungry'||word==='full'?'appetite':['Actions','Needs','Traits','Character'].includes(group)||['sleepy','shiny','sticky','slippery','glowing','electric'].includes(word)?word:
    group==='Condition'?(['dirty','clean'].includes(word)?'dirt':'repair'):group)
  }
 }
@@ -71,7 +74,11 @@ function combine(list,word,toggle=false){
  return out
 }
 const adjectiveNames={repaired:'fixed',working:'fixed',repair:'fixed',fix:'fixed',grown:'growing',grow:'growing',sprouting:'growing',little:'small',large:'big',enormous:'giant',quick:'fast',grey:'gray',golden:'gold',colourful:'colorful',pretty:'beautiful',tasty:'delicious',yummy:'delicious',
- scared:'nervous',mad:'angry',clever:'smart',naughty:'bad',mischievous:'bad',elderly:'old',icy:'frozen',soaked:'wet',sing:'singing',dance:'dancing',fly:'flying',jump:'bouncy',jumping:'bouncy',bounce:'bouncy',bouncing:'bouncy',run:'fast',running:'fast',melting:'melted',melt:'melted',freeze:'frozen',burn:'burning',smile:'happy',cry:'sad',crying:'sad',mini:'tiny',muscle:'strong',noisy:'loud',silent:'quiet',bright:'shiny',colour:'colorful',color:'colorful',rainbow:'colorful'}
+ scared:'nervous',mad:'angry',clever:'smart',naughty:'bad',mischievous:'bad',elderly:'old',icy:'frozen',soaked:'wet',sing:'singing',dance:'dancing',fly:'flying',jump:'bouncy',jumping:'bouncy',bounce:'bouncy',bouncing:'bouncy',run:'fast',running:'fast',melting:'melted',melt:'melted',freeze:'frozen',burn:'burning',smile:'happy',cry:'sad',crying:'sad',mini:'tiny',muscle:'strong',noisy:'loud',silent:'quiet',bright:'shiny',colour:'colorful',color:'colorful',rainbow:'colorful',
+ miniature:'tiny',teeny:'tiny',massive:'giant',gigantic:'giant',lightweight:'light',freezing:'cold',chilly:'cold',boiling:'hot',speedy:'fast',rapid:'fast',sluggish:'slow',winged:'flying',floating:'flying',hopping:'bouncy',springy:'bouncy',
+ musical:'singing',alive:'living',cheerful:'happy',glad:'happy',joyful:'happy',unhappy:'sad',upset:'sad',grumpy:'angry',cross:'angry',afraid:'nervous',frightened:'nervous',worried:'nervous',shocked:'surprised',sleeping:'sleepy',asleep:'sleepy',exhausted:'tired',
+ helpful:'kind',nice:'kind',playful:'active',energetic:'active',silly:'funny',frightening:'scary',spooky:'scary',creepy:'scary',powerful:'strong',hidden:'invisible',muddy:'dirty',messy:'dirty',damp:'wet',dark:'black',ill:'sick',unwell:'sick',
+ stripy:'striped',stripey:'striped',dotted:'spotted',spotty:'spotted',wood:'wooden',metallic:'metal',steel:'metal',glow:'glowing',gooey:'sticky',smooth:'slippery',skinny:'thin',narrow:'thin',fat:'round',gorgeous:'beautiful',lovely:'cute',adorable:'cute',superb:'great',excellent:'great',awesome:'amazing',magnificent:'fantastic'}
 function parse(text){
  const s=normalize(text).trim(),form=selected&&axes.has(s.split(' ').at(-1))?null:nounForm(s)
  const name=form?(aliases[form]||form):selected?.name

@@ -46,6 +46,9 @@ Helpers: `cut(path,fill,line)`, `path(points,fill,line)`, `line(points,width)`, 
 `strip(x,y,w,h,fill)`, `box(x,y,w,h,fill,corner)`, `crest(x,y,r,fill,sides)`, `star(x,y,r,fill)`,
 `part(x,y,turn,()=>{})`, `leafPair(x,y,scale)`. Colours: ink, cream, gold, red, mint, shade, rim, or a hex string.
 
+Shared pieces: `birdLegs`, `ripples`, `bigCat`, `grazer` and `spots` in `animal-heads.js`, and `roadWheel`, `tracks`, `siren`, `foodBowl`, `foodPlate` and `hotSteam` in `paper.js`.
+When a line is coloured with `c.strokeStyle`, wrap the colour in `tint()`, or a student's "blue" will miss it.
+
 Animals share the four-legged body. Give a new one a `rig` line like the others **and its own head** with
 `face(o,t,f,accent){}`. Without a head it looks like a different animal. Use `animalEye(o,t,x,y)` for the eye so it can blink and sleep.
 Rig options: scale, back, leg, head, neck, tail (flag, curl, brush, spring, puff, tassel, whip, hair), hoof, broad, bulky,
@@ -62,11 +65,14 @@ Everyone shares one body, dressed like a paper doll from `game/wardrobe.js`. A n
 
 - hair: `[style, colour]`. messy short side bob fringe curly spiky swept balding none long straight bun topBun ponytail pigtails wild.
 - top, sleeve, legs, skirt, shoes, skin: colours. size: 0.6 for a baby, 1.07 for a tall man.
+- wear (costumes): ribs fishTail smokeTail kimono lamellar tabard singlet mawashi tutu vstripes ragged pelt bolt number skis flippers sleevelessFur batWings shell tanks.
 - wear: round vneck collar tie bow scarf neckerchief beads medal coat jacket apron overalls vest hivis buttoned cape armour spacesuit
   hood neckwrap stripes stripesDown band reflect belt sash pocket badge wingsPin epaulettes flower heart starred text paint sparkle fur
   pawprint tooth cross stethoscope measure strap randoseru backpack airpack skates shorts socks.
 - hat: cap officer hardhat fire straw sun chef pleated beret nurse mirror headband hachimaki hairband ribbon clip flower garland crown tiara
   beanie press pillbox headphones helmet goggles pencil mask hood.
+  wizard pirate knight kabuto kappa horns viking cowboy elf sailor topHat deerstalker bikeHelmet antennae turban halo witch swimcap goggles.
+- face: pointEars wolf fangs tusks longNose beak skull warts stitches eyepatch shades scuba alienEyes.
 - face: glasses roundGlasses moustache beard longBeard freckles blush earrings surgical brows.
 - holds: flask cane medicine paints blocks pickaxe briefcase suitcase gamepad laptop lens clipboard mic bouquet feed loaf pointer ladle book
   mirror ball club, or any word in the game with a size, such as `['violin',.6]`.
@@ -74,6 +80,8 @@ Everyone shares one body, dressed like a paper doll from `game/wardrobe.js`. A n
 A hat or uniform should show the job at a glance. Add a piece to the wardrobe only when nothing there fits, and give it a colour so other jobs can use it.
 
 ## Adjectives
+
+`wooden` and `metal` change what a thing is made of (`madeWords` in `game/rules.js`), so a wooden car burns and a metal apple cannot be eaten.
 
 Add the word to a group in `game/words.js`. Words in one group replace each other. Give it a small sign in `wordSigns`
 (`game/pose.js`), a bubble in `moods` (`game/moods.js`) if it is a feeling,

@@ -33,6 +33,9 @@ const reactionTable=[
  {does:'rest',on:'alive tired',near:'restful',within:touching},
  {does:'scare',on:'alive shy',not:'brave',near:'alive',unless:'friendly invisible',within:150},
  {does:'blow',on:'airy',not:'surface',near:'wind',within:300},
+ {does:'zap',on:'alive',not:'surprised electric brave',near:'shock',within:touching},
+ {does:'pull',on:'airy',not:'alive sticky',near:'sticky',within:185},
+ {does:'slip',on:'alive',not:'airborne slippery',near:'slippery',within:touching},
  {does:'pull',on:'metal',not:'magnetic',near:'magnetic',within:185}
 ]
 // What each result does to the thing (o), and what caused it (source).
@@ -47,6 +50,11 @@ const outcomes={
  wash(o){lose(o,'dirty')},
  mend(o){repairObject(o)},
  heal(o){lose(o,'sick');o.joy=2},
+ zap(o){if(loose(o)&&!o.bag){gain(o,'surprised');burst(o.x,topOf(o))}},
+ slip(o,source){
+  if(!loose(o)||o.bag||equipped(o))return
+  o.x=clamp(o.x+(Math.sign(o.x-source.x)||o.dir||1)*70,55,widths[room]-55);o.vy=-190;o.grounded=false
+ },
  burn(o){if(loose(o)&&!o.bag){o.fuel=50;gain(o,'burning')}},
  douse(o){
   if(has(o,'burning')){lose(o,'burning');o.fuel=null;o.damp=80;gain(o,'wet')}
@@ -64,6 +72,7 @@ const outcomes={
   const gap=Math.abs(o.x-source.x)
   if(!loose(o)||o.bag||equipped(o)||gap<=55)return
   o.x=clamp(o.x+Math.sign(source.x-o.x)*Math.min(gap-55,40/Math.sqrt(Math.max(1,mass(o)))),55,widths[room]-55)
+  if(o.flight)o.flight.x=o.x
  }
 }
 // Heat that is part of a room, such as the bakery's brick oven.

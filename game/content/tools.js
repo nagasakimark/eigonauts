@@ -23,12 +23,12 @@ words('Tools','tool',{
   strip(-19,-76,38,24,'#69554f');strip(-47,-59,94,58,red,-2)
   strip(-51,-59,102,25,'#f9784b',-2);strip(-8,-39,16,21,gold)
  }},
- glue:{jp:'のり',aka:['super glue'],made:'plastic',kg:0.1,
+ glue:{jp:'のり',aka:['super glue'],made:'plastic',is:['sticky'],kg:0.1,
   color:'#94b3c7',height:95,width:54,draw(o,t,f,dance){
   path([-23,-4,-22,-51,-10,-65,10,-66,24,-52,22,-2],cream,3)
   path([-10,-63,-4,-89,3,-91,11,-62],red,3);strip(-24,-48,47,32,gold);label('A',0,-25,20)
  }},
- tape:{jp:'テープ',aka:['duct tape'],made:'plastic',kg:0.1,does:['rolls'],
+ tape:{jp:'テープ',aka:['duct tape'],made:'plastic',is:['sticky'],kg:0.1,does:['rolls'],
   color:'#94b3c7',height:95,width:54,draw(o,t,f,dance){
   oval(0,-31,43,30,'#ccaa70');oval(0,-42,43,22,'#ffdf9a')
   oval(0,-42,24,12,'#9c704b',3);path([17,-23,52,-32,50,-15,24,-1],cream,3)

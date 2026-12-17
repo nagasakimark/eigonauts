@@ -59,7 +59,7 @@ words('Things','thing',{
   color:'#ee6852',height:84,width:52,draw(o,t,f,dance){
   oval(0,-31,30,30,f);path([-28,-35,0,-26,28,-35],null)
  }},
- box:{jp:'箱',made:'paper',fits:['hiding'],is:['brown'],kg:3,does:['surface','muffle'],
+ box:{jp:'箱',aka:['crate','package','parcel'],made:'paper',fits:['hiding'],is:['brown'],kg:3,does:['surface','muffle'],
   color:'#cb8756',height:84,width:52,draw(o,t,f,dance){
   path([-36,-60,37,-63,34,-2,-33,0],f)
   path([-35,-23,35,-26,34,-3,-33,-1],shade,0)
@@ -71,11 +71,11 @@ words('Things','thing',{
   color:'#99a3ae',height:84,width:52,draw(o,t,f,dance){
   path([-40,-2,-45,-26,-23,-56,14,-62,43,-31,40,-2],f);path([-40,-22,9,-32,14,-62],null,3)
  }},
- ice:{jp:'氷',made:'ice',fits:['refreshing','crossing','alarm'],is:['blue'],kg:2,heat:-18,
+ ice:{jp:'氷',made:'ice',fits:['refreshing','crossing','alarm'],is:['blue','slippery'],kg:2,heat:-18,
   color:'#93efff',height:84,width:52,draw(o,t,f,dance){
   box(-32,-64,64,64,f);path([-22,-27,4,-53,-22,-27,-22,-39],null,3);path([23,-37,-3,-11],null,3)
  }},
- fan:{jp:'せんぷうき',made:'metal',fits:['speedy'],is:['white'],kg:4,does:['switchable','wind'],heat:-6,
+ fan:{jp:'せんぷうき',aka:['propeller'],made:'metal',fits:['speedy'],is:['white'],kg:4,does:['switchable','wind'],heat:-6,
   color:gold,height:84,width:52,moves:true,draw(o,t,f,dance){
   box(-18,-12,36,12,f);oval(0,-44,34,34,cream);for(let j=0;j<3;j++){let r=(o.off||has(o,'broken')?0:t*12)+j*2.094;oval(15*Math.cos(r),-44+15*Math.sin(r),13,6,f,2,r)}
  }},
@@ -90,13 +90,13 @@ words('Things','thing',{
  circle:{jp:'丸・円',made:'wood',is:['red'],kg:0.3,does:['toy','rolls'],
   color:'#f2644f',height:78,width:40,draw(o,t,f){oval(4,-36,37,36,'#8d3a34');oval(0,-39,37,36,f);oval(0,-39,28,27,null,2.2);cut('M-25 -48Q-20 -62 -6 -66',null,4.6,rim)}},
  square:{jp:'四角・正方形',made:'wood',is:['blue'],kg:0.4,does:['surface'],
-  color:'#4f9fe0',height:80,width:44,draw(o,t,f){path([34,-76,43,-70,43,-2,35,0],'#2d608f');path([-36,-74,34,-76,35,0,-35,1],f);path([-28,-66,26,-68,27,-8,-27,-7],null,2.2);line([-28,-44,-28,-60,-14,-61],4);c.strokeStyle=rim;c.stroke()}},
+  color:'#4f9fe0',height:80,width:44,draw(o,t,f){path([34,-76,43,-70,43,-2,35,0],'#2d608f');path([-36,-74,34,-76,35,0,-35,1],f);path([-28,-66,26,-68,27,-8,-27,-7],null,2.2);line([-28,-44,-28,-60,-14,-61],4);c.strokeStyle=tint(rim);c.stroke()}},
  rectangle:{jp:'長方形',made:'wood',is:['green'],kg:0.6,does:['surface'],
-  color:'#5cb870',height:60,width:66,draw(o,t,f){path([54,-56,63,-50,63,-2,55,0],'#357545');path([-58,-54,54,-56,55,0,-57,1],f);path([-50,-46,46,-48,47,-8,-49,-7],null,2.2);line([-50,-28,-50,-40,-34,-41],4);c.strokeStyle=rim;c.stroke()}},
+  color:'#5cb870',height:60,width:66,draw(o,t,f){path([54,-56,63,-50,63,-2,55,0],'#357545');path([-58,-54,54,-56,55,0,-57,1],f);path([-50,-46,46,-48,47,-8,-49,-7],null,2.2);line([-50,-28,-50,-40,-34,-41],4);c.strokeStyle=tint(rim);c.stroke()}},
  diamond:{jp:'ひし形',made:'wood',fits:['lovely','fancy'],is:['purple'],kg:0.3,does:['toy','glow'],
-  color:'#b07ae0',height:92,width:42,draw(o,t,f){path([6,-86,42,-42,6,2,-2,0,32,-44],'#6b4596');path([0,-90,35,-45,-1,0,-35,-44],f);path([0,-76,24,-45,-1,-14,-24,-44],null,2.2);line([-22,-50,-5,-72],4);c.strokeStyle=rim;c.stroke()}},
+  color:'#b07ae0',height:92,width:42,draw(o,t,f){path([6,-86,42,-42,6,2,-2,0,32,-44],'#6b4596');path([0,-90,35,-45,-1,0,-35,-44],f);path([0,-76,24,-45,-1,-14,-24,-44],null,2.2);line([-22,-50,-5,-72],4);c.strokeStyle=tint(rim);c.stroke()}},
  cube:{jp:'立方体',made:'wood',fits:['fun'],kg:1,does:['surface','toy'],
-  color:'#ffb53c',height:86,width:48,draw(o,t,f){path([0,-84,42,-68,0,-50,-42,-66],'#ffd98a');path([-42,-66,0,-50,0,0,-40,-17],f);path([0,-50,42,-68,40,-18,0,0],f);path([0,-50,42,-68,40,-18,0,0],shade,0);path([0,-50,42,-68,40,-18,0,0],null);line([-34,-54,-33,-32],4);c.strokeStyle=rim;c.stroke()}},
+  color:'#ffb53c',height:86,width:48,draw(o,t,f){path([0,-84,42,-68,0,-50,-42,-66],'#ffd98a');path([-42,-66,0,-50,0,0,-40,-17],f);path([0,-50,42,-68,40,-18,0,0],f);path([0,-50,42,-68,40,-18,0,0],shade,0);path([0,-50,42,-68,40,-18,0,0],null);line([-34,-54,-33,-32],4);c.strokeStyle=tint(rim);c.stroke()}},
  'soccer ball':{jp:'サッカーボール',aka:['soccer','football'],made:'rubber',fits:['fun','sport'],is:['white','bouncy'],kg:0.45,does:['toy','rolls'],
   color:'#fffdf2',height:66,width:34,draw(o,t,f){
   oval(0,-32,32,32,f);path([-10,-39,0,-47,11,-39,7,-26,-6,-26],ink,0);for(const [a,b,x,y] of [[0,-47,0,-63],[11,-39,28,-45],[7,-26,17,-8],[-6,-26,-16,-8],[-10,-39,-28,-44]])line([a,b,x,y],2.4)
@@ -299,7 +299,7 @@ words('Things','thing',{
  }},
  trophy:{jp:'トロフィー',aka:['cup trophy'],made:'metal',is:['gold','shiny'],fits:['fancy','fun'],kg:2,does:['party','glow'],
   color:gold,height:98,width:46,draw(o,t,f){
-  for(const i of [-1,1])cut(`M${i*24} -82Q${i*50} -84 ${i*42} -58Q${i*36} -44 ${i*16} -46`,null,6);path([-28,-92,28,-92,20,-46,-20,-46],f);path([-6,-48,6,-48,6,-26,-6,-26],f);path([-22,-27,22,-27,26,-2,-26,-2],'#8a5548');star(0,-70,10,cream);path([-12,-18,12,-18,12,-9,-12,-9],gold,1.8);line([-20,-86,-15,-54],3);c.strokeStyle=rim;c.stroke()
+  for(const i of [-1,1])cut(`M${i*24} -82Q${i*50} -84 ${i*42} -58Q${i*36} -44 ${i*16} -46`,null,6);path([-28,-92,28,-92,20,-46,-20,-46],f);path([-6,-48,6,-48,6,-26,-6,-26],f);path([-22,-27,22,-27,26,-2,-26,-2],'#8a5548');star(0,-70,10,cream);path([-12,-18,12,-18,12,-9,-12,-9],gold,1.8);line([-20,-86,-15,-54],3);c.strokeStyle=tint(rim);c.stroke()
  }},
  medal:{jp:'メダル',aka:['medals'],made:'metal',is:['gold','shiny'],fits:['fancy','fun','sport'],kg:0.1,worn:[40,.5],does:['wearable','party','glow'],
   color:gold,height:86,width:34,draw(o,t,f){path([-26,-84,-10,-84,4,-46,-8,-44],red,3);path([26,-84,10,-84,-4,-46,8,-44],'#4f8fd8',3);oval(0,-26,25,25,f);oval(0,-26,17,17,'#ffe98a',2.4);label('1',0,-17,25)}},
@@ -309,11 +309,11 @@ words('Things','thing',{
   color:'#4f9ccf',height:64,width:62,draw(o,t,f){cut('M-52 -4L-46 -30Q-30 -40 10 -38Q46 -34 58 -4Z',f);path([-56,-10,60,-10,60,-1,-57,-1],'#c9d3dc',3);cut('M-40 -34Q-46 -62 -14 -62L14 -60Q28 -56 24 -36',null,9);cut('M-40 -34Q-46 -62 -14 -62L14 -60Q28 -56 24 -36',null,4,'#3a3f5c');oval(-4,-24,7,6,gold,2)}},
  sponge:{jp:'スポンジ',made:'plastic',is:['yellow','clean','soft'],fits:['fun'],kg:0.05,does:['drying'],
   color:gold,height:44,width:50,draw(o,t,f){path([-46,-40,44,-42,48,-14,-44,-12],f);path([-44,-14,48,-15,48,-2,-45,-1],'#5fb36f',3);for(const [x,y,r] of [[-30,-30,4],[-12,-22,3],[4,-32,4.6],[20,-24,3],[34,-33,3.6],[-22,-20,2]])oval(x,y,r,r*.8,'#e0a02e',0)}},
- lightning:{jp:'かみなり',aka:['thunder'],made:'star',is:['yellow'],fits:['alarm'],kg:0.1,does:['glow'],
+ lightning:{jp:'かみなり',aka:['thunder'],made:'star',is:['yellow'],fits:['alarm'],kg:0.1,does:['glow','shock'],
   color:gold,height:140,width:50,moves:true,draw(o,t,f){const k=Math.sin(t*14)>-.6;path([6,-138,-34,-64,-6,-66,-26,-2,38,-84,8,-82,34,-134],k?f:'#fff6c0');path([6,-130,-18,-80,4,-82],'#fffbe0',0)}},
  whistle:{jp:'ホイッスル',made:'metal',is:['silver'],fits:['alarm','sport','fun'],kg:0.05,does:['music'],
   color:'#c9d3dc',height:52,width:46,draw(o,t,f){path([0,-40,42,-40,42,-26,6,-24],f);oval(-12,-24,23,21,f);oval(-12,-24,9,9,red,2.4);path([6,-40,18,-40,16,-33,8,-33],ink,0);cut('M-32 -30Q-46 -44 -30 -48',null,4,red)}},
- leaf:{jp:'葉っぱ',aka:['leaves'],made:'leaf',is:['green'],fits:['hiding'],kg:0.01,does:['leaf','shade'],
+ leaf:{jp:'葉っぱ',aka:['maple leaf','leaves'],made:'leaf',is:['green'],fits:['hiding'],kg:0.01,does:['leaf','shade'],
   color:'#75b55a',height:76,width:44,draw(o,t,f){part(0,0,.2,()=>{cut('M0 -8Q-44 -32 -6 -74Q42 -44 0 -8Z',f);line([0,0,-4,-64],3);for(const y of [-22,-36,-50])line([-14+Math.abs(y+36)*.3,y-10,-2,y,15-Math.abs(y+36)*.3,y-10],2)})}},
  planet:{jp:'わく星',aka:['planets','saturn'],made:'star',is:['orange'],fits:['space','lovely'],kg:1000,does:['sky','glow'],
   color:'#f2a04a',height:104,width:78,draw(o,t,f){part(0,-50,-.3,()=>{cut('M-40 -4Q-78 8 -70 14Q-40 26 20 8Q74 -8 72 -16Q66 -22 38 -14',null,9);oval(0,0,38,38,f);path([-36,-10,36,-12,37,-2,-37,1],'#ffd08a',0);path([-30,16,30,14,24,24,-24,26],'#d9803a',0);cut('M-38 2Q-74 12 -68 17Q-36 26 22 10Q72 -6 70 -14',null,4.4,'#ffe6b0');oval(0,0,38,38,null,4)})}}

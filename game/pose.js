@@ -38,6 +38,12 @@ function conditionArt(o,t){
 const tasteBubble=(x,y,f,draw)=>part(x,y+26,.03,()=>{c.scale(.74,.74);c.translate(8,-49);cut('M-32 -6Q-34 -34 -3 -35Q33 -36 34 -5Q34 24 8 28L-8 47L-9 28Q-32 24 -32 -6Z',f,4);cut('M-25 -5Q-25 -27 -1 -27Q25 -27 26 -5Q26 20 0 21Q-25 20 -25 -5Z',cream,2.4);c.translate(0,-3);c.scale(1.5,1.5);draw()})
 const twinkle=(x,y,r,f=cream)=>path([x,y-r,x+r*.28,y-r*.28,x+r,y,x+r*.28,y+r*.28,x,y+r,x-r*.28,y+r*.28,x-r,y,x-r*.28,y-r*.28],f,2)
 const wordSigns={
+ glowing(t,h,w){for(let i=0;i<10;i++){const a=i*.628+t*.25,k=1+.1*Math.sin(t*4+i);line([Math.cos(a)*(w+10),-h*.5+Math.sin(a)*(h*.5+12),Math.cos(a)*(w+22)*k,-h*.5+Math.sin(a)*(h*.5+26)*k],4.4);c.strokeStyle='#ffe27a';c.stroke()}},
+ electric(t,h,w){for(const [i,x,y,r] of [[0,-.95,-.8,-.5],[1,1,-.6,.5],[2,-.85,-.25,-.9],[3,.6,-1.05,.2]])if(Math.sin(t*11+i*2)>-.35)part(w*x,h*y,r,()=>path([3,-15,-8,1,-1,1,-4,14,9,-4,2,-4,7,-15],gold,2))},
+ sticky(t,h,w){for(const [x,k] of [[-.6,0],[-.1,1.5],[.5,3]]){const d=8+4*Math.sin(t*2+k);cut(`M${w*x-6} ${-h*.3}Q${w*x-5} ${-h*.3+d+6} ${w*x} ${-h*.3+d+9}Q${w*x+5} ${-h*.3+d+6} ${w*x+6} ${-h*.3}Z`,'#c9e87a',2.2)}oval(0,0,w*.9,6,'#c9e87a',2.2)},
+ slippery(t,h,w){oval(0,1,w*.95,6,'#bfe9f8',2);for(const i of [0,1,2])cut(`M${-w-8-i*9} ${-8-i*12}q-10 -3 -18 3`,null,2.6);part(w*.8,-h*.2,.1*Math.sin(t*4),()=>cut('M0 -9Q-7 2 0 5Q7 2 0 -9Z','#8ed3ea',2))},
+ weak(t,h,w){part(w*.45,-h-14,.08*Math.sin(t*3),()=>{path([-5,-12,5,-12,5,2,12,2,0,15,-12,2,-5,2],'#9fb2c0',2.2)})},
+ awake(t,h){part(0,-h-18,0,()=>{for(const x of [-12,12]){oval(x,0,10,11,cream,2.4);oval(x+2*Math.sin(t*3),0,4,5,ink,0)}for(const x of [-18,-12,-6,6,12,18])line([x,-11,x*1.1,-17],2)})},
  new(t,h,w){part(w*.8,-h*.9,.25,()=>{crest(0,0,17,gold,12);label('NEW',0,4,11)});twinkle(-w*.8,-h*.85,7+Math.sin(t*4)*2)},
  old(t,h,w){line([-w*.9,-h*.98,-w*.35,-h*.98],1.6);line([-w*.9,-h*.98,-w*.85,-h*.7],1.6);line([-w*.9,-h*.98,-w*.45,-h*.72],1.6);cut(`M${-w*.6} ${-h*.98}Q${-w*.68} ${-h*.86} ${-w*.87} ${-h*.82}`,null,1.6)
   for(const [x,y] of [[w*.3,-h*.2],[w*.5,-h*.45]])line([x-6,y-4,x,y+2,x+3,y-2,x+8,y+5],2)},

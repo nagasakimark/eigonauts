@@ -18,9 +18,28 @@ function blotches(w,h,n,fill,r,ring){
 }
 // The colour each effect pulls every fill toward, how strongly, and how light the darkest part becomes. See tint() in palette.js.
 const shadeTone={cooked:['#b8682c',.3],cold:['#c4e8ff',.76,.7],frozen:['#b2e4fb',.76,.7],snowy:['#e6f2fa',.3],warm:['#ffab63',.26],hot:['#ff6238',.56],
- burning:['#6a3430',.55],sick:['#a4c24c',.64],dirty:['#8d6543',.4],wet:['#4a7cc6',.26],angry:['#ff5b41',.3],nervous:['#d3e1f6',.42]}
+ burning:['#6a3430',.55],sick:['#a4c24c',.64],dirty:['#8d6543',.4],wet:['#4a7cc6',.26],angry:['#ff5b41',.3],nervous:['#d3e1f6',.42],wooden:['#c98d50',.7,.45],metal:['#b9c8d6',.8,.4],glowing:['#fff6b0',.34]}
 // Marks painted on top.
 const shaders={
+ wooden(w,h){
+  c.lineWidth=2;c.strokeStyle='rgba(96,56,26,.5)'
+  for(let i=0;i<9;i++){const y=-h+i*h/8;c.beginPath();c.moveTo(-w-30,y);c.bezierCurveTo(-w*.3,y+9,w*.3,y-9,w+30,y+3);c.stroke()}
+  for(const [x,y] of [[-.4,-.62],[.35,-.3]]){c.beginPath();c.ellipse(w*x,h*y,8,4.5,0,0,7);c.stroke();c.beginPath();c.ellipse(w*x,h*y,3.4,2,0,0,7);c.stroke()}
+ },
+ metal(w,h){
+  c.fillStyle='rgba(255,255,255,.4)'
+  for(const [a,b] of [[-.7,.28],[.1,.14]]){c.beginPath();c.moveTo(w*a,10);c.lineTo(w*(a+b),10);c.lineTo(w*(a+b)+h*.3,-h-30);c.lineTo(w*a+h*.3,-h-30);c.closePath();c.fill()}
+  for(let i=0;i<8;i++){c.beginPath();c.arc(-w*.8+((i*.618)%1)*w*1.6,-h*.92+((i*.377+.1)%1)*h*.84,2.6,0,7);c.fillStyle='rgba(50,58,80,.75)';c.fill()}
+ },
+ striped(w,h){
+  c.fillStyle='rgba(44,36,66,.46)'
+  for(let x=-w-h;x<w+h;x+=24){c.beginPath();c.moveTo(x,10);c.lineTo(x+11,10);c.lineTo(x+11+h*.4,-h-30);c.lineTo(x+h*.4,-h-30);c.closePath();c.fill()}
+ },
+ spotted(w,h){
+  c.fillStyle='rgba(44,36,66,.5)'
+  for(let y=-h-8,r=0;y<10;y+=19,r++)for(let x=-w-20+(r%2)*13;x<w+24;x+=26){c.beginPath();c.arc(x,y,5.6,0,7);c.fill()}
+ },
+ glowing(w,h,t){wash(w,h,[[0,`rgba(255,252,190,${.34+.12*Math.sin(t*4)})`],[1,'rgba(255,220,90,.12)']])},
  cold(w,h){
   wash(w,h,[[0,'rgba(255,255,255,.42)'],[.3,'rgba(255,255,255,0)'],[1,'rgba(70,150,220,.16)']])
   for(let i=0;i<7;i++){const x=-w+((i*.618+.3)%1)*w*2,y=-h*.95+((i*.39)%1)*h*.9
