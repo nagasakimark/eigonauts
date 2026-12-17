@@ -47,7 +47,7 @@ function stepHeights(list,dt){
  for(const o of list){
   if(o.escort){
    const e=o.escort,u=Math.min(1,(e.time+=dt)/.9),k=u*u*(3-2*u),to=e.by&&objects.includes(e.by)?clamp(e.by.x+(e.by.dir||1)*62,55,widths[room]-55):e.x
-   Object.assign(o,{x:e.x+(to-e.x)*k,y:e.from+(floor-e.from)*k,vx:0,vy:0,grounded:u===1})
+   Object.assign(o,{x:e.x+(to-e.x)*k,y:e.from+(groundAt(to)-e.from)*k,vx:0,vy:0,grounded:u===1})
    if(u===1){o.escort=null;o.drop={from:e.from,kind:'hand'};landed(o)}
    continue
   }
@@ -70,9 +70,9 @@ let clinging=null
 function holdOn(list,move){
  if(!clinging)return
  const top=topOf(clinging),down=keys.ArrowDown||keys.s,free=move||dest!=null&&Math.abs(dest-player.x)>4||player.vy<-500||piloting()||!list.includes(clinging)||equipped(clinging)||clinging===drag?.o||clinging.fall||!facts(clinging).has('climbable')||Math.abs(clinging.x-player.x)>44*size(clinging)
- if(free||player.hangs>=floor-2&&!keys.ArrowUp&&!keys.w&&!goingUp){clinging=null;return}
+ if(free||player.hangs>=groundAt(player.x)-2&&!keys.ArrowUp&&!keys.w&&!goingUp){clinging=null;return}
  if(keys.ArrowUp||keys.w||goingUp)return
- player.y=player.hangs=down?Math.min(floor,player.hangs+4):Math.max(top,player.hangs)
+ player.y=player.hangs=down?Math.min(groundAt(player.x),player.hangs+4):Math.max(top,player.hangs)
  player.vy=0;player.grounded=true
 }
 // ---------- Heroes, helpers and anyone who flies fetch somebody who is stuck.

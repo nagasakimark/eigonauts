@@ -32,9 +32,9 @@ function visit(o){
   if(gear.ride)detach('ride')
   room=player.room=o.room;returnAway(room);errand=null;timers=[]
   for(const item of Object.values(gear))if(item)item.room=room
-  player.y=floor;player.vy=0;player.flight=null
+  player.vy=0;player.flight=null
  }
- player.x=clamp(o.x-150,60,widths[room]-60);dest=route=null;syncGear()
+ player.x=clamp(o.x-150,60,widths[room]-60);player.y=groundAt(player.x);camY=aimCamY();dest=route=null;syncGear()
  cam=clamp(player.x-500,0,widths[room]-W);focusNPC=o
 }
 // hurry is above 1 for a chase and below 1 for a stroll.
@@ -47,14 +47,16 @@ function walkTo(o,x,dt,hurry=1){
 function jump(){if(player.grounded){player.vy=-875;player.grounded=false}}
 function goDoor(exit=exits.find(e=>e.from===room)){
  if(!exit||exit.from!==room)return
+ if(Math.abs(player.y-groundAt(exit.x)+(exit.up||0))>120&&!piloting()){say(player,'It’s too high!');dest=route=null;return}
  cancelPointer()
  detach('ride')
  const party=[...new Set([...followers(),...comrades()])]
  room=exit.to;player.room=room;returnAway(room);errand=null;goingUp=null;timers=[];bouts=[]
  player.x=exit.arrival+(exit.arrival<widths[room]/2?90:-95)
- player.y=floor;player.vy=0;player.flight=null
+ const way=exits.find(e=>e.from===exit.to&&e.x===exit.arrival&&e.to===exit.from)
+ player.y=groundAt(player.x)-(way?.up||0);player.vy=0;player.flight=null;camY=aimCamY()
  for(const item of Object.values(gear))if(item)item.room=room
- party.forEach((o,i)=>Object.assign(o,{room,x:clamp(player.x+(exit.arrival<widths[room]/2?45:-45)*(i+2),55,widths[room]-55),y:floor,vx:0,vy:0,flight:null,intent:null,roam:null}))
+ party.forEach((o,i)=>Object.assign(o,{room,x:clamp(player.x+(exit.arrival<widths[room]/2?45:-45)*(i+2),55,widths[room]-55),y:player.y-4,vx:0,vy:0,flight:null,intent:null,roam:null}))
  syncGear();focusNPC=dest=route=null;particles=[];cam=clamp(player.x-520,0,widths[room]-W)
 }
 function approach(o){
@@ -85,7 +87,7 @@ function update(dt){
  if(goingUp&&(move||dest!=null||!support||player.y<=topOf(goingUp)+2||!objects.includes(goingUp)))goingUp=null
  if(support){
   player.y=Math.max(support.top??topOf(support),player.y-dt*260*pace(player))
-  player.vy=0;player.walk=true;player.grounded=true
+  player.vy=0;player.walk=true;player.grounded=true;player.snap=false
   if(support.top==null){clinging=support;player.hangs=player.y}
  }
  if(move){dest=route=errand=null;walkTo(player,player.x+move*100,dt)}
@@ -96,6 +98,7 @@ function update(dt){
  }
  player.x=clamp(player.x,50,widths[room]-50)
  if(focusNPC&&Math.abs(player.x-focusNPC.x)>340)focusNPC=null
+ camY+=(aimCamY()-camY)*Math.min(1,dt*(player.grounded?5:2.4))
  cam+=(clamp(player.x-500,0,widths[room]-W)-cam)*Math.min(1,dt*7)
  syncGear();syncCompany()
  for(const o of local){if(o.speech&&(o.speech.time-=dt)<=0)o.speech=null}

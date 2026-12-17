@@ -21,8 +21,10 @@ function showTitle(){
  newField();scene='title';sandboxActive=false
 }
 function showMap(){
- if(scene==='school'){saveWorld();newField()}
- resetInput();scene='map';overview=false;noteUntil=0
+ if(scene==='school')saveWorld()
+ const from=scene==='school'?areaOf(room).region:0
+ if(scene==='school')newField()
+ resetInput();scene='map';overview=!!from;regionOpen=from||null;noteUntil=0
  if(!atlasLayer)atlasLayer=cache(W,mapArt)
 }
 function beginLesson(){
@@ -45,11 +47,22 @@ function bootJourney(){
  showTitle()
 }
 function mapClick(x,y){
- if(overview){if((x<185&&y<100)||(x<295&&y<285)){overview=false;noteUntil=0}else{mapNote='ここは まだ工事中だよ。';noteUntil=clock+2};return}
+ if(regionOpen!=null){
+  if(y<100&&x<176){regionOpen=null;return}
+  const l=regionLevels(regionOpen).find(l=>Math.abs(x-l.pin[0])<150&&y>l.pin[1]-140&&y<l.pin[1]+150)
+  if(l){if(taught)return enterArea(areas[l.id]);mapNote='まずは ① の草原で遊び方をおぼえよう！';noteUntil=clock+2}
+  return
+ }
+ if(overview){const i=regions.findIndex(([a,b],i)=>i&&openRegion(i)&&Math.abs(x-a)<120&&Math.abs(y-b)<100);if(i>0){regionOpen=i;return}
+  if((x<185&&y<100)||(x<295&&y<285)){overview=false;noteUntil=0}else{mapNote='ここは まだ工事中だよ。';noteUntil=clock+2};return}
  if(x<200&&y>624){overview=true;noteUntil=0;return}
  if(y<100&&x<176)return showTitle()
  if(x>185&&x<442&&y>273&&y<552)return beginLesson()
- if(x>685&&x<850&&y>112&&y<300){
+ const near=levels.find(l=>!l.region&&Math.abs(x-l.pin[0])<90&&y>l.pin[1]-70&&y<l.pin[1]+100)
+ if(near){
+  if(taught)return enterArea(areas[near.id])
+  mapNote='まずは ① の草原で遊び方をおぼえよう！'
+ }else if(x>685&&x<850&&y>112&&y<300){
   if(taught)return enterArea(areas.park)
   mapNote='まずは ① の草原で遊び方をおぼえよう！'
  }else if(x>375&&x<550&&y>180&&y<352){
@@ -150,6 +163,7 @@ function lessonOverlay(){
 }
 function journeyKeys(key){
  if(scene==='map'){
+  if(regionOpen!=null){if(key==='Escape')regionOpen=null;return true}
   if(overview){if(key==='Escape'||key==='Enter')overview=false;return true}
   if(key==='Escape')showTitle()
   if(key==='Enter')taught?enterSchool():beginLesson()

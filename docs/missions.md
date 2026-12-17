@@ -35,6 +35,7 @@ Add the lasting change for the star in `game/scenery.js`, as always.
 | `thanks` | What the person says before the next step |
 | `keep:['tree']` | If this is destroyed, the person brings another one after four seconds |
 | `trail:{from,to,mark,color}` | Marks on the ground: `foot`, `paw`, `giant`, `crumb`, `drip` |
+| `tick(o, cast, dt, list)` | Runs all the time during the step, for something that melts or wanders |
 | `within:30` | A game against the clock. "Start" appears in the menu. Also works on a request without steps |
 
 `o.notes` holds small facts for later steps. It is saved with the step.
@@ -70,6 +71,8 @@ Every one has a `name`, and may have `x`, `y` and `mods`. Students cannot erase,
 | `blocks:'water'` or `'rock'` | Nobody walks past. Water can be bridged, frozen, dried, shrunk, flown over or ridden across. A rock can be broken or moved. The student can walk through a puddle |
 | `target:true` | Falls over when something hits it, then gets up |
 | `path:{kind,range,speed}` | Moves by itself: `slide`, `bob` or `float`. A throw at it can miss |
+| `wild:true` | Too quick to pick up. A net, glue on the floor, or a word like slow or sleepy helps. `home:[left,right]` keeps it in one part of the room |
+| `locked:true` `holds:[…]` | What is inside, and whether a key, a hammer or a locksmith is needed |
 | `offstage:true` | Not here yet. `show(a, x)` and `hide(a)` bring it on and take it off |
 
 On the request itself, `glooms:[{left,right}]` makes part of a room dark until the mission is finished. Cast inside it cannot be seen or touched without light. A stream that is part of a room goes into `gaps` in `game/barriers.js`.
@@ -82,7 +85,18 @@ In one area a typed word can earn two stars. After that the person says "Again? 
 
 They are kept on the device under `eigonauts.missed.1`. Settings → "Words we don't have" shows and copies them.
 
+## A new level
+
+A level is two files in `game/levels`: the plan (`arcade.js`) and the pictures (`arcade-art.js`). Both are listed in `index.html`, the plan before `quests.js` and the pictures before `art.js`. `tests/levels/arcade.js` plays every request in at least three ways.
+
+- `hills:[[x,y],…]` is the shape of the ground. Two points less than 30 apart make a cliff. Students hop up cliffs under 205, animals and friends under about 130.
+- `ledges:[[left,right,y],…]` are roofs, shelves and bridges. `ladders:[[x,top,bottom],…]` lead up to them. `rise` is how far the view may follow the student up.
+- `earth(id, colours)` in `kit.js` paints grass, path, soil and cliff faces along that line, so the picture and the ground can never disagree. `building`, `awning`, `stall`, `shopSign` and `farView` do the rest.
+- `region` is the island on the world map (0 is Windmill Town), `pin` is the place on it.
+
 ## Tests
+
+- `node tests/run.cjs levels arcade` plays one level.
 
 - `node tests/run.cjs missions` takes a few seconds and tries every piece.
 - `node tests/run.cjs` also rejects a mission that names an unknown word, verb, picture or cast member, or has English in a hint.

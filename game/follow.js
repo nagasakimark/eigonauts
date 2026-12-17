@@ -2,10 +2,11 @@
 //   o.leader   the one it walks behind             o.follows  a character from a mission that may follow
 //   o.shy      runs away until it trusts somebody   o.trust    it does
 const unafraid=o=>!o.afraid&&!(o.spooked>clock)&&(!o.shy||o.trust)
-const welcome=o=>steady(o)&&!['scary','fierce','villain','angry','sleepy'].some(t=>facts(o).has(t))
+const calm=o=>steady(o)&&!['scary','fierce','villain','angry'].some(t=>facts(o).has(t))
+const welcome=o=>calm(o)&&!has(o,'sleepy')
 // Small enough to hold, and happy to be held.
-const cuddly=o=>facts(o).has('alive')&&kindOf(o)!=='person'&&mass(o)<=12&&welcome(o)&&!airborne(o)&&!o.escort&&!o.drop&&unafraid(o)
-const canFollow=o=>o!==player&&facts(o).has('alive')&&(movable(o)||o.follows)&&!o.perch&&!o.mount&&!o.rider&&!equipped(o)&&!o.ko&&!o.bout&&rootedAsker(o)
+const cuddly=o=>facts(o).has('alive')&&kindOf(o)!=='person'&&mass(o)<=12&&calm(o)&&!airborne(o)&&!o.escort&&!o.drop&&unafraid(o)&&!(o.wild&&!tamed(o))
+const canFollow=o=>o!==player&&facts(o).has('alive')&&(movable(o)||o.follows)&&!o.perch&&!o.mount&&!o.rider&&!equipped(o)&&!o.ko&&!o.bout&&!o.wild&&rootedAsker(o)
 const rootedAsker=o=>o.id==null||!!o.follows
 function invite(o){
  if(!welcome(o)||!unafraid(o)){react(o,'no',1.8);return false}
@@ -23,11 +24,26 @@ function follow(o,dt){
  if(!o.leader&&!lured||o.spooked>clock)return false
  const row=o.leader?comrades().indexOf(o):0,side=player.x<o.x?1:-1,to=clamp(player.x+side*(lured?84:92+row*58),55,widths[room]-55),gap=Math.abs(to-o.x)
  o.roam=null
- if(airborne(o)&&o.flight)o.flight.y=clamp(player.y-110,ceiling(o),floor)
+ if(airborne(o)&&o.flight)o.flight.y=clamp(player.y-110,ceiling(o),groundAt(o.x))
  // Nobody walks toward what frightens them.
  if(o.afraid&&o.threat&&Math.sign(o.threat.x-o.x)===Math.sign(to-o.x)&&Math.abs(o.threat.x-o.x)<260){o.dir=Math.sign(o.threat.x-o.x)||1;return true}
  if(gap>14&&(gap>44||o.trailing)){o.trailing=true;walkTo(o,to,dt,o.leader?gap>260?2.2:gap>120?1.8:1.2:.8)}
  else{o.trailing=false;o.dir=Math.sign(player.x-o.x)||1}
+ return true
+}
+// ---------- Too quick to catch by hand.  o.wild: runs up and down and away from the student
+const stuckTo=o=>objects.find(a=>a!==o&&here(a)&&!equipped(a)&&(has(a,'sticky')||facts(a).has('bonds'))&&Math.abs(a.x-o.x)<56&&Math.abs(a.y-o.y)<50)
+const tamed=o=>['slow','sleepy','tired','friendly','frozen','full','gentle','kind'].some(m=>has(o,m))||!!o.stuck
+function stepWild(o,dt){
+ if(!o.wild||equipped(o)||!facts(o).has('alive'))return false
+ if(stuckTo(o)&&!o.stuck){o.stuck=true;react(o,'surprised',1.6)}
+ if(tamed(o)){if(o.stuck)o.roam=null;return !!o.stuck}
+ const gap=o.x-player.x
+ o.way??=1
+ if(Math.abs(gap)<210&&!(o.turnedAt>clock)){const way=Math.sign(gap)||1;if(way!==o.way){o.way=way;o.turnedAt=clock+.9}}
+ const x=o.x;walkTo(o,clamp(o.x+o.way*100,o.home?.[0]??60,o.home?.[1]??widths[room]-60),dt,1.2);o.roam=null
+ // Cornered: past the student and back.
+ if(Math.abs(o.x-x)<.2&&o.grounded&&!(o.turnedAt>clock)){o.way*=-1;o.turnedAt=clock+1.5;o.vy=-380;o.grounded=false}
  return true
 }
 // ---------- Trust

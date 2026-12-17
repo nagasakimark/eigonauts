@@ -1,0 +1,23 @@
+{const {ways,wrong,put,hold,use,word,give,go}=L
+ ways('cheese-mouse',{cheese:()=>put('cheese',1300),fan:()=>put('fan',1290),feather:()=>{hold('feather');go(1340)},music:()=>put('radio',1290),water:()=>put('water',1330)},0)
+ wrong('cheese-mouse',{rock:()=>put('rock',1330),'cheese far away':()=>put('cheese',700)},0)
+ ways('cheese-mouse',{net:(o,{mouse})=>{go(mouse.x-60);use('net',mouse)},slow:(o,{mouse})=>{word(mouse,'slow');go(mouse.x-200);go(mouse.x-60);things(mouse,(e,j,f)=>e==='Pick up'&&f())},sleepy:(o,{mouse})=>{word(mouse,'sleepy');tick(.5);if(!allows(mouse,'hand'))word(mouse,'slow');go(mouse.x-40);attach(mouse,'hand')},glue:(o,{mouse})=>{go(250);for(let x=300;x<1500;x+=110)put('sticky paper',x);tick(6);go(mouse.x-30);attach(mouse,'hand')}},1)
+ wrong('cheese-mouse',{'bare hands':(o,{mouse})=>{go(mouse.x-30);attach(mouse,'hand')}},1)
+ ways('cheese-mouse',{dollhouse:(o,{mouse})=>{const h=put('dollhouse',700);h.inside=[];go(650);hold(mouse);putIn(mouse,h)},box:(o,{mouse})=>{const h=put('box',700);h.inside=[];putIn(mouse,h)},girl:(o,{mouse})=>{const g=put('girl',700);giveTo(g,mouse)},friendly:(o,{mouse})=>word(mouse,'friendly')},2)
+ ways('secret-recipe',{key:(o,{pantry})=>use('key',pantry),hammer:(o,{pantry})=>use('hammer',pantry),axe:(o,{pantry})=>use('axe',pantry),locksmith:(o,{pantry})=>put('locksmith',pantry.x+60),open:(o,{pantry})=>word(pantry,'open')},0)
+ ways('secret-recipe',{'milk and ice':o=>{const a=put('milk'),b=put('ice',o.x+130);mix(b,a)},parfait:o=>mix(put('banana'),put('ice cream',o.x+120)),'cold cake':()=>put('cold cake'),'ice and syrup':o=>mix(put('ice'),put('syrup',o.x+100))},1)
+ wrong('secret-recipe',{'a hot potato':()=>put('hot potato')},1)
+ const dish=()=>objects.find(a=>a.dish)
+ ways('secret-recipe',{cooler:(o,{king})=>{const b=put('cooler',o.x+60);b.inside=[];putIn(dish(),b);hold(b);dest=king.x-60;tick(8);detach('hand')},umbrella:(o,{king})=>{hold(dish());gear.hat=put('straw hat',player.x);dest=king.x-60;tick(3);dest=king.x-60},bicycle:(o,{king})=>{const b=put('bicycle',player.x+20);go(player.x);attach(b,'ride');hold(dish());dest=king.x-60},flying:(o,{king})=>{player.mods=['flying'];hold(dish());dest=king.x-60}},2,20)
+ {const [o]=L.open('secret-recipe',2,{dish:'ice cream'});L.id='secret-recipe';L.go(3200);hold(dish());for(let i=0;i<9;i++){if(dish()&&!gear.hand&&!has(dish(),'melted')&&Math.abs(dish().x-3200)<90)hold(dish());tick(1)}assert(!o.done);L.until(()=>dish()&&Math.abs(dish().x-o.x)<200,8);assert(dish()&&!has(dish(),'melted'),'another one is made')}
+ ways('lost-kid',{toy:(o,{kid})=>{go(kid.x-160);give('toy car',kid);tick(1);invite(kid);dest=3560;tick(5);dest=o.x+60;tick(2);L.until(()=>player.x<o.x+300,12)},friend:(o,{kid})=>{go(kid.x-120);give('ice cream',kid);tick(1);kid.trust=true;invite(kid);player.mods=['flying'];dest=o.x;tick(8)},candy:(o,{kid})=>{go(kid.x-100);give('candy',kid);tick(1);invite(kid);dest=2960;tick(3);dest=o.x;tick(5)}},null,22)
+ wrong('lost-kid',{nothing:()=>{}})
+ ways('blank-sign',{paint:(o,{board})=>use('paint',board),brush:(o,{board})=>use('brush',board),red:(o,{board})=>word(board,'red'),colorful:(o,{board})=>word(board,'colorful')})
+ ways('ate-coin',{hammer:(o,{machine})=>use('hammer',machine),key:(o,{machine})=>use('key',machine),throw:(o,{machine})=>throwAt(hold('ball'),machine,player),open:(o,{machine})=>word(machine,'open')})
+ ways('tall-stack',Object.fromEntries(['box','desk','table'].map(w=>[w,o=>{startGame(o);const a=put(w,o.x+140),b=put(w,o.x+140,standOn(a)-30),d=put(w,o.x+140,standOn(a)-200);b.grounded=d.grounded=false}])))
+ wrong('tall-stack',{two:o=>{startGame(o);const a=put('box',o.x+140);put('box',o.x+140,a.y-120).grounded=false}})
+ ways('round-thing',{ball:()=>put('ball'),orange:()=>put('orange'),'round desk':()=>put('round desk'),donut:()=>put('wheel')});wrong('round-thing',{box:()=>put('box')})
+ ways('arcade-hat',{hat:o=>give('hat',o),crown:o=>give('crown',o),helmet:o=>give('helmet',o)});wrong('arcade-hat',{'a hat on the ground':()=>put('hat'),rock:()=>put('rock')})
+ ways('arcade-lunch',{'big pizza':()=>put('big pizza'),'giant rice ball':()=>put('giant rice ball'),'huge apple':()=>put('huge apple')});wrong('arcade-lunch',{apple:()=>put('apple'),'big rock':()=>put('big rock')})
+ ways('too-expensive',{coin:()=>put('coin'),cheap:o=>word(propOf(o),'cheap'),money:()=>put('money'),gem:()=>put('gem')});wrong('too-expensive',{apple:()=>put('apple')})
+ L.finish('arcade')}

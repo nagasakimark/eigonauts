@@ -22,22 +22,23 @@ function render(){
  if(scene!=='school')return fieldScene()
  if(room===9&&!laneBack)laneBack=cache(2640,laneSky)
  if(room>12&&!parkBack)parkBack=cache(3000,parkSky)
- if(!maps[room])maps[room]=cache(widths[room],roomArt[room])
+ if(!maps[room])maps[room]=cache(widths[room],roomArt[room],rise[room])
  if(room===13){c.drawImage(parkBack,-cam*.48,0);c.save();c.translate(-cam*.48,0);parkWindmill();c.restore()}
  if(room===9){c.drawImage(laneBack,-cam*.48,0);c.save();c.translate(-cam*.48,0);laneTram();c.restore()}
  if(!room){c.globalAlpha=.75;c.fillStyle='#fff4d7';c.fillRect(0,0,W,H);c.globalAlpha=1;c.drawImage(skyline,-cam*.48,0);c.fillStyle='#fff4db77';c.fillRect(0,0,W,H)}
- c.drawImage(maps[room],-cam,0)
- c.save();c.translate(-cam,0);roomEffects()
+ if(roomLooks[room]?.back)drawBack(roomLooks[room])
+ c.drawImage(maps[room],-cam,-(rise[room]||0)-camY)
+ c.save();c.translate(-cam,-camY);roomLooks[room]?roomLooks[room].live?.():roomEffects()
  for(const e of exits)if(e.from===room)doorCue(e)
  if(!room){let girl=friend.kite
  if(!girl.done&&girl.met&&localBalloon())line([girl.x+28,girl.y-61,609,girl.y-170],2)
  part(girl.done?girl.x+81:588,girl.done?girl.y-222:208,Math.sin(clock*3)*.15,()=>{
  line([0,39,17,62,-8,85,7,105],2);path([0,-43,38,-6,0,47,-38,-6],red);path([-38,-6,0,-43,0,-6,38,-6,0,47,0,-6],gold,2)})
  }
- if(dest!=null){oval(dest,floor,17,6,gold,2)}
+ if(dest!=null){oval(dest,groundAt(dest),17,6,gold,2)}
  drawSpots();drawScenery();drawTrails()
  let local=objects.filter(a=>here(a)&&a!==placing?.o&&!hidden(a)&&!knocked(a))
- for(let o of local)if(!equipped(o)&&!o.mount)oval(o.x,floor+2,42*size(o),7,'#28243736',0)
+ for(let o of local)if(!equipped(o)&&!o.mount)part(o.x,groundAt(o.x)+2,slopeAt(o.x),()=>oval(0,0,42*size(o),7,'#28243736',0))
  drawSceneActors(local)
  drawGloom();drawCompany(local);drawSceneName()
  for(let o of friends.filter(here)){
@@ -48,7 +49,7 @@ function render(){
  else if(!o.mood)moodBubble(nowOf(o).needs,o.x-4,y+34,.96)
  }
  if(focusNPC&&!reward&&!focusNPC.mood){
- let o=focusNPC,x=clamp(o.x,cam+195,cam+1085),y=Math.max(145,marker(o)-31)
+ let o=focusNPC,x=clamp(o.x,cam+195,cam+1085),y=Math.max(camY+145,marker(o)-31)
  // See-through while it would hide the player.
  const cover=Math.abs(player.x-x)<235&&player.y-75<y+75&&player.y>y-60
  c.save();if(cover)c.globalAlpha=.3

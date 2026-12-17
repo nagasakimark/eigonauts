@@ -77,14 +77,16 @@ function mapArt(){
  })
  house(1100,632,.57,red,cream)
  for(let j=0;j<4;j++)part(932+j*63,687,0,()=>cut('M0 0L40 -39',null,7,'#727272'))
+ c.restore()
+ // Saturday Arcade: three little shops under one roof
  for(let j=0;j<3;j++){
   const x=812+j*38
-  box(x,373,35,33,cream,2,2);box(x-3,366,40,12,red,3,2)
-  box(x+7,383,21,14,mint,1,2)
-  for(let i=0;i<3;i++)box(x+i*13,366,6,11,cream,0,0)
+  box(x,409,35,33,[cream,'#f6c79c','#cfe6df'][j],2,2);box(x-3,402,40,12,[red,'#f2b63d','#5fb3a8'][j],3,2)
+  box(x+7,419,21,14,mint,1,2)
+  for(let i=0;i<3;i++)box(x+i*13,402,6,11,cream,0,0)
  }
- c.restore()
- for(const [x,y] of [[866,333],[1135,180],[1050,492],[114,160]]){
+ cut('M804 402Q868 358 932 402',null,7);cut('M804 402Q868 358 932 402',null,3,'#5fb3a8')
+ for(const [x,y] of [[1135,180],[1050,492],[114,160]]){
   oval(x,y,20,21,'#65757b',3);box(x-8,y-12,16,19,'#677574',7,2)
   box(x-11,y-3,22,15,cream,3,2);oval(x,y+4,2,3,ink,0)
  }
@@ -112,6 +114,7 @@ function townMap(){
  plaque(87,53,130,58,'←  もどる',cream,21)
  plaque(1170,53,170,58,'★  '+friends.filter(o=>o.star).length+' / '+friends.length,cream,26)
  pin(301,319,true,taught);pin(627,211,taught,starsIn(areas.school)===friendsOf(areas.school).length);pin(758,166,taught,starsIn(areas.park)===friendsOf(areas.park).length);pin(462,214,taught,starsIn(areas.lane)===friendsOf(areas.lane).length)
+ for(const l of levels)if(!l.region){pin(...l.pin,taught,starsIn(areas[l.id])===friendsOf(areas[l.id]).length);plaque(l.pin[0]+20,l.pin[1]+108,232,46,l.plaque,taught?gold:'#e0e1d7',20)}
  plaque(317,505,227,54,taught?'もう一度 れんしゅう':'① はじめの草原',taught?cream:gold,22)
  plaque(652,454,239,55,'② 風車の学校',taught?gold:'#e0e1d7',23)
  plaque(792,284,210,46,'④ ポケット公園',taught?gold:'#e0e1d7',20)
@@ -126,10 +129,30 @@ const regions=[
  [132,580,'Wild Yesterday'],[425,559,'The Paper Sky'],[712,598,'After-Dark Fair'],[1051,576,'Faraway Skies']
 ]
 let overview=false,worldLayer
+let regionOpen=null // the island that is being looked at
+const regionLevels=i=>levels.filter(l=>l.region===i)
+const openRegion=i=>!i||regionLevels(i).length>0
+// One island, close up: its levels, each with a small picture, and the road between them.
+const regionSheets={}
+function regionPage(i){
+ const list=regionLevels(i)
+ regionSheets[i]??=cache(W,()=>{
+  box(0,0,W,H,'#8edbee',0,0);for(let k=0;k<86;k++)part((k*341)%W,(k*137)%H,0,()=>cut('M-11 0l6 -4 6 4 6 -4 6 4',null,2,'#dcfaff'))
+  const look=list[0].land||['#a9db6a','#a77248','#d9df63']
+  part(640,372,0,()=>{c.scale(1.16,1.08);island('M-470 60L-430 -40 -330 -110 -240 -190 -90 -176 10 -230 150 -200 250 -212 380 -120 462 -60 440 60 486 130 360 196 230 180 120 236 -40 206 -170 230 -300 190 -420 160Z',look[0],look[1]);cut('M-462 62L-424 -34 -326 -102 -120 -60 60 -84 240 -20 430 66 350 186 228 170 118 226 -42 196 -168 220 -296 180 -414 152Z',look[2],0)})
+  if(list.length>1)for(let k=1;k<list.length;k++){const [a,b]=list[k-1].pin,[x,y]=list[k].pin,d=`M${a} ${b+40}Q${(a+x)/2} ${(b+y)/2+90} ${x} ${y+40}`;cut(d,null,17,'#66784b');cut(d,null,12,'#fff0b0')}
+  for(const l of list)part(l.pin[0],l.pin[1]+40,0,()=>l.icon?.())
+ })
+ c.drawImage(regionSheets[i],0,0)
+ plaque(640,54,420,67,regions[i][2],gold,35);plaque(87,53,130,58,'←  もどる',cream,21)
+ plaque(1170,53,170,58,'★  '+friends.filter(o=>o.star).length+' / '+friends.length,cream,26)
+ for(const l of list){const all=friendsOf(areas[l.id]),n=starsIn(areas[l.id]);pin(l.pin[0],l.pin[1]-78,taught,n===all.length);plaque(l.pin[0],l.pin[1]+86,Math.max(250,l.name.length*15+60),62,l.name,taught?gold:'#e0e1d7',24);label(l.jp+'   ★ '+n+' / '+all.length,l.pin[0],l.pin[1]+136,18)}
+ if(clock<noteUntil)plaque(640,680,622,50,mapNote,cream,22)
+}
 function miniature(i){
- const hue=i?'#aebbbe':'#8bd354'
+ const open=openRegion(i),hue=open?regionLevels(i)[0]?.land?.[0]||'#8bd354':'#aebbbe'
  c.save()
- if(i)c.filter='grayscale(1)'
+ if(!open)c.filter='grayscale(1)'
  c.scale(.97,.85)
  if(i%2)island('M-115 -12L-76 -41 -26 -37 -6 -60 60 -51 93 -25 83 -10 117 3 72 28 21 22 -19 41 -85 26Z',hue,'#90734d')
  else island('M-111 3L-94 -30 -38 -53 12 -47 39 -61 96 -38 91 -6 114 12 56 33 -4 23 -40 39 -85 31Z',hue,'#94734d')
@@ -183,16 +206,17 @@ function wholeMap(){
  regions.forEach(([x,y,name],i)=>part(x,y,0,()=>{
   miniature(i)
   const w=Math.max(164,name.length*12+22)
-  box(-w/2,39,w,35,i?cream:gold,10,3);label(name,0,63,19)
-  if(i){box(71,-34,16,22,'#949d9c',8,3);box(66,-21,26,20,cream,4,3);oval(79,-11,2,4,ink,0)}
+  box(-w/2,39,w,35,openRegion(i)?gold:cream,10,3);label(name,0,63,19)
+  if(!openRegion(i)){box(71,-34,16,22,'#949d9c',8,3);box(66,-21,26,20,cream,4,3);oval(79,-11,2,4,ink,0)}
  }))
  plaque(640,51,300,59,'世界地図',gold,29)
  plaque(94,52,146,55,'←  もどる',cream,21)
 }
 function atlas(){
+ if(regionOpen!=null)return regionPage(regionOpen)
  if(!overview)return townMap()
  if(!worldLayer)worldLayer=cache(W,wholeMap)
  c.drawImage(worldLayer,0,0)
- pin(175,112,true,false)
+ regions.forEach(([x,y],i)=>{if(openRegion(i))pin(x+1,y-94,true,false)})
  if(clock<noteUntil)plaque(639,663,422,54,mapNote,cream,22)
 }

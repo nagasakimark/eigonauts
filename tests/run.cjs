@@ -23,6 +23,12 @@ if(process.argv[2]==='fuzz'){
  vm.runInContext('showMap();beginLesson();taught=true;enterSchool();function tick(t){for(let i=0;i<60*t;i++)update(1/60)}',context)
  load('fuzz.js');return
 }
+// node tests/run.cjs levels [name]   every request of the new levels, played in several ways
+if(process.argv[2]==='levels'){
+ vm.runInContext('showMap();beginLesson();taught=true;enterSchool();function tick(t){for(let i=0;i<60*t;i++)update(1/60)}',context)
+ load('levels.js');for(const f of fs.readdirSync('tests/levels').sort())if(!process.argv[3]||f===process.argv[3]+'.js')load('levels/'+f)
+ return
+}
 // node tests/run.cjs missions   only the shared pieces of missions, a few seconds
 if(process.argv[2]==='missions'){
  vm.runInContext('showMap();beginLesson();taught=true;enterSchool();function tick(t){for(let i=0;i<60*t;i++)update(1/60)}',context)

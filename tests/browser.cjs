@@ -44,7 +44,7 @@ await choose(573,'Carry')
 await p.keyboard.down('d');await p.waitForFunction(()=>player.x>355);await p.keyboard.up('d')
 if(process.argv[4])await p.locator('body > canvas').screenshot({path:process.argv[4]})
 await p.reload();await school()
-assert(await p.evaluate(()=>!gear.ride&&!gear.hand&&!gear.hat&&!objects.some(o=>loose(o)&&!o.bag)))
+assert(await p.evaluate(()=>!gear.ride&&!gear.hand&&!gear.hat&&!objects.some(o=>loose(o)&&!o.bag&&!o.part)))
 await p.keyboard.press('n')
 assert(await p.evaluate(()=>$('#tabs').hidden&&!$('#browse')&&!$('div').children.length&&$('#matches').children.length<=6))
 await p.keyboard.press('Escape')
@@ -91,7 +91,7 @@ await p.waitForFunction(()=>objects.at(-1).fetchable)
 await p.waitForFunction(()=>!objects.at(-1).fetchable&&Math.abs(objects.at(-1).x-player.x)<140,null,{timeout:10000})
 console.log('Legacy save, reset and fetch passed')
 console.log('40 spawned objects CPU time in ms per update and canvas submission',await p.evaluate(()=>{
- while(objects.filter(o=>loose(o)&&!o.bag).length<40)add(objects.length%2?'elephant':'robot',60+(objects.length*73)%1150,floor,['dancing'])
+ while(objects.filter(o=>loose(o)&&!o.bag&&!o.part).length<40)add(objects.length%2?'elephant':'robot',60+(objects.length*73)%1150,floor,['dancing'])
  const times=[]
  for(let i=0;i<100;i++){
   const start=performance.now();update(1/60);render()

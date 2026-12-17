@@ -81,7 +81,7 @@ function human(o,t,dance,layer){
  wearer=o;bodySkin=skin
  const item=real?gear.hand:me?null:o.kit?.hand,worn=real?gear.hat:me?null:o.kit?.hat,up=worn?wornAt(worn)[0]:0
  const astride=real?!!gear.ride:!!o.mount,sitting=!astride&&!o.walk&&o.grounded&&!!o.on&&facts(o.on).has('sits')&&objects.includes(o.on)
- const air=!astride&&!sitting&&!o.grounded&&o.y<floor-3&&(o===player||Math.abs(o.vy||0)>30),u=usingNow(o),kind=o.use?.kind
+ const air=!astride&&!sitting&&!o.grounded&&o.y<groundAt(o.x)-3&&(o===player||Math.abs(o.vy||0)>30),u=usingNow(o),kind=o.use?.kind
  const full=o===player||!!o.intent||!!o.ko,amp=o.walk?full?1:.48:0,p=t*(full?13:8.5),s=Math.sin(p)*amp,co=Math.cos(p)*amp
  const still=!o.walk&&!dance&&!air&&u==null,asleep=has(o,'sleepy')||has(o,'frozen'),calm=still&&!asleep
  // Breathing and swaying. Head, body and arms each follow a little later than the part below.

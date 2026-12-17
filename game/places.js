@@ -17,23 +17,24 @@ const places=[
  {room:14,is:'shelf',left:400,right:740,top:210,bottom:385,gives:['cap','umbrella','bag','boots','diary','glasses','headphones']},
  {room:14,is:'oven',left:936,right:1120,top:384,bottom:565},
  {room:15,is:'shelf',left:210,right:300,top:450,bottom:565,gives:['comic book','map']},
- {room:16,is:'pond',left:226,right:1245,top:452,bottom:560}
+ {room:16,is:'pond',left:226,right:1245,top:452,bottom:560},
+ ...levels.flatMap(l=>l.places||[])
 ].map(s=>({...s,spot:true,x:s.x??(s.left+s.right)/2,y:s.y??(s.top+s.bottom)/2,used:0,mods:[]}))
 let dug=[],doodles=[],goals=0
 const doodleArt=['star','cat','heart','flower','fish','dog','house','rabbit','apple','tree','car','rocket']
 const spotVerbs=[
  {en:'Dig',jp:'ほる',at:'ground',tool:'digs',run:(i,s,by)=>{
   const x=s.x,name=buried[(dug.length+Math.floor(clock))%buried.length]
-  dug.push({x,room});burst(x,floor-10)
-  const a=produce(name,x,floor-20,[],(x>player.x?1:-1)*60);if(a){a.vy=-470;say(by,'What is this?')}}},
- {en:'Plant',jp:'植える',at:'ground',tool:'plant',when:i=>['seed','sprout','sapling','flower bulb','nut','pinecone'].includes(i.name)||facts(i).has('plant')&&kindOf(i)==='plant'&&mass(i)<5,run:(i,s)=>{letGoOf(i);i.x=s.x;i.y=floor;i.growthBoost=4;burst(s.x,floor-10)}},
+  dug.push({x,room});burst(x,groundAt(x)-10)
+  const a=produce(name,x,groundAt(x)-20,[],(x>player.x?1:-1)*60);if(a){a.vy=-470;say(by,'What is this?')}}},
+ {en:'Plant',jp:'植える',at:'ground',tool:'plant',when:i=>['seed','sprout','sapling','flower bulb','nut','pinecone'].includes(i.name)||facts(i).has('plant')&&kindOf(i)==='plant'&&mass(i)<5,run:(i,s)=>{letGoOf(i);i.x=s.x;i.y=groundAt(s.x);i.growthBoost=4;burst(s.x,groundAt(s.x)-10)}},
  {en:'Get water',jp:'水をくむ',at:'pond water',tool:'scoops',when:i=>roomy(i)&&!insideOf(i).length,run:(i,s)=>{insideOf(i).push({name:'water',x:0,y:0,mods:[],phase:0,vy:0});i.opened=true;splashAt(s)}},
  {en:'Catch a fish',jp:'魚をつる',at:'pond',tool:'catches',run:(i,s,by)=>{
   for(let k=0;k<8;k++)drops.push({x:s.x+(k-4)*9,y:s.y,vx:(k-4)*28,vy:-190,life:.8})
   const a=produce(inThePond[s.used++%inThePond.length],s.x,s.y-10,[],(by.x>s.x?1:-1)*120);if(a){a.vy=-520;say(by,isA(a,'fish')||facts(a).has('seafood')?'I caught a fish!':'What is this?')}}},
  {en:'Wash',jp:'洗う',at:'pond water',tool:'dirty',run:(i,s)=>{lose(i,'dirty');gain(i,'clean');splashAt(s)}},
  {en:'Cook',jp:'焼く・料理する',at:'oven',when:i=>!!resultOf(i.name,'cook',i)&&!facts(i).has('alive')&&!has(i,'cooked'),run:(i,s)=>{
-  letGoOf(i);i.x=clamp(s.x+(player.x>s.x?110:-110),55,widths[room]-55);i.y=floor-60;i.temp=70;become(i,'cook');burst(i.x,i.y)}},
+  letGoOf(i);i.x=clamp(s.x+(player.x>s.x?110:-110),55,widths[room]-55);i.y=groundAt(i.x)-60;i.temp=70;become(i,'cook');burst(i.x,i.y)}},
  {en:'Draw',jp:'絵をかく',at:'board',tool:'paints',run:(i,s)=>{
   const mine=doodles.filter(d=>d.room===room).length
   doodles.push({room,name:doodleArt[doodles.length%doodleArt.length],x:s.left+60+(mine%5)*((s.right-s.left-110)/4),y:s.bottom-22-(mine%2)*18});burst(s.x,s.y)}},
@@ -50,18 +51,19 @@ function splashAt(s){for(let k=0;k<9;k++)drops.push({x:s.x+(k-4)*10,y:s.y-6,vx:(
 // Each place gives a few things in turn, once a visit.
 function giveOut(s){
  if(s.used>=s.gives.length)return false
- const a=produce(s.gives[s.used++],s.x,Math.min(floor-60,s.bottom-40),[],(player.x>=s.x?1:-1)*80)
+ const a=produce(s.gives[s.used++],s.x,Math.min(groundAt(s.x)-60,s.bottom-40),[],(player.x>=s.x?1:-1)*80)
  burst(s.x,s.y);return !!a
 }
 function spotRows(item,s){
  return spotVerbs.filter(v=>v.ats.includes(s.is)&&(v.hands?!item:item&&(!v.tool||v.tool==='any'||v.tools.some(t=>facts(item).has(t)))&&(!v.when||v.when(item,s))))
 }
+const lowAt=(s,x)=>s.is==='ground'?groundAt(x)-floor:0 // the ground is where the hill is
 // The usable place under the pointer, if this thing can do something there.
 function spotAt(x,y,item){
- const s=places.find(s=>s.room===room&&(!s.after||friend[s.after].star)&&x>s.left&&x<s.right&&y>s.top&&y<s.bottom&&spotRows(item,s).length)
+ const s=places.find(s=>s.room===room&&(!s.after||friend[s.after].star)&&x>s.left&&x<s.right&&y-lowAt(s,x)>s.top&&y-lowAt(s,x)<s.bottom&&spotRows(item,s).length)
  if(!s||scene!=='school')return null
  // Ground and water are used exactly where they were touched.
- return ['ground','pond'].includes(s.is)?Object.assign(Object.create(s),{x:clamp(x,60,widths[room]-60),y:clamp(y,s.top,s.bottom)}):s
+ return ['ground','pond'].includes(s.is)?Object.assign(Object.create(s),{x:clamp(x,60,widths[room]-60),y:clamp(y,s.top+lowAt(s,x),s.bottom+lowAt(s,x))}):s
 }
 function useSpot(s,item){
  const v=spotRows(item,s)[0]
@@ -72,7 +74,7 @@ function useSpot(s,item){
 }
 function freshSpots(){for(const s of places)s.used=0;dug=[];doodles=[];goals=0}
 function drawSpots(){
- for(const h of dug)if(h.room===room){oval(h.x,floor+6,34,9,'#5c3b2e',3);oval(h.x+38,floor+3,20,11,'#8a5c40',3);oval(h.x+26,floor+6,13,7,'#a3704d',0)}
+ for(const h of dug)if(h.room===room){part(h.x,groundAt(h.x),slopeAt(h.x),()=>{oval(0,6,34,9,'#5c3b2e',3);oval(38,3,20,11,'#8a5c40',3);oval(26,6,13,7,'#a3704d',0)})}
  for(const d of doodles)if(d.room===room){
   const w=catalog[d.name],k=Math.min(62/w.height,36/w.width)
   part(d.x,d.y,-.04,()=>{c.scale(k,k);draw({name:d.name,mods:['white'],x:0,y:0,phase:0,dir:1,plain:true})})

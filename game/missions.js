@@ -46,7 +46,7 @@ function restoreMission(o,saved){
 const missionsNow=()=>Object.fromEntries(friends.filter(o=>!o.star&&(o.step>0||Object.keys(o.notes||{}).length)).map(o=>[o.id,{step:o.step||0,notes:plainNotes(o.notes),words:o.words||[]}]))
 // ---------- Bring cast on stage and take it off again. For enter and finish.
 const hide=(...list)=>{for(const o of list){letGoOf(o);o.offstage=true;o.leader=null}}
-const show=(o,x=o.x,y=floor)=>{const was=o.offstage;Object.assign(o,{offstage:false,x,y,vx:0,vy:0,perch:null});if(was&&here(o))burst(x,y-40)}
+const show=(o,x=o.x,y=groundAt(x,o.room))=>{const was=o.offstage;Object.assign(o,{offstage:false,x,y,vx:0,vy:0,perch:null});if(was&&here(o))burst(x,y-40)}
 const apartBy=(a,b)=>(a.room||0)===(b.room||0)?Math.hypot(a.x-b.x,a.y-b.y):Infinity
 // Near enough to belong together, whether it walks, is carried or sits in somebody's arms.
 const beside=(a,b,d=170)=>b.kit?.hand===a||Math.abs(a.x-b.x)<d&&!a.perch&&!a.drop&&(a.grounded||airborne(a)||a===gear.hand)&&(a.room||0)===(b.room||0)
@@ -83,6 +83,7 @@ function stepMissions(list,dt){
  for(const o of friends){
   if(!here(o)||o.done)continue
   if(o.run&&!reward){o.run.left-=dt;if(o.run.left<=0)endGame(o)}
+  nowOf(o).tick?.(o,castOf(o),dt,list)
   // Something the step needs is gone. Somebody brings another one.
   for(const key of nowOf(o).keep||[]){
    const a=castOf(o)[key],gone=!objects.includes(a)||a.name!==initialThings[keyOf(a)].name||has(a,'broken')&&!initialThings[keyOf(a)].mods.includes('broken')
@@ -93,7 +94,11 @@ function stepMissions(list,dt){
    Object.assign(a,base,{mods:[...base.mods]});objects.push(a);burst(a.x,a.y-40);say(o,'Here is another one.')
   }
  }
- for(const o of list)if(o.path&&!equipped(o))movePath(o)
+ for(const o of list){
+  if(o.path&&!equipped(o))movePath(o)
+  // A locksmith opens what is locked, if he stands beside it.
+  if(o.locked&&!o.unlocked&&list.some(a=>a!==o&&facts(a).has('unlocks')&&facts(a).has('alive')&&Math.abs(a.x-o.x)<140)){o.unlocked=true;burst(o.x,o.y-40);if(roomy(o))spill(o)}
+ }
  stepDark(list);stepGaps();stepHeld(list)
 }
 // The clock and the score, at the top of the screen.

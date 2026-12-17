@@ -48,6 +48,7 @@ function restoreWorld(saved){
  for(const o of friends)restoreMission(o,data.missions?.[o.id])
  Object.assign(player,{room,x:room===areaOf(room).start?areaOf(room).x:220,y:floor,dir:1,mods:[],vx:0,vy:0,grounded:true,flight:null})
  freshSpots();placing=null
+ player.y=groundAt(player.x);camY=aimCamY()
  cam=rainEnd=noteEnd=0;noteIndex=-1
  badges.clear();discovered.clear()
  for(const id of data.badges)if(knownBadge(id))badges.add(id)

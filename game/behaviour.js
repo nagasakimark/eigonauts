@@ -121,7 +121,7 @@ function planActors(list){
 function act(o,dt){
  if(has(o,'frozen')&&o!==player)return
  if(o===drag?.o||equipped(o)||o.arriving||o.mount||o.ko||o.bout||o.shot||o.fall||o.perch||o.escort||o.drop||o.path)return
- if(o!==player){stepShy(o,dt);if(bolt(o,dt)||o.intent?.kind!=='flee'&&follow(o,dt))return}
+ if(o!==player){stepShy(o,dt);if(stepWild(o,dt)||bolt(o,dt)||o.intent?.kind!=='flee'&&follow(o,dt))return}
  if(o.intent){
   o.roam=null
   const {kind,item}=o.intent
@@ -196,7 +196,7 @@ function act(o,dt){
 let restless=true
 function stroll(o,dt){
  const asks=o.id!=null
- if(!restless||o===player||o.bag||!facts(o).has('alive')&&!o.rider||o.ko||airborne(o)||asks&&(goalOf(o).action==='kite'||!o.grounded&&o.y<floor||o===focusNPC||route===o||o.trying)||
+ if(!restless||o===player||o.bag||!facts(o).has('alive')&&!o.rider||o.ko||airborne(o)||asks&&(goalOf(o).action==='kite'||!o.grounded&&o.y<groundAt(o.x)||o===focusNPC||route===o||o.trying)||
   !asks&&!o.grounded||['sleepy','frozen','broken'].some(m=>has(o,m))||o.chew>0||o.dance||o.afraid){o.roam=null;return}
  const r=o.roam??={home:asks?questBy[o.id].x:o.x,until:clock+1.2+2.5*Math.random(),to:null},busy=has(o,'active')||has(o,'excited')||!!o.rider
  if(r.to==null){
@@ -220,7 +220,7 @@ function stroll(o,dt){
 }
 // Is there still something underfoot over there? Nobody walks off a table.
 function footing(o,x){
- if(o.y>=floor-2||o.id!=null)return true
+ if(o.y>=groundAt(o.x)-2||o.id!=null)return Math.abs(groundAt(x)-o.y)<60
  const from=o.x
  o.x=x
  const ground=floorAt(o,o.y,objects.filter(here))

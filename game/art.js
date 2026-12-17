@@ -63,8 +63,10 @@ function tree(x,y,s){
  for(let j=0;j<6;j++)oval(-81+j*29,-244+Math.sin(j*31)*48,7,15,'#e9ef8d',0,.78)
  })
 }
-function cache(w,fn){
- let a=document.createElement('canvas');a.width=w;a.height=H
+// up: how much picture there is above the usual view
+function cache(w,fn,up=0){
+ let a=document.createElement('canvas');a.width=w;a.height=H+up
+ if(up){const world=c;c=a.getContext('2d');try{c.lineJoin=c.lineCap='round';c.translate(0,up);fn()}finally{c=world}return a}
  c.clearRect(0,0,W,H)
  for(let i=0;i<w;i+=W){c.clearRect(0,0,W,H);part(-i,0,0,fn);a.getContext('2d').drawImage(canvas,i,0)}
  return a

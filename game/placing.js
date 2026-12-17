@@ -11,10 +11,10 @@ function usualSpot(){
   const spots=[80,-80,160,-160].map(dx=>clamp(focusNPC.x+side*dx,58,widths[room]-58))
   x=spots.find(pos=>!objects.some(a=>here(a)&&a!==placing?.o&&Math.abs(a.x-pos)<65))??spots[0]
  }
- return [x,Math.max(210,player.y-220)]
+ return [x,Math.max(camY+150,player.y-220)]
 }
 function beginPlacing(o){
- o.x=clamp(cam+W/2,60,widths[room]-60);o.y=Math.min(floor-60,372+rigHeight(o)*size(o)/2);o.arriving=true
+ o.x=clamp(cam+W/2,60,widths[room]-60);o.y=Math.min(groundAt(o.x)-60,camY+372+rigHeight(o)*size(o)/2);o.arriving=true
  placing={o,time:0};drag=dest=route=errand=null;keys={}
 }
 function endPlacing(){const o=placing?.o;placing=null;return o}
@@ -27,7 +27,7 @@ function settle(){
 }
 // What letting go here would do. null: it simply lands. An empty list over somebody: not possible.
 function resultAt(item,x,y){
- if(binAt(x-cam,y)&&loose(item)&&!item.bag&&!item.part)return {bin:true}
+ if(binAt(x-cam,y-camY)&&loose(item)&&!item.bag&&!item.part)return {bin:true}
  const o=hitAt(x,y,item)
  if(o&&!o.ko){
   const options=dropOptions(item,o)
@@ -62,7 +62,7 @@ function slideView(dt){
  if(cam!==before)aimDrop()
 }
 function aimDrop(){
- const r=inLesson()?null:resultAt(drag.o,drag.screenX+cam,drag.screenY)
+ const r=inLesson()?null:resultAt(drag.o,drag.screenX+cam,drag.screenY+camY)
  preview=r;drag.target=r?.o||null
 }
 // ---------- Pictures
@@ -110,7 +110,7 @@ function drawFrozen(){
  c.globalCompositeOperation='multiply';c.fillStyle='#71747f';c.fillRect(0,0,W,H);c.restore()
  const item=drag?.moved?drag.o:placing?.o
  if(!item)return
- c.save();c.translate(-cam,0)
+ c.save();c.translate(-cam,-camY)
  const held=!!drag?.moved,r=held?preview:null
  if(r?.o)lit(r.o,'#ffe27a')
  if(r?.spot){const s=r.spot;c.save();c.setLineDash([14,9]);c.lineWidth=5;c.strokeStyle='#ffe27a';c.beginPath();c.roundRect(...(['ground','pond'].includes(s.is)?[s.x-55,s.y-30,110,60]:[s.left,s.top,s.right-s.left,s.bottom-s.top]),16);c.stroke();c.restore()}
@@ -124,7 +124,7 @@ function drawFrozen(){
  if(r&&!r.bin&&!r.quiet){
   const at=r.spot||r.o,top=r.spot?(['ground','pond'].includes(r.spot.is)?r.spot.y-30:r.spot.top):topOf(r.o)-(r.o===player&&gear.ride?seatHeight(gear.ride):0)
   const best=r.options.find(v=>v.now)||r.options[0]
-  resultSign(clamp(at.x,cam+110,cam+W-110),clamp(Math.min(top-112,topOf(item)-112),75,470),best,!r.options.some(v=>v.now)&&r.options.length>1)
+  resultSign(clamp(at.x,cam+110,cam+W-110),clamp(Math.min(top-112,topOf(item)-112),camY+75,camY+470),best,!r.options.some(v=>v.now)&&r.options.length>1)
  }
  c.restore()
  if(!held){

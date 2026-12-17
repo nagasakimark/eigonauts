@@ -68,7 +68,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
   await wait(()=>badges.has('garden'))
   await p.reload();await p.evaluate(()=>taught=true);await key('Enter');await key('Enter')
   await wait(()=>room===4)
-  assert(await p.evaluate(()=>badges.size===2&&!bag.mods.includes('blue')&&!friends[0].mods.includes('purple')&&!objects.some(o=>loose(o)&&!o.bag)))
+  assert(await p.evaluate(()=>badges.size===2&&!bag.mods.includes('blue')&&!friends[0].mods.includes('purple')&&!objects.some(o=>loose(o)&&!o.bag&&!o.part)))
   assert.deepEqual(errors,[])
   console.log('Passed altitude, hover, classroom, music, rain, activity badges and restore')
  }finally{await b.close()}

@@ -51,6 +51,7 @@ const scenery={
  catch:[['koi',560,520,.5,[],'hop'],['bucket',770,600,.7]],
  island:[['boat',1120,512,.66,[],'sway'],['palm tree',985,470,.5]]
 }
+for(const l of levels)Object.assign(scenery,l.scenery)
 // Rooms that open up: these stay useful after the star.
 const presents={
  snack:['carrot',1225,1370,520,602],grow:['flower',515,860,480,592],fruit:['apple',575,820,520,602],drink:['mineral water',1150,1225,470,602],'lost-ball':['soccer ball',585,755,540,602],bake:['bread',660,815,470,535],
@@ -79,7 +80,7 @@ function drawScenery(){
 function drawSceneName(){
  if(!touched||touched.until<clock)return
  const [name,,,k,mods=[]]=touched.s,[x,y]=sceneSpot(touched.s),text=[...mods.map(spell),spell(name)].join(' '),jp=[...mods,name].map(w=>japanese[w]).join('・')
- const wide=Math.max(text.length*13,jp.length*14)+30,at=clamp(x,cam+wide/2+6,cam+W-wide/2-6),top=Math.max(150,y-catalog[name].height*k-34)
+ const wide=Math.max(text.length*13,jp.length*14)+30,at=clamp(x,cam+wide/2+6,cam+W-wide/2-6),top=Math.max(camY+150,y-catalog[name].height*k-34)
  box(at-wide/2,top-30,wide,52,cream,13,3);label(text,at,top-6,21);label(jp,at,top+14,14,'#74503c')
 }
 // Tapping a picture that belongs to the room makes it wobble and say its name.

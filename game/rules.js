@@ -42,8 +42,9 @@ const cacheFacts=new WeakMap(),holdsWater=o=>!!o.inside?.some(a=>a.name==='water
 function compiled(o){
  const old=cacheFacts.get(o)
  const water=holdsWater(o)
- if(old&&old.off===o.off&&old.water===water&&old.name===o.name&&old.mods.length===o.mods.length&&old.mods.every((m,i)=>m===o.mods[i]))return old
+ if(old&&old.off===o.off&&old.locked===o.locked&&old.water===water&&old.name===o.name&&old.mods.length===o.mods.length&&old.mods.every((m,i)=>m===o.mods[i]))return old
  const tags=new Set(baseFacts.get(o.name))
+ if(o.locked)tags.add('locked')
  if(o.off)for(const key of ['music','glow'])tags.delete(key)
  for(const w of inborn(o))tags.add(w)
  for(const w of o===player?[]:catalog[o.name].fits||[])if(!tags.has('broken')&&(!o.off&&!tags.has('quiet')||w!=='song'&&w!=='media'))tags.add(w)
@@ -82,7 +83,7 @@ function compiled(o){
  // Story characters wait at their posts. Anything heavy or bouncy comes down to the ground.
  if((tags.has('lift')||tags.has('sky')||tags.has('wings')&&!tags.has('sleepy')&&!tags.has('broken'))&&
   !tags.has('heavy')&&!tags.has('bouncy')&&!tags.has('low')&&o.id==null)tags.add('airborne')
- const made={off:o.off,water,name:o.name,mods:o.mods.slice(),tags,heat}
+ const made={off:o.off,locked:o.locked,water,name:o.name,mods:o.mods.slice(),tags,heat}
  cacheFacts.set(o,made)
  return made
 }

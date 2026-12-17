@@ -100,7 +100,7 @@ $('form').onsubmit=e=>{
   selected.intent=null;syncGear();attempt(selected)
  }
  else{
- if(objects.filter(a=>loose(a)&&!a.bag).length>=40){$('p').textContent='Remove something first!';return}
+ if(objects.filter(a=>loose(a)&&!a.bag&&!a.part).length>=40){$('p').textContent='Remove something first!';return}
  const form=nounForm(normalize(input.value).trim())
  let o=add(p.name,player.x,player.y-220,p.mods);o.written=[...p.mods];o.arriving=true;o.room=room;o.call=form.includes(' (')?form.split(' (')[0]:null;o.dir=-player.dir;beginPlacing(o);burst(o.x,o.y-40)}
  recordWords(p);dialog.close()

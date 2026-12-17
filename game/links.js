@@ -35,7 +35,7 @@ function heft(o){
 const canLift=(a,b)=>drag?.o===a||!rooted(b)&&capacity(a===player&&gear.ride||a)>=mass(b)
 function shift(o,x,y){
  o.x=clamp(o.x+x,50,widths[room]-50)
- if(y){o.y=Math.min(floor,o.y+y);o.vy=0}
+ if(y){o.y=Math.min(groundAt(o.x),o.y+y);o.vy=0}
  if(o.flight){o.flight.x=o.x;o.flight.y=o.y}
  if(o===player)syncGear()
 }
@@ -72,9 +72,9 @@ function pullLinks(dt){
   if(moved){
    if(l.kind==='glue'){
     shift(tail,first?ex:-ex,first?ey:-ey)
-    const sunk=(first?l.a.y+l.dy:l.b.y-l.dy)-floor
+    const sunk=(first?l.a.y+l.dy:l.b.y-l.dy)-groundAt(first?l.b.x:l.a.x)
     if(sunk>0&&!rooted(lead))shift(lead,0,-sunk) // the lower one touches the ground
-    tail.vy=0;tail.grounded=!airborne(tail)&&(tail.y>=floor-1||!!lead.grounded);if(sunk>0)lead.grounded=true
+    tail.vy=0;tail.grounded=!airborne(tail)&&(tail.y>=groundAt(tail.x)-1||!!lead.grounded);if(sunk>0)lead.grounded=true
    }else moved=haul(tail,lead,first?to:from,first?from:to,l.len,over,dt)
   }
   if(moved){
@@ -89,18 +89,18 @@ function pullLinks(dt){
  }
  for(const l of links)if(l.kind==='rope'&&l.b){
   const [x1,y1]=tiePoint(l.a),[x2,y2]=tiePoint(l.b)
-  Object.assign(l.item,{x:(x1+x2)/2,y:Math.min(floor,(y1+y2)/2+ropeSag(l)/2+8),vx:0,vy:0,grounded:false,arriving:false,room:l.a===player?room:l.a.room||0})
+  Object.assign(l.item,{x:(x1+x2)/2,y:Math.min(groundAt((x1+x2)/2),(y1+y2)/2+ropeSag(l)/2+8),vx:0,vy:0,grounded:false,arriving:false,room:l.a===player?room:l.a.room||0})
  }
 }
 // Bring o along the rope toward the other end. Returns false if it could not be moved that way.
 function haul(o,lead,at,goal,len,over,dt,held=false){
  const dx=goal[0]-at[0],dy=goal[1]-at[1],gap=Math.hypot(dx,dy)||1,step=Math.min(over,1300*dt)
  if(airborne(o)){shift(o,dx/gap*step,dy/gap*step);return true}
- if(!held&&dy<-8&&(airborne(lead)||drag?.o===lead||!lead.grounded&&lead.y<floor-40)&&canLift(lead,o)){
+ if(!held&&dy<-8&&(airborne(lead)||drag?.o===lead||!lead.grounded&&lead.y<groundAt(lead.x)-40)&&canLift(lead,o)){
   // Hanging: swing in under the other end.
   const side=dx*Math.min(1,3.4*dt),hang=goal[1]+Math.sqrt(Math.max(0,len*len-(dx-side)**2))
   shift(o,Math.abs(dx)>len?dx/gap*step:side,clamp(hang-at[1],-700*dt,0)||-.01)
-  o.grounded=o.y>=floor
+  o.grounded=o.y>=groundAt(o.x)
   return true
  }
  if(Math.abs(dx)<4)return false
@@ -129,7 +129,7 @@ function tie(item,o){
  if(!l){
   links.push(l={kind:'rope',item,a:o,b:null,len:150})
   const side=o===player?player.dir:item.x<o.x?-1:1
-  item.x=clamp(o.x+side*105,55,widths[room]-55);item.y=Math.min(floor,o.y);item.vy=0
+  item.x=clamp(o.x+side*105,55,widths[room]-55);item.y=Math.min(groundAt(item.x),o.y);item.vy=0
  }else{
   l.b=o
   const [x1,y1]=tiePoint(l.a),[x2,y2]=tiePoint(o)
@@ -139,7 +139,7 @@ function tie(item,o){
 }
 function untie(l){
  links=links.filter(a=>a!==l)
- if(l.item){l.item.y=Math.min(floor,l.item.y);l.item.vy=0;l.item.arriving=false}
+ if(l.item){l.item.y=Math.min(groundAt(l.item.x),l.item.y);l.item.vy=0;l.item.arriving=false}
 }
 function stick(a,b){
  for(const o of [a,b])lose(o,'sticky')
@@ -185,7 +185,7 @@ function ropeSag(l){
 }
 function ropeCurve(l){
  const [x1,y1]=tiePoint(l.a),[x2,y2]=tiePoint(l.b||l.item)
- return [x1,y1,(x1+x2)/2,Math.min(floor+20,(y1+y2)/2+ropeSag(l)),x2,y2]
+ return [x1,y1,(x1+x2)/2,Math.min(groundAt((x1+x2)/2)+20,(y1+y2)/2+ropeSag(l)),x2,y2]
 }
 function nearRope(l,x,y,reach=15){
  const [x1,y1,cx,cy,x2,y2]=ropeCurve(l)

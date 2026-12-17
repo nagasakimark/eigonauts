@@ -28,7 +28,7 @@ function hitAt(x,y,exclude=null){
 // ---------- mouse, pen and finger share one set of handlers
 let fingers=matchMedia('(pointer:coarse)').matches,climbing=null
 // Things that belong to a mission stay where the mission put them, unless the student has them in the hand.
-const pinned=o=>!!(o.path||o.target||o.escort||o.drop||o.part&&o!==gear.hand&&(o.perch||o.bag&&keyOf(o)!==o.part))
+const pinned=o=>!!(o.path||o.wild||o.target||o.escort||o.drop||o.part&&o!==gear.hand&&(o.perch||o.bag&&keyOf(o)!==o.part))
 // How far a press may wobble and still be a tap. A finger is measured in real screen pixels, so phones are as easy as big screens.
 const slop=px=>px*W/canvas.getBoundingClientRect().width
 const wobble=()=>fingers?slop(13):7
@@ -46,7 +46,7 @@ function aimPointer(){
  if(!drag?.steer||drag.tap)return
  dest=clamp(drag.screenX+cam,50,widths[room]-50)
  route=null
- if(piloting())hover(player,dest,drag.screenY)
+ if(piloting())hover(player,dest,drag.screenY+camY)
 }
 // Buttons act when the finger lifts, so the tap that opens a window can never also press something inside it.
 function buttonAt(x,y){
@@ -59,6 +59,7 @@ function buttonAt(x,y){
   if(!gear.hand&&(gear.ride||gear.hat)&&x<=(fingers?340:310))return release
  }
 }
+const doorLow=exit=>groundAt(exit.x)-floor-(exit.up||0)
 function holdJump(e){
  if(piloting())hover(player,player.x,player.y-130)
  else if(!supportAt(player,objects))jump()
@@ -74,25 +75,25 @@ canvas.onpointerdown=e=>{
  if(drag||e.isPrimary===false)return
  hint=0
  if(placing&&!inLesson()){
-  const o=placing.o,wx=x+cam,mid=o.y-rigHeight(o)*size(o)/2
+  const o=placing.o,wx=x+cam,wy=y+camY,mid=o.y-rigHeight(o)*size(o)/2
   if(binAt(x,y)){drag={press:()=>{const a=endPlacing();if(a)discard(a)},id:e.pointerId,x,y};canvas.setPointerCapture(e.pointerId);return}
   // Anywhere near it picks it up. A tap further away puts it there.
-  const near=Math.abs(wx-o.x)<Math.max(85,widthOf(o)*size(o)+35)&&Math.abs(y-mid)<Math.max(85,rigHeight(o)*size(o)/2+35)
-  if(!near){o.x=clamp(wx,55,widths[room]-55);o.y=clamp(y+rigHeight(o)*size(o)/2,120,floor)}
-  drag={id:e.pointerId,x:wx,y,o,ox:o.x,oy:o.y,screenX:x,screenY:y,moved:!near,fresh:true};if(!near)aimDrop()
+  const near=Math.abs(wx-o.x)<Math.max(85,widthOf(o)*size(o)+35)&&Math.abs(wy-mid)<Math.max(85,rigHeight(o)*size(o)/2+35)
+  if(!near){o.x=clamp(wx,55,widths[room]-55);o.y=clamp(wy+rigHeight(o)*size(o)/2,camY+120,groundAt(o.x))}
+  drag={id:e.pointerId,x:wx,y:wy,o,ox:o.x,oy:o.y,screenX:x,screenY:y,moved:!near,fresh:true};if(!near)aimDrop()
   canvas.setPointerCapture(e.pointerId);return
  }
  const press=buttonAt(x,y)
  if(press){drag={press,id:e.pointerId,x,y};canvas.setPointerCapture(e.pointerId);return}
  if(inLesson())return lessonPoint(e,x,y)
  if(scene==='title')sandboxActive=true
- x+=cam
+ x+=cam;y+=camY
  const exit=portalNear(x,70),o=exit?hitAt(x,y):pick(x,y)
- if((!o||o!==player&&!loose(o))&&exit&&y>225&&y<580)return approach(exit)
+ if((!o||o!==player&&!loose(o))&&exit&&y-doorLow(exit)>225&&y-doorLow(exit)<580)return approach(exit)
  if(!o&&touchFixture(x,y))return
- if(!o&&scene==='school'&&!gear.ride){const s=spotAt(x,y,gear.hand);if(s&&useSpot(s,gear.hand))return;if(y<618&&touchScenery(x,y)&&y<560)return}
+ if(!o&&scene==='school'&&!gear.ride){const s=spotAt(x,y,gear.hand);if(s&&useSpot(s,gear.hand))return;if(y<618&&touchScenery(x,y)&&y<groundAt(x)-44)return}
  if(!o||o===player){
-  drag={steer:true,tap:!!o,id:e.pointerId,x:x-cam,y,screenX:x-cam,screenY:y}
+  drag={steer:true,tap:!!o,id:e.pointerId,x:x-cam,y:y-camY,screenX:x-cam,screenY:y-camY}
   canvas.setPointerCapture(e.pointerId)
   aimPointer()
   return
@@ -110,8 +111,8 @@ canvas.onpointermove=e=>{
   return
  }
  if((!loose(drag.o)&&!airborne(drag.o))||ropeLink(drag.o)?.b||equipped(drag.o)&&drag.o!==gear.hand||drag.o.ko||drag.o.bout||drag.o.shot||drag.o.fall||pinned(drag.o))return
- let [x,y]=pos(e);x+=cam;let d=drag
- d.screenX=x-cam;d.screenY=y
+ let [x,y]=pos(e);x+=cam;y+=camY;let d=drag
+ d.screenX=x-cam;d.screenY=y-camY
  if(Math.hypot(x-d.x,y-d.y)>wobble())d.moved=true
  if(!d.moved)return
  if(d.o===gear.hand)gear.hand=null
@@ -120,7 +121,7 @@ canvas.onpointermove=e=>{
  d.o.fetchable=d.o.grounded=false
  d.o.vx=d.o.vy=0
  d.o.x=clamp(d.ox+x-d.x,55,widths[room]-55)
- d.o.y=clamp(d.oy+y-d.y,airborne(d.o)?ceiling(d.o):120,floor)
+ d.o.y=clamp(d.oy+y-d.y,airborne(d.o)?ceiling(d.o):camY+120,groundAt(d.o.x))
  aimDrop();syncCompany()
 }
 canvas.onpointerup=e=>{
@@ -144,7 +145,7 @@ canvas.onpointerup=e=>{
  else if(!drag.moved){const o=drag.o;if(o.target&&gear.hand&&playing()){drag=null;go(o,620,()=>{if(gear.hand)throwAt(gear.hand,o,player)},false,'throw');return}menu(o)}
  else{
   const [x,y]=pos(e)
-  dropAt(drag.o,x+cam,y);return
+  dropAt(drag.o,x+cam,y+camY);return
  }
  drag=null
 }

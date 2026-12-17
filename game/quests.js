@@ -3,7 +3,7 @@
 // needs is the picture in the asker's bubble (game/moods.js). towards lists facts that mean a good start,
 // so one ice cube for the melting request is not met with a confused look.
 // Nothing here may give away an answer. needs shows the problem, and hint is a question to think about.
-const visible=H
+
 const quests=[
  {id:'kite',needs:'kite',towards:'climbable lift airborne tall',who:'girl',x:538,room:0,says:'I want my kite!',jp:'たこをとりたい！',thanks:'I got it!',
   goal:{action:'kite'},
@@ -171,6 +171,7 @@ const quests=[
   goal:{selfAny:['flying','strong','bouncy'],near:[],any:['crossing','lift'],test:a=>a!==player,radius:260,height:visible},
   hint:'池をこえる方法は、１つだけじゃないよ。'}
 ]
+for(const l of levels)quests.push(...l.quests)
 // A mission is a request with steps. docs/missions.md shows everything that one can say.
 const questBy=Object.fromEntries(quests.map(q=>[q.id,q]))
 // What somebody needs right now: the request itself, or the step that a mission has reached.
@@ -186,14 +187,14 @@ const initialFriends=[],initialThings={}
 const memory=o=>({...o,mods:[...o.mods]})
 function enlistActor(q){
  const s=q.steps?.[0]||q
- const o=Object.assign(add(q.who,q.x,floor,[...q.mods||[]]),{id:q.id,msg:s.says||q.says,jp:s.jp||q.jp,thanks:q.thanks,room:q.room,dir:-1})
+ const o=Object.assign(add(q.who,q.x,q.level??groundAt(q.x,q.room),[...q.mods||[]]),{id:q.id,msg:s.says||q.says,jp:s.jp||q.jp,thanks:q.thanks,room:q.room,dir:-1,level:q.level})
  friends.push(o);friend[q.id]=o;initialFriends.push(memory(o))
 }
 // free: an ordinary thing, so every tool works on it. Without it nobody can break it, use it up or erase it.
 function enlistThings(q){
  const mine=casts[q.id]={}
  for(const [key,p] of [...q.prop?[['',q.prop]]:[],...Object.entries(q.cast||{})]){
-  const {name,x=q.x,y=floor,mods=[],free,up,...rest}=p,id=key?q.id+'/'+key:q.id
+  const {name,x=q.x,y=groundAt(x,q.room),mods=[],free,up,...rest}=p,id=key?q.id+'/'+key:q.id
   const o=Object.assign(add(name,x,y,[...mods]),{room:q.room,...rest,part:q.id,bag:!free})
   if(up){const on=mine[up.on];o.perch=on?{on,is:on.name,dx:up.dx||0,h:up.h||.7}:{x,y};if(on)o.x=on.x+(up.dx||0)}
   if(key)mine[key]=o
@@ -205,6 +206,7 @@ function enlist(q){questBy[q.id]=q;if(!quests.includes(q))quests.push(q);enlistA
 quests.forEach(enlistActor);quests.forEach(enlistThings)
 const bag=belongings.bag
 const doors=[1910,135],widths=[2640,3560,W,W,W,W,W,W,W,3960,W,W,W,4700,W,W,W],platforms=[[[729,990,392],[1000,1220,484],[2120,2500,496]],[[335,590,480],[853,1095,480]],[],[],[],[],[],[],[],[[812,1312,250],[2112,2560,342]],[],[],[],[[1640,1960,470]],[],[],[]]
+for(const l of levels)for(const [n,r] of Object.entries(l.rooms)){widths[n]=r.width||W;platforms[n]=[]}
 function nearbySolutions(o,goal,state){
  const found=new Set()
  for(const [a,tags] of state){

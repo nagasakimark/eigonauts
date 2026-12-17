@@ -15,9 +15,14 @@ linkRooms(13,3660,16,130,'POND','PARK')
 linkRooms(9,1010,11,130,'HOUSE','STREET')
 linkRooms(9,2230,10,130,'BAKERY','STREET')
 linkRooms(11,1170,12,130,'UPSTAIRS','DOWNSTAIRS')
+for(const l of levels){
+ for(const [a,x,b,y,forward,back,up=0,down=0] of l.doors||[]){linkRooms(a,x,b,y,forward,back);exits.at(-2).up=up;exits.at(-1).up=down}
+ climbingZones.push(...(roomLooks.ladders||[]).filter(z=>z.room in l.rooms))
+}
 const schoolRoom=id=>exits.some(e=>e.from===id)
 const portalNear=(x,range)=>exits.find(e=>e.from===room&&Math.abs(x-e.x)<range)
 const portalNames={SCHOOL:'校舎',YARD:'校庭',MUSIC:'音楽室',GARDEN:'屋上',CLASS:'教室',LAB:'理科室',LUNCH:'食堂',GYM:'体育館',ART:'図工室',HOUSE:'家',STREET:'通り',BAKERY:'パン屋',UPSTAIRS:'２階',DOWNSTAIRS:'１階',PARK:'公園',LODGE:'ロッジ',TREEHOUSE:'ツリーハウス',POND:'池'}
+for(const l of levels)Object.assign(portalNames,l.signs)
 let noteEnd=0,noteIndex=-1,rainEnd=0,audioBus
 const badges=new Set() // names, such as 'music'
 const activities={

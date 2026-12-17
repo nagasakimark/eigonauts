@@ -4,7 +4,7 @@
  const make=(name,x=300,mods=[])=>Object.assign(add(name,x,floor,mods),{grounded:true,room})
  function clear(){
   for(const k of Object.keys(gear))gear[k]=null
-  objects=objects.filter(o=>!loose(o)||o.bag)
+  objects=objects.filter(o=>!loose(o)||o.part||o.bag||o.part)
   player.x=240;player.y=floor;player.mods=[];player.vy=0;player.grounded=true
   keys={};drag=route=dest=focusNPC=null;thinkIn=0
  }
@@ -77,7 +77,7 @@
  assert(!('items' in data||'slots' in data))
  assert(!restoreWorld({version:2,stars:['bad']}))
  clear();assert(restoreWorld(data));assert(discovered.has('penguin'))
- assert(!gear.hand&&!gear.hat&&!gear.ride&&!objects.some(a=>loose(a)&&!a.bag))
+ assert(!gear.hand&&!gear.hat&&!gear.ride&&!objects.some(a=>loose(a)&&!a.bag&&!a.part))
  clear()
  const table=make('desk',player.x)
  jump();tick(1.2);assert.equal(player.y,topOf(table))

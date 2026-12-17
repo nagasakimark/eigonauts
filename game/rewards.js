@@ -10,8 +10,8 @@ function rewardHop(){return Math.sin(Math.PI*spinProgress())*62}
 function drawReward(){
  if(!reward)return
  const {source,time:t}=reward
- const x0=clamp(source.x-cam,45,W-45),y0=Math.max(110,topOf(source)-27)
- const x1=player.x-cam,y1=Math.max(100,player.y-113*size(player))
+ const x0=clamp(source.x-cam,45,W-45),y0=Math.max(110,topOf(source)-27-camY)
+ const x1=player.x-cam,y1=Math.max(100,player.y-camY-113*size(player))
  const k=clamp((t-.24)/.72,0,1),p=k*k*(3-2*k)
  c.fillStyle='rgba(38,26,60,'+(.19*Math.min(1,t*6,(2.12-t)*5))+')';c.fillRect(0,0,W,H)
  function point(u){return [x0+(x1-x0)*u,y0+(y1-y0)*u-Math.sin(u*Math.PI)*130]}
@@ -29,7 +29,8 @@ function drawReward(){
  star(x1+(154-x1)*q,(Math.max(55,y-104))*(1-q)+53*q,39-14*q)
  }
 }
-function doorCue(exit){
+function doorCue(exit){part(0,groundAt(exit.x)-floor-(exit.up||0),0,()=>doorMark(exit))}
+function doorMark(exit){
  const x=exit.x,near=Math.abs(player.x-x)<155
  if(exit.to>=3&&exit.to!==areaOf(exit.to).start){
   const tasks=friends.filter(o=>o.room===exit.to)

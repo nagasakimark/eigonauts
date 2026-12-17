@@ -15,19 +15,19 @@ function resize(o,by){
 }
 const isA=(o,key)=>o.name===key||facts(o).has(key)
 const movable=o=>loose(o)&&!o.bag
-const creations=()=>objects.filter(a=>loose(a)&&!a.bag).length
+const creations=()=>objects.filter(a=>loose(a)&&!a.bag&&!a.part).length
 // Something new that comes out of something else.
 function produce(name,x,y,mods=[],kick=0){
  if(creations()>=40)return null
- const o=Object.assign(add(name,clamp(x,55,widths[room]-55),Math.min(floor,y),[...mods]),{room,dir:kick<0?-1:1,grounded:false})
+ const o=Object.assign(add(name,clamp(x,55,widths[room]-55),Math.min(groundAt(x),y),[...mods]),{room,dir:kick<0?-1:1,grounded:false})
  if(kick){o.vx=kick;o.vy=-330}
  discovered.add(name)
  return o
 }
 // ---------- Things inside things. They are only made when somebody looks.
-const roomy=o=>!!catalog[o.name].stores
+const roomy=o=>!!catalog[o.name].stores||!!o.holds // holds: what a mission put inside
 function insideOf(o){
- return o.inside??=catalog[o.name].stores.map(name=>({name,x:o.x,y:o.y,mods:[],phase:Math.random()*6,vy:0}))
+ return o.inside??=(o.holds||catalog[o.name].stores).map(name=>({name,x:o.x,y:o.y,mods:[],phase:Math.random()*6,vy:0}))
 }
 function spill(o){
  const list=roomy(o)?insideOf(o):[]
@@ -35,7 +35,7 @@ function spill(o){
  list.forEach((a,i)=>{
   if(creations()>=40)return
   const way=list.length>1?i/(list.length-1)*2-1:o.x>widths[room]-200?-1:1
-  objects.push(Object.assign(a,{room,x:o.x,y:Math.min(floor,o.y-rigHeight(o)*size(o)*.7),vx:way*150||60,vy:-430,grounded:false,arriving:false,flight:null,owner:null,intent:null}))
+  objects.push(Object.assign(a,{room,x:o.x,y:Math.min(groundAt(o.x),o.y-rigHeight(o)*size(o)*.7),vx:way*150||60,vy:-430,grounded:false,arriving:false,flight:null,owner:null,intent:null}))
   discovered.add(a.name)
  })
  if(list.length)burst(o.x,topOf(o))
@@ -58,7 +58,7 @@ function mix(item,o){
  const r=recipeFor(item,o);if(!r)return
  const tool=r[3]&&(item.name===r[3]?item:o),base=tool===o?item:o
  if(tool){
-  const made=produce(r[2],base.x,Math.min(floor,base.y),base.mods.filter(m=>scales[m]||colors[m]))
+  const made=produce(r[2],base.x,Math.min(groundAt(base.x),base.y),base.mods.filter(m=>scales[m]||colors[m]))
   if(!made)return
   if(base!==item)made.grounded=o.grounded
   else made.x=o.x+60
@@ -200,7 +200,7 @@ const verbs=[
  {en:'Cast a spell',jp:'魔法をかける',tool:'magic',when:(i,o,by)=>!recipeFor(i,o)&&o!==by&&(loose(o)||!o.done),run:castSpell},
  {en:'Mix',jp:'合わせる',now:true,tool:'any',when:(i,o)=>!!recipeFor(i,o),run:mix},
  // With empty hands
- {en:'Open',jp:'開ける',hands:true,when:(i,o)=>roomy(o)&&!o.opened&&!!catalog[o.name].stores.length&&movable(o),run:(i,o,by)=>{
+ {en:'Open',jp:'開ける',hands:true,when:(i,o)=>roomy(o)&&!o.opened&&!!(o.holds||catalog[o.name].stores).length&&movable(o),run:(i,o,by)=>{
   if(facts(o).has('locked')&&!o.unlocked){strike(o);say(by,'It’s locked!');return}
   strike(o,.4);spill(o)}},
  {en:'Empty',jp:'中身を出す',hands:true,when:(i,o)=>roomy(o)&&!!o.opened&&o.inside?.length>0&&movable(o),run:(i,o)=>{strike(o,.4);spill(o)}},
@@ -362,7 +362,7 @@ function impact(item,o,by,way){
 // ---------- Small timers, effects and the sky
 let goingUp=null,timers=[],flash=0,pops=[],drops=[],rockets=[],bonks=[]
 const later=(seconds,run)=>timers.push({at:clock+seconds,run})
-function clearActions(){timers=[];pops=[];drops=[];rockets=[];bonks=[];flash=0;errand=null;goingUp=null;bouts=[];dug=[]}
+function clearActions(){timers=[];deeds=[];pops=[];drops=[];rockets=[];bonks=[];flash=0;errand=null;goingUp=null;bouts=[];dug=[]}
 function stepVerbs(list,dt){
  const due=timers.filter(t=>t.at<=clock)
  if(due.length){timers=timers.filter(t=>t.at>clock);for(const t of due)t.run()}

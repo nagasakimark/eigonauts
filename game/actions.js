@@ -32,7 +32,7 @@ function detach(slot){
  gear[slot]=null
  if(airborne(o))hover(o,player.x+player.dir*95,player.y)
  o.x=clamp(player.x+player.dir*95,55,widths[room]-55)
- o.y=Math.min(floor,player.y);o.vy=0;o.arriving=true;o.grounded=false
+ o.y=Math.min(groundAt(o.x),player.y);o.vy=0;o.arriving=true;o.grounded=false
  player.grounded=false
 }
 function allows(o,slot){
