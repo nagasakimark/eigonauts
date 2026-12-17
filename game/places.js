@@ -66,7 +66,7 @@ function spotAt(x,y,item){
 function useSpot(s,item){
  const v=spotRows(item,s)[0]
  if(!v)return false
- if(v.far&&item)go(s,620,()=>{if(gear.hand===item)throwAt(item,s,player)})
+ if(v.far&&item)go(s,620,()=>{if(gear.hand===item)throwAt(item,s,player)},false,'throw')
  else go(s,95,()=>{if(gear.hand===item||!item)v.run(item,s,player)})
  return true
 }

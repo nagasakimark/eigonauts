@@ -9,6 +9,7 @@ const equipped=o=>carried(o)||!!o.owner
 function toss(){
  const item=gear.hand
  if(!item)return
+ perform(player,'throw');player.use.at-=.16
  detach('hand')
  item.y=player.y-75*size(player)
  item.vx=player.dir*clamp(600/Math.sqrt(Math.max(1,mass(item))),180,600)

@@ -145,7 +145,7 @@
   const view=createCanvas(700,600),old=c
   const shot=(name,mods,time)=>{
    const k=clock;c=view.getContext('2d');c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,700,600);c.setTransform(1,0,0,1,350,400);c.lineJoin=c.lineCap='round';clock=time
-   try{catalog[name].draw({name,mods,x:0,y:0,phase:0,dir:1},time,catalog[name].color,false)}finally{clock=k}
+   insideThing++;try{catalog[name].draw({name,mods,x:0,y:0,phase:0,dir:1},time,catalog[name].color,false)}finally{insideThing--;clock=k}
    return c.getImageData(0,0,700,600).data
   }
   const seen={}

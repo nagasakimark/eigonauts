@@ -15,9 +15,42 @@ function part(x,y,r,draw){c.save();c.translate(x,y);c.rotate(r);draw();c.restore
 function stroke(w,q){c.lineWidth=w;c.strokeStyle=q===ink?ink:tint(q);c.stroke()}
 function line(pts,w=3,q=ink){c.beginPath();for(let i=0;i<pts.length;i+=2)c.lineTo(pts[i],pts[i+1]);stroke(w,q)}
 function hoop(x,y,a,b,w=4,q=ink){c.beginPath();c.ellipse(x,y,a,b,0,0,7);stroke(w,q)}
+// A star somebody drew by hand: no two points the same, round corners, a darker star inside. Big ones are redrawn
+// a few times a second with a slightly different line, so they look alive.
+const starWobble=[0,.07,-.06,.04,-.08,.05,-.03,.08,-.05,.06]
+function starShape(r,n,k=1){
+ const pts=[]
+ for(let i=0;i<10;i++){
+  const w=starWobble[(i+n*3)%10],a=i*Math.PI/5-Math.PI/2+w*.55+.05*Math.sin(i*2+n),l=(i%2?r*.55:r*(1+starWobble[(i*3+1)%10]*.7))*(1+w*.35)*k
+  pts.push([Math.cos(a)*l,Math.sin(a)*l])
+ }
+ c.beginPath()
+ for(let i=0;i<10;i++){
+  const p=pts[i],q=pts[(i+1)%10],b=pts[(i+9)%10],s=i%2?.06:.2 // how round this corner is
+  const from=[p[0]+(b[0]-p[0])*s,p[1]+(b[1]-p[1])*s],to=[p[0]+(q[0]-p[0])*s,p[1]+(q[1]-p[1])*s]
+  i?c.lineTo(...from):c.moveTo(...from)
+  c.quadraticCurveTo(p[0],p[1],...to)
+ }
+ c.closePath()
+}
+let insideThing=0 // a star printed on an object stays still and takes the object's colours
 function star(x,y,r,f=gold){
- let pts=[];for(let i=0;i<10;i++){let t=i*Math.PI/5,l=i%2?r*.56:r;pts.push(x+Math.sin(t)*l,y-Math.cos(t)*l)}
- path(pts,f,3)
+ const free=!insideThing,boil=free&&r>=13?Math.floor(clock*5+x*.013)%4:0,tilt=.16*Math.sin(x*.37+y*.21)+(free&&r>=13?.05*Math.sin(clock*2.1+x):0)
+ part(x,y,tilt,()=>{
+  starShape(r,boil)
+  if(free&&r>=20){c.lineWidth=Math.max(9,r*.36);c.strokeStyle='#fff6cf';c.stroke()}
+  c.fillStyle=tint(f);c.fill();c.lineWidth=free&&r>=20?Math.max(4,r*.13):r>=9?3:2.2;c.strokeStyle=free&&r>=20?'#4a2f1c':ink;c.stroke()
+  if(r<9)return
+  c.translate(r*.02,r*.05);starShape(r,boil+1,.5);c.fillStyle=f===gold&&!pigment?'#ffb41f':'#2b1a3524';c.fill()
+  c.beginPath();c.moveTo(-r*.5,-r*.22);c.quadraticCurveTo(-r*.28,-r*.36,-r*.17,-r*.6);c.lineWidth=Math.max(1.6,r*.1);c.strokeStyle=f===gold&&!pigment?'#fff3a6':'#ffffff99';c.stroke()
+ })
+}
+// Little bits that float around an important star.
+function starBits(x,y,r,n=5){
+ for(let i=0;i<n;i++){
+  const a=i*6.283/n+clock*.5+.5*Math.sin(clock*1.3+i*2),d=r*(1.42+.14*Math.sin(clock*2.4+i*1.7))
+  part(x+Math.cos(a)*d,y+Math.sin(a)*d*.92,a*2,()=>{const q=r*(.13+.035*Math.sin(clock*3+i));crest(0,0,q,'#ffe45c',5)})
+ }
 }
 function cloud(x,y){
  oval(x,y,83,22,cream,0);oval(x-25,y-13,40,28,cream,0);oval(x+15,y-21,32,30,cream,0)
@@ -37,56 +70,6 @@ function cache(w,fn){
  return a
 }
 const skyline=cache(2200,city),maps=[cache(widths[0],outside),cache(widths[1],inside)]
-// Shared cut-paper rig. Joint coordinates are local to the parent part.
-function human(o,t,dance,layer){
- let me=o===player,looks=me?{}:catalog[o.name].looks||{},skin=me?'#ffd69a':looks.skin||skinTone,[style,hair]=me?['',ink]:looks.hair
- let shirt=me?'#109fa9':looks.top||cream
- const sleeve=looks.sleeve||shirt,wear=me?[]:looks.wear||[]
- wearer=o;bodySkin=skin
- const held=me?gear.hand||gear.ride:o.kit?.hand,astride=me?!!gear.ride:!!o.mount,sitting=!astride&&!o.walk&&o.grounded&&!!o.on&&facts(o.on).has('sits')&&objects.includes(o.on)
- if(sitting)c.translate(0,14)
- let stride=o.walk?Math.sin(t*15):dance?Math.sin(t*10):0,air=me&&o.y<floor&&!o.grounded
- function leg(i){if(looks.legs==='none')return;part(i*12,-44,sitting?-1.25+i*.08:astride?-.83+i*stride*.15:air?i*.75:i*stride*.69,()=>{
- box(-9,-4,18,35,looks.legs||'#3d536b',3,3)
- part(0,23,sitting?1.2:astride?.92:Math.max(0,stride*i)*.55,()=>{path([-10,0,9,0,10,7,20,11,19,20,-11,20],me?red:looks.shoes||'#53403b',3);box(-10,15,30,5,cream,1,2)})})}
- function arm(i){part(i*23,-78,me&&reward?i*armSpin():o.swing>0&&i>0?-2.7+2.2*o.swing:held||astride&&me?-1.3+i*.15:o.chew>0?-2.3:air?i*1.7:dance?i*(2+stride*.7):-i*stride*.92+i*-.16,()=>{
- box(-9,-4,18,29,sleeve,6,3);part(0,21,-.24-Math.abs(stride)*.38,()=>{box(-8,0,16,23,skin,7,3);box(-9,-1,18,7,cream,2,2)})})}
- if(layer!=='near')leg(1)
- if(layer==='far')return
- for(const p of wear)if(backs[pieceOf(p)[0]])backs[pieceOf(p)[0]](pieceOf(p)[1],t)
- leg(-1);arm(1)
- if(me)box(-42,-84,32,47,'#dd8734',9,3)
- path([-19,-91,17,-89,26,-45,16,-37,-24,-41],shirt,3)
- path([-23,-53,23,-50,24,-43,-24,-45],'#0002',0)
- if(me)path([-21,-91,-65,-99,-56,-86,-68,-81,-18,-79,13,-70,24,-89],gold,3)
- else{
-  if(looks.skirt)path([-21,-52,22,-50,36,-19,-34,-17],looks.skirt,3)
-  for(const p of wear)putOn(clothes,p)
- }
- part(0,-88,.04*Math.sin(t*3)+stride*.09+(expression(o)==='confused'?.17:0),()=>{
- const [front,behind]=styles[style]||[style]
- hairBacks[behind]?.(hair,t)
- box(-35,-66,74,67,skin,23,3)
- path([-32,-39,-22,-14,-8,-4,22,-2,-19,-1,-34,-12],'#b3542d44',0)
- oval(-32,-23,8,10,skin,2)
- if(me){
- path([-37,-19,-47,-39,-41,-66,-25,-81,15,-82,36,-61,44,-47,19,-49,6,-39,2,-46,-17,-40,-23,-18],hair,3)
- path([-46,-36,-49,-57,-39,-79,-17,-91,13,-91,34,-77,43,-56,20,-60,-16,-58,-28,-35],'#14b3b9',4)
- path([-45,-58,-16,-64,31,-65,54,-54,49,-48,7,-53,-28,-47],gold,3)
- oval(-36,-29,14,17,'#337789',3);oval(-36,-29,7,9,cream,2)
- star(-9,-76,11)
- }else{
- hairStyles[front]?.(hair)
- if(!(o.kit?.hat&&wornAt(o.kit.hat)[0]>110))putOn(hats,looks.hat)
- for(const p of looks.face||[])putOn(faces,p)
- }
- moodEye(o,-7,-26,-1,3,t);moodEye(o,26,-26,1,3,t)
- for(const p of looks.face||[])putOn(overs,p)
- dance&&expression(o)==='calm'?line([5,-12,13,-8,20,-13],2.7):moodMouth(o,13,-12,8)
- })
- if(looks.holds&&!o.kit?.hand)heldThing(looks)
- arm(-1)
-}
 function birdRig(o,t,f){
  const step=Math.sin(t*14)*(o.walk?.65:.06)
  for(const i of [-1,1])part(17*i,-26,i*step,()=>path([-8,0,8,0,10,12,20,19,16,26,-9,26],gold,3))
@@ -100,20 +83,21 @@ function birdRig(o,t,f){
 }
 function draw(o,layer='full'){
  const previous=pigment
- pigment=pigmentFor(o)
- try{drawEntity(o,layer)}finally{pigment=previous}
+ pigment=pigmentFor(o);insideThing++
+ try{drawEntity(o,layer)}finally{pigment=previous;insideThing--}
 }
 function drawEntity(o,layer){
  const word=catalog[o.name],n=o.name,s=size(o),t=clock+o.phase,f=word.color
  const p=word.kind==='person',a=word.kind==='animal',body=facts(o).has('alive')&&!p&&!a&&n!=='robot'
  const live=facts(o).has('alive'),dance=has(o,'dancing')||o.dance
- let bob=word.rig&&!dance?0:dance?Math.abs(Math.sin(t*8))*17:live?2+2*Math.sin(4*t):0
+ const bob=dance?Math.abs(Math.sin(t*8))*17:0
  c.save();c.translate(o.x,o.y-(o===player?rewardHop():0));c.scale(s*(o.dir||1),s)
  actionPose(o,t)
- c.translate(0,-bob-flightBob(o)/s);c.rotate(dance?Math.sin(t*8)*.18:0)
+ c.translate(0,-bob-flightBob(o)/s);c.rotate(dance&&!p?Math.sin(t*8)*.18:0)
+ if(live&&!p&&!dance&&!o.still)liveliness(o,t,o.walk&&!word.rig)
  if(layer==='far'){human(o,t,dance,layer);c.restore();return}
  const [wide,high]=stretch(o)
- shaded(o,t,word.width*wide,rigHeight(o),()=>{
+ shaded(o,t,word.width*wide+(p&&(o.kit?.hand||o===player&&gear.hand)?110:0),rigHeight(o),()=>{
  if(has(o,'flying'))for(let i of [-1,1])part(i*28,-64,i*Math.sin(t*12)*.62,()=>path([0,0,58*i,-40,53*i,-6,39*i,7,37*i,17,6*i,21],cream,3))
  c.save();c.scale(wide,high)
  if(has(o,'melted')&&!live){
@@ -121,7 +105,7 @@ function drawEntity(o,layer){
  }else if(o.look==='case'){box(-22,-72,44,24,'#a56544');box(-43,-59,86,58,'#a76542');box(-42,-58,84,29,'#d89655');box(-7,-34,14,15,gold)
  }else if(word.rig)quadruped(o,t,f,dance)
  else if(p){
-  const k=o!==player&&word.looks.size||1
+  const k=!isPlayer(o)&&word.looks.size||1
   c.save();c.scale(k,k);human(o,t,dance,layer);c.restore()
  }
  else{

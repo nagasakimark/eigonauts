@@ -6,7 +6,7 @@ const b=await chromium.launch({channel:'chrome',headless:true})
 try{
  const p=await b.newPage({viewport:{width:1280,height:720}}),errors=[],dir=process.argv[2]
  p.on('pageerror',e=>errors.push(e.message))
- await p.goto(require('url').pathToFileURL(require('path').resolve('index.html')).href)
+ await p.addInitScript(()=>{try{localStorage['eigonauts.avatar.1']??='ren'}catch{}});await p.goto(require('url').pathToFileURL(require('path').resolve('index.html')).href)
  await p.waitForFunction(()=>scene==='title')
  await p.evaluate(()=>{taught=true;localStorage[tutorialKey]='yes';showMap()})
  await p.mouse.click(758,190);await p.waitForFunction(()=>scene==='school'&&room===13)

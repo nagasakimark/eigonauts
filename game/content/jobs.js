@@ -34,6 +34,8 @@ const jobs={
  launches:'fireworks, rocket, party popper',
  litter:'garbage, banana peel, apple core, ash, dust, tissue, plastic bag, can, spider web, mud, root, weeds',
  locked:'safe, lock',
+ backwards:'frying pan, key',
+ upright:'flag, pirate flag, magic wand, scepter, trophy, candy apple, ice cream, cotton candy, umbrella, lamp, glass, cup, microphone',
  shows:'basket, bucket, cage, net, cart, wheelbarrow, stroller, crib, vase, cup, glass, mug, pot, laundry basket, dish, mine cart, sleigh, cauldron',
  sits:'chair, sofa, bench, stool, rocking chair, swing, toilet, wheelchair, bed, bunk bed, seesaw, tire swing, stump, picnic mat, kotatsu'
 }

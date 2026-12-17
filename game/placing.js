@@ -74,8 +74,8 @@ function lit(o,edge=cream){
   c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,640,640);c.lineJoin=c.lineCap='round'
   c.translate(320,560);c.scale(k*1.6,k*1.6);c.translate(-o.x,-o.y)
   const mood=o.mood,speech=o.speech;o.mood=o.speech=null
-  draw({...o,plain:true})
-  for(const item of ownedBy(o))drawItem(item)
+  draw({...o,plain:true,self:o===player,real:o===player})
+  for(const item of apart(o))drawItem(item)
   o.mood=mood;o.speech=speech
  }finally{c=world}
  const z=1/(k*1.6),paste=()=>c.drawImage(glowSheet,o.x-320*z,o.y-lift-560*z,640*z,640*z)

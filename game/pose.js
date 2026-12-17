@@ -1,5 +1,7 @@
 // Pose layers share the same ground anchor as the existing drawing rigs.
 function actionPose(o,t){
+ const poke=o.poked!=null?(clock-o.poked)/.45:2 // a squash when it is pressed
+ if(poke>=0&&poke<1){const q=Math.sin(poke*9.4)*(1-poke)*.2;c.scale(1+q,1-q)}
  if(o.fall){const u=Math.min(1,o.fall.time/o.fall.full);c.rotate((o.dir||1)*o.fall.way*1.5*u*u)}
  if(o.spin)c.translate(0,-rigHeight(o)/2),c.rotate(o.spin*(o.dir||1)),c.translate(0,rigHeight(o)/2)
  if(o.jolt){const u=o.jolt/.4;c.translate(7*Math.sin(t*55)*u,0);c.rotate((o.dir||1)*(o.joltWay||1)*.16*u)}
@@ -113,9 +115,11 @@ function drawWithKit(o){
  if(peek)part(o.x,o.y-rigHeight(o)*size(o)*.52,0,()=>{const k=Math.min(.8,widthOf(o)*size(o)*.8/widthOf(peek),70/rigHeight(peek));c.scale(k,k);draw({...peek,x:0,y:0,dir:o.dir||1,plain:true})})
  if(r&&(inside||sitter))draw(r,inside?'full':'far')
  draw(o)
- if(r){if(!inside)draw(r,sitter?'near':'full');for(const item of ownedBy(r))drawItem(item)}
- for(const item of ownedBy(o))drawItem(item)
+ if(r){if(!inside)draw(r,sitter?'near':'full');for(const item of apart(r))drawItem(item)}
+ for(const item of apart(o))drawItem(item)
 }
+// People hold and wear things inside their own drawing. Everyone else has them drawn on top.
+const apart=o=>kindOf(o)==='person'?[]:ownedBy(o)
 function drawSceneActors(local){
  const held=drag?.moved?drag.o:null
  for(const o of local)if(!equipped(o)&&!o.mount&&o!==player&&o!==held&&!ropeLink(o)?.b)drawWithKit(o)
@@ -128,12 +132,6 @@ function drawSceneActors(local){
  }
  c.save();c.translate(0,-lift)
  if(!inside)draw(player,gear.ride?'near':'full')
- if(gear.hand)draw(gear.hand)
- if(gear.hat){
-  const hat=gear.hat
-  const k=wornAt(hat)[1]
-  part(hat.x,hat.y,0,()=>{c.scale(k,k);c.translate(-hat.x,-hat.y);draw(hat)})
- }
  c.restore()
  if(held){
   const target=drag.target

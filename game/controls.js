@@ -51,12 +51,7 @@ function buttonAt(x,y){
  if(scene==='map')return()=>mapClick(x,y)
  if(inLesson())return step===5?null:()=>lessonPoint(null,x,y)
  if(scene==='title'&&y>613&&Math.abs(x-640)<194)return showMap
- if(scene==='school'&&y<99&&Math.abs(x-145)<45)return starBook
- if(scene==='school'&&Math.abs(x-255)<65&&y<97)return showMap
- if(y<110&&Math.abs(x-dictionaryX())<44)return dictionary
- if(y<110&&Math.abs(x-1102)<54)return settings
- if(y<115&&x>1156)return()=>notebook()
- if(y<110&&x<120)return help
+ const icon=iconAt(x,y);if(icon)return icon[2]
  if(y>=(fingers?625:650)&&(y<=697||fingers)&&x>=(fingers?70:100)){
   if(gear.hand&&x<=440)return x<265?toss:release
   if(!gear.hand&&(gear.ride||gear.hat)&&x<=(fingers?340:310))return release
@@ -104,6 +99,7 @@ canvas.onpointerdown=e=>{
  drag={id:e.pointerId,x,y,o,ox:o.x,oy:o.y-(o===gear.hand&&gear.ride?seatHeight(gear.ride):0)};canvas.setPointerCapture(e.pointerId)
 }
 canvas.onpointermove=e=>{
+ pointerAt=pos(e)
  if(!drag||drag.id!==e.pointerId||drag.press)return
  if(drag.steer){
   const [x,y]=pos(e)

@@ -163,8 +163,8 @@ function act(o,dt){
    if(!item.bout)startBout(o,item);return
   }
   if(kind==='work'&&Math.abs(o.x-item.x)<110){
-   o.intent=null;o.busy=clock+5;o.dir=Math.sign(item.x-o.x)||1;item.snapped=clock+25;o.swing=1;later(.35,()=>{o.swing=0})
-   const row=rowsFor(o.kit?.hand,item,o).find(r=>o.kit?.hand&&r.kind);row?.run(o.kit.hand,item,o);return
+   o.intent=null;o.busy=clock+5;o.dir=Math.sign(item.x-o.x)||1;item.snapped=clock+25;perform(o,'slam')
+   later(strikeAt('slam'),()=>{if(!objects.includes(o)||!objects.includes(item))return;const row=rowsFor(o.kit?.hand,item,o).find(r=>o.kit?.hand&&r.kind);row?.run(o.kit.hand,item,o)});return
   }
   if(kind==='follow'&&Math.abs(o.x-item.x)<68&&!(o.sated>clock))o.sated=clock+14 // stays a while, then looks around
   const feeding=kind==='hungry'||kind==='thirsty'

@@ -7,7 +7,7 @@ try{
  for(const [device,width,height] of [['phone',740,340],['tablet',1024,690]]){
   const x=await b.newContext({viewport:{width,height},hasTouch:true,isMobile:true,deviceScaleFactor:2}),p=await x.newPage(),errors=[]
   p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(6000)
-  await p.goto(process.argv[2]||require('url').pathToFileURL(require('path').resolve('index.html')).href)
+  await p.addInitScript(()=>{try{localStorage['eigonauts.avatar.1']??='ren'}catch{}});await p.goto(process.argv[2]||require('url').pathToFileURL(require('path').resolve('index.html')).href)
   await p.waitForFunction(()=>scene==='title')
   const cdp=await x.newCDPSession(p),held=new Map()
   const send=type=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:[...held].map(([id,[x,y]])=>({id,x,y}))})
@@ -30,7 +30,7 @@ try{
   await p.waitForFunction(()=>step===6);await p.waitForTimeout(900);await tap(640,661)
   await tap(640,400);await p.waitForFunction(()=>scene==='school'&&room===0)
   // Every button on the top bar opens its own window and leaves it open.
-  for(const [x,n] of [[56,'How to play'],[145,'stars'],[1102,'Settings'],[1210,'Create an object']]){
+  for(const [x,n] of [[56,'How to play'],[145,'stars'],[902,'Settings'],[252,'avatar'],[1210,'Create an object']]){
    await tap(x,52);assert(await open(),device+': '+n+' stays open')
    assert((await p.locator('#title').textContent()).includes(n));await shot(n.replace(/ /g,'-'));await tapOn('#close');assert(!await open())
   }

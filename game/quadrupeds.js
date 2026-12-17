@@ -83,7 +83,7 @@ function quadruped(o,t,f,dance){
  const word=catalog[o.name],r=word.rig,a=r.accent
  const asleep=has(o,'sleepy'),stride=(o.walk?12*pace(o):dance?9:3)*t
  const pulse=Math.sin(stride),moving=o.walk||dance
- const rise=moving?Math.abs(pulse)*3:Math.sin(t*3)*1.1
+ const rise=moving?Math.abs(pulse)*3:Math.sin(t*2.6)*2
  if(r.hops&&moving)c.translate(0,-Math.max(0,pulse)*14)
  const feet=39*r.leg,spine=-feet-14-rise,farColor=r.farLegs||a
  const legFill=r.legs||f
@@ -106,7 +106,7 @@ function quadruped(o,t,f,dance){
   c.restore()
  })
  pair(false)
- const nod=o.chew>0?.35+.12*Math.sin(t*24):asleep?.25:dance?.22*pulse:.055*pulse
+ const nod=o.chew>0?.35+.12*Math.sin(t*24):asleep?.25:dance?.22*pulse:moving?.07*pulse:.1*Math.sin(t*1.7-.8)
  part(33*r.back,spine-(r.neck??24),nod,()=>{
   c.scale(r.head,r.head)
   if(word.face)word.face(o,t,f,a)

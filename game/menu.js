@@ -71,14 +71,12 @@ Object.assign(icons,{
  Plant:'<path fill="#8a5c40" d="M4 25h28v8H4z"/><path fill="#8bda4f" d="M18 15Q8 15 8 5q10 0 10 10ZM18 18q10 0 10-10-10 0-10 10Z"/><path d="M18 26V14"/>',
  Touch:'<path fill="#fff" d="M12 33 5 21q0-4 5-1V6q3-4 5 0v8l12 3q4 1 3 6l-3 10z"/>'
 })
-Object.assign(icons,{Cut:icons.Cut,Drop:'<path fill="#aeed5a" d="M14 3h8v14h7L18 29 7 17h7z"/><path d="M6 33h24" stroke-width="4"/>',Get_off:'',Feed:icons.Eat,'Give a drink':icons.Drink,Pour:icons.Drink,'Get off':'<path fill="#aeed5a" d="M14 3h8v14h7L18 29 7 17h7z"/><path d="M6 33h24" stroke-width="4"/>','Turn off':icons.Turn,Say:icons.Talk,Stay:icons.Wish,Print:icons.Create,Write:icons.Create,Scoop:icons.Get,Cast:'<path d="M5 32 21 15" stroke="#8a5a30" stroke-width="4.5"/><path fill="#ffe368" d="m25 2 3 7 7 1-5 5 1 7-6-3-7 3 2-7-5-5 7-1z"/>',Poke:icons.Fight})
+Object.assign(icons,{Cut:icons.Cut,Drop:'<path fill="#aeed5a" d="M14 3h8v14h7L18 29 7 17h7z"/><path d="M6 33h24" stroke-width="4"/>',Get_off:'',Feed:icons.Eat,'Give a drink':icons.Drink,Pour:icons.Drink,'Get off':'<path fill="#aeed5a" d="M14 3h8v14h7L18 29 7 17h7z"/><path d="M6 33h24" stroke-width="4"/>','Turn off':icons.Turn,Say:icons.Talk,Stay:icons.Wish,Print:icons.Create,Write:icons.Create,Scoop:icons.Get,Choose:'<path fill="#ffd69a" d="M7 14h22v13q-11 8-22 0z"/><path fill="#14b3b9" d="M5 15Q6 3 18 3t13 12z"/><path d="M13 20v2m10-2v2m-8 5q3 2 6 0" stroke-width="3"/>',Cast:'<path d="M5 32 21 15" stroke="#8a5a30" stroke-width="4.5"/><path fill="#ffe368" d="m25 2 3 7 7 1-5 5 1 7-6-3-7 3 2-7-5-5 7-1z"/>',Poke:icons.Fight})
 delete icons.Get_off
 const iconFor=en=>icons[en]||icons[en.split(' ')[0]]||icons.Go
 const iconSvg=en=>'<svg aria-hidden="true" viewBox="0 0 36 36" fill="none" stroke="#36293a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">'+iconFor(en)+'</svg>'
-let previewStart=0
-function portrait(o,now=previewStart){
- const thumb=$('#portrait'),world=c,paused=clock
- clock+=(now-previewStart)/1000
+function portrait(o){
+ const thumb=$('#portrait'),world=c
  c=thumb.getContext('2d')
  try{
   c.save();c.clearRect(0,0,480,270);c.lineJoin=c.lineCap='round'
@@ -87,8 +85,8 @@ function portrait(o,now=previewStart){
   c.translate(240,144+h*k*size(o)/2)
   oval(0,0,Math.min(150,w*k*size(o)*.86),10,'#a460263b',0)
   c.scale(k,k);c.translate(-o.x,-o.y);draw(o)
-  for(const item of ownedBy(o))drawItem(item)
- }finally{c.restore();c=world;clock=paused}
+  for(const item of apart(o))drawItem(item)
+ }finally{c.restore();c=world}
 }
 // The menu opens beside the thing that was touched, and the world stays in view behind it.
 function placeMenu(o){
@@ -113,7 +111,7 @@ function menu(o,target=null,options=null){
  list.replaceChildren()
  $('#caption').textContent=[...o.mods.map(spell),nameOf(o)].join(' ')+(target?'  +  '+(target===player?'me':nameOf(target)):'')
  $('#meaning').textContent=[...o.mods,o.name].map(w=>japanese[w]).join(' · ')+(target?'  ＋  '+(target===player?'自分':japanese[target.name]):'')
- previewStart=performance.now();portrait(o)
+ portrait(o);o.poked=clock
  function button(parent,en,jp,fn,kind=''){
   const b=document.createElement('button'),title=document.createElement('strong'),gloss=document.createElement('small')
   b.className='action '+en.split(' ')[0]+kind
@@ -134,10 +132,12 @@ function menu(o,target=null,options=null){
   const write=(en,jp,fn)=>button(book,en,jp,()=>{closeMenu();fn()})
   if(!inLesson())write('Create an object','ものを作る',()=>notebook())
   write('Add adjectives','ことばをつける',()=>notebook(o))
+  if(o===player&&!inLesson())write('Choose avatar','キャラクターをえらぶ',chooseAvatar)
   if(!inLesson()&&loose(o)&&!o.bag)write('Erase','消す',()=>{burst(o.x,o.y-30);discard(o)})
   first=open?book.children[inLesson()?0:o===player?0:1]:null
  }
  const buttons=chosen.map(([en,jp,fn])=>button(list,en,jp,()=>{closeMenu();fn()}))
+ ;[...list.querySelectorAll?.('button')||[]].forEach((b,i)=>b.style.setProperty('--i',i))
  dialog.showModal();dialog.scrollTop=0;placeMenu(target||o);(first||buttons[0]||list.firstChild).focus()
 }
 // Everything a thing offers when it is touched, best first.

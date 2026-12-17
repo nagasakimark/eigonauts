@@ -5,7 +5,7 @@ const b=await chromium.launch({channel:'chrome',headless:true})
 try{
  const p=await b.newPage({viewport:{width:1280,height:720}}),errors=[],m=p.mouse
  p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(6000)
- await p.goto(process.argv[2]||require('url').pathToFileURL(require('path').resolve('index.html')).href)
+ await p.addInitScript(()=>{try{localStorage['eigonauts.avatar.1']??='ren'}catch{}});await p.goto(process.argv[2]||require('url').pathToFileURL(require('path').resolve('index.html')).href)
  await p.waitForFunction(()=>scene==='title')
  await p.evaluate(()=>{taught=true;localStorage[tutorialKey]='yes';enterSchool();player.x=1250;cam=750;window.mk=(t,x)=>{selected=null;const q=parse(t);return Object.assign(add(q.name,x,floor,q.mods),{room,dir:1,grounded:true})};restless=false;window.him=mk('boy',1400)})
  const type=async w=>{await p.keyboard.press('n');await p.locator('form input').fill(w);await p.keyboard.press('Enter');await p.waitForFunction(()=>!dialog.open&&placing)}

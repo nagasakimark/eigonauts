@@ -18,14 +18,15 @@ function drawReward(){
  if(t<1.04){
  for(let j=6;j>=1;j--)if(p>j*.036)star(...point(p-j*.036),13-j*1.5,cream)
  const [x,y]=point(p)
- part(x,y,t*6,()=>{oval(0,0,54,54,'#fff5af77',0);star(0,0,38+7*Math.sin(t*9));star(0,0,17,cream)})
+ part(x,y,t*2.4,()=>{for(let i=0;i<10;i++)part(0,0,i*.628,()=>path([-7,-40,7,-40,15,-104-12*Math.sin(t*14+i),-15,-104-12*Math.sin(t*14+i)],'#fff5af88',0))})
+ part(x,y,.5*Math.sin(t*7),()=>{const q=1+.12*Math.sin(t*16);c.scale(q,1/q);star(0,0,46)});starBits(x,y,44,6)
  }else{
  const r=spinProgress(),y=y1-rewardHop()
  for(let i=0;i<10;i++){
  const a=i*Math.PI/5+r*3
  star(x1+Math.cos(a)*(52+r*88),y+Math.sin(a)*(52+r*88),13*(1-r)+2,i%2?gold:cream)}
  const q=clamp((t-1.62)/.42,0,1)
- star(x1+(145-x1)*q,(Math.max(55,y-104))*(1-q)+53*q,39-14*q)
+ star(x1+(154-x1)*q,(Math.max(55,y-104))*(1-q)+53*q,39-14*q)
  }
 }
 function doorCue(exit){

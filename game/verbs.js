@@ -262,11 +262,11 @@ function touchOptions(o,add){
   for(const v of rowsFor(item,o))if(!v.hands)add(v.en,v.jp,()=>go(o,v.near||reachTo(o),()=>{if(gear.hand===item&&objects.includes(o))v.run(item,o,player)}))
   if(facts(o).has('alive')){
    const need=wantsNow(o,item)
-   if(need)add(need==='thirsty'?'Give a drink':'Feed','あげる',()=>go(o,reachTo(o),()=>{if(gear.hand===item)consume(o,item,need)}))
-   else if(canWear(o,item))add('Put on','着せる・つける',()=>go(o,reachTo(o),()=>{if(gear.hand===item){gear.hand=null;dress(o,item)}}))
-   else if(canHold(o,item))add('Give','あげる',()=>go(o,reachTo(o),()=>{if(gear.hand===item){gear.hand=null;giveTo(o,item)}}))
-  }else if(fitsIn(item,o))add('Put in','入れる',()=>go(o,reachTo(o),()=>{if(gear.hand===item){gear.hand=null;putIn(item,o)}}))
-  if(o!==gear.ride)add('Throw','投げる',()=>go(o,560,()=>{if(gear.hand===item)throwAt(item,o,player)}))
+   if(need)add(need==='thirsty'?'Give a drink':'Feed','あげる',()=>go(o,reachTo(o),()=>{if(gear.hand===item)consume(o,item,need)},false,'reach'))
+   else if(canWear(o,item))add('Put on','着せる・つける',()=>go(o,reachTo(o),()=>{if(gear.hand===item){gear.hand=null;dress(o,item)}},false,'reach'))
+   else if(canHold(o,item))add('Give','あげる',()=>go(o,reachTo(o),()=>{if(gear.hand===item){gear.hand=null;giveTo(o,item)}},false,'reach'))
+  }else if(fitsIn(item,o))add('Put in','入れる',()=>go(o,reachTo(o),()=>{if(gear.hand===item){gear.hand=null;putIn(item,o)}},false,'reach'))
+  if(o!==gear.ride)add('Throw','投げる',()=>go(o,560,()=>{if(gear.hand===item)throwAt(item,o,player)},false,'throw'))
  }
  for(const v of rowsFor(null,o))add(v.en,v.jp,()=>go(o,v.near||reachTo(o),()=>{if(objects.includes(o))v.run(null,o,player)},!!v.near))
  const held=o.kit?.hand||o.kit?.hat
@@ -276,8 +276,9 @@ function touchOptions(o,add){
 const reachTo=o=>Math.min(150,70+widthOf(o)*size(o)*.6)
 // ---------- Walk over, then do it.
 let errand=null
-function go(o,reach,run,quiet=false){
- errand={o,reach,run,quiet,time:0,swing:0};route=dest=null
+// The way the arms move: a held tool is swung, a throw is whipped, and bare hands reach.
+function go(o,reach,run,quiet=false,kind=gear.hand?'slam':'reach'){
+ errand={o,reach,run,quiet,kind,time:0,swing:0};route=dest=null
 }
 function stepErrand(dt){
  if(!errand)return
@@ -287,9 +288,9 @@ function stepErrand(dt){
  if(Math.abs(gap)>reach){dest=clamp(o.x-Math.sign(gap)*Math.max(0,reach-8),50,widths[room]-50);return}
  dest=null
  if(!errand.quiet&&Math.abs(gap)>4)player.dir=Math.sign(gap)
+ if(!errand.quiet&&!errand.swing)perform(player,errand.kind)
  errand.swing+=dt
- player.swing=Math.min(1,errand.swing/.3)
- if(errand.quiet||errand.swing>=.3){const {run}=errand;errand=null;run();later(.2,()=>{player.swing=0})}
+ if(errand.quiet||errand.swing>=strikeAt(errand.kind)){const {run}=errand;errand=null;run()}
 }
 // ---------- Throwing at something
 function letGoOf(item){
@@ -303,7 +304,7 @@ function throwAt(item,o,by){
  const [x,y]=chest(o),x0=by.x+by.dir*30,y0=by.y-85*Math.min(1.4,size(by))
  Object.assign(item,{x:x0,y:y0,vx:0,vy:0,grounded:false,arriving:false,flight:null,intent:null})
  item.shot={o,by,x0,y0,time:0,full:clamp(Math.hypot(x-x0,y-y0)/820,.22,.75)}
- by.swing=1;later(.22,()=>{by.swing=0})
+
 }
 function flyShot(item,dt){
  const s=item.shot

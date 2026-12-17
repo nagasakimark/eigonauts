@@ -3,12 +3,12 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
 const url='file://'+path.resolve('index.html'),out=process.argv[2]
 ;(async()=>{
  const browser=await chromium.launch({channel:'chrome'}),errors=[]
- const open=async o=>{const c=await browser.newContext(o),p=await c.newPage();p.on('pageerror',e=>errors.push(e.stack));await p.goto(url);await p.waitForFunction(()=>scene==='title');return [c,p]}
+ const open=async o=>{const c=await browser.newContext(o),p=await c.newPage();p.on('pageerror',e=>errors.push(e.stack));await p.addInitScript(()=>{try{localStorage['eigonauts.avatar.1']??='ren'}catch{}});await p.goto(url);await p.waitForFunction(()=>scene==='title');return [c,p]}
  const shot=async(p,name)=>{if(out){await p.waitForTimeout(250);await p.screenshot({path:path.join(out,name+'.png')})}}
  const press=async(p,x,y,touch)=>{const b=await p.locator('body>canvas').boundingBox();const at=[b.x+x*b.width/1280,b.y+y*b.height/720];touch?await p.touchscreen.tap(...at):await p.mouse.click(...at)}
  {
   const [c,p]=await open({viewport:{width:1366,height:598}})
-  await press(p,158,56)
+  await press(p,1107,56)
   await p.waitForSelector('#dictionary',{state:'visible'})
   await p.click('#side button:has-text("Food and drinks")');await p.click('#side .inner:has-text("Fruit")')
   assert.equal(await p.locator('#shelf h3').count(),1);assert(await p.locator('.entry').count()>25)
@@ -37,7 +37,7 @@ const url='file://'+path.resolve('index.html'),out=process.argv[2]
  }
  {
   const [c,p]=await open({viewport:{width:844,height:390},hasTouch:true,isMobile:true})
-  await press(p,158,56,true);await p.waitForSelector('#dictionary',{state:'visible'});await p.waitForTimeout(300)
+  await press(p,1107,56,true);await p.waitForSelector('#dictionary',{state:'visible'});await p.waitForTimeout(300)
   assert.notEqual(await p.evaluate(()=>document.activeElement.id),'search','the keyboard must not jump up');await shot(p,'phone')
   await p.tap('.entry .open >> nth=2');assert(await p.isVisible('#entry h2'));await shot(p,'phone-word')
   await p.tap('.back');assert(await p.isVisible('#shelf'));await p.tap('#shut');assert(!await p.evaluate(()=>dialog.open))

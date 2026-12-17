@@ -93,15 +93,6 @@ function schoolSigns(){
  const task=activities[room]
  if(task){
   const won=badges.has(task.id)
-  plaque(640,56,476,60,won?'★  '+task.hint+'    できた！':task.hint+'    '+task.text,won?gold:cream,21)
- }else if(room===1&&cam>680)plaque(640,52,560,48,'音楽室   ·   屋上   ·   理科室   ·   食堂   ·   体育館   ·   図工室   →',cream,19)
- if(room>=3){
-  const local=friends.filter(here)
-  for(let i=0;i<local.length;i++)star(1027-49*(local.length-1-i),52,21,local[i].star?gold:'#927c80')
-  const goal=focusNPC&&goalOf(focusNPC)
-  if(goal?.count&&!focusNPC.done){
-   const state=new Map(objects.filter(a=>here(a)&&!a.arriving).map(a=>[a,facts(a)]))
-   plaque(640,661,118,48,nearbySolutions(focusNPC,goal,state)+' / '+goal.count,gold,22)
-  }
- }
+  plaque(577,56,476,56,won?'★  '+task.hint+'    できた！':task.hint+'    '+task.text,won?gold:cream,21)
+ }else if(room===1&&cam>680)plaque(577,52,520,46,'音楽室 · 屋上 · 理科室 · 食堂 · 体育館 · 図工室  →',cream,18)
 }

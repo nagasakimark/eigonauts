@@ -62,6 +62,7 @@ function answerGift(o,item){
  if(has(o,'sad')&&like>0&&loose(o))lose(o,'sad')
 }
 function giveTo(o,item,quiet=false){
+ if(handy(o)&&!quiet)perform(o,'reach')
  const kit=o.kit??={}
  if(kit.hand)dropFrom(o,kit.hand)
  letGoOf(item);own(o,item,'hand')
@@ -114,7 +115,7 @@ function syncKit(o){
   if(slot==='hand'){
    item.x=o.x+dir*(person?44*k:widthOf(o)*size(o)*.82);item.y=person?o.y-(50*k):o.y-tall*.5
    item.small=Math.min(1,person?Math.max(.45,k*1.05):Math.max(.35,tall/120))
-   if(person&&!o.walk&&!o.mount&&!o.dance&&facts(item).has('toy')&&(clock*.5+o.phase)%4<2.6)item.y-=Math.abs(Math.sin(clock*4+o.phase))*62*k
+   item.toss=person&&!o.walk&&!o.mount&&!o.dance&&facts(item).has('toy')&&!handleOf(item.name).long&&(clock*.5+o.phase)%4<2.6?Math.abs(Math.sin(clock*4+o.phase))*62:0;item.y-=item.toss*k
   }else{
    const [up,fit,ahead]=wornAt(item),head=up>110
    item.small=fit*(person?k:Math.max(.45,tall/150));item.y=o.y-(person?up*k:head?tall*.93:tall*.35);item.x=o.x+dir*(person?(ahead||0)*k:head?widthOf(o)*size(o)*.42:0)

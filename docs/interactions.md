@@ -30,6 +30,17 @@ A verb never names a word. It names what the tool can do and what the target is 
 - **Characters** hold one thing and wear one thing (`o.kit`), ride (`o.mount`), and use a helpful tool they were given. Verbs marked `kind` are the helpful ones.
 - **They never pick up** something that lies near a person with an open request.
 
+## How people move
+
+`game/people.js` draws everybody who is a person, the player included. One set of joints, with angles for standing, running, jumping, sitting, riding and using something.
+
+- **Holding** needs no setting. The picture is measured once: long things are held by their thinner end across the waist, other things are hugged, and tiny ones sit in one hand. `upright` in `jobs.js` lists things held up, and `backwards` the few whose handle is at the other end.
+- **Using** has three movements in `perform`: `slam` for a tool, `throw`, and `reach` for bare hands and presents.
+- **Standing still** is never quite still. The body, head and arms sway one after the other, and now and then somebody looks around.
+- **Avatars** are one line each in `avatars`. The choice is kept on the device.
+
+Pictures along the top and the hint from below are in `game/hud.js`, and the star book is in `game/starbook.js`.
+
 ## Fights
 
 Heroes (`hero`) and monsters (`villain`) meet in a cloud of dust. `power` compares weight, words and what they hold, so *strong*, *small*, *sick* or a sword can change the winner. The loser sees stars, runs off and is gone. What it held stays behind. Somebody from a request comes back the next time that room opens.
@@ -40,4 +51,5 @@ A student can only fight monsters and scary things. *Friendly* ends a fight befo
 
 - `tests/verbs.js` runs with `node tests/run.cjs` and plays every part of this page.
 - `node tests/run.cjs fuzz` throws random words together and picks random verbs. Change the seed at the top of `tests/fuzz.js` to try others.
+- `node tests/first.cjs` opens the game for the first time, chooses an avatar and waits for a hint.
 - `node tests/placing.cjs` drags, drops, erases and chops with a real mouse in Chrome.

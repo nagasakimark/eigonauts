@@ -4,7 +4,7 @@ const b=await chromium.launch({channel:'chrome',headless:true})
 try{
 const p=await b.newPage({viewport:{width:1280,height:720}})
 const errors=[];p.on('pageerror',e=>errors.push(e.message))
-await p.goto(process.argv[2]||require('url').pathToFileURL(require('path').resolve('index.html')).href)
+await p.addInitScript(()=>{try{localStorage['eigonauts.avatar.1']??='ren'}catch{}});await p.goto(process.argv[2]||require('url').pathToFileURL(require('path').resolve('index.html')).href)
 await p.waitForFunction(()=>typeof saveKey==='string',null,{timeout:5000})
 const school=async()=>{
  await p.waitForFunction(()=>scene==='title')

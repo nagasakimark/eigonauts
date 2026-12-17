@@ -168,12 +168,3 @@ function dictionaryFrame(now){
  if(look.word&&plate)paintWord(plate,look.word,look.time,false)
 }
 $('#shut').onclick=()=>dialog.close()
-// The book on the screen: a red cover with A and あ.
-function drawDictionaryButton(x){
- part(x,56,-.05,()=>{
-  path([-36,-34,28,-38,34,32,-30,38],'#c9443f',4);path([-30,30,33,25,34,33,-29,39],cream,3)
-  path([-36,-34,-24,-35,-19,36,-30,38],'#a3312f',3)
-  label('A',-2,4,30,cream);label('あ',16,20,21,gold)
- })
-}
-const dictionaryX=()=>scene==='school'?364:158

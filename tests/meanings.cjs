@@ -4,7 +4,7 @@ const shots=process.argv[2]
 ;(async()=>{
  const b=await chromium.launch({channel:'chrome',headless:true}),p=await b.newPage({viewport:{width:1366,height:598}})
  const errors=[];p.on('pageerror',e=>errors.push(e.message))
- await p.goto('file://'+path.resolve('index.html'))
+ await p.addInitScript(()=>{try{localStorage['eigonauts.avatar.1']??='ren'}catch{}});await p.goto('file://'+path.resolve('index.html'))
  await p.evaluate(()=>{restless=false;taught=true;enterArea(areas.park)})
  const shot=async name=>{if(shots){await p.waitForTimeout(450);await p.screenshot({path:shots+'/'+name+'.png'})}}
  const write=async text=>{await p.keyboard.press('n');await p.fill('form input',text)}
