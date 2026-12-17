@@ -26,7 +26,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
   await p.evaluate(()=>{taught=true;enterSchool()})
   await shot('yard')
   await click(145,53)
-  assert.equal(await p.locator('.wish').count(),18)
+  assert.equal(await p.locator('.wish').count(),20)
   // A card leads straight to the person, whatever room they are in.
   await p.locator('.wish').filter({hasText:'Melt some ice'}).click();await p.waitForFunction(()=>room===5&&focusNPC===friend.melt)
   await p.waitForFunction(()=>tip.o===friend.melt&&clock>tip.from);await p.evaluate(()=>goDoor(exits.find(e=>e.from===5)));await p.evaluate(()=>goDoor(exits.find(e=>e.from===1&&e.to===0)))

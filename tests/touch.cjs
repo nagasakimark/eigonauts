@@ -24,16 +24,19 @@ try{
   await tap(383,590);await p.waitForFunction(()=>step===1);await tap(1213,661);await p.waitForFunction(()=>step===2)
   await tap(1010,420);await tap(1210,60);assert(await open(),device+': the notebook stays open');await shot('lesson')
   await tapOn('#matches button');await tapOn('#ok');await p.waitForFunction(()=>step===4&&puppy.grounded)
-  await tap(575,560);assert(await open(),device+': a wobbly tap is a tap, not a drag');await tapOn('.Add');await tapOn('#matches button');await tapOn('#ok')
-  await p.waitForFunction(()=>step===5)
   await down(1,await at(575,560));for(let i=1;i<7;i++)await move(1,await at(575+i*48,540));await up(1)
-  await p.waitForFunction(()=>step===6);await p.waitForTimeout(900);await tap(640,661)
+  await p.waitForFunction(()=>step===5)
+  for(const n of [6,7]){await tap(858,560);assert(await open(),device+': a wobbly tap is a tap, not a drag');await tapOn('.Add');await tapOn('#matches button');await tapOn('#ok');await p.waitForFunction(n=>step===n,n)}
+  await tap(1107,60);await tapOn('.coach button');await tapOn('[data-entry=cat] .open');await shot('lesson-book');await p.waitForTimeout(1300);await tapOn('.found');await p.waitForFunction(()=>step===8)
+  await tap(1210,60);await tapOn('#matches button');await tapOn('#ok')
+  await p.waitForFunction(()=>step===lessonDone);await p.waitForTimeout(900);await tap(640,661)
   await tap(640,400);await p.waitForFunction(()=>scene==='school'&&room===0)
   // Every button on the top bar opens its own window and leaves it open.
-  for(const [x,n] of [[56,'How to play'],[145,'stars'],[902,'Settings'],[252,'avatar'],[1210,'Create an object']]){
+  for(const [x,n] of [[145,'stars'],[902,'Settings'],[252,'avatar'],[1210,'Create an object']]){
    await tap(x,52);assert(await open(),device+': '+n+' stays open')
    assert((await p.locator('#title').textContent()).includes(n));await shot(n.replace(/ /g,'-'));await tapOn('#close');assert(!await open())
   }
+  await tap(56,52);assert(await p.locator('#guide').isVisible(),device+': how to play');await p.waitForTimeout(500);await shot('guide');await tapOn('[data-page=words]');assert(await p.evaluate(()=>guideAt==='words'));await tapOn('#shutguide');assert(!await open())
   // A tap that opens a window never presses something inside it, wherever the window lands.
   await p.evaluate(()=>{player.x=1500;cam=1000;focusNPC=null;objects=objects.filter(a=>!loose(a)||a.bag);add('ant',1640,floor).room=0;add('apple',1400,floor).room=0})
   await p.waitForTimeout(300)
@@ -55,9 +58,9 @@ try{
   await p.evaluate(()=>{dest=null;objects=objects.filter(a=>!loose(a)||a.bag);add('ladder',player.x,floor).room=0});await p.waitForTimeout(400)
   await down(1,await at(1213,661));await p.waitForTimeout(700);assert(await p.evaluate(()=>player.y<floor-90),device+': hold to climb');await up(1)
   // A long list scrolls under the finger.
-  await p.evaluate(()=>help());const r=await p.locator('dialog').boundingBox()
+  await p.evaluate(()=>help());const r=await p.locator('#topics').boundingBox()
   await down(1,[r.x+r.width/2,height*.8]);for(let i=1;i<9;i++)await move(1,[r.x+r.width/2,height*(.8-i*.07)]);await up(1);await p.waitForTimeout(200)
-  if(await p.evaluate(()=>dialog.scrollHeight>dialog.clientHeight+20))assert(await p.evaluate(()=>dialog.scrollTop>10),device+': windows scroll')
+  if(await p.evaluate(()=>$('#topics').scrollHeight>$('#topics').clientHeight+20))assert(await p.evaluate(()=>$('#topics').scrollTop>10),device+': windows scroll')
   await p.evaluate(()=>dialog.close())
   assert.deepEqual(errors,[]);await x.close()
  }

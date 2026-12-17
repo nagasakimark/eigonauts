@@ -4,7 +4,7 @@ let pointerAt=null // where the mouse is, so the pictures can answer it
 const stars18=()=>count()-(reward&&reward.time<1.6?1:0)
 // Every picture on the screen right now: its name, its place and what it opens.
 function hudIcons(){
- if(inLesson())return step===3?[['notebook',1210,()=>notebook()]]:[]
+ if(inLesson())return step===3||step===8?[['notebook',1210,()=>notebook()]]:step===7?[['dictionary',1107,lessonBook]]:[]
  if(scene==='title')return [['help',56,help],['avatar',154,chooseAvatar],['settings',1004,settings],['dictionary',1107,dictionary],['notebook',1210,()=>notebook()]]
  if(scene!=='school')return []
  return [['help',56,help],['stars',154,starBook],['avatar',252,chooseAvatar],['settings',902,settings],['map',1004,showMap],['dictionary',1107,dictionary],['notebook',1210,()=>notebook()]]

@@ -1,7 +1,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:#192131;position:fixed;inset:0;overflow:hidden;touch-action:none;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;display:grid;place-items:center;height:100dvh;color:#30293a;font:bold 18px "Trebuchet MS",sans-serif}
 body>canvas{width:min(100vw,177.7778dvh);aspect-ratio:16/9;touch-action:none;cursor:pointer}
-dialog{--ink:#382738;--gold:#ffc244;--paper:#fff5d1;--edge:4px solid var(--ink);width:min(810px,98vw);max-width:100vw;max-height:99dvh;padding:22px 19px;background:none;border:0;color:inherit;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin}
+dialog{--ink:#382738;--gold:#ffc244;--paper:#fff5d1;--edge:4px solid var(--ink);width:min(810px,98vw);max-width:100vw;max-height:99dvh;padding:22px 19px;background:none;border:0;color:inherit;overscroll-behavior:contain;touch-action:pan-y;overflow:hidden}
 dialog::backdrop{background:#14223799;backdrop-filter:saturate(.48)}
 button,input{font:inherit;color:inherit;border:3px solid var(--ink);border-radius:12px;padding:8px 13px;background:#fff8dc;min-height:44px;cursor:pointer;box-shadow:inset 0 3px #ffffffa1,inset 0 -4px #76330020,0 3px var(--ink)}
 button:active{transform:translateY(2px)}
@@ -9,6 +9,20 @@ button:is(.active,:focus-visible){background:#ffdd60;outline:3px solid white;out
 .action:focus-visible{background:#fff07a;outline-offset:-1px}.action.Use:focus-visible{background:#c4f56b}
 small{display:block;font:700 13px "Yu Gothic",sans-serif;color:#574635}
 #picker,.picking #book,[hidden]{display:none!important}
+/* One scroll bar for every window: a paper groove and a gold handle with a star on it. */
+*{--handle:#ffcf42;--shine:#ffeaa0;--groove:#e6cd97}
+::-webkit-scrollbar{width:19px;height:19px}
+::-webkit-scrollbar-track{margin:7px 0;border:3px solid #0000;border-width:0 4px;border-radius:10px;background:var(--groove) padding-box;box-shadow:inset 0 0 0 2.5px #8a6a3c66}
+::-webkit-scrollbar-thumb{min-height:58px;border:3px solid #4a3020;border-radius:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.6-5.9-3.2-5.9 3.2 1.2-6.6L2.5 9.4l6.6-.9z' fill='%23fff9e0' stroke='%234a3020' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px no-repeat,linear-gradient(90deg,var(--shine) 0 34%,var(--handle) 34%)}
+::-webkit-scrollbar-thumb:hover{--handle:#ffdf6b;--shine:#fff6c9}
+::-webkit-scrollbar-thumb:active{--handle:#f7a93a}
+::-webkit-scrollbar-corner{background:none}
+@supports not selector(::-webkit-scrollbar){*{scrollbar-color:#e9a92c #e6cd97}}
+/* The window itself stays still. Only what is inside its frame scrolls. */
+dialog[open]:is(.writing,.settings,.stars,.avatars){display:flex;flex-direction:column}
+#book{display:flex;flex-direction:column;min-height:0}
+#book>*{flex:none}
+#book>div{flex:0 1 auto!important;min-height:0;overflow:hidden auto;overscroll-behavior:contain;touch-action:pan-y}
 /* The menu: a picture, then one bar for each thing that can be done. The name runs along the bottom of the screen. */
 dialog.picking{--ink:#6e3f14;margin:0;inset:auto;width:min(370px,94vw);padding:19px 22px 5px 22px;max-height:calc(100dvh - 56px);overflow:hidden auto;scrollbar-width:none}
 dialog.picking::backdrop{background:none;backdrop-filter:none}
@@ -63,7 +77,7 @@ dialog.stars{width:min(1080px,98vw);max-height:98dvh}
 .stars #subject{flex:none}
 .stars #tally{display:block;width:236px;height:62px;margin:-8px 0}
 .stars #book p{margin:0 0 4px;font-size:15px;text-align:center;color:#6e4a1c}
-.stars #book div{display:block}
+.stars #book div{display:block;margin-right:-10px;padding:2px 12px 10px 6px}
 .room{margin:0 0 14px}
 .room h3{display:inline-block;margin:8px 0 8px 4px;padding:4px 18px 5px;font-size:18px;background:#fffbe6;border:3px solid var(--ink);border-radius:4px 12px 5px 10px;transform:rotate(-1.4deg);box-shadow:0 3px #00000022}
 .room h3 small{display:inline;font-size:13px;margin-left:8px}
@@ -73,7 +87,7 @@ dialog.stars{width:min(1080px,98vw);max-height:98dvh}
 .wish canvas{width:112px;height:112px;margin-left:-4px}
 .wish strong{display:block;font-size:17px;line-height:1.16}
 .wish small{font-size:12px;line-height:1.3;margin-top:4px}
-.wish em{display:inline-block;margin-top:7px;padding:3px 11px;font:700 13px "Yu Gothic",sans-serif;background:#9bdc4c;border:2.5px solid var(--ink);border-radius:9px}
+.wish em{white-space:nowrap;display:inline-block;margin-top:7px;padding:3px 9px;font:700 13px "Yu Gothic",sans-serif;background:#9bdc4c;border:2.5px solid var(--ink);border-radius:9px}
 .wish.done em{background:#fffbe6}
 .wish:is(:focus-visible,.active){background:#fffbe6}.wish.done:focus-visible{background:linear-gradient(160deg,#fff3a6,#ffd659)}
 .wish:active{transform:scale(.96)}
@@ -100,7 +114,7 @@ dialog.avatars{width:min(960px,98vw)}
  #tag{animation:rise .34s cubic-bezier(.2,1.6,.45,1) backwards}
  .writing #book,.settings #book{animation:drop .38s cubic-bezier(.2,1.55,.45,1) backwards}
  .stars #book,.avatars #book{animation:drop .42s cubic-bezier(.2,1.45,.45,1) backwards}
- .dictionary #dictionary{animation:fling .36s cubic-bezier(.2,1.35,.45,1) backwards}
+ :is(.dictionary #dictionary,.guide #guide){animation:fling .36s cubic-bezier(.2,1.35,.45,1) backwards}
  .who{animation:pop .34s calc(90ms + var(--i)*45ms) cubic-bezier(.2,1.8,.45,1) backwards}
  .wish{animation:stick .32s calc(60ms + min(var(--i),11)*30ms) cubic-bezier(.2,1.7,.45,1) backwards}
  .action:hover svg{animation:wag .34s infinite alternate ease-in-out}
@@ -140,7 +154,7 @@ dialog[data-keyboard]{margin-top:0;padding-top:8px;padding-bottom:4px}
 /* The dictionary fills the window: ways to look across the top, a list at the side, words in the middle, one word on the right. */
 #dictionary{display:none}
 dialog.dictionary{width:min(1330px,100vw);height:min(100dvh,900px);max-height:100dvh;padding:8px 10px 14px}
-.dictionary #book{display:none}
+.dictionary #book,.guide #book{display:none}
 .dictionary #dictionary{display:flex;flex-direction:column;height:100%;background:var(--paper);border:var(--edge);border-radius:20px;overflow:hidden;box-shadow:0 6px #8f2d2b}
 #dictionary>header{display:flex;align-items:center;gap:14px;padding:8px 12px 8px 18px;background:#d9534d;color:#fff9e9;border-bottom:var(--edge)}
 #dictionary header strong{font-size:24px;white-space:nowrap}
@@ -154,7 +168,7 @@ dialog.dictionary{width:min(1330px,100vw);height:min(100dvh,900px);max-height:10
 #ways .active,#side .active{background:#8fdc5a}
 #pages{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 292px}
 .sided #pages{grid-template-columns:206px minmax(0,1fr) 292px}
-#side{display:none;overflow-y:auto;padding:9px;border-right:3px solid var(--ink);background:#ffe9a8;touch-action:pan-y;scrollbar-width:thin}
+#side{display:none;overflow-y:auto;padding:9px;border-right:3px solid var(--ink);background:#ffe9a8;touch-action:pan-y}
 .sided #side{display:flex;flex-direction:column;gap:6px}
 #side button{flex:none;text-align:left;padding:5px 11px;min-height:44px;font-size:16px;line-height:1.15;box-shadow:none;border-width:2px;border-radius:10px}
 #side small{font-size:12px}
@@ -162,7 +176,7 @@ dialog.dictionary{width:min(1330px,100vw);height:min(100dvh,900px);max-height:10
 #side .inner.active{background:#bff09a}
 #side.small{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));align-content:start}
 #side.small button{text-align:center;padding:4px;font-size:18px}
-#shelf{overflow-y:auto;padding:4px 14px 20px;touch-action:pan-y;scrollbar-width:thin;overscroll-behavior:contain}
+#shelf{overflow-y:auto;padding:4px 14px 20px;touch-action:pan-y;overscroll-behavior:contain}
 #dictionary h3{font-size:18px;margin:12px 2px 8px}
 #shelf h3 small{display:inline;font-size:13px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:9px;content-visibility:auto;contain-intrinsic-size:auto 700px}
@@ -175,7 +189,7 @@ dialog.dictionary{width:min(1330px,100vw);height:min(100dvh,900px);max-height:10
 .fave{position:absolute;right:1px;top:1px;width:40px;min-height:40px;padding:0;border:0;background:none;box-shadow:none;font-size:23px;line-height:1;color:#b98d3c}
 .fave[aria-pressed=true]{color:#f08a1d}
 #dictionary .fave:is(:hover,:focus-visible){background:#ffe27a;outline-offset:-3px}
-#entry{overflow-y:auto;padding:12px 14px;border-left:3px solid var(--ink);background:repeating-linear-gradient(#fffdf3 0 31px,#ece5c4 31px 33px);touch-action:pan-y;scrollbar-width:thin}
+#entry{overflow-y:auto;padding:12px 14px;border-left:3px solid var(--ink);background:repeating-linear-gradient(#fffdf3 0 31px,#ece5c4 31px 33px);touch-action:pan-y}
 #plate{display:block;width:100%;aspect-ratio:13/9;border:3px solid var(--ink);border-radius:14px;background:radial-gradient(#fff9cb,#ffd863)}
 #entry header{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
 #entry h2{margin:0;font-size:28px;line-height:1.1;overflow-wrap:anywhere}
@@ -210,3 +224,44 @@ dialog.dictionary[data-keyboard]{height:auto;padding:0}
  #entry #plate{grid-column:1;grid-row:2/span 6}#entry header{grid-row:1;margin:0}#entry .place{justify-self:start}
 }
 #missed{flex:1 0 100%;width:100%;box-sizing:border-box;font:800 18px/1.5 Trebuchet MS,sans-serif;padding:10px 14px;border:3px solid #4a3020;border-radius:12px;background:#fffdf4;color:#4a3020;resize:none}
+
+/* How to play: what you can do down the side, how to do it on the right. */
+#guide{display:none}
+dialog.guide{width:min(1180px,100vw);height:min(100dvh,740px);max-height:100dvh;padding:8px 10px 14px}
+.guide #guide{display:flex;flex-direction:column;height:100%;background:var(--paper);border:var(--edge);border-radius:20px;overflow:hidden;box-shadow:0 6px #168e8a}
+#guide>header{display:flex;align-items:center;justify-content:space-between;padding:8px 12px 8px 20px;background:#43b5b8;color:#fff9e9;border-bottom:var(--edge);box-shadow:inset 0 5px #8fe0dc}
+#guide>header strong{font-size:26px;text-shadow:0 3px #2b6d7c}
+#guide>header small{display:inline;color:#fff3b8;font-size:17px;margin-left:6px}
+#shutguide{width:46px;min-height:44px;padding:0;font-size:30px;line-height:30px;color:var(--ink);background:#fff8dc}
+#lesson{flex:1;min-height:0;display:grid;grid-template-columns:292px minmax(0,1fr)}
+#topics{overflow:hidden auto;display:flex;flex-direction:column;gap:7px;padding:11px 8px 14px 11px;background:#ffe9a8;border-right:3px solid var(--ink);touch-action:pan-y;overscroll-behavior:contain}
+#topics button{flex:none;display:grid;grid-template-columns:34px 1fr;column-gap:10px;align-items:center;text-align:left;padding:5px 10px 6px 7px;min-height:52px;background:#fffbe6;border-radius:12px 9px 13px 8px;box-shadow:0 3px #c9a96b}
+#topics b{grid-row:1/span 2;display:grid;place-items:center;width:34px;height:34px;border:3px solid var(--ink);border-radius:50%;background:#fff;font-size:16px}
+#topics strong{font-size:16px;line-height:1.15}
+#topics small{font:700 13px "Trebuchet MS",sans-serif;line-height:1.1}
+#topics .active{background:#ffcf42;box-shadow:inset 0 3px #ffeaa0,0 3px var(--ink)}
+#topics .active b{background:#f7594b;color:#fff}
+#topics .active small{color:#6b3d12}
+#leaf{overflow:hidden auto;padding:14px 16px 16px;touch-action:pan-y;overscroll-behavior:contain;background:repeating-linear-gradient(#fffdf3 0 31px,#efe8c8 31px 33px)}
+#demo{display:block;width:100%;max-height:46dvh;aspect-ratio:30/11;object-fit:cover;border:var(--edge);border-radius:16px;box-shadow:0 5px #00000022}
+#advice header{display:flex;align-items:baseline;gap:14px;margin:12px 4px 8px}
+#advice h2{margin:0;font-size:26px;line-height:1.1}
+#advice header span{font-size:18px;color:#b0562c}
+#advice ol{list-style:none;counter-reset:n;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0;padding:0}
+#advice li{counter-increment:n;position:relative;padding:15px 12px 11px 16px;background:#fffbe6;border:3.5px solid var(--ink);border-radius:9px 15px 8px 14px;box-shadow:0 4px #00000022}
+#advice li::before{content:counter(n);position:absolute;left:-9px;top:-11px;width:30px;height:30px;display:grid;place-items:center;background:#f7594b;color:#fff;border:3px solid var(--ink);border-radius:50%;font-size:16px}
+#advice li strong{display:block;font:800 17px/1.45 "Yu Gothic","Trebuchet MS",sans-serif}
+#advice li small{font:700 14px "Trebuchet MS",sans-serif;margin-top:5px;color:#7a5638}
+.caps{display:flex;gap:6px;margin-top:8px}
+kbd{font:900 16px "Trebuchet MS",sans-serif;min-width:32px;padding:3px 9px 5px;text-align:center;background:#fff;border:3px solid var(--ink);border-radius:8px;box-shadow:0 3px #b9a582}
+@media(hover:hover){#topics button:not(.active):hover{background:#ffe27a;outline:0}}
+@media(max-width:899px),(max-height:500px){
+ dialog.guide{padding:2px 4px 8px}#guide>header{padding:3px 8px 3px 14px}#guide>header strong{font-size:20px}#shutguide{min-height:38px;height:38px}
+ #lesson{grid-template-columns:196px minmax(0,1fr)}#topics button{grid-template-columns:27px 1fr;column-gap:6px;min-height:46px}#topics b{width:27px;height:27px;font-size:13px}#topics strong{font-size:13.5px}#topics small{font-size:11px}
+ #advice ol{grid-template-columns:1fr}#advice h2{font-size:21px}
+}
+
+/* Extra help in the dictionary during the first lesson. */
+.coach{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:8px 0 4px;padding:12px 16px;background:#fff3a6;border:var(--edge);border-radius:14px}
+.coach strong{flex:1 1 100%;font-size:18px}.coach small{font-size:14px}.coach button{background:#aae958;font-size:20px;padding:4px 22px}
+#entry .found{display:block;width:100%;margin-bottom:10px;background:#aae958;font-size:18px;animation:pick .5s 3}

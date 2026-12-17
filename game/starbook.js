@@ -30,7 +30,7 @@ function starBook(){
   list.append(part)
  }
  wishes.tally=tally
- starFrame();dialog.showModal();dialog.scrollTop=0;wishes.find(w=>!w.o.star)?.card.focus({preventScroll:true})
+ starFrame();dialog.showModal();list.scrollTop=0;wishes.find(w=>!w.o.star)?.card.focus({preventScroll:true})
 }
 // Everybody on the page moves, as they do in their room. Cards out of sight rest.
 function starFrame(){

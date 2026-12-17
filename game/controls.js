@@ -42,15 +42,34 @@ function pick(x,y){
  }
  return exact
 }
-function aimPointer(){
- if(!drag?.steer||drag.tap)return
- dest=clamp(drag.screenX+cam,50,widths[room]-50)
- route=null
- if(piloting())hover(player,dest,drag.screenY+camY)
+// A quick click sends the player all the way to that spot. Holding is different: the player runs while the pointer is
+// well away to one side, rests when it is close, and stops the moment it is let go.
+const holdAfter=.22,runFrom=112,restAt=72
+function aimPointer(dt=0){
+ const d=drag
+ if(!d?.steer||d.tap)return
+ d.time=(d.time||0)+dt
+ if(!d.held&&d.time<holdAfter&&!d.rolled){
+  if(d.sent)return
+  d.sent=true;dest=clamp(d.screenX+cam,50,widths[room]-50);route=null
+  if(piloting())hover(player,dest,d.screenY+camY)
+  return
+ }
+ d.held=true;route=null
+ const to=clamp(d.screenX+cam,50,widths[room]-50),high=d.screenY+camY,flying=piloting(),wide=gear.ride?widthOf(gear.ride)*size(gear.ride)*.5:0
+ const far=flying?Math.hypot(to-player.x,high-(player.y-70)):Math.abs(to-player.x)
+ // Running into a wall: rest until the pointer moves again.
+ if(d.run&&Math.abs(player.x-d.was)<.5&&!flying)d.stuck=(d.stuck||0)+dt;else if(d.run)d.stuck=0
+ d.was=player.x
+ d.run=far>(d.run?restAt:runFrom)+wide&&!(d.stuck>.3)
+ dest=d.run?to:null
+ if(flying)d.run?hover(player,to,high):hover(player,player.x,player.y)
+ else if(!d.run)player.walk=false
 }
+const stopRunning=()=>{dest=null;player.walk=false;if(piloting())hover(player,player.x,player.y)}
 // Buttons act when the finger lifts, so the tap that opens a window can never also press something inside it.
 function buttonAt(x,y){
- if(inLesson())return step===5?null:()=>lessonPoint(null,x,y)
+ if(inLesson())return step===4&&!(x<160&&y<76)?null:()=>lessonPoint(null,x,y)
  if(scene==='title'&&y>613&&Math.abs(x-640)<194)return showMap
  if(scene==='school'&&newsHit(x,y))return showMap
  const icon=iconAt(x,y);if(icon)return icon[2]
@@ -109,7 +128,8 @@ canvas.onpointermove=e=>{
  if(drag.steer){
   const [x,y]=pos(e)
   if(drag.tap&&Math.hypot(x-drag.x,y-drag.y)<=wobble())return
-  drag.tap=false;drag.screenX=x;drag.screenY=y;aimPointer()
+  drag.tap=false;if(Math.hypot(x-drag.x,y-drag.y)>wobble()*2){drag.rolled=true;drag.stuck=0}
+  drag.screenX=x;drag.screenY=y;aimPointer()
   return
  }
  if((!loose(drag.o)&&!airborne(drag.o))||ropeLink(drag.o)?.b||equipped(drag.o)&&drag.o!==gear.hand||drag.o.ko||drag.o.bout||drag.o.shot||drag.o.fall||pinned(drag.o))return
@@ -138,13 +158,13 @@ canvas.onpointerup=e=>{
   return
  }
  if(drag.steer){
-  const tap=drag.tap
+  const {tap,held}=drag
   drag=null
-  if(tap)menu(player)
+  if(tap)menu(player);else if(held)stopRunning()
   return
  }
  if(inLesson()){
-  if(Math.abs(puppy.x-858)>91){puppy.x=575;puppy.y=floor;puppy.grounded=true}
+  if(Math.abs(drag.o.x-858)>91){puppy.x=575;puppy.y=floor;puppy.grounded=true}
  }else if(drag.fresh&&!drag.moved){drag=null;settle();return}
  else if(!drag.moved){const o=drag.o;if(o.target&&gear.hand&&playing()){drag=null;go(o,620,()=>{if(gear.hand)throwAt(gear.hand,o,player)},false,'throw');return}menu(o)}
  else{
@@ -160,10 +180,10 @@ function letGo(e){
 function cancelPointer(e){
  letGo(e)
  if(!drag||e&&drag.id!==e.pointerId)return
- if(inLesson()&&puppy){puppy.x=575;puppy.y=floor}
+ if(inLesson()&&puppy&&drag.o===puppy){puppy.x=575;puppy.y=floor}
 
  preview=null
- if(drag.steer&&!drag.tap){dest=null;if(piloting())hover(player,player.x,player.y)}
+ if(drag.steer&&!drag.tap)stopRunning()
  drag=null
 }
 canvas.onpointercancel=canvas.onlostpointercapture=cancelPointer

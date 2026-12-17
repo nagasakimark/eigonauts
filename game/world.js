@@ -72,7 +72,7 @@ function update(dt){
  if(frozen()){clock+=dt;slideView(dt);return}
  clock+=dt;hint-=dt;stamp-=dt
  let local=objects.filter(here)
- aimPointer()
+ aimPointer(dt)
  stepErrand(dt)
  stepVerbs(local,dt)
  local=objects.filter(here)

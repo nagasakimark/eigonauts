@@ -38,7 +38,7 @@ function render(){
  part(girl.done?girl.x+81:588,girl.done?girl.y-222:208,Math.sin(clock*3)*.15,()=>{
  line([0,39,17,62,-8,85,7,105],2);path([0,-43,38,-6,0,47,-38,-6],red);path([-38,-6,0,-43,0,-6,38,-6,0,47,0,-6],gold,2)})
  }
- if(dest!=null){oval(dest,groundAt(dest),17,6,gold,2)}
+ if(dest!=null&&!drag?.held){oval(dest,groundAt(dest),17,6,gold,2)}
  drawSpots();drawScenery();drawTrails()
  let local=objects.filter(a=>here(a)&&a!==placing?.o&&!hidden(a)&&!knocked(a))
  for(let o of local)if(!equipped(o)&&!o.mount)part(o.x,(o.grounded&&o.y<groundAt(o.x)-30&&!o.perch?o.y:groundAt(o.x))+2,o.y<groundAt(o.x)-30?0:slopeAt(o.x),()=>oval(0,0,42*size(o),7,'#28243736',0))
@@ -77,6 +77,7 @@ function frame(now){
  // The world waits behind the menu, but everybody in it keeps breathing.
  else if(dialog.className==='picking'){clock+=dt;render();if(now>previewAt){previewAt=now+50;portrait(selected)}}
  else if(dialog.className==='avatars'||dialog.className==='stars'){clock+=dt;if(now>previewAt){previewAt=now+33;dialog.className==='stars'?starFrame():avatarFrame()}}
+ else if(dialog.className==='guide'&&now>previewAt){previewAt=now+33;guideFrame(now)}
  else if(dialog.className==='dictionary'&&now>previewAt){previewAt=now+50;dictionaryFrame(now)}
  if(now>saveAt&&!drag&&!reward){saveWorld();saveAt=now+5000}
  last=now;requestAnimationFrame(frame)

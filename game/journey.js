@@ -30,7 +30,7 @@ function showMap(){
  revealPlaces()
 }
 function beginLesson(){
- newField();scene='lesson';step=0;puppy=null
+ newField();scene='lesson';step=0;puppy=lessonCat=null;lessonFound=false;lessonStart=clock
  pupil=fieldObject('girl',1010)
 }
 // scene 'school' means any real area. A visit starts where the student last was in that area.
@@ -47,93 +47,6 @@ function bootJourney(){
  meadowLayer=cache(W,meadowArt)
  treeLayer=cache(W,meadowTrees)
  showTitle();bootUnlocks()
-}
-const lessonSteps=[
- ['歩いてみよう','黄色い丸をタップ！　→ キーでも歩けるよ。'],
- ['ジャンプしよう','右下の ↑ をタップ！　スペースキーでもいいよ。'],
- ['お話を聞こう','女の子の上の「！」をタップしてね。'],
- ['英語で犬をよぼう','右上の緑のノートをタップしてね。'],
- ['犬をおどらせよう','犬をタップ →「Add adjectives」で ことばを足そう。'],
- ['犬を動かそう','犬をおしたまま、女の子のとなりの丸まで運んで、はなそう。']
-]
-function lessonMove(){
- if(step===0){dest=383;player.dir=1}
-}
-function lessonJump(){
- if(step===1&&player.grounded){jump();step=2}
-}
-function lessonPoint(e,x,y){
- if(step===0&&Math.hypot(x-383,y-586)<105)return lessonMove()
- if(step===1&&x>1140&&y>565)return lessonJump()
- if(step===2&&Math.abs(x-1010)<90&&y>273&&y<606){step=3;return}
- if(step===3&&y<135&&x>1120)return notebook()
- if(step===4&&puppy.grounded&&Math.abs(x-puppy.x)<108&&y>420&&y<633)return menu(puppy)
- if(step===5&&Math.abs(x-puppy.x)<106&&Math.abs(y-puppy.y+60)<110){
-  drag={id:e.pointerId,x,y,o:puppy,ox:puppy.x,oy:puppy.y};canvas.setPointerCapture(e.pointerId)
- }
- if(step===6&&Math.abs(x-640)<210&&y>610&&clock-lessonStart>.8)showMap()
-}
-function lessonKey(key){
- if(step===0&&['ArrowRight','d'].includes(key))lessonMove()
- else if(step===1&&[' ','ArrowUp','w'].includes(key))lessonJump()
- else if(step===2&&['Enter','e'].includes(key))step=3
- else if(step===3&&key==='n')notebook()
- else if(step===4&&puppy.grounded&&key==='Enter')menu(puppy)
- else if(step===5&&key==='ArrowRight')puppy.x=860
- else if(step===6&&key==='Enter'&&clock-lessonStart>.8)showMap()
-}
-function lessonSubmit(){
- const target=step===3?'dog':'dancing'
- if(normalize(input.value).trim()!==target){
-  $('p').textContent='「'+target+'」を入力するか、下のボタンをタップしよう。';return
- }
- if(step===3){puppy=fieldObject('dog',575,[],1);burst(575,530);step=4}
- else if(step===4){puppy.mods=['dancing'];step=5}
- dialog.close()
-}
-function lessonUpdate(){
- if(step===0&&Math.abs(player.x-383)<6){step=1;dest=null;player.walk=false}
- if(step===5&&!drag&&puppy.grounded&&puppy.dance&&pupil.dance&&Math.abs(puppy.x-858)<92){
-  step=6;taught=true;lessonStart=clock;burst(pupil.x,440)
-  try{localStorage[tutorialKey]='yes'}catch{}
- }
-}
-function pointer(x,y){
- part(x,y+7*Math.sin(clock*6),0,()=>{
-  path([-12,-42,12,-42,12,-21,26,-21,0,5,-26,-21,-12,-21],gold,4)
- })
-}
-function ring(x,y){
- oval(x,y,62+4*Math.sin(clock*4),18,'#ffdc4277',4)
- c.save();c.strokeStyle=gold;c.lineWidth=7;c.stroke();c.restore()
-}
-function lessonOverlay(){
- const done=step===6
- const [heading,text]=done?['大せいこう！','犬といっしょに おどれたね！　学校でみんなを助けよう。']:lessonSteps[step]
- box(175,29,930,139,'#ba7130',20);box(175,22,930,138,cream,20)
- box(198,42,107,57,gold,13);label(done?'★':(step+1)+' / 6',251,81,30)
- label(heading,660,79,35)
- label(text,640,133,25)
- if(step===0){ring(383,601);pointer(383,555)}
- if(step===1)pointer(1213,599)
- if(step===2){
-  oval(1010,356,31,33,cream);label('!',1010,370,42,red);pointer(1010,305)
- }
- if(step>=3&&step<6){
-  box(787,237,444,101,cream,18)
-  path([988,336,1010,362,1027,336],cream,3)
-  label('I want to dance!',1009,278,30);label('いっしょに おどりたいな！',1009,314,23)
- }
- if(step===3)part(1210,117,Math.PI,()=>pointer(0,0))
- if(step===4)pointer(puppy.x,457)
- if(step===5){
-  ring(858,601)
-  for(let x=670;x<850;x+=44)part(x+8*Math.sin(clock*5),480,0,()=>path([-8,-12,9,0,-8,12],gold,3))
- }
- if(done){
-  star(1010,310-20*Math.sin(clock*3),48)
-  plaque(640,661,380,68,'地図へ　→',gold,32)
- }
 }
 function journeyKeys(key){
  if(scene==='map'){

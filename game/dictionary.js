@@ -122,7 +122,7 @@ function dictionary(){
   page.append(node('p','place',place.en+'  '+place.jp))
   const names=(otherNames[word]||[]).filter(n=>!isPlural(n,[spell(word),...otherNames[word]])).slice(0,8)
   if(names.length){page.append(node('h3','','These words make it too  これでも 出てくるよ'),node('p','names',names.join(', ')))}
-  page.scrollTop=0;paintWord(picture,word,look.time||0,false)
+  page.scrollTop=0;paintWord(picture,word,look.time||0,false);lessonLook(word,page)
  }
  function sections(list,empty){
   bookObserver?.disconnect();shelf.replaceChildren();shelf.scrollTop=0

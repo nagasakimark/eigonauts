@@ -1,0 +1,159 @@
+// The first lesson. It teaches three ideas, one at a time, and lets the student try each of them:
+//   an English word makes a thing      an adjective changes it      the dictionary finds a word you do not know
+const lessonSteps=[
+ ['歩いてみよう','黄色い丸を タップ！　← → キーでも 歩けるよ。'],
+ ['ジャンプしよう','右下の ↑ を タップ！　スペースキーでも いいよ。'],
+ ['お話を聞こう','女の子の上の「！」を タップしてね。'],
+ ['英語で書くと、本物になる！','右上の 緑のノートを タップして、「dog」と 書いてみよう。'],
+ ['すきなところへ 動かそう','犬を おしたまま、女の子の となりの 丸まで 運んで、はなそう。'],
+ ['Adjective で へんしん！','「大きい」「赤い」など、ようすの ことばが adjective。犬を タップして「big」を 足そう。'],
+ ['もう１つ、自分で えらぼう','Adjective は いくつでも OK！　犬を タップして、すきな ことばを 足そう。'],
+ ['英語が わからない ときは…','赤い辞書を ひらいて、日本語で「ねこ」を さがしてみよう！'],
+ ['Adjective ＋ もの','さいしょから いっしょに 書けるよ。ノートに「happy cat」のように 書いてみよう！']
+]
+const lessonDone=lessonSteps.length,lessonWants={3:['I want a dog!','犬が ほしいな！'],4:['Here, please!','ここに おねがい！'],5:['I want a BIG dog!','もっと 大きい犬が いいな！'],6:['What else?','つぎは、どんな犬に なる？'],7:['I want a ねこ, too!','「ねこ」って、英語で 何て言うの？'],8:['I want a cat, too!','どんな「cat」に しようかな？']}
+const lessonWords={3:['dog'],5:['big'],6:['red','blue','dancing','sleepy'],8:['happy cat','red cat','tiny cat']}
+let lessonCat=null,lessonFound=false
+const lessonPet=()=>puppy?.grounded||puppy&&airborne(puppy)
+const nextStep=n=>{step=n;lessonStart=clock}
+function lessonMove(){if(step===0){dest=383;player.dir=1}}
+function lessonJump(){if(step===1&&player.grounded){jump();nextStep(2)}}
+// Somebody who has finished it once may leave whenever they like.
+const lessonLeave=()=>showMap()
+function lessonPoint(e,x,y){
+ if(taught&&step<lessonDone&&x<160&&y<76)return lessonLeave()
+ if(step===0&&Math.hypot(x-383,y-586)<105)return lessonMove()
+ if(step===1&&x>1140&&y>565)return lessonJump()
+ if(step===2&&Math.abs(x-1010)<90&&y>273&&y<606)return nextStep(3)
+ if((step===3||step===8)&&y<135&&x>1120)return notebook()
+ if(step===7&&y<135&&x>1040&&x<1170)return lessonBook()
+ const pet=puppy&&Math.abs(x-puppy.x)<Math.max(108,widthOf(puppy)*size(puppy))&&y>puppy.y-Math.max(170,rigHeight(puppy)*size(puppy)+40)&&y<puppy.y+30
+ if((step===5||step===6)&&pet&&lessonPet())return menu(puppy)
+ if(step===4&&pet&&e){drag={id:e.pointerId,x,y,o:puppy,ox:puppy.x,oy:puppy.y};canvas.setPointerCapture(e.pointerId)}
+ if(step===lessonDone&&Math.abs(x-640)<210&&y>610&&clock-lessonStart>.8)showMap()
+}
+function lessonKey(key){
+ if(key==='Escape'&&taught&&step<lessonDone)return lessonLeave()
+ if(step===0&&['ArrowRight','d'].includes(key))lessonMove()
+ else if(step===1&&[' ','ArrowUp','w'].includes(key))lessonJump()
+ else if(step===2&&['Enter','e'].includes(key))nextStep(3)
+ else if((step===3||step===8)&&key==='n')notebook()
+ else if(step===4&&key==='ArrowRight'&&puppy.grounded)puppy.x=858
+ else if((step===5||step===6)&&lessonPet()&&key==='Enter')menu(puppy)
+ else if(step===7&&key==='b')lessonBook()
+ else if(step===lessonDone&&key==='Enter'&&clock-lessonStart>.8)showMap()
+}
+function lessonBook(){
+ look.word=null;dictionary()
+ const search=$('#search'),shelf=$('#shelf'),tip=node('section','coach'),fill=node('button','','ねこ')
+ fill.onclick=()=>{search.value='ねこ';search.oninput()}
+ tip.append(node('strong','','上の 白いところに、日本語で「ねこ」と 書いてみよう。'),node('small','','このボタンでも いいよ →'),fill)
+ shelf.prepend(tip);search.focus()
+}
+// The dictionary calls this when a word is opened.
+function lessonLook(word,page){
+ if(!inLesson()||step!==7||word!=='cat')return
+ lessonFound=true
+ const go=node('button','found','わかった！ ねこ ＝ cat　→');go.onclick=()=>dialog.close();page.prepend(go)
+}
+dialog.addEventListener('close',()=>{if(inLesson()&&step===7&&lessonFound&&!dialog.open)nextStep(8)})
+// The notebook, with a little more help than usual.
+function lessonNotebook(editing,button){
+ const matches=$('#matches'),options=lessonWords[step]||[]
+ $('#title').textContent=step===3?'Create  作る':step===8?'Adjective ＋ cat':'Add adjectives  ようすを かえる'
+ $('#ok').textContent=editing?'Change 決定':'Create 作る'
+ input.placeholder=step===6?'e.g. blue':options[0]
+ const ask={3:'作りたいものの 名前を 英語で 書こう。犬は「dog」！　下のボタンでも いいよ。',5:'「大きい」は「big」。書いて、緑のボタンを おそう！',6:'すきな adjective を 書いてみよう！　下は れいだよ。ほかの ことばも ためしてね。',8:'前に adjective、後ろに cat。「どんな ＋ もの」の じゅんばんだよ！'}[step]
+ const write=word=>{input.value=step===6?[...new Set([...input.value.trim().split(/\s+/).filter(Boolean),word])].join(' '):word;input.focus();refresh()}
+ function refresh(){
+  matches.replaceChildren()
+  for(const word of options)button(matches,word,()=>write(word),word.split(' ').map(w=>japanese[w]).join('・'))
+  $('p').textContent=lessonReady()?'いいね！　緑のボタンを おしてね。':ask
+ }
+ input.onkeydown=null;input.oninput=refresh;input.value=step===6?ownWords(selected).map(spell).join(' ')+' ':'';refresh()
+ dialog.showModal();input.focus()
+}
+function lessonReady(){
+ const p=parse(input.value);if(!p)return null
+ return step===3?p.name==='dog'&&p:step===5?p.mods.includes('big')&&p:step===6?p.mods.some(m=>m!=='big')&&p:step===8?p.name==='cat'&&p.mods.length&&p:null
+}
+function lessonSubmit(){
+ const p=lessonReady()
+ if(!p){
+  const typed=input.value.trim(),fix=typed&&corrections(typed,!!selected)[0]?.text
+  $('p').textContent=step===8&&parse(input.value)?.name==='cat'?'cat の 前に、adjective を つけてみよう！　れい：happy cat':step===6&&typed&&parse(input.value)?'「big」の ほかに、もう１つ 足してみよう！':fix?'もしかして「'+fix+'」かな？':step===3?'「dog」と 書くか、下のボタンを タップしよう。':step===5?'「big」と 書くか、下のボタンを タップしよう。':'下のボタンも ヒントに してね。'
+  return
+ }
+ dialog.close()
+ if(step===3){puppy=fieldObject('dog',575,[],1);burst(575,530);nextStep(4)}
+ else if(step===8){lessonCat=fieldObject('cat',650,p.mods,1);burst(650,520);finishLesson()}
+ else{describe(puppy,p.mods);syncGear();burst(puppy.x,puppy.y-90);nextStep(step+1)}
+}
+function finishLesson(){
+ nextStep(lessonDone);taught=true;burst(pupil.x,440)
+ try{localStorage[tutorialKey]='yes'}catch{}
+}
+function lessonUpdate(){
+ if(step===0&&Math.abs(player.x-383)<6){nextStep(1);dest=null;player.walk=false}
+ if(step===4&&!drag&&puppy.grounded&&Math.abs(puppy.x-858)<92){puppy.x=858;burst(858,520);nextStep(5)}
+ // Nobody wanders off in the middle of the lesson.
+ pupil.x=1010;pupil.dir=-1;pupil.walk=false;pupil.intent=null
+ if(puppy&&drag?.o!==puppy){const at=step===4?puppy.x:858;if(step>4&&Math.abs(puppy.x-at)>60)puppy.x+=(at-puppy.x)*.1}
+ if(step===lessonDone)for(const o of [pupil,puppy,lessonCat])if(o)o.dance=true
+}
+function pointer(x,y){
+ part(x,y+7*Math.sin(clock*6),0,()=>{
+  path([-12,-42,12,-42,12,-21,26,-21,0,5,-26,-21,-12,-21],gold,4)
+ })
+}
+function ring(x,y){
+ oval(x,y,62+4*Math.sin(clock*4),18,'#ffdc4277',4)
+ c.save();c.strokeStyle=gold;c.lineWidth=7;c.stroke();c.restore()
+}
+// The idea of a step as one picture: English on the left, what it makes on the right.
+function lessonIdea(){
+ const sums={3:[[['dog','犬',cream]],'dog',[]],5:[[['big','大きい',gold],['dog','犬',cream]],'dog',['big']],6:[[['big','大きい',gold],['?','すきなことば','#9bd8f2'],['dog','犬',cream]],null,[]],7:[[['ねこ','日本語',cream]],'book',[]],8:[[['happy','うれしい',gold],['cat','ねこ',cream]],'cat',['happy']]}[step]
+ if(!sums)return
+ const [words,name,mods]=sums,in1=during(clock-lessonStart,0,.4);let x=96
+ part(70,258,0,()=>{c.scale(in1,in1);c.translate(-70,-258)
+  const wide=words.length*134+210;box(58,192,wide,132,'#2b1a3526',20,0);box(54,186,wide,132,'#fff6d4',20,4);c.save();c.setLineDash([7,8]);c.beginPath();c.roundRect(62,194,wide-16,116,14);c.lineWidth=2.6;c.strokeStyle='#d9b66a';c.stroke();c.restore()
+  words.forEach(([en,jp,f],i)=>{tile(en,jp,x+38,254,f);x+=96;if(i<words.length-1)label('+',x+14,262,30);x+=38})
+  label('=',x+2,264,40);x+=74
+  if(name==='book')part(x+4,252,-.05+.05*Math.sin(clock*5),()=>{c.scale(1.12,1.12);hudArt.dictionary()})
+  else if(name)prop(name,mods,x+6,304,mods.includes('big')?.6:.82)
+  else label('？',x+4,274,56,red)
+ })
+}
+function lessonOverlay(){
+ const done=step===lessonDone,[heading,text]=done?['大せいこう！','わからない ことばは、赤い辞書で！　英語で みんなを 助けよう。']:lessonSteps[step]
+ const left=step===7?150:175,right=step===7?1030:1105
+ box(left,29,right-left,139,'#ba7130',20);box(left,22,right-left,138,cream,20)
+ box(left+22,40,94,50,gold,13);label(done?'★':(step+1)+' / '+lessonDone,left+69,74,27)
+ label(heading,(left+right)/2+20,79,35)
+ label(text,(left+right)/2,132,text.length>42?20:22)
+ for(let i=0;i<lessonDone;i++)oval(left+30+i*13,104,4.6,4.6,i<step?gold:'#e7dcc4',1.8)
+ if(taught&&!done)plaque(76,38,124,48,'← 地図',cream,20)
+ lessonIdea()
+ if(step===0){ring(383,601);pointer(383,555)}
+ if(step===1)pointer(1213,599)
+ if(step===2){
+  oval(1010,356,31,33,cream);label('!',1010,370,42,red);pointer(1010,305)
+ }
+ const wants=lessonWants[step]
+ if(wants){
+  box(787,237,444,101,cream,18)
+  path([988,336,1010,362,1027,336],cream,3)
+  label(wants[0],1009,278,30);label(wants[1],1009,314,21)
+ }
+ if(step===3||step===8)part(1210,117,Math.PI,()=>pointer(0,0))
+ if(step===7)part(1107,117,Math.PI,()=>pointer(0,0))
+ if(step===5||step===6)pointer(puppy.x,topOf(puppy)-14)
+ if(step===4&&!drag){
+  ring(858,601);pointer(puppy.x,topOf(puppy)-14)
+  for(let x=670;x<800;x+=44)part(x+8*Math.sin(clock*5),500,0,()=>path([-8,-12,9,0,-8,12],gold,3))
+ }else if(step===4)ring(858,601)
+ if(done){
+  star(1010,310-20*Math.sin(clock*3),48)
+  plaque(640,661,380,68,'地図へ　→',gold,32)
+ }
+}

@@ -17,20 +17,7 @@ function notebook(o=null){
   if(gloss){let s=document.createElement('small');s.textContent=gloss;b.append(s)}
   parent.append(b);return b
  }
- if(inLesson()){
-  const word=editing?'dancing':'dog'
-  $('#title').textContent=editing?'「dancing」で犬をおどらせよう！':'「dog」で犬をよぼう！'
-  $('#ok').textContent=editing?'Change 決定':'Create 作る'
-  input.placeholder=word
-  function lessonRefresh(){
-   matches.replaceChildren();d.replaceChildren()
-   $('p').textContent='「'+word+'」と入力しよう。下のボタンでもいいよ。'
-   button(matches,word,()=>{input.value=word;input.focus();lessonRefresh()},japanese[word])
-   if(normalize(input.value).trim()===word)$('p').textContent='緑のボタンをおしてね！'
-  }
-  input.onkeydown=null;input.oninput=lessonRefresh;lessonRefresh()
-  dialog.showModal();input.focus();return
- }
+ if(inLesson())return lessonNotebook(editing,button)
  // Students think of the words. The only help is the short row of suggestions.
  let options=[],cursor=-1,meanings=0
  function choose(word,text){
@@ -67,7 +54,7 @@ function notebook(o=null){
   options.slice(0,meanings).forEach(b=>b.className='meaning')
   for(const fix of fixes)options.push(button(matches,fix.text,()=>{input.value=fix.text;refresh();input.focus()},fix.gloss))
   $('p').textContent=fixes.length?'Did you mean…?   このことばかな？':which?'Which '+which+'?   どの「'+which+'」かな？':typed&&parsed?parsed.mods.concat(parsed.name).map(w=>japanese[w]).join(' · '):
-    typed&&!found.length?'Try English words • 英語で入力してね':editing?ownWords(o).length?'自分で書いたことばを消すと、もとの姿にもどるよ。':'どんなようすにしたい？ 英語で書いてみよう！':'作りたいものを英語で書いてみよう！'
+    typed&&!found.length?'Try English words • 英語で入力してね':editing?ownWords(o).length?'自分で書いたことばを消すと、もとの姿にもどるよ。':'どんなようすにしたい？ 英語で書いてみよう！':'作りたいものを 英語で書いてみよう！　わからない ことばは、赤い辞書で さがせるよ。'
  }
  input.oninput=refresh
  input.onkeydown=e=>{
@@ -104,13 +91,6 @@ $('form').onsubmit=e=>{
  const form=nounForm(normalize(input.value).trim())
  let o=add(p.name,player.x,player.y-220,p.mods);o.written=[...p.mods];o.arriving=true;o.room=room;o.call=form.includes(' (')?form.split(' (')[0]:null;o.dir=-player.dir;beginPlacing(o);burst(o.x,o.y-40)}
  recordWords(p);dialog.close()
-}
-function help(){
- notebook();$('#title').textContent='How to play';$('#tabs').hidden=$('#matches').hidden=true;$('form').style.display='none';$('p').textContent='Eigonauts   •   Windmill School'
- let d=$('div');d.replaceChildren()
- for(let msg of ['★ Star book • 星をタップすると、こまっている人がわかるよ','Stand near somebody to see a hint • 近くに行くと、下からヒントが出るよ','Tap your face to change your avatar • 顔をタップしてキャラクターをかえよう','Click to walk or use ← → / A D • クリックで移動','Space / ↑ to jump • ジャンプ','Click ! to talk. Click a character for actions. • キャラクターをクリック','N opens the notebook • ノートで作ろう','B opens the dictionary • 赤い本は辞書。日本語でもさがせるよ','Rope: drop it on one thing, then drag the end to another • ロープで２つのものをつなごう','Glue: drop it on something, then stick things together • のりでくっつけよう','A new thing waits for you. Drag it to a place or onto somebody • 新しいものは、すきなところや人のところへドラッグ','Drag something to the bin to erase it • ごみ箱に入れると消えるよ','Hold a tool and click something to use it • 道具を持って、使いたいものをクリック','Hold something and click a person to give or throw it • 持って人をクリックすると、あげたり投げたりできるよ','Try tools on the ground, the pond, the oven and the blackboard • 地面や池、オーブン、黒板にも使ってみよう','X to drop or get off • X ではなす・おりる','T to throw • T で投げる','Try a hungry cat and fish • おなかがすいたねこに魚','Flying • ↑ ↓ / W S または 空をタップ','Drag to hover • 飛ぶものをドラッグして止めよう','Hold ↑ on a ladder • はしごで ↑ を長押し','Click the school door • ドアから出入り']){
- let p=document.createElement('p');p.textContent=msg;d.append(p)}
- const b=document.createElement('button');b.textContent='Settings  設定';b.onclick=()=>{dialog.close();settings()};d.append(b)
 }
 function settings(){
  keys={};drag=dest=route=selected=null
