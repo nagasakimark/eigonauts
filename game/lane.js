@@ -217,10 +217,11 @@ function bakeryRoom(){
   if((i+r)%3===0){cut('M-30 0L-32 -24Q-34 -44 -10 -42Q10 -50 28 -38Q36 -24 30 0Z','#e2a050',3);cut('M-18 -28l8 12M0 -30l8 12',null,3,'#fff0c8')}
   else if((i+r)%3===1){oval(0,-18,26,18,'#c9803c',3);oval(0,-20,9,6,'#ffd9a0',2.4);cut('M-20 -24Q-12 -36 0 -36',null,3,rim)}
   else{path([-22,0,-25,-26,24,-27,21,0],'#e8c48c',3);for(const a of [-14,0,14])part(a,-24,a*.012,()=>cut('M-6 0L-5 -34Q0 -44 6 -34L7 0Z','#d98b3e',2.6))}})}
- part(1016,236,.02,()=>{timber(-136,-82,284,158,'#8a4a3c');strip(-124,-72,260,138,'#3a4f4a',2);label('Menu',4,-36,30,gold);['Bread   100','Cake   300','Pizza   500'].forEach((t,i)=>label(t,4,-4+i*28,22,cream))})
+ part(972,236,.02,()=>{timber(-136,-82,284,158,'#8a4a3c');strip(-124,-72,260,138,'#3a4f4a',2);label('Menu',4,-36,30,gold);['Bread   100','Cake   300','Pizza   500'].forEach((t,i)=>label(t,4,-4+i*28,22,cream))})
  // counter with a birthday table cloth
  timber(760,470,440,90,'#a5563f');for(let i=0;i<8;i++)strip(768+i*54,484,48,72,i%2?'#c0694e':'#b35f48',1,2);timber(744,456,474,20,'#f0c07e',-3)
  vignette(800,454,.8,0,()=>{for(let j=0;j<4;j++)oval(0,-j*9,44,9,cream,2.4)});vignette(1120,456,.9,0,()=>{path([-44,0,-44,-46,44,-48,44,0],'#9fb2c0',3);path([-34,-38,14,-39,14,-16,-34,-15],'#d7f0df',2.4);for(const [a,b] of [[24,-36],[34,-36],[24,-24],[34,-24]])oval(a,b,3.6,3.6,red,1.4)})
+ door(1170,565,'ALLEY')
  pennants(560,98,520,30,11);for(const x of [560,850])hangingLamp(x,150,x===560?'#4f9a8c':'#d9564a')
 }
 function houseRoom(){

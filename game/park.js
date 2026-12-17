@@ -194,9 +194,9 @@ function pondRoom(){
 }
 function pondEffects(stars){
  for(let i=0;i<9;i++){const x=300+(i*211)%900,y=492+(i*23)%56;if(x>680&&x<1000&&y<540)continue;line([x+6*Math.sin(clock+i),y,x+34+6*Math.sin(clock+i),y],2.4);c.strokeStyle='#ffffffbb';c.stroke()}
- for(const [x,y,f] of [[330,512,'#ff9ac4'],[404,540,null],[1096,520,cream],[560,500,null]])part(x,y+1.5*Math.sin(clock*2+x),0,()=>{cut('M-24 0Q-22 -9 0 -9Q24 -9 24 0Q20 9 0 9Q-10 9 -14 6L0 0L-20 5Q-24 3 -24 0Z','#75b55a',2.6);if(f)for(let j=0;j<5;j++)part(0,-5,-1.1+j*.55,()=>oval(0,-9,4.4,9,f,1.8))})
- for(let i=0;i<3;i++){const u=(clock*.05+i*.36)%1,x=1180-u*760;if(x>670&&x<1010)continue;part(x,532-i*11,0,()=>{c.globalAlpha*=.75;cut('M-20 0Q-4 -9 14 -2L24 -8L22 0L24 8L14 3Q-4 9 -20 0Z',['#ff8a4d',cream,'#ff8a4d'][i],2)})}
- const trees=[{x:300,y:470,k:.52},{x:1130,y:468,k:.6},{x:520,y:462,k:.46}]
+ for(const [x,y,f] of [[330,512,'#ff9ac4'],[404,540,null],[1046,524,cream],[560,500,null]])part(x,y+1.5*Math.sin(clock*2+x),0,()=>{cut('M-24 0Q-22 -9 0 -9Q24 -9 24 0Q20 9 0 9Q-10 9 -14 6L0 0L-20 5Q-24 3 -24 0Z','#75b55a',2.6);if(f)for(let j=0;j<5;j++)part(0,-5,-1.1+j*.55,()=>oval(0,-9,4.4,9,f,1.8))})
+ for(let i=0;i<3;i++){const u=(clock*.05+i*.36)%1,x=1066-u*646;if(x>670&&x<1010)continue;part(x,532-i*11,0,()=>{c.globalAlpha*=.75;cut('M-20 0Q-4 -9 14 -2L24 -8L22 0L24 8L14 3Q-4 9 -20 0Z',['#ff8a4d',cream,'#ff8a4d'][i],2)})}
+ const trees=[{x:300,y:470,k:.52},{x:1040,y:466,k:.5},{x:520,y:462,k:.46}]
  trees.forEach((t,i)=>bloomTree(t,stars>=(i+1)*4,i))
 }
 Object.assign(roomArt,{13:garden,14:lodgeRoom,15:treeRoom,16:pondRoom})
