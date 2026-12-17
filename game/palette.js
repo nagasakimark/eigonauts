@@ -1,3 +1,4 @@
+let masking=false // while true, every colour is drawn as glass (white) or not glass (red): see riding.js
 // A colour adjective re-maps every opaque pigment in an entity's drawing.
 // Preserve value contrast, linework, transparent overlays and unmodified scenery.
 let pigment=null
@@ -13,6 +14,7 @@ function pigmentFor(o){
 }
 function channels(hex){return [1,3,5].map(i=>parseInt(hex.slice(i,i+2),16))}
 function tint(fill){
+ if(masking)return maskTone(fill)
  if(!pigment||fill===ink||typeof fill!=='string')return fill
  const {tones}=pigment
  if(tones.has(fill))return tones.get(fill)

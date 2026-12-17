@@ -53,6 +53,9 @@ function attach(o,slot){
 }
 function seatHeight(o){
  const w=catalog[o.name]
+ const how=rideStyle(o)
+ if(how==='cabin')return cabinSeat(o)
+ if(how==='seat')return saddleSeat(o)
  return size(o)*(w.seat??(w.kind==='animal'?w.height*.5:rigHeight(o)-38))
 }
 function syncGear(){

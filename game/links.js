@@ -217,11 +217,18 @@ function drawLinks(){
   curve(metal?7:5.5,f,metal?[9,13]:[])
   if(!metal)curve(5.5,'#3b202644',[3,8])
   for(const i of l.b?[0,4]:[0])oval(p[i],p[i+1],7,6,f,2.6)
+  // The loose end: the rest of the rope in a little coil, the line running into it.
+  if(!l.b)part(l.item.x,l.item.y,0,()=>{
+   const k=size(l.item)
+   c.scale(k,k)
+   for(const [y,w] of [[-6,24],[-12,20],[-18,15]]){oval(0,y,w,7,null,8);oval(0,y,w,7,null,4.6);c.strokeStyle=f;c.stroke()}
+   oval(0,-12,6,3,'#3b202655',0)
+  })
   if(has(l.item,'burning'))flame(l.item.x,l.item.y-10,.5,clock)
   c.restore()
   // The loose end asks to be picked up.
   if(!l.b&&drag?.o!==l.item){
-   hoop(l.item.x,l.item.y-14,24+3*Math.sin(clock*5),22+3*Math.sin(clock*5),4,gold)
+   hoop(l.item.x,l.item.y-12,32+3*Math.sin(clock*5),22+3*Math.sin(clock*5),4,gold)
    part(l.item.x,l.item.y-70,.02,()=>{box(-72,-15,144,28,cream,9,2.6);path([-7,12,0,22,8,12],cream,2.2);label('ほかのものに つなごう',0,5,13)})
   }
  }

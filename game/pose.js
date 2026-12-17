@@ -122,23 +122,26 @@ function drawWithKit(o){
 const apart=o=>kindOf(o)==='person'?[]:ownedBy(o)
 function drawSceneActors(local){
  const held=drag?.moved?drag.o:null
- for(const o of local)if(!equipped(o)&&!o.mount&&o!==player&&o!==held&&!ropeLink(o)?.b)drawWithKit(o)
+ for(const o of local)if(!equipped(o)&&!o.mount&&o!==player&&o!==held&&!ropeLink(o))drawWithKit(o)
  drawLinks()
  const lift=gear.ride?seatHeight(gear.ride):0
- const inside=!!gear.ride&&!!catalog[gear.ride.name].inside // drawn behind the bodywork
- if(gear.ride){
-  c.save();c.translate(0,-lift);draw(player,inside?'full':'far');c.restore()
-  draw(gear.ride)
+ const style=rideStyle(gear.ride),inside=style==='inside' // drawn behind the bodywork
+ if(style==='cabin'){draw(gear.ride);drawCabin(gear.ride)}
+ else{
+  if(gear.ride){
+   c.save();c.translate(0,-lift);draw(player,inside?'full':'far');c.restore()
+   draw(gear.ride)
+  }
+  c.save();c.translate(0,-lift)
+  if(!inside)draw(player,gear.ride?'near':'full')
+  c.restore()
  }
- c.save();c.translate(0,-lift)
- if(!inside)draw(player,gear.ride?'near':'full')
- c.restore()
  if(held){
   const target=drag.target
   if(target&&local.includes(target)){
    const y=topOf(target)-(target===player?lift:0)-12
    path([target.x-14,y-16,target.x+14,y-16,target.x,y],gold,3)
   }
-  drawWithKit(held)
+  if(!ropeLink(held))drawWithKit(held)
  }
 }

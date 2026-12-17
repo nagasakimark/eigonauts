@@ -77,12 +77,18 @@ const isPlayer=o=>o===player||!!o.self
 function human(o,t,dance,layer){
  const me=isPlayer(o),real=o===player||o.real===true,look=me?avatars[o.avatar||avatar]:null,looks=me?{}:catalog[o.name].looks||{}
  const skin=me?look.skin:looks.skin||skinTone,[style,hair]=me?[look.front,look.hair]:looks.hair
- const shirt=me?look.top:looks.top||cream,sleeve=looks.sleeve||shirt,wear=me?[]:looks.wear||[],pants=me?look.legs:looks.legs||'#3d536b',shoe=me?look.shoes:looks.shoes||'#53403b'
+ const item=real?gear.hand:me?null:o.kit?.hand,worn=real?gear.hat:me?null:o.kit?.hat,dress=worn?dressOf(worn):null,d=dress||{},up=worn&&!dress?wornAt(worn)[0]:0
+ const hides=part=>!!d.hide?.includes(part),paint=v=>v==='skin'?skin:v
+ const shirt=paint(d.top)??(me?look.top:looks.top||cream),sleeve=paint(d.sleeve)??(d.top?shirt:looks.sleeve||shirt)
+ const wear=me?d.wear||[]:[...(d.covers?[]:looks.wear||[]),...(d.wear||[])]
+ const pants=d.bare?skin:paint(d.legs)??(me?look.legs:looks.legs||'#3d536b'),shoe=paint(d.shoes)??(me?look.shoes:looks.shoes||'#53403b'),hands=paint(d.hands)??skin
+ const skirt=d.skirt??(hides('skirt')?null:me?look.skirt:looks.skirt)
  wearer=o;bodySkin=skin
- const item=real?gear.hand:me?null:o.kit?.hand,worn=real?gear.hat:me?null:o.kit?.hat,up=worn?wornAt(worn)[0]:0
- const astride=real?!!gear.ride:!!o.mount,sitting=!astride&&!o.walk&&o.grounded&&!!o.on&&facts(o.on).has('sits')&&objects.includes(o.on)
- const air=!astride&&!sitting&&!o.grounded&&o.y<groundAt(o.x)-3&&(o===player||Math.abs(o.vy||0)>30),u=usingNow(o),kind=o.use?.kind
- const full=o===player||!!o.intent||!!o.ko,amp=o.walk?full?1:.48:0,p=t*(full?13:8.5),s=Math.sin(p)*amp,co=Math.cos(p)*amp
+ const ride=real?gear.ride:o.mount,how=ride?rideStyle(ride):null,fit=how&&rideFit(ride)
+ const astride=how==='saddle'||how==='inside'&&!real,riding=!!how&&how!=='stand',seated=how==='seat'||how==='cabin'||how==='inside'&&real
+ const sitting=seated||!riding&&!o.walk&&o.grounded&&!!o.on&&facts(o.on).has('sits')&&objects.includes(o.on)
+ const air=!ride&&!sitting&&!o.grounded&&o.y<groundAt(o.x)-3&&(o===player||Math.abs(o.vy||0)>30),u=usingNow(o),kind=o.use?.kind
+ const full=o===player||!!o.intent||!!o.ko,amp=o.walk&&!(ride&&how!=='stand')?full?1:.48:0,p=t*(full?13:8.5),s=Math.sin(p)*amp,co=Math.cos(p)*amp
  const still=!o.walk&&!dance&&!air&&u==null,asleep=has(o,'sleepy')||has(o,'frozen'),calm=still&&!asleep
  // Breathing and swaying. Head, body and arms each follow a little later than the part below.
  const sway=calm?Math.sin(t*1.75):0,later1=calm?Math.sin(t*1.75-.7):0,later2=calm?Math.sin(t*1.75-1.4):0,breath=asleep?Math.sin(t*1.4)*1.4:still?Math.sin(t*2.6):0
@@ -103,7 +109,11 @@ function human(o,t,dance,layer){
   for(const i of [-1,1]){arms[i]=[-i*(1.75+.5*rise)+flap*i,-i*(.35+.3*flap)];legs[i]=i>0?[-.95+.3*rise,1.1-.4*rise]:[.75-.25*rise,.95]}
  }
  if(sitting)for(const i of [-1,1])legs[i]=[-1.25+i*.08+.05*later1*i,1.2+.08*later2*i]
- if(astride)for(const i of [-1,1])legs[i]=[-.83+i*s*.2,.92]
+ // On a bike the feet go round with the pedals.
+ if(seated&&fit?.pedal&&o.walk)for(const i of [-1,1]){const q=t*11+(i>0?0:Math.PI);legs[i]=[-1.05+.32*Math.sin(q),1.05+.4*Math.cos(q)]}
+ // On a board: knees bent a little, feet apart, leaning into it when it moves.
+ if(how==='stand'){root=.04+(o.walk?.07:0)+.02*sway;for(const i of [-1,1])legs[i]=[i*.3,-.06*i+.12]}
+ if(astride)for(const i of [-1,1])legs[i]=[-.83+i*Math.sin(t*9)*(o.walk?.2:0),.92]
  const strikeLegs=kind==='throw'?[[0,0],[.38,-1.15],[.55,.45],[.8,.3],[1,0]]:[[0,0],[.34,.35],[.52,-.75],[.8,-.5],[1,0]]
  if(u!=null){
   root=keyed(kind==='reach'?[[0,0],[.3,-.16],[.5,.3],[.75,.24],[1,0]]:[[0,0],[.34,-.4],[.5,.46],[.74,.38],[1,0]],u)
@@ -144,7 +154,9 @@ function human(o,t,dance,layer){
  }else if(hand&&free)arms[1]=armTo(23,-78,hand[0],hand[1]+4-(item.toss?item.toss*-.5:0),1)
  else if(hand){const low=item.toss?-58:hand[1]-8;arms[-1]=armTo(-23,-78,hand[0]-9,low,1);arms[1]=armTo(23,-78,hand[0]+12,low-2,1)}
  else if(u!=null){const x=keyed([[0,0],[.3,-20],[.5,46],[.75,42],[1,0]],u),y=keyed([[0,-48],[.3,-100],[.5,-84],[.75,-76],[1,-48]],u);for(const i of [-1,1])arms[i]=kind==='throw'&&i>0?[keyed([[0,0],[.36,-1.9],[.5,.6],[1,0]],u),-.4]:armTo(i*23,-78,x+i*9,y+i*4,1)}
- else if(astride)for(const i of [-1,1])arms[i]=[-1.15+i*.12+.1*s,-.35]
+ else if(astride)for(const i of [-1,1])arms[i]=[-1.15+i*.12+.1*(o.walk?Math.sin(t*9):0),-.35]
+ else if(seated)for(const i of [-1,1])arms[i]=[-1.3+i*.1+(o.walk?.05*Math.sin(t*11):0),-.3]
+ else if(how==='stand')for(const i of [-1,1])arms[i]=[i*.85+.08*Math.sin(t*2+i),-.25]
  if(o===player&&reward)for(const i of [-1,1])arms[i]=[i*armSpin(),-.1]
  // ---------- Drawing, from back to front
  function leg(i){
@@ -157,7 +169,7 @@ function human(o,t,dance,layer){
  function arm(i){
   part(i*23,-78,arms[i][0],()=>{
    box(-9,-5,18,30,sleeve,7,3)
-   part(0,upperArm,arms[i][1],()=>{box(-8,-1,16,22,skin,7,3);box(-9,-2,18,7,cream,2,2)})
+   part(0,upperArm,arms[i][1],()=>{box(-8,-1,16,22,hands,7,3);box(-9,-2,18,7,cream,2,2)})
    oval(0,1,1.9,1.9,ink,0) // the pin that holds the arm on
   })
  }
@@ -187,54 +199,57 @@ function human(o,t,dance,layer){
  upper(()=>{
   if(!bare){
   arm(1)
-  if(me)part(-26,-62,.05*later2+.12*s,()=>{box(-17,-24,33,48,look.pack,10,3);path([-15,-8,13,-9,13,-3,-15,-2],'#0002',0);box(-11,2,19,15,look.pack,5,2.4)})
+  if(me&&!hides('pack'))part(-26,-62,.05*later2+.12*s,()=>{box(-17,-24,33,48,look.pack,10,3);path([-15,-8,13,-9,13,-3,-15,-2],'#0002',0);box(-11,2,19,15,look.pack,5,2.4)})
   c.save();c.translate(0,-41);c.scale(1-.012*breath,1+.02*breath);c.translate(0,41)
   path([-19,-91,17,-89,26,-45,16,-37,-24,-41],shirt,3)
   path([-23,-53,23,-50,24,-43,-24,-45],'#0002',0)
   path([9,-89,17,-89,26,-45,16,-38],'#35193522',0)
   if(me){
-   if(look.skirt)path([-21,-52,22,-50,35+3*s,-22,4,-18,-32+3*s,-20],look.skirt,3)
+   if(skirt)path([-21,-52,22,-50,35+3*s,-22,4,-18,-32+3*s,-20],skirt,3)
    // The scarf trails behind and answers every move.
    const w=3*Math.sin(t*(o.walk?16:3)),drag=amp*9
-   path([-21,-91,-63-drag,-99+w-drag*.5,-55-drag,-86+w*.6-drag*.3,-67-drag,-80-w-drag*.4,-18,-79,13,-70,24,-89],look.scarf,3)
+   if(!hides('scarf'))path([-21,-91,-63-drag,-99+w-drag*.5,-55-drag,-86+w*.6-drag*.3,-67-drag,-80-w-drag*.4,-18,-79,13,-70,24,-89],look.scarf,3)
    if(!o.plain||me)star(10,-60,7,gold)
   }else{
-   if(looks.skirt)path([-21,-52,22,-50,36,-19,-34,-17],looks.skirt,3)
+   if(skirt)path([-21,-52,22,-50,36,-19,-34,-17],skirt,3)
    for(const q of wear)putOn(clothes,q)
   }
-  if(worn&&up<=110)part(wornAt(worn)[2]||0,-up,0,wearing)
+  if(me)for(const q of wear)putOn(clothes,q)
+  if(worn&&!dress&&up<=110)part(wornAt(worn)[2]||0,-up,0,wearing)
   c.restore()
   }
   part(0,-88-breath*.9,head+(expression(o)==='confused'?.17:0),()=>{
-   const [front,behind]=me?[look.front,look.back]:styles[style]||[style]
-   hairBacks[behind]?.(hair,t)
+   const [front,behind]=d.hair?styles[d.hair[0]]||[d.hair[0]]:me?[look.front,look.back]:styles[style]||[style],hairTone=d.hair?d.hair[1]:hair
+   hairBacks[behind]?.(hairTone,t)
    box(-35,-66,74,67,skin,23,3)
    path([-32,-39,-22,-14,-8,-4,22,-2,-19,-1,-34,-12],'#b3542d44',0)
    oval(-32,-23,8,10,skin,2)
-   const cover=worn&&up>=140
+   const cover=dress?hides('cap'):worn&&up>=140
    if(me){
-    if(front==='tuft')path([-37,-19,-47,-39,-41,-66,-25,-81,15,-82,36,-61,44,-47,19,-49,6,-39,2,-46,-17,-40,-23,-18],hair,3)
-    else hairStyles[front](hair)
+    if(front==='tuft')path([-37,-19,-47,-39,-41,-66,-25,-81,15,-82,36,-61,44,-47,19,-49,6,-39,2,-46,-17,-40,-23,-18],hairTone,3)
+    else hairStyles[front]?.(hairTone)
     if(look.cap&&!cover){
      path([-46,-36,-49,-57,-39,-79,-17,-91,13,-91,34,-77,43,-56,20,-60,-16,-58,-28,-35],look.cap[0],4)
      path([-45,-58,-16,-64,31,-65,54,-54,49,-48,7,-53,-28,-47],look.cap[1],3);star(-9,-76,11)
     }
     if(look.ears&&!cover){cut('M-40 -60Q-2 -78 42 -62',null,8);cut('M-40 -60Q-2 -78 42 -62',null,3,look.ears);for(const i of [-1,1])part(2+i*25,-72,i*.24+.05*Math.sin(t*2+i),()=>{path([-13,8,-2,-22,13,6],look.ears,3);path([-6,4,-1,-11,6,3],'#ff9ac4',0)})}
-    oval(-36,-29,14,17,look.phones,3);oval(-36,-29,7,9,cream,2)
+    if(d.hat)putOn(hats,d.hat)
+    if(!hides('phones')){oval(-36,-29,14,17,look.phones,3);oval(-36,-29,7,9,cream,2)}
    }else{
-    hairStyles[front]?.(hair)
-    if(!(worn&&up>110))putOn(hats,looks.hat)
+    hairStyles[front]?.(hairTone)
+    if(d.hat)putOn(hats,d.hat);else if(!(worn&&up>110))putOn(hats,looks.hat)
     for(const q of looks.face||[])putOn(faces,q)
    }
    const gaze=glance*4
    moodEye(o,-7+gaze,-26,-1,3,t);moodEye(o,26+gaze*.7,-26,1,3,t)
    if(me){
     if(look.lashes&&expression(o)!=='sleepy'){line([-10+gaze,-29,-16+gaze,-30],2.4);line([29+gaze*.7,-29,35+gaze*.7,-30],2.4);oval(-18,-15,5,3.2,'#f58982',0);oval(34,-15,4,3,'#f58982',0)}
-    if(look.freckles)faces.freckles();if(look.glasses)faces.roundGlasses()
+    if(look.freckles)faces.freckles();if(look.glasses&&!hides('glasses'))faces.roundGlasses()
    }
-   for(const q of looks.face||[])putOn(overs,q)
+   for(const q of d.face||[])putOn(faces,q)
+   for(const q of [...(me?[]:looks.face||[]),...(d.face||[])])putOn(overs,q)
    dance&&expression(o)==='calm'?line([5,-12,13,-8,20,-13],2.7):moodMouth(o,13,-12,8)
-   if(worn&&up>110)part(wornAt(worn)[2]||0,88-up,0,wearing)
+   if(worn&&!dress&&up>110)part(wornAt(worn)[2]||0,88-up,0,wearing)
   })
   if(bare)return
   if(looks.holds&&!item)part(0,0,.1*s+.02*later2,()=>heldThing(looks))

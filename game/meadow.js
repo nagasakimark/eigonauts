@@ -70,7 +70,14 @@ function meadow(){
  windmill(748,420,.57,clock*.42)
  c.drawImage(treeLayer,0,0)
 }
+// The logo is a picture. Until it has loaded, the drawn title stands in for it.
+const logo=typeof Image==='function'?Object.assign(new Image(),{src:'game/logo.webp'}):{}
 function titleArt(){
+ if(logo.complete&&logo.naturalWidth){
+  const w=700,h=w*logo.naturalHeight/logo.naturalWidth
+  part(640,198+4*Math.sin(clock*1.7),-.02+.008*Math.sin(clock*1.1),()=>{c.drawImage(logo,-w/2,-h/2,w,h)})
+  return
+ }
  part(640,185+4*Math.sin(clock*1.7),-.045,()=>{
   path([-239,36,-309,31,-283,59,-309,92,-200,85,200,85,309,92,283,59,309,31,239,36],'#dc593b',5)
   box(-236,31,472,68,'#ff7650',8,5)

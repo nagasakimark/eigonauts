@@ -10,6 +10,8 @@ function hitAt(x,y,exclude=null){
   const scale=size(a)*(a===gear.hat?wornAt(a)[1]:1)
   const rope=ropeLink(a)
   if(rope?.b)return !exclude?nearRope(rope,x,y):facts(exclude).has('cuts')&&nearRope(rope,x,y,30)
+  // One end tied: the other end is the little coil, and that is what is picked up.
+  if(rope)return a!==exclude&&(Math.hypot(a.x-x,a.y-14-y)<(fingers?42:32)||!exclude&&nearRope(rope,x,y))
   if(exclude&&glued(a,exclude))return false
   return a!==exclude&&here(a)&&!knocked(a)&&!hidden(a)&&Math.abs(a.x-x)<widthOf(a)*scale&&
    relY<a.y+9&&relY>(a.id!=null&&!exclude?marker(a)-31:a.y-rigHeight(a)*scale)
