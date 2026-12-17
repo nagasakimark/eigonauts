@@ -42,7 +42,7 @@ function human(o,t,dance,layer){
  const sleeve=looks.sleeve||shirt,wear=me?[]:looks.wear||[]
  wearer=o;bodySkin=skin
  let stride=o.walk?Math.sin(t*15):dance?Math.sin(t*10):0,air=me&&o.y<floor&&!o.grounded
- function leg(i){part(i*12,-44,me&&gear.ride?-.83+i*stride*.15:air?i*.75:i*stride*.69,()=>{
+ function leg(i){if(looks.legs==='none')return;part(i*12,-44,me&&gear.ride?-.83+i*stride*.15:air?i*.75:i*stride*.69,()=>{
  box(-9,-4,18,35,looks.legs||'#3d536b',3,3)
  part(0,23,me&&gear.ride?.92:Math.max(0,stride*i)*.55,()=>{path([-10,0,9,0,10,7,20,11,19,20,-11,20],me?red:looks.shoes||'#53403b',3);box(-10,15,30,5,cream,1,2)})})}
  function arm(i){part(i*23,-78,me&&reward?i*armSpin():me&&(gear.hand||gear.ride)?-1.3+i*.15:o.chew>0?-2.3:air?i*1.7:dance?i*(2+stride*.7):-i*stride*.92+i*-.16,()=>{
@@ -77,6 +77,7 @@ function human(o,t,dance,layer){
  for(const p of looks.face||[])putOn(faces,p)
  }
  moodEye(o,-7,-26,-1,3,t);moodEye(o,26,-26,1,3,t)
+ for(const p of looks.face||[])putOn(overs,p)
  dance&&expression(o)==='calm'?line([5,-12,13,-8,20,-13],2.7):moodMouth(o,13,-12,8)
  })
  if(looks.holds)heldThing(looks)

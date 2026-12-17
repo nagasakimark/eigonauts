@@ -86,3 +86,23 @@ function animalEye(o,t,x,y,patch){
  if(patch)oval(x,y,5.6,6.5,cream,0)
  moodEye(o,x,y,1,2.9,t)
 }
+
+// ---------- shapes that several animals share
+function birdLegs(o,t,dance,xs,h,f=gold){
+ const s=o.walk?Math.sin(t*14)*.5:dance?Math.sin(t*9)*.3:0
+ xs.forEach((x,i)=>part(x,-h,(i?1:-1)*s,()=>{line([0,0,0,h-5],5.4);line([0,0,0,h-5],2.4);c.strokeStyle=tint(f);c.stroke();path([-9,h,0,h-7,4,h,8,h-5,14,h],null,5);path([-9,h,0,h-7,4,h,8,h-5,14,h],null,2.2);c.strokeStyle=tint(f);c.stroke()}))
+}
+const wingBeat=(o,t,k=9)=>airborne(o)?Math.sin(t*k)*.5:0
+function ripples(w){cut(`M${-w} 0Q${-w*.75} -11 ${-w*.5} -1Q${-w*.25} -11 0 -1Q${w*.25} -11 ${w*.5} -1Q${w*.75} -11 ${w} 0Q0 10 ${-w} 0Z`,'#8ed3ea',2.6)}
+// A big cat's head. Spots and stripes are the caller's job.
+function bigCat(o,t,f,marks){
+ for(const x of [-15,9]){oval(x,-25,9,9,f,3);oval(x+1,-24,4,4,'#4a3430',0)}
+ cut('M-29 -4Q-27 -27 3 -28Q26 -27 30 -9L43 1Q47 15 31 20Q4 26 -14 20Q-31 14 -29 -4Z',f)
+ marks?.();cut('M14 4Q28 -6 42 2Q46 15 31 20Q16 20 14 4Z',cream,2.2);oval(41,1,4.6,3.8,ink,0);line([29,12,40,9],2.2);animalEye(o,t,13,-9)
+}
+// A long-necked plant eater, such as a gazelle or a llama. The neck goes down to the body.
+function grazer(o,t,f,a,muzzle=cream,drop=46){
+ cut(`M-34 ${drop}Q-24 10 -12 -10L14 0Q8 22 12 ${drop+4}Z`,f);cut('M-12 -16Q-30 -30 -36 -20Q-30 -6 -12 -8Z',a,3)
+ cut('M-16 -2Q-18 -24 2 -27Q18 -26 26 -12L42 2Q46 14 34 18Q16 18 6 10Q-12 14 -16 -2Z',f);cut('M22 2L42 2Q46 14 34 18Q22 18 14 13Z',muzzle,0);oval(41,4,2.6,2.6,ink,0);line([29,13,39,12],2);animalEye(o,t,13,-9)
+}
+const spots=(list,f,ring)=>{for(const [x,y,r=3] of list)oval(x,y,r*1.15,r,ring?null:f,ring?2.2:0)}

@@ -23,7 +23,7 @@ const reactionTable=[
  {does:'mend',on:'broken mendable',near:'repair',within:185},
  {does:'mend',on:'broken alive',not:'mendable',near:'helper',within:185},
  {does:'mend',on:'broken plant',near:'cultivate',within:185},
- {does:'scare',on:'alive',not:'brave',near:'scary',unless:'invisible',within:185},
+ {does:'scare',on:'alive',not:'brave',near:'scary',unless:'invisible friendly',within:185},
  {does:'scare',on:'alive prey',not:'brave',near:'predator',unless:'friendly invisible sleepy',within:185},
  {does:'burn',on:'burns',not:'alive wet waterproof flame',near:'flame',within:touching},
  {does:'douse',on:'flame',near:'water irrigate',within:touching},

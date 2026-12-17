@@ -80,7 +80,7 @@
   if(!hairStyles[style]&&!styles[style]||!colour)say(name,'needs hair:[style, colour]')
   const known=(p,sets,what)=>{const n=pieceOf(p)[0];if(!sets.some(s=>s[n]))say(name,'unknown '+what+' "'+n+'"')}
   for(const p of k.wear||[])known(p,[clothes,backs],'clothes')
-  for(const p of k.face||[])known(p,[faces],'face piece')
+  for(const p of k.face||[])known(p,[faces,overs],'face piece')
   if(k.hat)known(k.hat,[hats],'hat')
   if(k.holds)known(k.holds,[props,catalog],'thing to hold')
  }

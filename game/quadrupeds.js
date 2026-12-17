@@ -26,6 +26,11 @@ function animalTail(kind,f,a,t){
    case 'whip':cut('M4 2 Q-20 16 -34 2 T-58 -6',null,7);cut('M4 2 Q-20 16 -34 2 T-58 -6',null,3,a);break
    case 'hair':cut('M4 -9 Q-22 -24 -32 4 Q-35 25 -27 41 Q-17 30 -16 12 Q-10 2 4 7Z',a);cut('M-24 22 Q-27 8 -15 -6',null,2.4,rim);break
    case 'spring':cut('M0 0 C-31 0 -15 -31 -9 -17 Q-3 -5 -27 -14',null,4,a);break
+   case 'plume':
+    cut('M6 6Q-16 4 -22 -12Q-58 -10 -54 -48Q-48 -78 -20 -70Q0 -60 -8 -34Q-8 -14 6 -8Z',f);cut('M-14 -14Q-44 -18 -44 -46Q-40 -66 -24 -62Q-30 -40 -14 -14Z',a,0);break
+   case 'ring':
+    cut('M4 8Q-24 14 -40 -2Q-60 -22 -50 -42Q-38 -50 -32 -36Q-26 -18 4 -10Z',f);for(const q of ['M-16 11L-12 -13 -5 -12 -8 11Z','M-36 2L-25 -20 -20 -17 -28 7Z','M-51 -16L-34 -30 -31 -24 -46 -8Z'])cut(q,a,0);cut('M-50 -42Q-38 -50 -32 -36L-50 -32Z',a,0);cut('M4 8Q-24 14 -40 -2Q-60 -22 -50 -42Q-38 -50 -32 -36Q-26 -18 4 -10Z',null);break
+   case 'paddle':cut('M4 4Q-18 -2 -30 -8Q-64 -18 -68 2Q-64 20 -30 14Q-14 12 4 14Z',a);line([-58,-6,-36,10],1.8);line([-48,-10,-28,6],1.8);line([-58,8,-40,-9],1.8);break
    case 'puff':oval(-6,1,15,15,cream,3.5);break
    case 'tassel':cut('M0 -6 Q-16 -4 -15 21',null,3);cut('M-15 17 Q-25 24 -17 31 L-11 25Z',a,2);break
    default:oval(-5,0,10,10,f,3)
