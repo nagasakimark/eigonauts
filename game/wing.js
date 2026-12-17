@@ -68,7 +68,8 @@ function roofGarden(){
  for(let j=0;j<6;j++)strip(301+60*j,457,59,86,'#bd7540',2*Math.sin(j),2)
  timber(276,444,409,18,'#e7a95c',3)
  tree(1196,536,.91)
- for(const [x,y,k] of [[1085,552,.83],[1178,557,1.12],[1252,562,.69]]){
+ door(1190,565,'ROOF')
+ for(const [x,y,k] of [[1062,552,.62]]){
   plantPot(x,y,k)
   vignette(x,y-109*k,k,.14,()=>{
    line([0,7,-7,-62,11,-98],4)
