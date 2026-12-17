@@ -64,9 +64,10 @@ const forms=[...nouns,...Object.keys(aliases)].sort((a,b)=>b.length-a.length)
 const schoolWords=new Set(Object.values(textbook).flat())
 const nearest=[...forms].reverse().sort((a,b)=>schoolWords.has(aliases[b]||b)-schoolWords.has(aliases[a]||a))
 // "yellow green tea" is green tea that is yellow, not yellow-green tea.
-const yellowGreen=new RegExp('\\byellow[ -]green\\b(?! (?:'+forms.filter(f=>f.startsWith('green ')).map(f=>f.slice(6)).join('|')+')\\b)','g')
+const twoWordColour=(pattern,second)=>new RegExp('\\b'+pattern+'[ -]'+second+'\\b(?! (?:'+forms.filter(f=>f.startsWith(second+' ')).map(f=>f.slice(second.length+1)).join('|')+')\\b)','g')
+const yellowGreen=twoWordColour('yellow','green'),lightBlue=twoWordColour('(?:light|sky)','blue')
 const normalize=text=>text.toLowerCase().replace(/[’]/g,"'").replace(/[,.!\s]+/g,' ').trimStart().replace(/^(?:an?|the) /,'')
- .replace(/\b(?:light|sky)[ -]blue\b/g,'lightblue').replace(yellowGreen,'yellowgreen')
+ .replace(lightBlue,'lightblue').replace(yellowGreen,'yellowgreen')
 const nounForm=s=>forms.find(n=>s===n||s.endsWith(' '+n))
 function combine(list,word,toggle=false){
  const out=list.filter(m=>axes.get(m)!==axes.get(word))
