@@ -14,7 +14,7 @@ const spell=word=>catalog[word]?.write||twoWords[word]||word
 // What every member of a kind can do before its own "does" list is added.
 const kinds={
  animal:{does:['alive']},
- person:{does:['alive'],eats:['edible']},
+ person:{does:['alive','human'],eats:['edible']},
  food:{does:['edible']},
  plant:{does:['plant']},
  instrument:{does:['instrument','music','switchable','mendable']},
@@ -53,5 +53,6 @@ const traits={
  shade:'keeps the hot sun off',
  glow:'gives light in the dark',shock:'gives a tiny electric surprise',cozy:'keeps people warm',party:'good at a birthday',muffle:'keeps noise out',drying:'takes water off',
  wind:'blows light things along',magnetic:'pulls metal things',
- predator:'frightens prey',prey:'runs from predators'
+ predator:'frightens and chases prey',prey:'runs from predators',human:'runs from big wild animals',hazard:'dangerous up close',
+ ties:'has two ends that join two things, like a rope',bonds:'makes things sticky, so they can be joined, like glue',cuts:'cuts ropes'
 }

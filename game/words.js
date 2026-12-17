@@ -6,6 +6,7 @@ const shapes={long:[1.55,.95],short:[1.04,.62],tall:[.95,1.45],round:[1.34,1.02]
 const stretch=o=>shapes[o.mods.find(m=>shapes[m])]||[1,1]
 const widthOf=o=>catalog[o.name].width*stretch(o)[0]
 const size=o=>(scales[o.mods.find(m=>scales[m])]||1)*(1+.5*(o.growth||0))
+// How quick the adjectives make it. gait in behaviour.js adds what the animal is like by nature.
 const pace=o=>(has(o,'fast')?1.65:has(o,'slow')?.5:1)*(has(o,'sick')||has(o,'tired')?.6:1)*(has(o,'active')||has(o,'excited')?1.35:1)*(has(o,'old')?.8:1)
 // English is the only lookup key. Nouns come from game/content. These are the adjectives.
 Object.assign(lexicon,{

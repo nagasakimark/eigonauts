@@ -8,6 +8,9 @@ function hitAt(x,y,exclude=null){
  function hit(a){
   const relY=y+((a===player||a===gear.hat||a===gear.hand)?lift:0)
   const scale=size(a)*(a===gear.hat?wornAt(a)[1]:1)
+  const rope=ropeLink(a)
+  if(rope?.b)return !exclude?nearRope(rope,x,y):facts(exclude).has('cuts')&&nearRope(rope,x,y,30)
+  if(exclude&&glued(a,exclude))return false
   return a!==exclude&&here(a)&&Math.abs(a.x-x)<widthOf(a)*scale&&
    relY<a.y+9&&relY>(a.id!=null&&!exclude?marker(a)-31:a.y-rigHeight(a)*scale)
  }
@@ -50,6 +53,7 @@ function buttonAt(x,y){
  if(scene==='title'&&y>613&&Math.abs(x-640)<194)return showMap
  if(scene==='school'&&y<99&&Math.abs(x-145)<45)return starBook
  if(scene==='school'&&Math.abs(x-255)<65&&y<97)return showMap
+ if(y<110&&Math.abs(x-dictionaryX())<44)return dictionary
  if(y<110&&Math.abs(x-1102)<54)return settings
  if(y<115&&x>1156)return()=>notebook()
  if(y<110&&x<120)return help
@@ -97,7 +101,7 @@ canvas.onpointermove=e=>{
   drag.tap=false;drag.screenX=x;drag.screenY=y;aimPointer()
   return
  }
- if((!loose(drag.o)&&!airborne(drag.o))||equipped(drag.o)&&drag.o!==gear.hand)return
+ if((!loose(drag.o)&&!airborne(drag.o))||ropeLink(drag.o)?.b||equipped(drag.o)&&drag.o!==gear.hand)return
  let [x,y]=pos(e);x+=cam;let d=drag
  if(Math.hypot(x-d.x,y-d.y)>wobble())d.moved=true
  if(!d.moved)return
@@ -149,12 +153,12 @@ function cancelPointer(e){
 canvas.onpointercancel=canvas.onlostpointercapture=cancelPointer
 // The pointer events above do everything. Stop the browser's own reaction to a finger: late clicks, zoom, text selection.
 canvas.addEventListener('touchstart',e=>e.preventDefault(),{passive:false})
-window.oncontextmenu=e=>{if(e.target!==input)e.preventDefault()}
+window.oncontextmenu=e=>{if(e.target.tagName!=='INPUT')e.preventDefault()}
 // A window only listens to presses that began inside it after it opened.
 let pressedInside=false
 dialog.addEventListener('pointerdown',()=>pressedInside=true,true)
 dialog.addEventListener('click',e=>{if(e.detail&&!pressedInside){e.preventDefault();e.stopImmediatePropagation()}},true)
-dialog.addEventListener('close',()=>{if(dialog.open)return;pressedInside=false;input.blur();scrollTo(0,0)})
+dialog.addEventListener('close',()=>{if(dialog.open)return;pressedInside=false;input.blur();$('#search').blur();scrollTo(0,0)})
 // Tapping a suggestion keeps the on-screen keyboard where it is.
 $('#matches').onmousedown=e=>e.preventDefault()
 // Keep the notebook in the part of the screen that the keyboard leaves free.
@@ -169,7 +173,7 @@ window.visualViewport?.addEventListener('resize',fitKeyboard)
 window.visualViewport?.addEventListener('scroll',fitKeyboard)
 window.onkeydown=e=>{
  if(dialog.open||reward)return
- if(e.repeat&&['Enter','m','n','e'].includes(e.key))return
+ if(e.repeat&&['Enter','m','n','e','b'].includes(e.key))return
  if(journeyKeys(e.key)){e.preventDefault();return}
  if(scene==='title')sandboxActive=true
  keys[e.key]=true;hint=0
@@ -178,6 +182,7 @@ window.onkeydown=e=>{
  if(e.key==='t')toss()
  if(e.key==='x')release()
  if(e.key==='n'){e.preventDefault();notebook()}
+ if(e.key==='b'){e.preventDefault();dictionary()}
  if(e.key==='h')help()
  if(e.key===',')settings()
  if(e.key==='j'&&scene==='school')starBook()

@@ -14,6 +14,11 @@ const icons={
  Go:'<path fill="#fff" d="M3 13h15V4l15 14-15 14v-9H3z"/>'
 }
 icons.Give=icons.Carry
+icons.Try='<path fill="#ffe368" d="m18 2 4 10 11 1-8 7 3 11-10-6-10 6 3-11-8-7 11-1z"/><path d="M11 19a7 7 0 1 0 3-6m-3-1 3 1-1 4" fill="none"/>'
+icons.Tie='<path d="M3 26q7-16 14-6t15-9" fill="none" stroke-width="7"/><path d="M3 26q7-16 14-6t15-9" fill="none" stroke="#e0a75c" stroke-width="3"/><circle cx="4" cy="26" r="3" fill="#fff"/><circle cx="32" cy="11" r="3" fill="#fff"/>'
+icons.Untie=icons.Tie
+icons.Stick=icons.Make=icons.Pull='<path fill="#fff6b8" d="M11 4h14v7l5 5v16H6V16l5-5z"/><path fill="#ff6153" d="M14 1h8v5h-8z"/><path d="M11 21h14"/>'
+icons.Cut='<path d="M8 28 26 4M28 28 10 4" stroke-width="3.4"/><circle cx="8" cy="29" r="4.5" fill="#ff6153"/><circle cx="28" cy="29" r="4.5" fill="#ff6153"/>'
 let previewStart=0
 function portrait(o,now=previewStart){
  const thumb=$('#portrait'),world=c,paused=clock
@@ -50,15 +55,16 @@ function menu(o,target=null){
  if(!inLesson()){
  if(has(o,'broken'))add('Remove broken','こわれた を取る',()=>repairObject(o))
  if(o===player)add('Use notebook','ノートを開く',()=>notebook())
+ if(o.id!=null&&o.done)add('Try again','もう一度やってみる',()=>tryAgain(o))
  if(o.id!=null)add('Talk','話す',()=>approach(o))
  if(target)dropActions(o,target,add)
  contextual(o,add)
  // Somebody's belongings can be petted and switched, but not removed.
  if(loose(o)){
   if(airborne(o)&&!o.bag&&facts(o).has('alive')&&!equipped(o)){
-   const moving=o.flight?.roam
+   const moving=o.flight?.roam||o.flight?.back
    add(moving?'Hover here':'Fly around',moving?'ここでうかぶ':'飛びまわる',()=>{
-    hover(o,o.x,o.y);o.flight.roam=!moving
+    hover(o,o.x,o.y,moving);o.flight.roam=!moving
    })
   }
   if(kindOf(o)==='animal'&&closeTo(player,o,235))add('Pet','なでる',()=>{

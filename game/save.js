@@ -13,7 +13,7 @@ const knownWord=w=>!!catalog[w]||axes.has(w)
 const knownBadge=id=>Object.values(activities).some(a=>a.id===id)
 function snapshotWorld(){
  return {version:3,room,
-  stars:[...friends.filter(o=>o.done).map(o=>o.id),...unknown.stars],
+  stars:[...friends.filter(o=>o.star).map(o=>o.id),...unknown.stars],
   badges:[...badges,...unknown.badges],words:[...discovered,...unknown.words]}
 }
 // Turn any older save into the current shape. Returns null if it is not a save.
@@ -37,7 +37,7 @@ function restoreWorld(saved){
  for(const k of Object.keys(gear))gear[k]=null
  friends.forEach((o,i)=>{
   reset(o,initialFriends[i])
-  o.done=o.met=data.stars.includes(o.id)
+  o.star=o.done=o.met=data.stars.includes(o.id)
   const fixed=goalOf(o).without
   if(o.done&&fixed)o.mods=o.mods.filter(m=>m!==fixed)
  })

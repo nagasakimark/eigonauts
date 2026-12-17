@@ -7,7 +7,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
   p.setDefaultTimeout(7000)
   await p.goto(process.argv[2]||require('url').pathToFileURL(require('path').resolve('index.html')).href)
   const key=k=>p.keyboard.press(k),click=(x,y)=>p.mouse.click(x,y)
-  const make=async w=>{await key('n');await p.locator('input').fill(w);await key('Enter');await p.waitForFunction(()=>!dialog.open)}
+  const make=async w=>{await key('n');await p.locator('form input').fill(w);await key('Enter');await p.waitForFunction(()=>!dialog.open)}
   const talk=async id=>{
    const [x,y]=await p.evaluate(id=>{
     const a=friends[id]
@@ -47,7 +47,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
   await make('trumpet');await won(7)
   await talk(10);await click(454,540);await p.locator('.Add').click()
   await p.locator('#matches button').filter({hasText:'× broken'}).click()
-  assert.equal(await p.locator('input').inputValue(),'')
+  assert.equal(await p.locator('form input').inputValue(),'')
   await p.locator('#ok').click();await won(10)
   await key('m');await key('Enter')
   await p.waitForFunction(()=>scene==='school')

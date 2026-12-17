@@ -6,7 +6,7 @@ The ranked textbook list is `docs/word-queue.csv`. No proper nouns.
 
 ## One word, one entry
 
-Add it to the matching file in `game/content/`. Nothing else needs editing.
+Add it to the matching file in `game/content/`, then give it a place in the dictionary (see Dictionary below).
 
 ```js
  umbrella:{jp:'かさ',aka:['brolly'],made:'fabric',kg:0.5,does:['wearable'],
@@ -36,6 +36,16 @@ Add it to the matching file in `game/content/`. Nothing else needs editing.
 | sound | Instruments only. drum, wind or pluck. |
 | color, height, width | Main colour, full height and half width of the picture, in game pixels. |
 | moves | true if the picture changes over time. Leave it out otherwise, so the picture is painted once and reused. |
+
+## Dictionary
+
+Every word is in the students' dictionary. Two lines in `game/dictionary-data.js` put it there:
+
+- `pages`: add the word to one page, such as Fruit and nuts. Pages are in the order students see them.
+- `readings`: if the Japanese has kanji, add how it is read in hiragana. This is what the あいう list and the search use.
+
+`node tests/run.cjs` names any word that has no page, two pages or no reading. Nicknames are found by search without any work.
+A word with more than one meaning, or a name, goes in `docs/words-to-fix.md` too.
 
 ## Drawing
 
@@ -93,6 +103,18 @@ Never add an alias that starts with an adjective. "big brother" would stop "big"
 
 Never write code for a single word. Reactions are rows in `game/reactions.js` and they name traits.
 If a word needs something new, add a trait and one row, and every future word can use it.
+
+These traits, in `does`, make things lively:
+
+| Trait | What it does |
+|---|---|
+| predator, prey | A predator chases smaller prey when it is not friendly, sleepy or just fed. A predator of 30 kg or more also frightens people. |
+| hazard | People and animals keep away from it: lightning, a whirlpool. Plain fire is not one, because people like a campfire. |
+| ties | Has two ends that join two things: rope, chain, ribbon. |
+| bonds | Sticks two things together: glue, tape. |
+| cuts | Cuts a rope: scissors, a sword. |
+
+A vehicle or animal pulls whatever is tied to it if the load is not too heavy, so `kg` matters. Give heavy things that stand still, like a doghouse, their real weight.
 
 ## Changes
 

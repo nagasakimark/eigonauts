@@ -24,8 +24,10 @@ const reactionTable=[
  {does:'mend',on:'broken alive',not:'mendable',near:'helper',within:185},
  {does:'mend',on:'broken plant',near:'cultivate',within:185},
  {does:'heal',on:'alive sick',near:'helper',within:130},
- {does:'scare',on:'alive',not:'brave',near:'scary',unless:'invisible friendly',within:185},
- {does:'scare',on:'alive prey',not:'brave',near:'predator',unless:'friendly invisible sleepy',within:185},
+ {does:'scare',on:'alive',not:'brave scary',near:'scary',unless:'invisible friendly',within:230},
+ {does:'scare',on:'alive prey',not:'brave',near:'predator',unless:'friendly invisible sleepy',within:250},
+ {does:'scare',on:'alive human',not:'brave scary',near:'fierce',unless:'friendly invisible sleepy frozen',within:230},
+ {does:'scare',on:'alive',not:'brave scary flame',near:'hazard',unless:'invisible frozen',within:120},
  {does:'burn',on:'burns',not:'alive wet waterproof flame',near:'flame',within:touching},
  {does:'douse',on:'flame',near:'water irrigate',within:touching},
  {does:'douse',on:'flame',near:'rain',within:185},
@@ -67,7 +69,7 @@ const outcomes={
   if(o.flight)o.flight.x=o.x
  },
  rest(o){lose(o,'sleepy','tired');o.joy=2},
- scare(o,source){o.afraid=true;o.threat=source},
+ scare(o,source){if(source!==gear.ride){o.afraid=true;o.threat=source}},
  pull(o,source){
   const gap=Math.abs(o.x-source.x)
   if(!loose(o)||o.bag||equipped(o)||gap<=55)return

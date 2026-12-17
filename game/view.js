@@ -1,3 +1,4 @@
+let stampText=''
 function hud(){
  if(!inLesson()){
  part(56,55,-.1,()=>{
@@ -6,6 +7,7 @@ function hud(){
   for(let i=0;i<8;i++)part(0,0,i*Math.PI/4,()=>box(-8,-36,16,17,'#87c9cd',3,3))
   oval(0,0,28,28,'#87c9cd',3);oval(0,0,14,14,cream,3)
  })
+ drawDictionaryButton(dictionaryX())
  if(scene==='school'){
  plaque(255,54,106,52,'地図',gold,22)
  star(145,53,34);label((count()-(reward&&reward.time<1?1:0))+'/'+friendsOf(areaOf(room)).length,145,62,19)
@@ -24,7 +26,7 @@ function hud(){
  }else if(!reward&&(gear.ride||gear.hat)){
   box(100,650,210,47,cream,16,3);label(fingers?'Get off / Drop':'X  Get off / Drop',205,681,19)
  }
- if(stamp>0){box(460,24,360,64,cream,18);star(500,55,24);label(count()===friendsOf(areaOf(room)).length?'Everyone helped!':'Thank you!',661,65,25)}
+ if(stamp>0){box(460,24,360,64,cream,18);star(500,55,24);label(stampText||count()===friendsOf(areaOf(room)).length?stampText||'Everyone helped!':'Thank you!',661,65,25)}
 }
 function localBalloon(){return objects.some(o=>here(o)&&o.name==='balloon'&&o.x===609&&!has(o,'heavy'))}
 function render(){
@@ -52,6 +54,7 @@ function render(){
  for(let o of friends.filter(here)){
  if(focusNPC===o)continue
  let y=marker(o)+5*Math.sin(clock*3+o.phase)
+ if(o.star&&!o.done)star(o.x+30,y-30,11)
  if(o.done)star(o.x-(moodNow(o)?42:0),y,19)
  else if(!o.mood)moodBubble(questBy[o.id].needs,o.x-4,y+34,.96)
  }
@@ -70,6 +73,7 @@ let saveAt=0,previewAt=0
 function frame(now){
  if(!dialog.open){update(Math.min(.035,(now-last)/1000));render()}
  else if(dialog.className==='picking'&&now>previewAt){previewAt=now+50;portrait(selected,now)}
+ else if(dialog.className==='dictionary'&&now>previewAt){previewAt=now+50;dictionaryFrame(now)}
  if(now>saveAt&&!drag&&!reward){saveWorld();saveAt=now+5000}
  last=now;requestAnimationFrame(frame)
 }

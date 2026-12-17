@@ -97,7 +97,7 @@ function schoolSigns(){
  }else if(room===1&&cam>680)plaque(640,52,560,48,'音楽室   ·   屋上   ·   理科室   ·   食堂   ·   体育館   ·   図工室   →',cream,19)
  if(room>=3){
   const local=friends.filter(here)
-  for(let i=0;i<local.length;i++)star(1027-49*(local.length-1-i),52,21,local[i].done?gold:'#927c80')
+  for(let i=0;i<local.length;i++)star(1027-49*(local.length-1-i),52,21,local[i].star?gold:'#927c80')
   const goal=focusNPC&&goalOf(focusNPC)
   if(goal?.count&&!focusNPC.done){
    const state=new Map(objects.filter(a=>here(a)&&!a.arriving).map(a=>[a,facts(a)]))

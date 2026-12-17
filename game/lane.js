@@ -176,7 +176,7 @@ function halo(x,y,r,a=.6){
  c.save();c.globalAlpha*=a;c.drawImage(haloSheet,x-r,y-r,r*2,r*2);c.restore()
 }
 function laneEffects(){
- const lit=starsIn(areas.lane),bright=friend.lights.done
+ const lit=starsIn(areas.lane),bright=friend.lights.star
  if(!bright){c.fillStyle='rgba(28,20,74,.27)';c.fillRect(cam-2,0,W+4,H)}
  for(const x of [1356,2530,3500])streetLamp(x,bright)
  cut('M424 178Q500 190 590 156M3890 170Q3930 186 3972 168',null,2.6)

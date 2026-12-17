@@ -97,7 +97,8 @@ function wordArt(o,t,h){
 }
 function drawSceneActors(local){
  const held=drag?.moved?drag.o:null
- for(const o of local)if(!equipped(o)&&o!==player&&o!==held)draw(o)
+ for(const o of local)if(!equipped(o)&&o!==player&&o!==held&&!ropeLink(o)?.b)draw(o)
+ drawLinks()
  const lift=gear.ride?seatHeight(gear.ride):0
  const inside=!!gear.ride&&!!catalog[gear.ride.name].inside // drawn behind the bodywork
  if(gear.ride){

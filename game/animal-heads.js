@@ -92,7 +92,7 @@ function birdLegs(o,t,dance,xs,h,f=gold){
  const s=o.walk?Math.sin(t*14)*.5:dance?Math.sin(t*9)*.3:0
  xs.forEach((x,i)=>part(x,-h,(i?1:-1)*s,()=>{line([0,0,0,h-5],5.4);line([0,0,0,h-5],2.4);c.strokeStyle=tint(f);c.stroke();path([-9,h,0,h-7,4,h,8,h-5,14,h],null,5);path([-9,h,0,h-7,4,h,8,h-5,14,h],null,2.2);c.strokeStyle=tint(f);c.stroke()}))
 }
-const wingBeat=(o,t,k=9)=>airborne(o)?Math.sin(t*k)*.5:0
+const wingBeat=(o,t,k=9)=>airborne(o)&&!perched(o)?Math.sin(t*k)*.5:0
 function ripples(w){cut(`M${-w} 0Q${-w*.75} -11 ${-w*.5} -1Q${-w*.25} -11 0 -1Q${w*.25} -11 ${w*.5} -1Q${w*.75} -11 ${w} 0Q0 10 ${-w} 0Z`,'#8ed3ea',2.6)}
 // A big cat's head. Spots and stripes are the caller's job.
 function bigCat(o,t,f,marks){

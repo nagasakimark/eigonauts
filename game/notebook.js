@@ -104,7 +104,7 @@ function starBook(){
  $('#title').textContent='★  '+count()+' / '+total+'   '+area.name+' stars'
  $('#subject').textContent=area.jp+'のおねがい'
  $('form').style.display='none';$('#tabs').hidden=$('#matches').hidden=true
- $('p').textContent='部屋を選んで、おねがいをタップするとヒントが読めるよ。'
+ $('p').textContent='部屋を選んで、おねがいをタップするとヒントが読めるよ。★のおねがいも、もう一度ためせるよ。'
  const tabs=$('#tabs'),list=$('div')
  tabs.hidden=false;tabs.replaceChildren()
  function page(id,button){
@@ -113,15 +113,20 @@ function starBook(){
   for(const o of friends.filter(a=>a.room===id)){
    const card=document.createElement('details'),title=document.createElement('summary')
    const gloss=document.createElement('small'),tip=document.createElement('p')
-   title.textContent=(o.done?'★ ':'☆ ')+japanese[o.name]+'   ·   '+o.msg
+   title.textContent=(o.star?'★ ':'☆ ')+japanese[o.name]+'   ·   '+o.msg
    gloss.textContent=o.jp;title.append(gloss)
    tip.textContent='ヒント　'+questBy[o.id].hint
    card.append(title,tip);list.append(card)
+   if(o.star){
+    const b=document.createElement('button');b.textContent='↻ Try again  もう一度'
+    b.onclick=()=>{dialog.close();visit(o);tryAgain(o)}
+    card.append(b)
+   }
   }
  }
  for(const [id,key] of Object.entries(area.rooms)){
   const i=+id,group=friends.filter(o=>o.room===i),b=document.createElement('button')
-  b.textContent=(i===room?'▶ ':'')+portalNames[key]+' '+group.filter(o=>o.done).length+'/'+group.length
+  b.textContent=(i===room?'▶ ':'')+portalNames[key]+' '+group.filter(o=>o.star).length+'/'+group.length
   b.onclick=()=>page(i,b);tabs.append(b)
   if(i===room)page(i,b)
  }
@@ -130,7 +135,7 @@ function starBook(){
 function help(){
  notebook();$('#title').textContent='How to play';$('#tabs').hidden=$('#matches').hidden=true;$('form').style.display='none';$('p').textContent='Eigonauts   •   Windmill School'
  let d=$('div');d.replaceChildren()
- for(let msg of ['★ School stars and hints • 星をタップしてヒントを見よう','Click to walk or use ← → / A D • クリックで移動','Space / ↑ to jump • ジャンプ','Click ! to talk. Click a character for actions. • キャラクターをクリック','N opens the notebook • ノートで作ろう','Drag objects • ドラッグで移動','Click a nearby object for actions • 物をクリック','X to drop or get off • X ではなす・おりる','T to throw • T で投げる','Try a hungry cat and fish • おなかがすいたねこに魚','Flying • ↑ ↓ / W S または 空をタップ','Drag to hover • 飛ぶものをドラッグして止めよう','Hold ↑ on a ladder • はしごで ↑ を長押し','Click the school door • ドアから出入り']){
+ for(let msg of ['★ School stars and hints • 星をタップしてヒントを見よう','Click to walk or use ← → / A D • クリックで移動','Space / ↑ to jump • ジャンプ','Click ! to talk. Click a character for actions. • キャラクターをクリック','N opens the notebook • ノートで作ろう','B opens the dictionary • 赤い本は辞書。日本語でもさがせるよ','Rope: drop it on one thing, then drag the end to another • ロープで２つのものをつなごう','Glue: drop it on something, then stick things together • のりでくっつけよう','Drag objects • ドラッグで移動','Click a nearby object for actions • 物をクリック','X to drop or get off • X ではなす・おりる','T to throw • T で投げる','Try a hungry cat and fish • おなかがすいたねこに魚','Flying • ↑ ↓ / W S または 空をタップ','Drag to hover • 飛ぶものをドラッグして止めよう','Hold ↑ on a ladder • はしごで ↑ を長押し','Click the school door • ドアから出入り']){
  let p=document.createElement('p');p.textContent=msg;d.append(p)}
  const b=document.createElement('button');b.textContent='Settings  設定';b.onclick=()=>{dialog.close();settings()};d.append(b)
 }
@@ -138,7 +143,7 @@ function settings(){
  keys={};drag=dest=route=selected=null
  dialog.className='settings'
  $('#title').textContent='Settings  設定'
- $('#subject').textContent='★ '+friends.filter(o=>o.done).length+' / '+friends.length
+ $('#subject').textContent='★ '+friends.filter(o=>o.star).length+' / '+friends.length
  $('form').style.display='none';$('#tabs').hidden=$('#matches').hidden=true
  const list=$('div'),note=$('p')
  function option(text,fn){
@@ -158,7 +163,7 @@ function settings(){
   option('Confirm reset  リセットする',()=>{
    resetting=true
    try{
-    if(all){localStorage.removeItem(tutorialKey);localStorage.removeItem(saveKey)}
+    if(all){localStorage.removeItem(tutorialKey);localStorage.removeItem(saveKey);localStorage.removeItem(favouriteKey)}
     else localStorage[saveKey]=JSON.stringify({version:3,room:0,stars:[],badges:[],words:[...discovered]})
     localStorage.removeItem('eigoSchool')
    }catch{resetting=false;note.textContent='保存できませんでした。';return}

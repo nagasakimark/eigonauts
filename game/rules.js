@@ -3,7 +3,7 @@ const kindOf=o=>catalog[o.name].kind
 const effects={singing:['music'],dancing:['rhythm'],living:['alive'],flying:['airborne','portable'],
  small:['portable'],light:['portable'],tiny:['portable'],giant:['tall'],huge:['tall'],
  kind:['friendly'],gentle:['friendly'],funny:['friendly'],smart:['repair'],angry:['scary'],round:['rolls'],
- delicious:['edible','snack'],shiny:['glow'],burning:['glow'],high:['airborne'],fun:['friendly'],sunny:['sunlight'],rainy:['rain'],windy:['wind'],glowing:['glow'],electric:['glow','shock']}
+ delicious:['edible','snack'],shiny:['glow'],burning:['glow','hazard'],high:['airborne'],fun:['friendly'],sunny:['sunlight'],rainy:['rain'],windy:['wind'],glowing:['glow'],electric:['glow','shock']}
 // A material word changes what a thing is made of, so a wooden car burns and a metal apple cannot be eaten.
 const madeWords={wooden:'wood',metal:'metal'}
 const madeNow=o=>madeWords[o.mods.find(m=>madeWords[m])]
@@ -69,6 +69,8 @@ function compiled(o){
  // Light enough for the wind to carry.
  if(catalog[o.name].kg<=1&&!tags.has('heavy')&&!tags.has('alive'))tags.add('airy')
  if(tags.has('burning')&&!tags.has('alive'))tags.add('flame')
+ // A big hunter frightens people. A cat or a spider does not.
+ if(tags.has('predator')&&mass(o)>=30)tags.add('fierce')
  const heat=heatOf(o,tags)
  if(heat<0)tags.add('cooling')
  if(heat>=20)tags.add('cozy')

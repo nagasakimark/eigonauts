@@ -51,7 +51,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
   await click(456,await p.evaluate(()=>marker(friends[16])))
   await p.waitForFunction(()=>focusNPC===friends[16])
   for(const word of ['red ball','blue tree','yellow star']){
-   await p.keyboard.press('n');await p.locator('input').fill(word);await p.keyboard.press('Enter')
+   await p.keyboard.press('n');await p.locator('form input').fill(word);await p.keyboard.press('Enter')
    await p.waitForFunction(()=>objects.at(-1).grounded)
   }
   await p.waitForFunction(()=>friends[16].done)

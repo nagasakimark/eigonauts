@@ -32,7 +32,7 @@ function doorCue(exit){
  const x=exit.x,near=Math.abs(player.x-x)<155
  if(exit.to>=3&&exit.to!==areaOf(exit.to).start){
   const tasks=friends.filter(o=>o.room===exit.to)
-  tasks.forEach((o,i)=>star(x-21+42*i,202,17,o.done?gold:'#a28479'))
+  tasks.forEach((o,i)=>star(x-21+42*i,202,17,o.star?gold:'#a28479'))
  }
  if(near)part(x,563,0,()=>cut('M-59 0L-61 -208 60 -212 57 0Z','#ffe97740',4,'#ffec79'))
  // Each door has one sign, in both languages. The arrow says it can be used.

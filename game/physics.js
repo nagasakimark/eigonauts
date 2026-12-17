@@ -27,8 +27,9 @@ function bounceOf(o,speed,ground,list){
 function physics(list,dt){
  for(const o of list){
   o.walk=false;o.bounced=false
+  if(drag?.o===o)o.roam=null
   if(drag?.o===o&&drag.moved)o.hang=false
-  if(equipped(o)||o.hang||drag?.o===o&&drag.moved)continue
+  if(equipped(o)||o.hang||ropeLink(o)?.b||drag?.o===o&&drag.moved)continue
   if(airborne(o)){fly(o,dt);continue}
   const wasFlying=!!o.flight
   o.flight=null
@@ -58,7 +59,7 @@ function separate(list,dt){
  for(let i=0;i<solid.length;i++)for(let j=i+1;j<solid.length;j++){
   const a=solid[i],b=solid[j],wide=w=>Math.min(catalog[w.name].width,60)*size(w)*.8
   const gap=wide(a)+wide(b)-Math.abs(a.x-b.x)
-  if(gap<=0||Math.abs(a.y-b.y)>20)continue
+  if(gap<=0||Math.abs(a.y-b.y)>20||glued(a,b))continue
   const push=Math.min(gap,220*dt),side=a.x<b.x||a.x===b.x?-1:1,share=mass(b)/(mass(a)+mass(b))
   a.x=clamp(a.x+side*push*share,55,widths[room]-55);b.x=clamp(b.x-side*push*(1-share),55,widths[room]-55)
  }

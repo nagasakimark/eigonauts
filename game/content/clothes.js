@@ -77,7 +77,7 @@ words('Clothes','thing',{
   const one=(x,y,tone)=>part(x,y,0,()=>{const d='M-14 -66L12 -68L11 -32Q20 -24 32 -20Q42 -10 32 0L2 1Q-16 0 -15 -20Z';cut(d,f);cut('M30 -21Q42 -10 32 0L22 0Q20 -14 30 -21Z',red,2.2);cut('M-15 -24Q-4 -18 -2 1Q-16 0 -15 -24Z',red,2.2);if(tone)cut(d,shade,0);path([-16,-70,14,-72,14,-58,-15,-57],cream,2.8);for(const y2 of [-48,-39])path([-14,y2,11,y2-1,11,y2+4,-14,y2+5],gold,0)})
   one(-18,-4,true);one(8,0)
  }},
- skirt:{jp:'スカート',aka:['sarong','petticoat','denim skirt','gypsie skirt'],made:'fabric',fits:['lovely','fancy'],is:['purple'],kg:0.2,worn:[22,.56],does:['wearable'],
+ skirt:{jp:'スカート',aka:['sarong','petticoat','denim skirt'],made:'fabric',fits:['lovely','fancy'],is:['purple'],kg:0.2,worn:[22,.56],does:['wearable'],
   color:'#b56bc0',height:68,width:54,draw(o,t,f){
   cut('M-24 -62L24 -64L50 -10Q38 0 26 -5Q14 3 0 -3Q-14 4 -26 -3Q-40 2 -50 -8Z',f);cut('M10 -62L24 -64L50 -10Q38 0 26 -5Z',shade,0);line([-11,-56,-24,-8],2.2);line([2,-56,2,-8],2.2);line([14,-57,28,-11],2.2);path([-26,-66,26,-68,27,-55,-27,-53],gold,2.8);oval(-16,-60,3,3,cream,1.6)
  }},
@@ -86,7 +86,7 @@ words('Clothes','thing',{
   cut('M-44 -42Q-34 -46 -20 -42Q-12 -30 10 -27Q42 -24 48 -10L-44 -8Z',f);cut('M-44 -20Q0 -10 46 -16L48 -10L-44 -8Z',shade,0);path([-16,-38,-2,-29,-24,-10,-34,-11],cream,2.2);path([4,-28,15,-26,2,-10,-9,-11],cream,2.2)
   for(const i of [0,1,2])line([-8+i*8,-38+i*3,0+i*8,-41+i*4],2.6);path([-46,-10,49,-11,48,-5,-45,-4],ink,0);for(const x of [-38,-22,10,24,38])path([x-5,-5,x+5,-5,x+3,2,x-3,2],gold,1.8)
  }},
- ribbon:{jp:'リボン',made:'fabric',fits:['fancy'],is:['pink','cute'],kg:0.01,worn:[150,.5],does:['wearable','party'],
+ ribbon:{jp:'リボン',made:'fabric',fits:['fancy'],is:['pink','cute'],kg:0.01,worn:[150,.5],does:['ties','wearable','party'],
   color:'#ef5f86',height:76,width:54,draw(o,t,f){
   path([-6,-42,-26,-4,-14,-8,-6,0,4,-38],f);path([6,-42,26,-5,14,-8,7,0,-4,-38],f);path([12,-36,26,-5,14,-8,7,0,2,-30],shade,0);cut('M-4 -46Q-30 -78 -46 -70Q-56 -50 -46 -30Q-28 -26 -4 -46Z',f);cut('M4 -46Q30 -78 46 -71Q56 -50 46 -31Q28 -26 4 -46Z',f);cut('M-12 -46Q-28 -50 -38 -44M12 -46Q28 -50 38 -45',null,2.4);cut('M-38 -62Q-32 -66 -24 -62',null,3.4,rim);path([-9,-54,9,-55,10,-38,-9,-37],f,3.2)
  }},

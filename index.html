@@ -17,6 +17,11 @@
   <form><input maxlength="74" autocomplete="off" autocapitalize="none" autocorrect="off" enterkeyhint="done" lang="en" spellcheck="false" aria-label="English words"><button id="ok">Create</button></form>
   <p aria-live="polite"></p><section id="matches"></section><nav id="tabs"></nav><div></div>
  </section>
+ <section id="dictionary" aria-label="Dictionary">
+  <header><strong>Dictionary <small>辞書</small></strong><input id="search" type="text" maxlength="40" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="search" placeholder="英語か日本語で さがす　dog / いぬ" aria-label="Search in English or Japanese"><button id="shut" aria-label="Close">×</button></header>
+  <nav id="ways"></nav>
+  <section id="pages"><nav id="side"></nav><section id="shelf"></section><aside id="entry"></aside></section>
+ </section>
 </dialog>
 <script src="game/registry.js"></script>
 <script src="game/content/animals.js"></script>
@@ -58,12 +63,15 @@
 <script src="game/instruments.js"></script>
 <script src="game/discovery.js"></script>
 <script src="game/notebook.js"></script>
+<script src="game/dictionary-data.js"></script>
+<script src="game/dictionary.js"></script>
 <script src="game/actions.js"></script>
 <script src="game/changes.js"></script>
 <script src="game/reactions.js"></script>
 <script src="game/behaviour.js"></script>
 <script src="game/flight.js"></script>
 <script src="game/physics.js"></script>
+<script src="game/links.js"></script>
 <script src="game/world.js"></script>
 <script src="game/menu.js"></script>
 <script src="game/controls.js"></script>

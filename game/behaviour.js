@@ -24,6 +24,20 @@ function want(o){
  if(!o.done&&goalOf(o)?.action==='eat'&&!o.fed)return goalOf(o).need
  return has(o,'hungry')?'hungry':has(o,'thirsty')?'thirsty':null
 }
+// A cheetah is fast and a snail is slow without being told.
+const gait=o=>pace(o)*(inborn(o).includes('fast')?1.4:inborn(o).includes('slow')?.5:1)
+// Who would this one run after? Hunters chase prey. Scary creatures chase people too. Nobody gets hurt.
+function quarry(o){
+ const tags=facts(o)
+ if(!loose(o)||o.bag||['friendly','helper','broken','frozen','full'].some(t=>tags.has(t)))return null
+ const hunts=tags.has('predator'),haunts=tags.has('scary')||tags.has('fierce')
+ if(!hunts&&!haunts)return null
+ return a=>{
+  const t=facts(a)
+  return t.has('alive')&&!t.has('brave')&&!t.has('scary')&&!(a.escaped>clock)&&
+   (t.has('prey')&&mass(a)<mass(o)*6||haunts&&t.has('human'))
+ }
+}
 function closest(o,list,test,radius){
  let best=null
  for(const a of list){
@@ -43,6 +57,9 @@ function planActors(list){
    reserved.add(o.intent.item);continue
   }
   if(o.intent?.kind==='steal'&&has(o,'bad')&&objects.includes(o.intent.item)&&o!==drag?.o&&!equipped(o))continue
+  if(o.intent?.kind==='chase'&&clock<o.intent.until&&objects.includes(o.intent.item)&&here(o.intent.item)&&o!==drag?.o&&!equipped(o)&&
+   !equipped(o.intent.item)&&o.intent.item!==drag?.o&&!has(o,'sleepy')&&quarry(o)?.(o.intent.item))continue
+  if(o.intent?.kind==='chase')o.puff=clock+5+3*Math.random() // out of breath
   o.intent=null
   if(o.flight&&!o.flight.roam||!facts(o).has('alive')||o===player||o===gear.ride||o===drag?.o||o.bag||o.chew>0)continue
   if(o.id!=null&&(!o.met||o.done||goalOf(o).action!=='eat'))continue
@@ -50,14 +67,16 @@ function planActors(list){
   if(has(o,'sleepy')&&!need)continue
   if(need){
    const item=closest(o,list,a=>!reserved.has(a)&&accepts(o,a,need),460)
-   if(item){reserved.add(item);o.intent={kind:need,item}}
-   continue
+   if(item){reserved.add(item);o.intent={kind:need,item};continue}
+   if(o.id!=null)continue
   }
   if(!loose(o))continue
   if(o.afraid&&o.threat){
    o.intent={kind:'flee',item:o.threat}
    continue
   }
+  const hunted=!(o.puff>clock)&&quarry(o),runner=hunted&&closest(o,list,hunted,360)
+  if(runner){o.intent={kind:'chase',item:runner,until:clock+5};react(o,'speed',1.1);continue}
   // A bad character grabs something small, runs off with it and laughs.
   if(has(o,'bad')){
    o.rest=(o.rest||0)-1
@@ -74,7 +93,7 @@ function planActors(list){
    if(toy){reserved.add(toy);o.intent={kind:'fetch',item:toy};continue}
   }
   if(likes?.length){
-   const item=closest(o,list,a=>likes.some(k=>facts(a).has(k)),555)
+   const item=closest(o,list,a=>likes.some(k=>k!=='prey'&&facts(a).has(k)),555)
    if(item)o.intent={kind:'follow',item}
   }
  }
@@ -83,6 +102,7 @@ function act(o,dt){
  if(has(o,'frozen')&&o!==player)return
  if(o===drag?.o||o===gear.ride||o.arriving||o===gear.hand||o===gear.hat)return
  if(o.intent){
+  o.roam=null
   const {kind,item}=o.intent
   if(!facts(o).has('alive')||!objects.includes(item)||!here(item)||item===drag?.o||equipped(item)||Math.abs(o.x-item.x)>=660||(!airborne(o)&&!airborne(item)&&!closeTo(o,item,660))||has(item,'invisible')){
    o.intent=null;return
@@ -105,7 +125,22 @@ function act(o,dt){
    return
   }
   if(kind==='flee'){
-   walkTo(o,clamp(o.x+(o.x<item.x?-100:100),55,widths[room]-55),dt);return
+   // Cornered? Jump over whatever it is and run the other way.
+   let way=o.x<item.x?-1:1
+   if(o.dash?.until>clock)way=o.dash.way
+   else if((o.x<=62&&way<0||o.x>=widths[room]-62&&way>0)&&Math.abs(o.x-item.x)<170){
+    way=-way;o.dash={way,until:clock+1.3}
+    if(!airborne(o)){o.vy=-620;o.grounded=false}
+   }
+   walkTo(o,clamp(o.x+way*100,55,widths[room]-55),dt,o.dash?.until>clock?1.7:1.2);return
+  }
+  if(kind==='chase'){
+   if(Math.abs(o.x-item.x)>58||Math.abs(o.y-item.y)>110){walkTo(o,item.x,dt,1.4);return}
+   // Tag! The one who was caught hops away and gets a head start.
+   o.joy=1.6;o.puff=clock+7+4*Math.random();o.intent=null
+   item.escaped=clock+5;react(item,'surprised',1.2);burst(item.x,item.y-40)
+   if(loose(item)&&!airborne(item)){item.vy=-430;item.grounded=false}
+   return
   }
   const feeding=kind==='hungry'||kind==='thirsty'
   if(airborne(item)?Math.abs(o.x-item.x)>=68:!closeTo(o,item,feeding?45:68)){walkTo(o,item.x,dt);return}
@@ -118,9 +153,42 @@ function act(o,dt){
   }
   return
  }
- if(loose(o)&&!airborne(o)&&!o.bag&&(has(o,'living')||has(o,'active'))&&facts(o).has('alive')&&!has(o,'sleepy')&&!o.chew){
-  o.x=clamp(o.x+Math.sin(clock*2+o.phase)*dt*70*pace(o),55,widths[room]-55);o.walk=true
+ stroll(o,dt)
+}
+// With nothing to do, people and animals potter about: a few steps, a rest, a look the other way.
+// They stay near the place where the student left them. Characters with a request hardly leave their spot.
+let restless=true
+function stroll(o,dt){
+ const asks=o.id!=null
+ if(!restless||o===player||o.bag||!facts(o).has('alive')||airborne(o)||asks&&(goalOf(o).action==='kite'||!o.grounded&&o.y<floor||o===focusNPC||route===o||o.trying)||
+  !asks&&!o.grounded||['sleepy','frozen','broken'].some(m=>has(o,m))||o.chew>0||o.dance||o.afraid){o.roam=null;return}
+ const r=o.roam??={home:asks?questBy[o.id].x:o.x,until:clock+1.2+2.5*Math.random(),to:null},busy=has(o,'active')||has(o,'excited')
+ if(r.to==null){
+  if(clock<r.until)return
+  r.until=clock+(busy?.3:1.5)+(busy?.8:4)*Math.random()
+  if(Math.random()<.25){o.dir=-(o.dir||1);return}
+  const reach=asks?22:busy?190:130,to=clamp(r.home+(2*Math.random()-1)*reach,60,widths[room]-60)
+  if(Math.abs(to-o.x)>14&&footing(o,o.x+Math.sign(to-o.x)*14))r.to=to
+  return
  }
+ const gap=r.to-o.x,step=Math.sign(gap)*Math.min(Math.abs(gap),dt*72*gait(o)*(busy?1.6:1))
+ if(Math.abs(gap)<2||!footing(o,o.x+step)){
+  r.to=null
+  // Two that stop near each other look at each other.
+  const other=objects.find(a=>a!==o&&here(a)&&!equipped(a)&&facts(a).has('alive')&&Math.abs(a.x-o.x)<170&&Math.abs(a.y-o.y)<60)
+  if(other)o.dir=Math.sign(other.x-o.x)||o.dir
+  return
+ }
+ o.dir=Math.sign(step);o.walk=true;o.x+=step
+}
+// Is there still something underfoot over there? Nobody walks off a table.
+function footing(o,x){
+ if(o.y>=floor-2||o.id!=null)return true
+ const from=o.x
+ o.x=x
+ const ground=floorAt(o,o.y,objects.filter(here))
+ o.x=from
+ return Math.abs(ground-o.y)<3
 }
 let thinkIn=0
 function simulate(state,dt){

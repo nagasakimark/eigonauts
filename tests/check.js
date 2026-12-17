@@ -35,13 +35,21 @@
  for(const [alias,name] of Object.entries(aliases))if(alias.includes(' ')&&axes.has(alias.split(' ')[0])&&!(name.includes(' ')&&name.split(' ')[0]===alias.split(' ')[0]))say(name,'alias "'+alias+'" starts with an adjective, so that adjective would stop working')
  for(const [alias,name] of Object.entries(aliases))if(axes.has(alias)&&!['orange','light'].includes(alias))say(name,'alias "'+alias+'" is also an adjective')
  for(const [book,list] of Object.entries(textbook))for(const w of list)if(!catalog[w]&&!axes.has(w))say(book,'lists "'+w+'", which is not in the game')
+ // The dictionary: one page for each word, and a reading when the meaning has kanji.
+ const placed=bookGroups.flatMap(g=>g.pages.flatMap(p=>p.words))
+ for(const w of [...nouns,...adjectives]){
+  const n=placed.filter(a=>a===w).length
+  if(n!==1)say(w,n?'is on '+n+' dictionary pages':'needs a page in game/dictionary-data.js')
+  if(/[一-龠]/.test(readings[w]?splitJapanese(readings[w]).join(''):japanese[w]))say(w,'needs a reading in game/dictionary-data.js')
+ }
+ for(const w of placed)if(!japanese[w])say(w,'is in the dictionary but not in the game')
  // Every trait, material and rule must connect to something real.
  const engine=fs.readdirSync('game').filter(f=>f.endsWith('.js')&&f!=='registry.js').map(f=>fs.readFileSync('game/'+f,'utf8')).join('\n')
  for(const t of Object.keys(traits)){
   if(!new RegExp("['\" ]"+t+"['\" ]").test(engine)&&!Object.values(catalog).some(w=>[...w.eats||[],...w.likes||[]].includes(t)))say('trait '+t,'nothing in the game reads it')
   if(!['alive'].includes(t)&&!Object.keys(catalog).some(n=>baseFacts.get(n).includes(t)))say('trait '+t,'no word has it')
  }
- const derived=new Set(['soaks','metal','burns','airy','rhythm','cooling','cooled','airborne','portable','tall'])
+ const derived=new Set(['soaks','metal','burns','airy','rhythm','cooling','cooled','airborne','portable','tall','fierce'])
  for(const r of reactionTable){
   for(const t of [r.on,r.not,r.near,r.unless].flatMap(s=>s?s.split(' '):[]))if(!traits[t]&&!axes.has(t)&&!derived.has(t))say('rule '+r.does,'unknown trait "'+t+'"')
   if(!r.feels&&!outcomes[r.does])say('rule '+r.does,'has no outcome')

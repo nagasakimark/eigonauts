@@ -29,7 +29,7 @@ function detach(slot){
  player.grounded=false
 }
 function allows(o,slot){
- if(!o||has(o,'melted')||!loose(o)||o.bag&&!(o.carry&&slot==='hand')||!here(o)||!objects.includes(o)||has(o,'broken'))return false
+ if(!o||ropeLink(o)||has(o,'melted')||!loose(o)||o.bag&&!(o.carry&&slot==='hand')||!here(o)||!objects.includes(o)||has(o,'broken'))return false
  const tags=facts(o)
  if(slot==='hand')return mass(o)<=capacity(player)&&!tags.has('alive')&&!has(o,'hot')
  if(slot==='hat')return tags.has('wearable')&&!tags.has('alive')&&size(o)<=size(player)*1.6
@@ -66,6 +66,7 @@ function release(){
 // Resolve a pair at release. Ordinary Carry/Wear/Ride actions still use allows().
 function dropActions(item,target,add){
  const tags=facts(target)
+ linkDropActions(item,target,add)
  if(would('mend',item,target))add('Repair','直す',()=>repairObject(target))
  if(would('grow',item,target))add('Grow','育てる',()=>{target.growthBoost=3})
  if(would('wash',item,target))add('Wash','洗う',()=>outcomes.wash(target))
@@ -92,13 +93,15 @@ function contextual(o,add){
  if(o===player){
   if(gear.hand)add('Throw','投げる',toss)
   for(const [slot,item] of Object.entries(gear))if(item)add('Release '+item.name,'はなす',()=>detach(slot))
+  linkActions(player,add)
   return
  }
  const need=want(o)
  if(gear.hand&&facts(o).has('alive')&&need&&accepts(o,gear.hand,need)&&closeTo(player,o,235)){
   add('Give '+gear.hand.name,'あげる',()=>consume(o,gear.hand,need))
  }
- if(!loose(o)||o.bag&&!o.carry)return
+ linkActions(o,add)
+ if(!loose(o)||ropeLink(o)||o.bag&&!o.carry)return
  const slot=slotOf(o)
  if(slot==='hand')add('Throw','投げる',toss)
  if(slot){add(slot==='ride'?'Get off':'Drop','はなす',()=>detach(slot));return}

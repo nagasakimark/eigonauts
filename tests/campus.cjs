@@ -35,7 +35,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
   })
   assert.deepEqual(report,[])
   console.log('All nouns and the briefcase passed blue/red pixel coverage and removal')
-  const enter=async text=>{await p.fill('input',text);await key('Enter')}
+  const enter=async text=>{await p.fill('form input',text);await key('Enter')}
   const make=async text=>{await key('n');await enter(text)}
   await make('flying box')
   await wait(()=>objects.at(-1).flight)

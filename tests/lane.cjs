@@ -15,7 +15,7 @@ try{
   await p.waitForFunction(()=>!reward&&!dialog.open)
   await p.evaluate(id=>{const o=friend[id];objects=objects.filter(a=>!loose(a)||a.bag);if(room!==o.room){room=player.room=o.room}player.x=o.x-135;player.y=floor;dest=null;o.met=true;focusNPC=o},id)
  }
- const type=async w=>{await p.keyboard.press('n');await p.locator('input').fill(w);await p.keyboard.press('Enter');await p.waitForFunction(()=>!dialog.open)}
+ const type=async w=>{await p.keyboard.press('n');await p.locator('form input').fill(w);await p.keyboard.press('Enter');await p.waitForFunction(()=>!dialog.open)}
  const won=async(id,n)=>{await p.waitForFunction(id=>friend[id].done,id,{timeout:9000});if(n){await p.waitForTimeout(700);await shot(n)}}
  // A wrong answer gets a confused look, never silence.
  await meet('lights');await type('apple');await p.waitForFunction(()=>friend.lights.mood?.kind==='confused',null,{timeout:5000});await shot('confused')

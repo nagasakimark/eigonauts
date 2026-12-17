@@ -17,6 +17,7 @@ for(const [,file] of fs.readFileSync('index.html','utf8').matchAll(/<script src=
 const load=file=>vm.runInContext(fs.readFileSync('tests/'+file,'utf8'),context,{filename:'tests/'+file})
 load('check.js')
 vm.runInContext(`
+restless=false // characters stand still until tests/alive.js
 assert.equal(scene,'title');showMap();beginLesson();taught=true;enterSchool()
 function tick(t){for(let i=0;i<60*t;i++)update(1/60)}
 function enter(w,o){notebook(o);input.value=w;$('form').onsubmit({preventDefault(){}});assert(!dialog.open)}
@@ -104,3 +105,4 @@ load('systems.js')
 load('expect.js')
 load('solutions.js')
 load('saves.js')
+load('alive.js')

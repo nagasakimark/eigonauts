@@ -7,4 +7,4 @@ const areas={
 }
 const areaOf=id=>Object.values(areas).find(a=>id in a.rooms)||areas.school
 const friendsOf=area=>friends.filter(o=>o.room in area.rooms)
-const starsIn=area=>friendsOf(area).filter(o=>o.done).length
+const starsIn=area=>friendsOf(area).filter(o=>o.star).length
