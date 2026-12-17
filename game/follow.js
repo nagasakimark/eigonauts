@@ -54,6 +54,7 @@ function warmTo(o,by=player){
 // Shy ones keep away from the player. Sitting still for a while helps, and so does something nice.
 function stepShy(o,dt){
  if(!o.shy||o.trust||equipped(o)||o.perch||!facts(o).has('alive'))return false
+ if(['friendly','brave','kind','happy','sleepy'].some(m=>has(o,m)))return warmTo(o),false
  const gap=Math.abs(player.x-o.x),quiet=!player.walk&&player.grounded&&!gear.ride
  if(gap<330&&quiet&&!o.afraid){if((o.calm=(o.calm||0)+dt)>7)warmTo(o)}else if(!quiet)o.calm=Math.max(0,(o.calm||0)-dt)
  if(tempted(o)&&gap<120&&quiet){if((o.lured=(o.lured||0)+dt)>1.2)warmTo(o)}else o.lured=0

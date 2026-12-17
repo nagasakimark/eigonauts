@@ -1,0 +1,12 @@
+{const {ways,wrong,put,hold,use,word,give,go,until}=L
+ ways('lost-cat',{scissors:(o,{bush})=>use('scissors',bush),dog:(o,{bush})=>put('dog',bush.x-110),'magnifying glass':(o,{bush})=>put('magnifying glass',bush.x-80),'small bush':(o,{bush})=>word(bush,'small')},0);wrong('lost-cat',{apple:(o,{bush})=>put('apple',bush.x-80)},0)
+ ways('lost-cat',{trampoline:(o,{cat})=>put('trampoline',cat.x),superhero:(o,{cat})=>put('superhero',cat.x-200),brave:(o,{cat})=>word(cat,'brave'),axe:(o,{tree})=>use('axe',tree)},1);wrong('lost-cat',{rock:(o,{cat})=>put('rock',cat.x-200)},1)
+ const rough=f=>Object.assign((o,c)=>{c.cat.perch=null;c.cat.y=groundAt(c.cat.x);f(o,c)},{notes:{rough:true}})
+ ways('lost-cat',{fish:rough((o,{cat})=>{hold('fish');for(let i=0;i<40&&!cat.trust;i++){dest=cat.x-70;tick(.4)}}),yarn:rough((o,{cat})=>give('yarn',cat)),friendly:rough((o,{cat})=>word(cat,'friendly'))},2)
+ const home=act=>(o,c)=>{c.cat.perch=null;c.cat.x=1400;c.cat.y=groundAt(1400);c.cat.trust=true;go(1340);act(o,c);tick(.4);invite(c.cat);dest=200;until(()=>player.x<220,12)}
+ ways('lost-cat',{carry:home((o,{cat})=>attach(cat,'hand')),'frozen puddle':home((o,{puddle})=>word(puddle,'frozen')),'dry puddle':home((o,{puddle})=>word(puddle,'dry')),bridge:home((o,{puddle})=>put('bridge',puddle.x))},3);wrong('lost-cat',{'through the water':home(()=>{})},3)
+ ways('honey-bear',{flower:(o,{tree})=>put('flower',tree.x-150),smoke:(o,{tree})=>put('smoke',tree.x),'friendly bees':(o,{b1,b2})=>{word(b1,'friendly');word(b2,'friendly')},'brave me':(o,{tree})=>{player.mods=['brave'];go(tree.x-60)}},0);wrong('honey-bear',{rock:(o,{tree})=>put('rock',tree.x)},0)
+ ways('honey-bear',{ball:(o,{hive})=>{go(2560);throwAt(hold('ball'),hive,player)},axe:(o,{tree})=>use('axe',tree),superhero:(o,{tree})=>put('superhero',tree.x-160),shake:(o,{tree})=>{go(tree.x-50);rowsFor(null,tree).find(v=>v.en==='Shake').run(null,tree,player)}},1);wrong('honey-bear',{rock:(o,{tree})=>put('rock',tree.x-200)},1)
+ ways('honey-bear',{honey:(o,{bear})=>put('honey',bear.x-80),'give honey':(o,{bear})=>give('honey',bear),'carry the hive':(o,{bear,hive})=>{hive.perch=null;go(hive.x-40);attach(hive,'hand');go(bear.x-110)}},2);wrong('honey-bear',{rock:(o,{bear})=>put('rock',bear.x-100)},2)
+ ways('honey-bear',{soap:(o,{bear})=>use('soap',bear),hose:(o,{bear})=>put('hose',bear.x-100),clean:(o,{bear})=>word(bear,'clean'),rain:(o,{bear})=>put('rain',bear.x,100)},3);wrong('honey-bear',{apple:(o,{bear})=>put('apple',bear.x-90)},3)
+ L.finish('woods')}

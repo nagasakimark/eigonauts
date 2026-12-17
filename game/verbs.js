@@ -176,6 +176,7 @@ const verbs=[
  {en:'Help',jp:'助ける',tool:'helper',on:'alive sick',now:true,kind:true,run:(i,o)=>outcomes.heal(o)},
  {en:'Put out',jp:'火を消す',tool:'irrigate water',on:'flame',now:true,kind:true,run:pour},
  {en:'Wash',jp:'洗う',tool:'irrigate water cleans',on:'dirty',now:true,kind:true,run:(i,o)=>{splash(i,o);outcomes.wash(o);if(i.inside)pour(i,o);lose(o,'wet');gain(o,'clean')}},
+ {en:'Wash',jp:'洗う',tool:'irrigate water cleans',on:'sticky',not:'dirty',now:true,kind:true,when:(i,o)=>has(o,'sticky'),run:(i,o)=>{splash(i,o);if(i.inside)pour(i,o);lose(o,'sticky');gain(o,'clean')}},
  {en:'Water',jp:'水をやる',tool:'irrigate water',on:'plant',not:'broken',now:true,kind:true,run:pour},
  {en:'Grow',jp:'育てる',tool:'cultivate',on:'plant',not:'broken',now:true,run:(i,o)=>{o.growthBoost=3;burst(o.x,o.y-20)}},
  {en:'Dry',jp:'かわかす',tool:'drying',on:'wet',not:'plant',now:true,kind:true,run:(i,o)=>{lose(o,'wet');o.damp=null;burst(o.x,o.y-40)}},

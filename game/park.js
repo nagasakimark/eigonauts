@@ -189,8 +189,8 @@ function pondRoom(){
  path([0,688,1280,688,1280,H,0,H],spring.soil,0);const lip='M-5 648'+Array.from({length:24},(_,i)=>`L${i*58-4} 666Q${i*58+25} ${692+7*Math.sin(i*5)} ${i*58+54} 666`).join('');cut(lip+'L1340 648Z',spring.grassDark,3.4)
  part(640,0,0,()=>{for(const x of [-64,0,64])path([x-6,586,x-5,520,x+5,520,x+7,586],spring.logDark,3);timber(-92,534,184,18,'#d9a264',-3);timber(-100,552,200,20,'#c98f55',-3)})
  for(const [x,n] of [[206,4],[1170,5],[452,3]])for(let i=0;i<n;i++){const a=x+i*15,h=66+18*Math.sin(i*4+x);line([a,562,a+5*Math.sin(i*3),562-h],4);c.strokeStyle='#5f9440';c.stroke();oval(a+5*Math.sin(i*3),562-h-7,5,14,'#8f5a3c',2.4)}
- door(130,565,'PARK')
- treetop(58,560,.42,'#83b45c');treetop(1240,560,.5,'#83b45c')
+ door(130,565,'PARK');door(1180,565,'WOODS')
+ treetop(58,560,.42,'#83b45c');treetop(1262,562,.34,'#83b45c')
 }
 function pondEffects(stars){
  for(let i=0;i<9;i++){const x=300+(i*211)%900,y=492+(i*23)%56;if(x>680&&x<1000&&y<540)continue;line([x+6*Math.sin(clock+i),y,x+34+6*Math.sin(clock+i),y],2.4);c.strokeStyle='#ffffffbb';c.stroke()}

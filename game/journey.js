@@ -58,7 +58,7 @@ function mapClick(x,y){
  if(x<200&&y>624){overview=true;noteUntil=0;return}
  if(y<100&&x<176)return showTitle()
  if(x>185&&x<442&&y>273&&y<552)return beginLesson()
- const near=levels.find(l=>!l.region&&Math.abs(x-l.pin[0])<90&&y>l.pin[1]-70&&y<l.pin[1]+100)
+ const near=levels.find(l=>!l.region&&!l.into&&Math.abs(x-l.pin[0])<90&&y>l.pin[1]-70&&y<l.pin[1]+100)
  if(near){
   if(taught)return enterArea(areas[near.id])
   mapNote='まずは ① の草原で遊び方をおぼえよう！'
