@@ -38,7 +38,7 @@ function render(){
  if(dest!=null){oval(dest,groundAt(dest),17,6,gold,2)}
  drawSpots();drawScenery();drawTrails()
  let local=objects.filter(a=>here(a)&&a!==placing?.o&&!hidden(a)&&!knocked(a))
- for(let o of local)if(!equipped(o)&&!o.mount)part(o.x,groundAt(o.x)+2,slopeAt(o.x),()=>oval(0,0,42*size(o),7,'#28243736',0))
+ for(let o of local)if(!equipped(o)&&!o.mount)part(o.x,(o.grounded&&o.y<groundAt(o.x)-30&&!o.perch?o.y:groundAt(o.x))+2,o.y<groundAt(o.x)-30?0:slopeAt(o.x),()=>oval(0,0,42*size(o),7,'#28243736',0))
  drawSceneActors(local)
  drawGloom();drawCompany(local);drawSceneName()
  for(let o of friends.filter(here)){

@@ -77,7 +77,7 @@
  pairs.forEach((p,i)=>{if(pairs.indexOf(p)!==i)say('recipe '+p,'is listed twice')})
  for(const n of [...buried,...inThePond,...places.flatMap(p=>p.gives||[]),...doodleArt])if(!catalog[n])say('places.js','"'+n+'" is not in the game')
  for(const m of meets){for(const k of [m.a,m.b])if(!real(k))say('meeting','unknown "'+k+'"');for(const t of [m.says,m.answer])if(t&&!lines[t])say('meeting','"'+t+'" needs Japanese in lines')}
- for(const f of ['verbs','company','places','actions','menu','heights','follow','barriers','missions','fresh'])for(const [,t] of fs.readFileSync('game/'+f+'.js','utf8').matchAll(/say\([a-z]+,'([^']+)'/g))if(!lines[t])say(f+'.js','"'+t+'" needs Japanese in lines')
+ for(const f of ['verbs','company','places','actions','menu','heights','follow','barriers','missions','fresh',...levels.map(l=>'levels/'+l.id)])for(const [,t] of fs.readFileSync('game/'+f+'.js','utf8').matchAll(/say\([a-z]+,'([^']+)'/g))if(!lines[t])say(f+'.js','"'+t+'" needs Japanese in lines')
  for(const v of [...verbs,...spotVerbs]){
   for(const t of [...v.tools,...v.ons||[],...v.nots||[]])if(t!=='any'&&!traits[t]&&!purposes[t]&&!axes.has(t)&&!['soaks','metal','burns'].includes(t))say('verb '+v.en,'unknown ability "'+t+'"')
   if(iconFor(v.en)===icons.Go)say('verb '+v.en,'needs a picture in game/menu.js')

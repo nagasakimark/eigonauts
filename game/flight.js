@@ -3,7 +3,7 @@ function piloting(){return has(player,'flying')||!!gear.ride&&has(gear.ride,'fly
 function airborne(o){return o===player?piloting():facts(o).has('airborne')}
 function ceiling(o){
  const seat=o===player&&gear.ride?seatHeight(gear.ride):0
- return Math.min(groundAt(o.x)-42,camY+Math.max(100,rigHeight(o)*size(o)+seat+18))
+ return Math.min(groundAt(o.x)-42,(o===player?-(rise[room]||0):camY)+Math.max(100,rigHeight(o)*size(o)+seat+18))
 }
 const roamer=o=>o!==player&&loose(o)&&!o.bag&&facts(o).has('alive')&&(has(o,'flying')||facts(o).has('wings'))
 // Stay at a point in the air. A living flyer only rests there for a moment, unless stay is set.

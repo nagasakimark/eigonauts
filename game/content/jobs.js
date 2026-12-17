@@ -133,5 +133,7 @@ for(const [field,table] of Object.entries({stores,splits,fears,fond}))for(const 
 }
 for(const [name,list] of Object.entries(yields)){if(!catalog[name])throw Error('jobs.js: yields names "'+name+'"');catalog[name].yields=list}
 // A banana peel is slippery by nature, and a baby drinks milk when it is hungry.
+// Round to look at, though they do not roll away.
+for(const n of listed('pizza, donut, cookie, cake, coin, pie, pancake, clock, dish, medal, button, moon, sun, compass, omelet, hamburger, frisbee, steering wheel, globe, apple, orange fruit, peach, onion, tomato, cabbage, watermelon, melon, lettuce, marble, ring, egg, bubbles, snowball, cd, macaron, dango, takoyaki, lollipop, ferris wheel, plate, tambourine, cymbals, gong, wreath, tire'))if(catalog[n])catalog[n].is=[...new Set(['round',...catalog[n].is||[]])]
 catalog['banana peel'].is=['slippery',...catalog['banana peel'].is||[]]
 catalog.baby.eats=['edible','dairy']

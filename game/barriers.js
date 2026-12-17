@@ -2,7 +2,7 @@
 //   a word with the ability "bars", such as a wall          stops everybody who is not the player. The player can jump over it
 //   blocks:'water' or blocks:'rock' on something in cast     the same, for a puddle or a rock that belongs to a mission
 //   gaps: part of a room, such as a stream                   stops the player too, unless the jump is long enough
-const gaps=[] // {room, left, right, is:'water', back: where somebody who falls in climbs out}
+const gaps=levels.flatMap(l=>l.gaps||[]) // {room, left, right, is:'water', back: where somebody who falls in climbs out}
 const halfOf=b=>b.left!=null?(b.right-b.left)/2:widthOf(b)*size(b)*.8
 const middle=b=>b.left!=null?(b.left+b.right)/2:b.x
 function shut(b){
@@ -57,8 +57,8 @@ function stepGaps(){
  for(const b of gaps){
   if(b.room!==room||player.y<groundAt(player.x)-2||player.x<=b.left+8||player.x>=b.right-8||!shut(b)||crosses(player,b)&&piloting())continue
   if(gear.ride&&facts(gear.ride).has('crossing'))continue
-  for(let i=0;i<9;i++)drops.push({x:player.x+(i-4)*9,y:groundAt(player.x)-8,vx:(i-4)*30,vy:-260,life:.8})
-  player.x=player.side==='right'?b.right+26:b.left-26;player.vy=0;dest=route=errand=null;say(player,'Splash!',1.4)
+  if(watery(b))for(let i=0;i<9;i++)drops.push({x:player.x+(i-4)*9,y:groundAt(player.x)-8,vx:(i-4)*30,vy:-260,life:.8})
+  player.x=player.side==='right'?b.right+26:b.left-26;player.vy=0;dest=route=errand=null;say(player,watery(b)?'Splash!':'Too far!',1.4)
  }
  for(const b of gaps)if(b.room===room&&player.y>=groundAt(player.x)-2){if(player.x<=b.left+8)player.side='left';else if(player.x>=b.right-8)player.side='right'}
 }
