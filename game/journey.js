@@ -11,8 +11,8 @@ function resetInput(){
 function newField(){
  resetInput()
  for(const k in gear)gear[k]=null
- objects=[player];room=2;cam=0;thinkIn=0
- Object.assign(player,{flight:null,x:175,y:floor,dir:1,mods:[],room,vy:0,vx:0,grounded:true,walk:false,dance:false,chew:0,joy:0,afraid:false,warmth:0,growth:0,intent:null})
+ objects=[player];room=2;cam=0;thinkIn=0;placing=null;clearActions()
+ Object.assign(player,{flight:null,x:175,y:floor,dir:1,mods:[],room,vy:0,vx:0,grounded:true,walk:false,dance:false,chew:0,joy:0,afraid:false,warmth:0,growth:0,intent:null,speech:null,swing:0,on:null})
 }
 function fieldObject(name,x,mods=[],dir=-1){
  return Object.assign(add(name,x,floor,mods),{room:2,dir,grounded:true})
@@ -161,10 +161,13 @@ function journeyKeys(key){
 }
 function fieldScene(){
  meadow()
- for(const o of objects)if(!equipped(o))oval(o.x,floor+2,42*size(o),7,'#28243736',0)
- drawSceneActors(objects)
+ const local=objects.filter(a=>a!==placing?.o)
+ for(const o of local)if(!equipped(o)&&!o.mount)oval(o.x,floor+2,42*size(o),7,'#28243736',0)
+ drawSceneActors(local);drawCompany(local)
  for(const p of particles)star(p.x,p.y,p.life*13+2)
+ if(flash>0){c.fillStyle='rgba(255,255,255,'+Math.min(.9,flash*2)+')';c.fillRect(0,0,W,H)}
+ if(frozen())drawFrozen()
  hud()
  if(inLesson())lessonOverlay()
- else{if(!sandboxActive)titleArt();startTab()}
+ else{if(!sandboxActive&&!frozen())titleArt();if(!frozen())startTab()}
 }

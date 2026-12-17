@@ -20,7 +20,7 @@ vm.runInContext(`
 restless=false // characters stand still until tests/alive.js
 assert.equal(scene,'title');showMap();beginLesson();taught=true;enterSchool()
 function tick(t){for(let i=0;i<60*t;i++)update(1/60)}
-function enter(w,o){notebook(o);input.value=whichWord(w)&&!o?[...parse(w).mods.map(spell),written(parse(w).name)].join(' '):w;$('form').onsubmit({preventDefault(){}});assert(!dialog.open)}
+function enter(w,o){notebook(o);input.value=whichWord(w)&&!o?[...parse(w).mods.map(spell),written(parse(w).name)].join(' '):w;$('form').onsubmit({preventDefault(){}});assert(!dialog.open);settle()}
 for(const w of nouns){assert(baseFacts.has(w));assert.equal(parse(w).name,w);assert(japanese[w])}
 for(const w of adjectives){assert(japanese[w]);assert.equal(parse(w+' cat').mods[0],w)}
 assert.equal(complete('a big ice c',false)[0],'ice cream')
@@ -106,3 +106,4 @@ load('expect.js')
 load('solutions.js')
 load('saves.js')
 load('alive.js')
+load('verbs.js')

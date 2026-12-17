@@ -7,7 +7,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
   p.setDefaultTimeout(7000)
   await p.goto(process.argv[2]||require('url').pathToFileURL(require('path').resolve('index.html')).href)
   const key=k=>p.keyboard.press(k),click=(x,y)=>p.mouse.click(x,y)
-  const make=async w=>{await key('n');await p.locator('form input').fill(w);await key('Enter');await p.waitForFunction(()=>!dialog.open)}
+  const make=async w=>{await key('n');await p.locator('form input').fill(w);await key('Enter');await p.waitForFunction(()=>!dialog.open);await key('Enter')}
   const talk=async id=>{
    const [x,y]=await p.evaluate(id=>{
     const a=friends[id]
@@ -19,6 +19,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
    },id)
    await click(x,y);await p.waitForFunction(id=>focusNPC===friends[id],id)
   }
+  const words=async()=>{if(!await p.locator('.Add').isVisible())await p.locator('.Use').click();await p.locator('.Add').click()}
   const won=async id=>p.waitForFunction(id=>friends[id].done&&!reward,id)
   await p.waitForFunction(()=>scene==='title'&&typeof saveKey!=='undefined')
   if(!process.argv[2]){
@@ -45,12 +46,12 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
   await click(await p.evaluate(()=>objects.at(-1).x),556);await p.locator('.Play').click()
   await p.waitForFunction(()=>audioBus?.state==='running')
   await make('trumpet');await won(7)
-  await talk(10);await click(454,540);await p.locator('.Add').click()
+  await talk(10);await click(454,540);await words()
   // "broken" is the robot's own word: it is shown, but there is nothing to delete and nothing is suggested.
   assert.match(await p.locator('#subject').textContent(),/^broken robot/)
   assert.equal(await p.locator('form input').inputValue(),'');assert.equal(await p.locator('#matches button').count(),0)
   await p.locator('#ok').click();assert(await p.evaluate(()=>has(friends[10],'broken')))
-  await p.waitForTimeout(400);await click(454,540);await p.locator('.Add').click()
+  await p.waitForTimeout(400);await click(454,540);await words()
   await p.locator('form input').fill('fixed');await p.locator('#ok').click();await won(10)
   await key('m');await key('Enter')
   await p.waitForFunction(()=>scene==='school')

@@ -56,7 +56,7 @@
   const r=put('rope',560);tie(r,player);tie(r,board);keys.a=true;tick(1);keys={};assert(board.x<480);assert(gap(box,board)<1,'glued things move together')
   links.filter(l=>l.kind==='glue').forEach(untie);board.x=300;tick(1);assert.equal(box.y,floor)}
  stage(1230);{const balloon=put('balloon',500,330),apple=put('apple',500,370);hover(balloon,500,330);stick(apple,balloon);tick(2);assert(apple.y<450,'glued to a balloon')}
- stage(1230);{const a=put('sticky box',500),b=put('ball',560),out=[];dropActions(b,a,en=>out.push(en));assert(out.some(s=>s.startsWith('Stick to')),out.join());const g=put('glue',600),more=[];dropActions(g,b,en=>more.push(en));assert(more.some(s=>s.startsWith('Make ball sticky')),more.join())}
+ stage(1230);{const a=put('sticky box',500),b=put('ball',560),out=dropOptions(b,a).map(v=>v.en);assert(out.some(s=>s.startsWith('Stick to')),out.join());const g=put('glue',600),more=dropOptions(g,b).map(v=>v.en);assert(more.some(s=>s.startsWith('Make ball sticky')),more.join())}
  stage(1230);for(let i=0;i<12;i++){const a=put(['dog','box','balloon','car','bird','elephant'][i%6],100+i*90);if(i){const p=objects.at(-2);if(i%2){const r=put('rope',300);tie(r,p.name==='rope'?a:p);if(ropeLink(r).a!==a)tie(r,a)}else if(p.name!=='rope')stick(a,p)}}
  restless=true;tick(40);{const was=scene;scene='title';render();scene=was};assert(objects.every(o=>Number.isFinite(o.x+o.y)&&o.x>=40&&o.x<=widths[2]&&o.y<=floor),'links broke the physics');restless=false
  // Joined things come through the door.

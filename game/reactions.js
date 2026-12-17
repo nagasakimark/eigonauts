@@ -24,15 +24,16 @@ const reactionTable=[
  {does:'mend',on:'broken alive',not:'mendable',near:'helper',within:185},
  {does:'mend',on:'broken plant',near:'cultivate',within:185},
  {does:'heal',on:'alive sick',near:'helper',within:130},
- {does:'scare',on:'alive',not:'brave scary',near:'scary',unless:'invisible friendly',within:230},
+ {does:'scare',on:'alive',not:'brave scary hero',near:'scary',unless:'invisible friendly',within:230},
  {does:'scare',on:'alive prey',not:'brave',near:'predator',unless:'friendly invisible sleepy',within:250},
- {does:'scare',on:'alive human',not:'brave scary',near:'fierce',unless:'friendly invisible sleepy frozen',within:230},
+ {does:'scare',on:'alive human',not:'brave scary hero',near:'fierce',unless:'friendly invisible sleepy frozen',within:230},
  {does:'scare',on:'alive',not:'brave scary flame',near:'hazard',unless:'invisible frozen',within:120},
  {does:'burn',on:'burns',not:'alive wet waterproof flame',near:'flame',within:touching},
  {does:'douse',on:'flame',near:'water irrigate',within:touching},
  {does:'douse',on:'flame',near:'rain',within:185},
  {does:'rest',on:'alive sleepy',near:'restful',within:touching},
  {does:'rest',on:'alive tired',near:'restful',within:touching},
+ {does:'rouse',on:'alive sleepy',near:'rings loud',within:236},
  {does:'scare',on:'alive shy',not:'brave',near:'alive',unless:'friendly invisible',within:150},
  {does:'blow',on:'airy',not:'surface',near:'wind',within:300},
  {does:'zap',on:'alive',not:'surprised electric brave',near:'shock',within:touching},
@@ -68,6 +69,7 @@ const outcomes={
   o.x=clamp(o.x+move,55,widths[room]-55)
   if(o.flight)o.flight.x=o.x
  },
+ rouse(o){if(loose(o)&&!o.bag){lose(o,'sleepy');o.joy=1.5;react(o,'surprised',1.6);if(facts(o).has('human'))say(o,'I’m awake!')}},
  rest(o){lose(o,'sleepy','tired');o.joy=2},
  scare(o,source){if(source!==gear.ride){o.afraid=true;o.threat=source}},
  pull(o,source){
@@ -92,7 +94,9 @@ function reaches(source,o,within){
  if(within===touching)return gap<Math.max(87,halfWidth(o)+halfWidth(source))&&drop<95
  return gap<within&&(airborne(source)||drop<175)
 }
-const find=(r,o,sources)=>sources.find(a=>a!==o&&causes(r,facts(a))&&reaches(a,o,r.within))
+// Nobody is hurt or frightened by what they hold, wear or ride.
+const harms=new Set(['scare','zap','slip','burn'])
+const find=(r,o,sources)=>sources.find(a=>a!==o&&!(harms.has(r.does)&&(a.owner===o||a.mount===o||o.mount===a))&&causes(r,facts(a))&&reaches(a,o,r.within))
 
 // Feelings last one frame and are never sources, so two listeners cannot keep each other dancing.
 function perceive(list,held){
@@ -135,6 +139,8 @@ function environment(list){
    const source=r.near.length?find(r,o,causesAll):o
    if(source){done.add(r.does);results.push([o,r.does,source])}
   }
+  const dread=catalog[o.name].fears,terror=dread&&!self.has('brave')&&!self.has('broken')&&sources.find(a=>a!==o&&a.owner!==o&&!has(a,'invisible')&&dread.some(k=>isA(a,k)&&(k==='sunlight'||Math.abs(a.x-o.x)<240)))
+  if(terror)results.push([o,'scare',terror])
   if(o.growthBoost>0){
    o.growthBoost-=.1
    if(!done.has('grow')&&self.has('plant'))results.push([o,'grow',o])

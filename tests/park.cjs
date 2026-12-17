@@ -15,14 +15,14 @@ try{
   await p.waitForFunction(()=>!reward&&!dialog.open)
   await p.evaluate(id=>{const o=friend[id];objects=objects.filter(a=>!loose(a)||a.bag);if(room!==o.room){room=player.room=o.room}player.x=o.x-135;player.y=floor;dest=null;o.met=true;focusNPC=o},id)
  }
- const type=async w=>{await p.keyboard.press('n');await p.locator('form input').fill(w);await p.keyboard.press('Enter');await p.waitForFunction(()=>!dialog.open)}
+ const type=async w=>{await p.keyboard.press('n');await p.locator('form input').fill(w);await p.keyboard.press('Enter');await p.waitForFunction(()=>!dialog.open);await p.keyboard.press('Enter')}
  const won=async(id,n)=>{await p.waitForFunction(id=>friend[id].done,id,{timeout:9000});if(n){await p.waitForTimeout(700);await shot(n)}}
  // A wrong answer gets a confused look, never silence.
  await meet('see');await type('apple');await p.waitForFunction(()=>friend.see.mood?.kind==='confused',null,{timeout:5000})
  await type('ladder');await won('see','see')
  // The lost ball: pick it up from its own menu and bring it home.
  await meet('lost-ball');await p.evaluate(()=>{player.x=belongings['lost-ball'].x-70;focusNPC=null;menu(belongings['lost-ball'])})
- await shot('carry');await p.locator('.action').filter({hasText:'Carry'}).click();assert(await p.evaluate(()=>gear.hand===belongings['lost-ball']))
+ await shot('carry');await p.locator('.action').filter({hasText:'Carry'}).click();await p.waitForFunction(()=>gear.hand===belongings['lost-ball'])
  await p.evaluate(()=>{player.x=friend['lost-ball'].x+300;dest=friend['lost-ball'].x+80});await won('lost-ball','ball')
  for(const [id,...words] of [['bored','game'],['fast','skateboard'],['wake','alarm clock'],['picnic','sandwich','juice','apple'],['fancy','necklace'],['sports','tennis player']]){await meet(id);for(const w of words)await type(w);await won(id,id)}
  assert.equal(await p.evaluate(()=>count()),8)

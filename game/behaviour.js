@@ -5,7 +5,9 @@ function accepts(actor,item,need){
  const tags=facts(item)
  if(tags.has('alive')||tags.has('hot')||tags.has('frozen'))return false
  if(need==='thirsty')return tags.has('drink')
- return !tags.has('drink')&&eats(actor).some(key=>tags.has(key))
+ // A baby drinks milk when it is hungry.
+ if(tags.has('drink')&&!(tags.has('dairy')&&facts(actor).has('kid')&&catalog[actor.name].eats?.includes('dairy')))return false
+ return eats(actor).some(key=>tags.has(key))
 }
 const tasteResult={sweet:'happy',delicious:'happy',spicy:'hot',sour:'surprised',bitter:'sad',salty:'thirsty'}
 function consume(actor,item,need){
@@ -41,7 +43,7 @@ function quarry(o){
 function closest(o,list,test,radius){
  let best=null
  for(const a of list){
-  if(a===o||a===drag?.o||a===gear.ride||!loose(a)||a.bag||has(a,'invisible')||a.arriving||a===gear.hand||a===gear.hat)continue
+  if(a===o||a===drag?.o||!loose(a)||a.bag||has(a,'invisible')||a.arriving||equipped(a)||a.ko||a.shot||a.fall||a.mount)continue
   const d=Math.abs(a.x-o.x)
   if(d<radius&&(airborne(o)||a.flight?.roam||Math.abs(o.y-a.y)<145)&&test(a)){best=a;radius=d}
  }
@@ -52,6 +54,7 @@ function planActors(list){
  for(const o of list)if(o.intent?.kind==='return'&&o.intent.item.fetchable)reserved.add(o.intent.item)
  // Quest actors are first in creation order. Replan from scratch to release stale claims.
  for(const o of list){
+  if(o.ko||o.bout||o.mount||o.owner){o.intent=null;continue}
   if(o.intent?.kind==='return'&&objects.includes(o.intent.item)&&here(o.intent.item)&&
    o.intent.item.fetchable&&o!==drag?.o&&!equipped(o)&&!has(o,'sleepy')){
    reserved.add(o.intent.item);continue
@@ -59,6 +62,7 @@ function planActors(list){
   if(o.intent?.kind==='steal'&&has(o,'bad')&&objects.includes(o.intent.item)&&o!==drag?.o&&!equipped(o))continue
   if(o.intent?.kind==='chase'&&clock<o.intent.until&&objects.includes(o.intent.item)&&here(o.intent.item)&&o!==drag?.o&&!equipped(o)&&
    !equipped(o.intent.item)&&o.intent.item!==drag?.o&&!has(o,'sleepy')&&quarry(o)?.(o.intent.item))continue
+  if(['work','pickup','fight'].includes(o.intent?.kind)&&clock<o.intent.until&&objects.includes(o.intent.item)&&here(o.intent.item)&&!equipped(o.intent.item)&&!o.intent.item.ko&&o!==drag?.o&&!has(o,'sleepy'))continue
   if(o.intent?.kind==='chase')o.puff=clock+5+3*Math.random() // out of breath
   o.intent=null
   if(o.flight&&!o.flight.roam||!facts(o).has('alive')||o===player||o===gear.ride||o===drag?.o||o.bag||o.chew>0)continue
@@ -71,6 +75,8 @@ function planActors(list){
    if(o.id!=null)continue
   }
   if(!loose(o))continue
+  const rival=closestFoe(o,list)
+  if(rival&&!(o.afraid&&o.threat&&catalog[o.name].fears?.some(k=>isA(o.threat,k)))){o.intent={kind:'fight',item:rival,until:clock+6};react(o,'angry',1.1);continue}
   if(o.afraid&&o.threat){
    o.intent={kind:'flee',item:o.threat}
    continue
@@ -87,20 +93,30 @@ function planActors(list){
    const item=closest(o,list,a=>facts(a).has('alive')&&(has(a,'sad')||has(a,'sick')&&facts(o).has('helper')),410)
    if(item){o.intent={kind:'comfort',item};continue}
   }
+  const job=chore(o,list)
+  if(job){o.intent={...job,until:clock+7};continue}
+  const idea=pickUpIdea(o,list)
+  if(idea&&!reserved.has(idea.item)){reserved.add(idea.item);o.intent={...idea,until:clock+5};continue}
   const likes=catalog[o.name].likes
   if(likes?.includes('toy')){
    const toy=closest(o,list,a=>a.fetchable&&!reserved.has(a)&&facts(a).has('toy')&&!facts(a).has('alive'),650)
    if(toy){reserved.add(toy);o.intent={kind:'fetch',item:toy};continue}
   }
+  if(o.sated>clock&&o.sated<clock+10)continue
   if(likes?.length){
    const item=closest(o,list,a=>likes.some(k=>k!=='prey'&&facts(a).has(k)),555)
-   if(item)o.intent={kind:'follow',item}
+   if(item){o.intent={kind:'follow',item};continue}
+  }
+  const dear=catalog[o.name].fond
+  if(dear?.length&&!o.kit?.hand){
+   const item=closest(o,list,a=>dear.some(k=>isA(a,k)),520)
+   if(item)o.intent={kind:canHold(o,item)&&restless&&!spokenFor(item)&&!item.held?'pickup':'follow',item,until:clock+6}
   }
  }
 }
 function act(o,dt){
  if(has(o,'frozen')&&o!==player)return
- if(o===drag?.o||o===gear.ride||o.arriving||o===gear.hand||o===gear.hat)return
+ if(o===drag?.o||equipped(o)||o.arriving||o.mount||o.ko||o.bout||o.shot||o.fall)return
  if(o.intent){
   o.roam=null
   const {kind,item}=o.intent
@@ -142,8 +158,18 @@ function act(o,dt){
    if(loose(item)&&!airborne(item)){item.vy=-430;item.grounded=false}
    return
   }
+  if(kind==='fight'){
+   if(Math.abs(o.x-item.x)>105){walkTo(o,item.x,dt,1.5);return}
+   if(!item.bout)startBout(o,item);return
+  }
+  if(kind==='work'&&Math.abs(o.x-item.x)<110){
+   o.intent=null;o.busy=clock+5;o.dir=Math.sign(item.x-o.x)||1;item.snapped=clock+25;o.swing=1;later(.35,()=>{o.swing=0})
+   const row=rowsFor(o.kit?.hand,item,o).find(r=>o.kit?.hand&&r.kind);row?.run(o.kit.hand,item,o);return
+  }
+  if(kind==='follow'&&Math.abs(o.x-item.x)<68&&!(o.sated>clock))o.sated=clock+14 // stays a while, then looks around
   const feeding=kind==='hungry'||kind==='thirsty'
   if(airborne(item)?Math.abs(o.x-item.x)>=68:!closeTo(o,item,feeding?45:68)){walkTo(o,item.x,dt);return}
+  if(kind==='pickup'){o.intent=null;if(canHold(o,item))giveTo(o,item,true),o.joy=2;return}
   if(kind==='sneak')o.intent={kind:'steal',item,left:2.2,way:item.x<o.x?-1:1}
   if(kind==='fetch'&&item.fetchable)o.intent={kind:'return',item}
   if(feeding&&want(o)===kind)consume(o,item,kind)
@@ -160,9 +186,9 @@ function act(o,dt){
 let restless=true
 function stroll(o,dt){
  const asks=o.id!=null
- if(!restless||o===player||o.bag||!facts(o).has('alive')||airborne(o)||asks&&(goalOf(o).action==='kite'||!o.grounded&&o.y<floor||o===focusNPC||route===o||o.trying)||
+ if(!restless||o===player||o.bag||!facts(o).has('alive')&&!o.rider||o.ko||airborne(o)||asks&&(goalOf(o).action==='kite'||!o.grounded&&o.y<floor||o===focusNPC||route===o||o.trying)||
   !asks&&!o.grounded||['sleepy','frozen','broken'].some(m=>has(o,m))||o.chew>0||o.dance||o.afraid){o.roam=null;return}
- const r=o.roam??={home:asks?questBy[o.id].x:o.x,until:clock+1.2+2.5*Math.random(),to:null},busy=has(o,'active')||has(o,'excited')
+ const r=o.roam??={home:asks?questBy[o.id].x:o.x,until:clock+1.2+2.5*Math.random(),to:null},busy=has(o,'active')||has(o,'excited')||!!o.rider
  if(r.to==null){
   if(clock<r.until)return
   r.until=clock+(busy?.3:1.5)+(busy?.8:4)*Math.random()
@@ -175,7 +201,7 @@ function stroll(o,dt){
  if(Math.abs(gap)<2||!footing(o,o.x+step)){
   r.to=null
   // Two that stop near each other look at each other.
-  const other=objects.find(a=>a!==o&&here(a)&&!equipped(a)&&facts(a).has('alive')&&Math.abs(a.x-o.x)<170&&Math.abs(a.y-o.y)<60)
+  const other=objects.find(a=>a!==o&&here(a)&&!equipped(a)&&!a.mount&&facts(a).has('alive')&&Math.abs(a.x-o.x)<170&&Math.abs(a.y-o.y)<60)
   if(other)o.dir=Math.sign(other.x-o.x)||o.dir
   return
  }
@@ -204,6 +230,7 @@ function simulate(state,dt){
   thinkIn=.1
   environment(list)
   planActors(list)
+  stepCompany(list)
  }
  for(const o of list)if(objects.includes(o))act(o,dt)
 }

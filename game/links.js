@@ -8,7 +8,7 @@ const ropeLink=item=>links.find(l=>l.item===item)
 const linksOn=o=>links.filter(l=>l.a===o||l.b===o)
 const glued=(a,b)=>links.some(l=>l.kind==='glue'&&(l.a===a&&l.b===b||l.a===b&&l.b===a))
 // Held and ridden things move with the player.
-const mover=o=>equipped(o)?player:o
+const mover=o=>carried(o)?player:o.owner||o.mount||o
 const rooted=o=>o.id!=null||!!o.hang||o===bag&&friend.bag.done
 // Where a rope is tied on: a little below the middle of the picture.
 function tiePoint(o){
@@ -115,13 +115,13 @@ function tidyLinks(){
  links=links.filter(l=>{
   if(l.kind==='glue')return !gone(l.a)&&!gone(l.b)&&roomOf(l.a)===roomOf(l.b)
   if(gone(l.item)||!facts(l.item).has('ties'))return false
-  if(l.b&&roomOf(l.a)!==roomOf(l.b)){if(l.a===player||equipped(l.a))l.a=l.b;l.b=null;l.item.room=roomOf(l.a)}
+  if(l.b&&roomOf(l.a)!==roomOf(l.b)){if(l.a===player||carried(l.a))l.a=l.b;l.b=null;l.item.room=roomOf(l.a)}
   if(l.b&&gone(l.b))l.b=null
   if(gone(l.a)){if(!l.b)return false;l.a=l.b;l.b=null}
   return true
  })
 }
-const roomOf=o=>o===player||equipped(o)?room:o.room||0
+const roomOf=o=>o===player||carried(o)?room:o.room||0
 function tie(item,o){
  let l=ropeLink(item)
  if(gear.hand===item)detach('hand')

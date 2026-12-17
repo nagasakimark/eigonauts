@@ -13,7 +13,8 @@ function hud(){
  star(145,53,34);label((count()-(reward&&reward.time<1?1:0))+'/'+friendsOf(areaOf(room)).length,145,62,19)
  }
  }
- if(!inLesson()||step===3)part(1210,59,.1,()=>{
+ if(frozen())drawBin()
+ else if(!inLesson()||step===3)part(1210,59,.1,()=>{
  box(-40,-40,74,85,'#83c644',6);box(-31,-33,57,68,cream,3)
  for(let j=-2;j<3;j++)box(-46,12*j,14,5,cream,2,2)
  part(14,-4,.65,()=>{box(-10,-45,20,64,gold,1);box(-10,-49,20,13,red);path([-10,19,0,38,10,19],cream,3)})})
@@ -48,9 +49,11 @@ function render(){
  line([0,39,17,62,-8,85,7,105],2);path([0,-43,38,-6,0,47,-38,-6],red);path([-38,-6,0,-43,0,-6,38,-6,0,47,0,-6],gold,2)})
  }
  if(dest!=null){oval(dest,floor,17,6,gold,2)}
- let local=objects.filter(here)
- for(let o of local)if(!equipped(o))oval(o.x,floor+2,42*size(o),7,'#28243736',0)
+ drawSpots();drawScenery()
+ let local=objects.filter(a=>here(a)&&a!==placing?.o)
+ for(let o of local)if(!equipped(o)&&!o.mount)oval(o.x,floor+2,42*size(o),7,'#28243736',0)
  drawSceneActors(local)
+ drawCompany(local);drawSceneName()
  for(let o of friends.filter(here)){
  if(focusNPC===o)continue
  let y=marker(o)+5*Math.sin(clock*3+o.phase)
@@ -65,7 +68,10 @@ function render(){
  label(o.done?o.thanks:o.msg,x,y-4,23);label(o.done?'★':o.jp,x,y+23,18,'#74503c')
  }
  for(let p of particles)star(p.x,p.y,p.life*13+2)
- c.restore();hud();schoolSigns();drawReward()
+ c.restore()
+ if(flash>0){c.fillStyle='rgba(255,255,255,'+Math.min(.9,flash*2)+')';c.fillRect(0,0,W,H)}
+ if(frozen())drawFrozen()
+ hud();schoolSigns();drawReward()
 }
 bootJourney()
 render()

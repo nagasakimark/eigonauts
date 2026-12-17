@@ -1,6 +1,7 @@
 // True while a student has pressed Create and still has to say which meaning.
 let asking=false
 function notebook(o=null){
+ if(placing)settle()
  asking=false
  dialog.className='writing'
  $('#title').textContent=o?'Add adjectives':'Create an object'
@@ -96,14 +97,8 @@ $('form').onsubmit=e=>{
  }
  else{
  if(objects.filter(a=>loose(a)&&!a.bag).length>=40){$('p').textContent='Remove something first!';return}
- let x=clamp(player.x+player.dir*119,60,widths[room]-60)
- if(focusNPC&&!focusNPC.done&&Math.abs(focusNPC.x-player.x)<270){
- let side=Math.sign(focusNPC.x-player.x)||1
- const spots=[80,-80,160,-160].map(dx=>clamp(focusNPC.x+side*dx,58,widths[room]-58))
- x=spots.find(pos=>!objects.some(a=>here(a)&&Math.abs(a.x-pos)<65))??spots[0]
- }
  const form=nounForm(normalize(input.value).trim())
- let o=add(p.name,x,Math.max(210,player.y-220),p.mods);o.written=[...p.mods];o.arriving=true;o.room=room;o.call=form.includes(' (')?form.split(' (')[0]:null;o.dir=-player.dir;burst(o.x,o.y);attempt(o)}
+ let o=add(p.name,player.x,player.y-220,p.mods);o.written=[...p.mods];o.arriving=true;o.room=room;o.call=form.includes(' (')?form.split(' (')[0]:null;o.dir=-player.dir;beginPlacing(o);burst(o.x,o.y-40)}
  recordWords(p);dialog.close()
 }
 function starBook(){

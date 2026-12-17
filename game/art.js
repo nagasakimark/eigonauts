@@ -43,11 +43,13 @@ function human(o,t,dance,layer){
  let shirt=me?'#109fa9':looks.top||cream
  const sleeve=looks.sleeve||shirt,wear=me?[]:looks.wear||[]
  wearer=o;bodySkin=skin
+ const held=me?gear.hand||gear.ride:o.kit?.hand,astride=me?!!gear.ride:!!o.mount,sitting=!astride&&!o.walk&&o.grounded&&!!o.on&&facts(o.on).has('sits')&&objects.includes(o.on)
+ if(sitting)c.translate(0,14)
  let stride=o.walk?Math.sin(t*15):dance?Math.sin(t*10):0,air=me&&o.y<floor&&!o.grounded
- function leg(i){if(looks.legs==='none')return;part(i*12,-44,me&&gear.ride?-.83+i*stride*.15:air?i*.75:i*stride*.69,()=>{
+ function leg(i){if(looks.legs==='none')return;part(i*12,-44,sitting?-1.25+i*.08:astride?-.83+i*stride*.15:air?i*.75:i*stride*.69,()=>{
  box(-9,-4,18,35,looks.legs||'#3d536b',3,3)
- part(0,23,me&&gear.ride?.92:Math.max(0,stride*i)*.55,()=>{path([-10,0,9,0,10,7,20,11,19,20,-11,20],me?red:looks.shoes||'#53403b',3);box(-10,15,30,5,cream,1,2)})})}
- function arm(i){part(i*23,-78,me&&reward?i*armSpin():me&&(gear.hand||gear.ride)?-1.3+i*.15:o.chew>0?-2.3:air?i*1.7:dance?i*(2+stride*.7):-i*stride*.92+i*-.16,()=>{
+ part(0,23,sitting?1.2:astride?.92:Math.max(0,stride*i)*.55,()=>{path([-10,0,9,0,10,7,20,11,19,20,-11,20],me?red:looks.shoes||'#53403b',3);box(-10,15,30,5,cream,1,2)})})}
+ function arm(i){part(i*23,-78,me&&reward?i*armSpin():o.swing>0&&i>0?-2.7+2.2*o.swing:held||astride&&me?-1.3+i*.15:o.chew>0?-2.3:air?i*1.7:dance?i*(2+stride*.7):-i*stride*.92+i*-.16,()=>{
  box(-9,-4,18,29,sleeve,6,3);part(0,21,-.24-Math.abs(stride)*.38,()=>{box(-8,0,16,23,skin,7,3);box(-9,-1,18,7,cream,2,2)})})}
  if(layer!=='near')leg(1)
  if(layer==='far')return
@@ -75,14 +77,14 @@ function human(o,t,dance,layer){
  star(-9,-76,11)
  }else{
  hairStyles[front]?.(hair)
- putOn(hats,looks.hat)
+ if(!(o.kit?.hat&&wornAt(o.kit.hat)[0]>110))putOn(hats,looks.hat)
  for(const p of looks.face||[])putOn(faces,p)
  }
  moodEye(o,-7,-26,-1,3,t);moodEye(o,26,-26,1,3,t)
  for(const p of looks.face||[])putOn(overs,p)
  dance&&expression(o)==='calm'?line([5,-12,13,-8,20,-13],2.7):moodMouth(o,13,-12,8)
  })
- if(looks.holds)heldThing(looks)
+ if(looks.holds&&!o.kit?.hand)heldThing(looks)
  arm(-1)
 }
 function birdRig(o,t,f){
@@ -128,7 +130,8 @@ function drawEntity(o,layer){
    for(const i of [-1,1])part(i*15,-12,i*Math.sin(t*10)*.35,()=>oval(0,5,12,7,f))
    c.translate(0,-14)
   }
-  if(!stillPicture(o,f))word.draw(o,t,f,dance)
+  if(o.photo)photoArt(o)
+  else if(!stillPicture(o,f))word.draw(o,t,f,dance)
   if(body)face(o,-32,true)
  }
  c.restore()
@@ -145,6 +148,12 @@ function drawEntity(o,layer){
  if(has(o,'heavy')||has(o,'light'))label(has(o,'heavy')?'↓':'↑',0,y,23)
  c.restore()
  moodArt(o)
+}
+// A photo shows whatever was in front of the camera.
+function photoArt(o){
+ const p=o.photo,w=catalog[p.name],k=Math.min(74/w.height,44/w.width)
+ box(-52,-104,104,104,'#fffdf4',4,4);box(-44,-96,88,78,'#a9dff2',2,2.6);path([-43,-40,44,-40,44,-19,-43,-19],'#9fd06a',0)
+ part(0,-22,0,()=>{c.scale(k,k);drawEntity({name:p.name,mods:p.mods,x:0,y:0,phase:0,dir:1,plain:true},'full')})
 }
 // The new word appears for a moment when something turns into something else.
 function turnedSign(o,s){

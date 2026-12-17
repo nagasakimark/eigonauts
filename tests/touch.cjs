@@ -44,7 +44,7 @@ try{
   }
   assert.equal(await p.evaluate(()=>objects.filter(a=>a.name==='ant'||a.name==='apple').length),2)
   // Pick the apple up, then throw it with the on-screen button.
-  {const [x,y]=await spot('apple');await tap(x,y);await tapOn('.Carry');assert(await p.evaluate(()=>gear.hand?.name==='apple'));await shot('carry');await tap(180,674);assert(await p.evaluate(()=>!gear.hand))}
+  {const [x,y]=await spot('apple');await tap(x,y);await tapOn('.Carry');await p.waitForFunction(()=>gear.hand);assert(await p.evaluate(()=>gear.hand?.name==='apple'));await shot('carry');await tap(180,674);assert(await p.evaluate(()=>!gear.hand))}
   // Hold one finger to walk, jump with another.
   await p.evaluate(()=>{player.x=1500;dest=null;focusNPC=null});await p.waitForTimeout(300)
   const from=await p.evaluate(()=>player.x)

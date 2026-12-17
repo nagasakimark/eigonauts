@@ -76,6 +76,15 @@ canvas.onpointerdown=e=>{
  if(climbing==null&&['school','title'].includes(scene)&&y>(fingers?595:615)&&x>(fingers?1135:1160))return holdJump(e)
  if(drag||e.isPrimary===false)return
  hint=0
+ if(placing&&!inLesson()){
+  const o=placing.o,wx=x+cam,mid=o.y-rigHeight(o)*size(o)/2
+  if(binAt(x,y)){drag={press:()=>{const a=endPlacing();if(a)discard(a)},id:e.pointerId,x,y};canvas.setPointerCapture(e.pointerId);return}
+  // Anywhere near it picks it up. A tap further away puts it there.
+  const near=Math.abs(wx-o.x)<Math.max(85,widthOf(o)*size(o)+35)&&Math.abs(y-mid)<Math.max(85,rigHeight(o)*size(o)/2+35)
+  if(!near){o.x=clamp(wx,55,widths[room]-55);o.y=clamp(y+rigHeight(o)*size(o)/2,120,floor)}
+  drag={id:e.pointerId,x:wx,y,o,ox:o.x,oy:o.y,screenX:x,screenY:y,moved:!near,fresh:true};if(!near)aimDrop()
+  canvas.setPointerCapture(e.pointerId);return
+ }
  const press=buttonAt(x,y)
  if(press){drag={press,id:e.pointerId,x,y};canvas.setPointerCapture(e.pointerId);return}
  if(inLesson())return lessonPoint(e,x,y)
@@ -84,6 +93,7 @@ canvas.onpointerdown=e=>{
  const exit=portalNear(x,70),o=exit?hitAt(x,y):pick(x,y)
  if((!o||o!==player&&!loose(o))&&exit&&y>225&&y<580)return approach(exit)
  if(!o&&touchFixture(x,y))return
+ if(!o&&scene==='school'&&!gear.ride){const s=spotAt(x,y,gear.hand);if(s&&useSpot(s,gear.hand))return;if(y<618&&touchScenery(x,y)&&y<560)return}
  if(!o||o===player){
   drag={steer:true,tap:!!o,id:e.pointerId,x:x-cam,y,screenX:x-cam,screenY:y}
   canvas.setPointerCapture(e.pointerId)
@@ -101,16 +111,19 @@ canvas.onpointermove=e=>{
   drag.tap=false;drag.screenX=x;drag.screenY=y;aimPointer()
   return
  }
- if((!loose(drag.o)&&!airborne(drag.o))||ropeLink(drag.o)?.b||equipped(drag.o)&&drag.o!==gear.hand)return
+ if((!loose(drag.o)&&!airborne(drag.o))||ropeLink(drag.o)?.b||equipped(drag.o)&&drag.o!==gear.hand||drag.o.ko||drag.o.bout||drag.o.shot||drag.o.fall)return
  let [x,y]=pos(e);x+=cam;let d=drag
+ d.screenX=x-cam;d.screenY=y
  if(Math.hypot(x-d.x,y-d.y)>wobble())d.moved=true
  if(!d.moved)return
  if(d.o===gear.hand)gear.hand=null
+ if(d.o.mount)getOff(d.o)
+ errand=null
  d.o.fetchable=d.o.grounded=false
  d.o.vx=d.o.vy=0
  d.o.x=clamp(d.ox+x-d.x,55,widths[room]-55)
  d.o.y=clamp(d.oy+y-d.y,airborne(d.o)?ceiling(d.o):120,floor)
- if(!inLesson())d.target=hitAt(x,y,d.o)
+ aimDrop();syncCompany()
 }
 canvas.onpointerup=e=>{
  letGo(e)
@@ -129,13 +142,11 @@ canvas.onpointerup=e=>{
  }
  if(inLesson()){
   if(Math.abs(puppy.x-858)>91){puppy.x=575;puppy.y=floor;puppy.grounded=true}
- }else if(!drag.moved)menu(drag.o)
+ }else if(drag.fresh&&!drag.moved){drag=null;settle();return}
+ else if(!drag.moved)menu(drag.o)
  else{
-  const o=drag.o,[x,y]=pos(e)
-  if(airborne(o)){hover(o,o.x,o.y);o.intent=null}
-  const target=hitAt(x+cam,y,o)
-  if(target)menu(o,target)
-  if(scene==='school')attempt(o)
+  const [x,y]=pos(e)
+  dropAt(drag.o,x+cam,y);return
  }
  drag=null
 }
@@ -147,6 +158,8 @@ function cancelPointer(e){
  letGo(e)
  if(!drag||e&&drag.id!==e.pointerId)return
  if(inLesson()&&puppy){puppy.x=575;puppy.y=floor}
+
+ preview=null
  if(drag.steer&&!drag.tap){dest=null;if(piloting())hover(player,player.x,player.y)}
  drag=null
 }
@@ -158,7 +171,7 @@ window.oncontextmenu=e=>{if(e.target.tagName!=='INPUT')e.preventDefault()}
 let pressedInside=false
 dialog.addEventListener('pointerdown',()=>pressedInside=true,true)
 dialog.addEventListener('click',e=>{if(e.detail&&!pressedInside){e.preventDefault();e.stopImmediatePropagation()}},true)
-dialog.addEventListener('close',()=>{if(dialog.open)return;pressedInside=false;input.blur();$('#search').blur();scrollTo(0,0)})
+dialog.addEventListener('close',()=>{if(dialog.open)return;dialog.style.left=dialog.style.top='';pressedInside=false;input.blur();$('#search').blur();scrollTo(0,0)})
 // Tapping a suggestion keeps the on-screen keyboard where it is.
 $('#matches').onmousedown=e=>e.preventDefault()
 // Keep the notebook in the part of the screen that the keyboard leaves free.
@@ -173,13 +186,21 @@ window.visualViewport?.addEventListener('resize',fitKeyboard)
 window.visualViewport?.addEventListener('scroll',fitKeyboard)
 window.onkeydown=e=>{
  if(dialog.open||reward)return
+ // With something new in the air, any ordinary key puts it down. Delete takes it back.
+ if(placing&&!inLesson()){
+  if(e.repeat||drag)return
+  if(['Delete','Backspace'].includes(e.key)){const o=endPlacing();if(o)discard(o);return}
+  if(!['Enter',' ','Escape','ArrowLeft','ArrowRight','ArrowUp','ArrowDown','a','d','w','s','n','e','t','x'].includes(e.key))return
+  settle();e.preventDefault()
+  if(e.key!=='n')return
+ }
  if(e.repeat&&['Enter','m','n','e','b'].includes(e.key))return
  if(journeyKeys(e.key)){e.preventDefault();return}
  if(scene==='title')sandboxActive=true
- keys[e.key]=true;hint=0
+ keys[e.key]=true;hint=0;goingUp=['ArrowUp','w'].includes(e.key)?goingUp:null
  if(e.repeat)return
  if(!piloting()&&(e.key===' '||(['ArrowUp','w'].includes(e.key)&&!supportAt(player,objects))))jump()
- if(e.key==='t')toss()
+ if(e.key==='t'){if(gear.hand)toss()}
  if(e.key==='x')release()
  if(e.key==='n'){e.preventDefault();notebook()}
  if(e.key==='b'){e.preventDefault();dictionary()}

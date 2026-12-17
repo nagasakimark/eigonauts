@@ -21,7 +21,7 @@ function inborn(o){
 }
 const colorOf=o=>o.mods.find(m=>Object.hasOwn(colors,m))||inborn(o).find(m=>Object.hasOwn(colors,m))
 const sizeWord=o=>size(o)>1?'big':size(o)<1?'small':inborn(o).find(m=>m==='big'||m==='small')
-const materialTraits=['soaks','metal','burns']
+const materialTraits=['soaks','metal','burns','woody','brittle']
 const baseFacts=new Map(Object.entries(catalog).map(([name,w])=>
  [name,Object.freeze([...kinds[w.kind].does,...w.does||[],...materialTraits.filter(t=>materials[w.made][t])])]))
 
@@ -38,10 +38,11 @@ function heatOf(o,tags){
  return own&&(o.off||tags.has('broken')&&(tags.has('switchable')||own>0))?0:own
 }
 // Compare contents too, so external edits to a modifier array cannot stale the cache.
-const cacheFacts=new WeakMap()
+const cacheFacts=new WeakMap(),holdsWater=o=>!!o.inside?.some(a=>a.name==='water'||a.name==='mineral water')
 function compiled(o){
  const old=cacheFacts.get(o)
- if(old&&old.off===o.off&&old.name===o.name&&old.mods.length===o.mods.length&&old.mods.every((m,i)=>m===o.mods[i]))return old
+ const water=holdsWater(o)
+ if(old&&old.off===o.off&&old.water===water&&old.name===o.name&&old.mods.length===o.mods.length&&old.mods.every((m,i)=>m===o.mods[i]))return old
  const tags=new Set(baseFacts.get(o.name))
  if(o.off)for(const key of ['music','glow'])tags.delete(key)
  for(const w of inborn(o))tags.add(w)
@@ -71,6 +72,7 @@ function compiled(o){
  if(tags.has('burning')&&!tags.has('alive'))tags.add('flame')
  // A big hunter frightens people. A cat or a spider does not.
  if(tags.has('predator')&&mass(o)>=30)tags.add('fierce')
+ if(water)tags.add('irrigate') // a bucket of water waters, washes and soaks
  const heat=heatOf(o,tags)
  if(heat<0)tags.add('cooling')
  if(heat>=20)tags.add('cozy')
@@ -80,7 +82,7 @@ function compiled(o){
  // Story characters wait at their posts. Anything heavy or bouncy comes down to the ground.
  if((tags.has('lift')||tags.has('sky')||tags.has('wings')&&!tags.has('sleepy')&&!tags.has('broken'))&&
   !tags.has('heavy')&&!tags.has('bouncy')&&!tags.has('low')&&o.id==null)tags.add('airborne')
- const made={off:o.off,name:o.name,mods:o.mods.slice(),tags,heat}
+ const made={off:o.off,water,name:o.name,mods:o.mods.slice(),tags,heat}
  cacheFacts.set(o,made)
  return made
 }

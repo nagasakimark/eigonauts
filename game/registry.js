@@ -26,9 +26,9 @@ const kinds={
 const burnsAway={burn:'ash'}
 const materials={
  skin:{soaks:true},leaf:{soaks:true,burns:true,becomes:burnsAway},fruit:{becomes:{cook:'+cooked'}},meat:{becomes:{cook:'+cooked'}},bread:{soaks:true},
- wood:{soaks:true,burns:true,becomes:burnsAway},paper:{soaks:true,burns:true,becomes:burnsAway},fabric:{soaks:true,burns:true,becomes:burnsAway},
- metal:{metal:true},glass:{},plastic:{},rubber:{},stone:{},soil:{soaks:true},cloud:{},star:{},
- ice:{melts:28,rest:0,becomes:{melt:'water'}},cream:{melts:28,rest:0,becomes:{melt:'+melted'}},liquid:{freezes:0,becomes:{freeze:'+frozen'}}
+ wood:{soaks:true,burns:true,woody:true,becomes:burnsAway},paper:{soaks:true,burns:true,becomes:burnsAway},fabric:{soaks:true,burns:true,becomes:burnsAway},
+ metal:{metal:true},glass:{brittle:true},plastic:{},rubber:{},stone:{brittle:true},soil:{soaks:true},cloud:{},star:{},
+ ice:{melts:28,rest:0,brittle:true,becomes:{melt:'water'}},cream:{melts:28,rest:0,becomes:{melt:'+melted'}},liquid:{freezes:0,becomes:{freeze:'+frozen'}}
 }
 // Every ability a word can have. The meaning is for people. The checker rejects any other spelling.
 // What a word is good for. Requests read these. They never cause a reaction, so add them freely to any word.
@@ -54,5 +54,12 @@ const traits={
  glow:'gives light in the dark',shock:'gives a tiny electric surprise',cozy:'keeps people warm',party:'good at a birthday',muffle:'keeps noise out',drying:'takes water off',
  wind:'blows light things along',magnetic:'pulls metal things',
  predator:'frightens and chases prey',prey:'runs from predators',human:'runs from big wild animals',hazard:'dangerous up close',
- ties:'has two ends that join two things, like a rope',bonds:'makes things sticky, so they can be joined, like glue',cuts:'cuts ropes'
+ ties:'has two ends that join two things, like a rope',bonds:'makes things sticky, so they can be joined, like glue',cuts:'cuts things in two, and cuts ropes',
+ // Jobs. game/content/jobs.js says which words do them, and game/verbs.js says what happens.
+ chops:'cuts down trees and chops wood',smashes:'breaks hard things',digs:'digs in the ground',pokes:'sharp, so it pops balloons',paints:'changes the colour of things',
+ cleans:'takes dirt off',sweeps:'clears rubbish away',grooms:'makes somebody look nice',tickles:'makes somebody laugh',unlocks:'opens locks',catches:'catches small animals and fish',
+ photographs:'takes photos',charges:'gives electricity',scoops:'can hold water or milk',inflates:'blows things up',rings:'a loud noise that wakes sleepers',
+ fights:'helps its owner win a fight',guards:'protects its owner in a fight',hero:'stands up to monsters',villain:'a monster that heroes stand up to',kid:'a child',gives:'hands out presents',royal:'a king, queen, prince or princess',
+ readable:'can be read',pops:'bursts when something sharp touches it',launches:'shoots into the sky when it is lit',litter:'rubbish that can be swept up',locked:'needs a key',sits:'somebody can sit on it',shows:'open at the top, so you can see what is inside',
+ woody:'made of wood, so it can be chopped',brittle:'breaks when it is hit'
 }

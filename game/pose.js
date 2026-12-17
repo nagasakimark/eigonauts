@@ -1,5 +1,9 @@
 // Pose layers share the same ground anchor as the existing drawing rigs.
 function actionPose(o,t){
+ if(o.fall){const u=Math.min(1,o.fall.time/o.fall.full);c.rotate((o.dir||1)*o.fall.way*1.5*u*u)}
+ if(o.spin)c.translate(0,-rigHeight(o)/2),c.rotate(o.spin*(o.dir||1)),c.translate(0,rigHeight(o)/2)
+ if(o.jolt){const u=o.jolt/.4;c.translate(7*Math.sin(t*55)*u,0);c.rotate((o.dir||1)*(o.joltWay||1)*.16*u)}
+ if(o.ko&&!o.ko.ran)c.rotate(.22*Math.sin(t*12))
  if(o.chew>0){
   const bite=Math.sin(o.chew*23)
   c.translate(0,-3);c.scale(1+.04*bite,1-.04*bite)
@@ -96,9 +100,25 @@ function wordArt(o,t,h){
  const w=Math.max(26,Math.min(80,widthOf(o)))
  for(const m of o.mods)wordSigns[m]?.(t,h,w)
 }
+// Something held or worn by a character is drawn at their size.
+function drawItem(item){
+ const k=item.small??1
+ part(item.x,item.y,0,()=>{c.scale(k,k);c.translate(-item.x,-item.y);draw(item)})
+}
+// A character with what it holds, what it wears and whoever is riding on it.
+function drawWithKit(o){
+ const r=o.rider,inside=!!r&&!!catalog[o.name].inside
+ if(o.bout)return // somewhere inside the cloud of dust
+ const peek=o.inside?.length&&facts(o).has('shows')?o.inside[0]:null
+ if(peek)part(o.x,o.y-rigHeight(o)*size(o)*.52,0,()=>{const k=Math.min(.8,widthOf(o)*size(o)*.8/widthOf(peek),70/rigHeight(peek));c.scale(k,k);draw({...peek,x:0,y:0,dir:o.dir||1,plain:true})})
+ if(r)draw(r,inside?'full':'far')
+ draw(o)
+ if(r){if(!inside)draw(r,kindOf(r)==='person'?'near':'full');for(const item of ownedBy(r))drawItem(item)}
+ for(const item of ownedBy(o))drawItem(item)
+}
 function drawSceneActors(local){
  const held=drag?.moved?drag.o:null
- for(const o of local)if(!equipped(o)&&o!==player&&o!==held&&!ropeLink(o)?.b)draw(o)
+ for(const o of local)if(!equipped(o)&&!o.mount&&o!==player&&o!==held&&!ropeLink(o)?.b)drawWithKit(o)
  drawLinks()
  const lift=gear.ride?seatHeight(gear.ride):0
  const inside=!!gear.ride&&!!catalog[gear.ride.name].inside // drawn behind the bodywork
@@ -121,6 +141,6 @@ function drawSceneActors(local){
    const y=topOf(target)-(target===player?lift:0)-12
    path([target.x-14,y-16,target.x+14,y-16,target.x,y],gold,3)
   }
-  draw(held)
+  drawWithKit(held)
  }
 }

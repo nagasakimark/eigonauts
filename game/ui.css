@@ -6,25 +6,33 @@ dialog::backdrop{background:#14223799;backdrop-filter:saturate(.48)}
 button,input{font:inherit;color:inherit;border:3px solid var(--ink);border-radius:12px;padding:8px 13px;background:#fff8dc;min-height:44px;cursor:pointer;box-shadow:inset 0 3px #ffffffa1,inset 0 -4px #76330020,0 3px var(--ink)}
 button:active{transform:translateY(2px)}
 button:is(.active,:focus-visible){background:#ffdd60;outline:3px solid white;outline-offset:1px}
+.action:focus-visible{background:#fff07a;outline-offset:-1px}.action.Use:focus-visible{background:#c4f56b}
 small{display:block;font:700 13px "Yu Gothic",sans-serif;color:#574635}
 #picker,.picking #book,[hidden]{display:none!important}
-dialog.picking{width:min(426px,98vw)}
-.picking #picker{display:grid!important;position:relative;gap:10px}
+/* The menu: a picture, then one bar for each thing that can be done. The name runs along the bottom of the screen. */
+dialog.picking{--ink:#6e3f14;margin:0;inset:auto;width:min(330px,92vw);padding:17px 20px 4px 4px;max-height:calc(100dvh - 56px);overflow:hidden auto;scrollbar-width:none}
+dialog.picking::backdrop{background:none;backdrop-filter:none}
+.picking #picker{display:grid!important;position:relative;gap:7px}
 #card,#book{position:relative;background:var(--gold);border:var(--edge);border-radius:22px;box-shadow:inset 0 5px #fff2ac,0 6px var(--ink),0 11px #15112445}
-#card{padding:8px 9px 9px;text-align:center}
-#stage{border-radius:14px 14px 6px 6px;background:repeating-conic-gradient(from 12deg,#fff5c536 0deg 14deg,transparent 14deg 28deg),radial-gradient(#fff9cb,#ffd051);overflow:hidden}
-#portrait{display:block;height:clamp(96px,24dvh,185px);width:100%;object-fit:contain}
-#caption{font-size:23px;line-height:1.12;overflow-wrap:anywhere}
-#meaning{font-size:14px}
-#tag{background:var(--paper);border-radius:5px 5px 12px 12px;padding:6px}
-#close,#dismiss{position:absolute;right:-15px;top:-17px;background:#fc5c53;color:white;border-radius:50%;padding:0;width:45px;height:45px;line-height:32px;font-size:34px;text-shadow:0 2px #8a302f;z-index:3}
-#choices{display:grid;gap:10px;margin-top:3px}
-.action{display:grid;grid-template-columns:55px 1fr auto;align-items:center;gap:10px;padding:0 12px 0 0;min-height:54px;font-size:21px;text-align:left;overflow:hidden;background:linear-gradient(#ffe68a,#ffc949);border-width:4px;border-radius:15px}
-.action svg{width:55px;height:100%;min-height:48px;padding:5px 9px;background:#ffac39;border-right:3px solid var(--ink)}
-.action.Add{background:linear-gradient(#cbf97d,#8dd945)}
-.Add svg{background:#57c8b1}
-.action.Remove{background:#ffdbb8}
-.action.Remove svg{background:#ff9e77}
+#card{padding:0;border-radius:13px;text-align:center;background:linear-gradient(#ffd860,#f4bb35);box-shadow:inset 0 4px #fff0a8,inset 0 -4px #d4922b,0 4px 0 #4c2a0c55}
+#stage{overflow:hidden}
+#portrait{display:block;height:clamp(84px,21dvh,140px);width:100%;object-fit:contain}
+#tag{position:fixed;left:50%;bottom:calc((100dvh - min(100dvh,56.25vw))/2 + 6px);transform:translateX(-50%);width:min(680px,94vw);display:flex;align-items:baseline;justify-content:center;gap:14px;padding:5px 16px 7px;background:linear-gradient(#ffac39,#f08f1c);border:var(--edge);border-radius:9px;box-shadow:inset 0 3px #ffd28a;z-index:4}
+#caption{font-size:24px;line-height:1.1;color:#4c2a0c;overflow-wrap:anywhere}
+#meaning{font-size:15px;color:#5e3511}
+#close,#dismiss{position:absolute;right:-15px;top:-17px;background:#fc5c53;color:white;border-radius:50%;padding:0;width:45px;height:45px;line-height:32px;font-size:34px;text-shadow:0 2px #8a302f;z-index:3;--ink:#382738}
+#choices,.fold{display:grid;gap:5px}
+.fold{margin:0 0 2px 22px}
+.action{display:grid;grid-template-columns:46px 1fr auto;align-items:center;gap:8px;padding:0 10px 0 0;min-height:44px;font-size:19px;text-align:left;overflow:hidden;color:#6e3f14;background:linear-gradient(#ffdf78,#f6bf3e);border-width:3.5px;border-radius:9px;box-shadow:inset 0 3px #fff0a8,0 3px #4c2a0c55}
+.action svg{width:46px;height:100%;min-height:38px;padding:4px 6px;background:linear-gradient(#ffb44d,#f39a26);border-right:3px solid var(--ink)}
+.action small{color:#7d4c1c}
+.action.Use{background:linear-gradient(#a9e83c,#6fc41d);color:#31540a}
+.action.Use small{color:#3d610f}
+.action.Use svg{transform:none}
+.action.Use::after{content:'▶';position:absolute;display:none}
+.action.Use strong::before{content:'▶ ';font-size:15px}
+.action.Use.open strong::before{content:'▼ '}
+.action.Erase svg{background:#ffb3a3}
 
 #book{padding:16px 18px;background:repeating-linear-gradient(#fff8d9 0 31px,#e7e3bf 31px 33px);border-bottom:7px solid var(--ink);box-shadow:0 6px #168e8a,0 10px var(--ink)}
 #heading{display:flex;align-items:center;gap:12px;margin:-16px -18px 14px;padding:10px 24px 10px 16px;border-radius:17px 17px 0 0;background:#ffca45;border-bottom:var(--edge);box-shadow:inset 0 5px #ffe58c}
@@ -40,7 +48,7 @@ input:focus{outline:3px solid #2baa9c;outline-offset:-6px}
 #matches button.active{background:#ffbc3d}
 /* Create was pressed, but the word has more than one meaning: show only those. */
 #matches.ask button:not(.meaning){display:none}#matches.ask .meaning{background:#b4ee78;animation:pick .35s}@keyframes pick{50%{transform:scale(1.06)}}
-@media(hover:hover){button:hover{background:#ffdd60;outline:3px solid white;outline-offset:1px}.action:hover{background:#fff4b2}#matches button:hover{background:#ffbc3d}}
+@media(hover:hover){button:hover{background:#ffdd60;outline:3px solid white;outline-offset:1px}.action:hover{background:#fff07a}.action.Use:hover{background:#c4f56b}#matches button:hover{background:#ffbc3d}}
 #tabs{border-top:3px dashed #c9aa6b;margin:16px 0 12px;padding-top:12px;gap:6px}
 #tabs button{font-size:14px;padding:5px 9px;min-height:34px}
 #book div button{font-size:16px}
@@ -52,15 +60,14 @@ input:focus{outline:3px solid #2baa9c;outline-offset:-6px}
 .stars details[open]{background:#cef1dd}
 .stars details button{margin:0 14px 13px;background:#aae958}
 .stars details p{padding:0 14px 12px;line-height:1.55}
-@media(max-height:570px){#portrait{height:88px}.action{min-height:42px}.action svg{min-height:38px;height:38px}#choices{gap:7px}}
-@media(max-width:550px){#book{padding:12px}#heading{margin:-12px -12px 12px;flex-wrap:wrap}#heading strong{font-size:18px}form{flex-wrap:wrap}input{flex-basis:100%;height:51px}form button{flex:1}button{padding:6px 10px;font-size:16px}.action{font-size:18px;gap:6px}.action small{font-size:11px}}
+@media(max-width:550px){#book{padding:12px}#heading{margin:-12px -12px 12px;flex-wrap:wrap}#heading strong{font-size:18px}form{flex-wrap:wrap}input{flex-basis:100%;height:51px}form button{flex:1}button{padding:6px 10px;font-size:16px}}
 
 /* Phones held sideways: the picture sits beside the choices, so every action is in reach. */
 @media(max-height:500px) and (min-width:560px){
- dialog.picking{width:min(700px,96vw)}
- .picking #picker{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}
- #choices{margin:0}.action{min-height:48px}.action svg{min-height:44px;height:44px}
- #card{position:sticky;top:0}#close{right:-8px;top:-14px}#dismiss{right:auto;left:-10px;top:-12px}
+ dialog.picking{width:min(540px,96vw);max-height:calc(100dvh - 44px)}
+ .picking #picker{grid-template-columns:minmax(0,4fr) minmax(0,7fr);align-items:start}
+ #card{position:sticky;top:0}#portrait{height:110px}#dismiss{right:auto;left:-2px;top:-14px}#close{right:-8px;top:-14px}
+ .action{min-height:44px;font-size:17px}#caption{font-size:19px}#meaning{font-size:13px}#tag{padding:2px 12px 4px}
 }
 /* The on-screen keyboard leaves little room: keep the writing line and the suggestions. */
 dialog[data-keyboard]{margin-top:0;padding-top:8px;padding-bottom:4px}

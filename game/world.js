@@ -5,7 +5,7 @@ function solve(o){
  questBy[o.id].finish?.(o,belongings[o.id])
  o.mood=o.trying=o.covered=null
  if(belongings[o.id])belongings[o.id].covered=null
- o.done=o.star=true;focusNPC=o;
+ o.done=o.star=true;o.starAt=clock;focusNPC=o;
  if(again){o.joy=3;stamp=2;stampText='Another way!';burst(o.x,topOf(o));return}
  stampText='';reward={source:o,time:0};keys={};dest=route=drag=null;player.walk=false;
  particles=[];saveWorld()
@@ -15,6 +15,7 @@ function tryAgain(o){
  const prop=belongings[o.id],near=a=>[o,prop].some(b=>b&&Math.abs(a.x-b.x)<340)
  for(const a of objects.filter(a=>here(a)&&loose(a)&&!a.bag&&!equipped(a)&&near(a))){burst(a.x,a.y-30);discard(a)}
  const reset=(a,base)=>{for(const key of Object.keys(a))delete a[key];Object.assign(a,base,{mods:[...base.mods]})}
+ for(const b of [o,prop])if(b)for(const item of ownedBy(b)){letGoOf(item);discard(item)}
  reset(o,initialFriends[friends.indexOf(o)])
  if(prop)reset(prop,initialThings[o.id])
  if(gear.ride)detach('ride')
@@ -26,7 +27,7 @@ function tryAgain(o){
 function visit(o){
  if(o.room!==room){
   if(gear.ride)detach('ride')
-  room=player.room=o.room
+  room=player.room=o.room;returnAway(room);errand=null;timers=[]
   for(const item of Object.values(gear))if(item)item.room=room
   player.y=floor;player.vy=0;player.flight=null
  }
@@ -44,7 +45,7 @@ function goDoor(exit=exits.find(e=>e.from===room)){
  cancelPointer()
  detach('ride')
  const party=followers()
- room=exit.to;player.room=room
+ room=exit.to;player.room=room;returnAway(room);errand=null;goingUp=null;timers=[];bouts=[]
  player.x=exit.arrival+(exit.arrival<widths[room]/2?90:-95)
  player.y=floor;player.vy=0;player.flight=null
  for(const item of Object.values(gear))if(item)item.room=room
@@ -61,17 +62,25 @@ function count(){return starsIn(areaOf(room))}
 function update(dt){
  if(scene==='map'){clock+=dt;return}
  if(reward){advanceReward(dt);return}
+ if(frozen()){clock+=dt;slideView(dt);return}
  clock+=dt;hint-=dt;stamp-=dt
  let local=objects.filter(here)
  aimPointer()
+ stepErrand(dt)
+ stepVerbs(local,dt)
+ local=objects.filter(here)
  physics(local,dt)
+ for(const o of local)if(o.ko)stepKnocked(o,dt)
+ stepBouts(dt)
+ local=objects.filter(here)
  let move=Number(!!(keys.ArrowRight||keys.d))-Number(!!(keys.ArrowLeft||keys.a))
- const support=!piloting()&&(keys.ArrowUp||keys.w)&&supportAt(player,local)
+ const support=!piloting()&&(keys.ArrowUp||keys.w||goingUp)&&supportAt(player,local)
+ if(goingUp&&(move||dest!=null||!support||player.y<=topOf(goingUp)+2||!objects.includes(goingUp)))goingUp=null
  if(support){
   player.y=Math.max(support.top??topOf(support),player.y-dt*260*pace(player))
   player.vy=0;player.walk=true;player.grounded=true
  }
- if(move){dest=route=null;walkTo(player,player.x+move*100,dt)}
+ if(move){dest=route=errand=null;walkTo(player,player.x+move*100,dt)}
  else if(dest!=null&&walkTo(player,dest,dt)){
  dest=null
  if(route?.to!=null){goDoor(route);return}
@@ -80,10 +89,12 @@ function update(dt){
  player.x=clamp(player.x,50,widths[room]-50)
  if(focusNPC&&Math.abs(player.x-focusNPC.x)>340)focusNPC=null
  cam+=(clamp(player.x-500,0,widths[room]-W)-cam)*Math.min(1,dt*7)
- syncGear()
+ syncGear();syncCompany()
+ for(const o of local){if(o.speech&&(o.speech.time-=dt)<=0)o.speech=null}
  const state=perceive(local.filter(o=>!o.arriving&&o!==gear.hand&&o!==gear.hat),drag?.o)
  simulate(state,dt)
  pullLinks(dt)
+ syncCompany()
  if(scene==='school')checkActivity(state)
  for(const o of state.keys())if(!objects.includes(o))state.delete(o)
  if(scene==='school')answerAttempts(state)

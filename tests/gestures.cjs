@@ -16,19 +16,21 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
   await m.move(170,530);await m.down();await m.move(300,530);await arrive(300);await m.up()
   await p.evaluate(()=>fieldObject('apple',510))
   const drop=async(x,to,y=545,start=570)=>{
-   await m.move(x,start);await m.down();await m.move(to,y,{steps:5});await m.up()
-   await p.locator('.Add').waitFor()
+   await m.move(x,start);await m.down();await m.move(to,y,{steps:5});await p.waitForFunction(()=>preview?.options?.length);await m.up()
   }
   await drop(510,300)
-  await p.locator('.Carry').click();assert(await p.evaluate(()=>gear.hand?.name==='apple'))
+  assert(await p.evaluate(()=>gear.hand?.name==='apple'))
   await p.evaluate(()=>fieldObject('girl',750))
-  await drop(364,750,545,520);await p.locator('.Give').click()
+  await drop(364,750,545,520);
+
   assert(await p.evaluate(()=>objects.length===2&&objects[1].joy>0))
   await p.evaluate(()=>{fieldObject('desk',940);fieldObject('ball',510)})
-  await drop(510,940,574);await p.locator('.Place').click()
+  await drop(510,940,574);
+
   assert(await p.evaluate(()=>objects.at(-1).y===topOf(objects.at(-2))))
   await p.evaluate(()=>{newField();player.x=300;fieldObject('elephant',550)})
-  await drop(550,300,570);await p.locator('.Ride').click()
+  await drop(550,300,570);
+
   assert(await p.evaluate(()=>gear.ride?.name==='elephant'))
   const order=await p.evaluate(()=>{
    const original=draw,order=[]

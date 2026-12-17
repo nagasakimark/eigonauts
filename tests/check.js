@@ -1,7 +1,7 @@
 // Rejects incomplete or misspelled words, rules and quests before they can reach a student. Loaded by run.cjs.
 {
  const faults=[],say=(who,what)=>faults.push(' ✗ '+who+': '+what)
- const fields=new Set('group kind jp aka made kg does eats likes heat carries seat sound color height width moves draw rig face looks write speed inside top worn becomes is fits'.split(' '))
+ const fields=new Set('group kind jp aka made kg does eats likes heat carries seat sound color height width moves draw rig face looks write speed inside top worn becomes is fits stores splits yields fears fond'.split(' '))
  const meanings={}
  for(const [name,w] of Object.entries(catalog)){
   const bad=what=>say(name,what)
@@ -56,7 +56,7 @@
  // Every trait, material and rule must connect to something real.
  const engine=fs.readdirSync('game').filter(f=>f.endsWith('.js')&&f!=='registry.js').map(f=>fs.readFileSync('game/'+f,'utf8')).join('\n')
  for(const t of Object.keys(traits)){
-  if(!new RegExp("['\" ]"+t+"['\" ]").test(engine)&&!Object.values(catalog).some(w=>[...w.eats||[],...w.likes||[]].includes(t)))say('trait '+t,'nothing in the game reads it')
+  if(!new RegExp("['\" ]"+t+"['\" ]").test(engine)&&!meets.some(m=>m.a===t||m.b===t)&&!Object.values(catalog).some(w=>[...w.eats||[],...w.likes||[]].includes(t)))say('trait '+t,'nothing in the game reads it')
   if(!['alive'].includes(t)&&!Object.keys(catalog).some(n=>baseFacts.get(n).includes(t)))say('trait '+t,'no word has it')
  }
  const derived=new Set(['soaks','metal','burns','airy','rhythm','cooling','cooled','airborne','portable','tall','fierce'])
@@ -65,6 +65,30 @@
   if(!r.feels&&!outcomes[r.does])say('rule '+r.does,'has no outcome')
   if(r.near&&!r.within)say('rule '+r.does,'needs a distance in within')
  }
+ // Tools, recipes and meetings: real words, real abilities, and Japanese for every line that is spoken.
+ const real=k=>!!catalog[k]||!!traits[k]||!!purposes[k]||axes.has(k)
+ for(const [name,w] of Object.entries(catalog)){
+  for(const key of ['stores','splits'])for(const n of w[key]||[])if(!catalog[n])say(name,key+' "'+n+'", which is not in the game')
+  for(const key of ['fears','fond'])for(const n of w[key]||[])if(!real(n))say(name,key+' "'+n+'", which is not in the game')
+  if(w.yields&&(!catalog[w.yields[1]]||!yieldWords[w.yields[0]]||w.yields[2]&&!traits[w.yields[2]]))say(name,'yields is wrong')
+ }
+ for(const [a,b,made] of recipes)for(const n of [a,b,made])if(n[0]==='+'?!axes.has(n.slice(1)):!catalog[n])say('recipe '+a+' + '+b,'"'+n+'" is not in the game')
+ const pairs=recipes.map(r=>[r[0],r[1]].sort().join('+'))
+ pairs.forEach((p,i)=>{if(pairs.indexOf(p)!==i)say('recipe '+p,'is listed twice')})
+ for(const n of [...buried,...inThePond,...places.flatMap(p=>p.gives||[]),...doodleArt])if(!catalog[n])say('places.js','"'+n+'" is not in the game')
+ for(const m of meets){for(const k of [m.a,m.b])if(!real(k))say('meeting','unknown "'+k+'"');for(const t of [m.says,m.answer])if(t&&!lines[t])say('meeting','"'+t+'" needs Japanese in lines')}
+ for(const f of ['verbs','company','places','actions','menu'])for(const [,t] of fs.readFileSync('game/'+f+'.js','utf8').matchAll(/say\([a-z]+,'([^']+)'/g))if(!lines[t])say(f+'.js','"'+t+'" needs Japanese in lines')
+ for(const v of [...verbs,...spotVerbs]){
+  for(const t of [...v.tools,...v.ons||[],...v.nots||[]])if(t!=='any'&&!traits[t]&&!purposes[t]&&!axes.has(t)&&!['soaks','metal','burns'].includes(t))say('verb '+v.en,'unknown ability "'+t+'"')
+  if(iconFor(v.en)===icons.Go)say('verb '+v.en,'needs a picture in game/menu.js')
+ }
+ for(const en of Object.keys(yieldWords))if(iconFor(en)===icons.Go)say('verb '+en,'needs a picture in game/menu.js')
+ // Every star leaves something behind in its room.
+ for(const q of quests){
+  if(!scenery[q.id]?.length)say('quest '+q.id,'needs a lasting change in game/scenery.js')
+  for(const [n,x,y,k,mods=[]] of scenery[q.id]||[])if(!catalog[n]||!(x>0&&x<widths[q.room])||!(y>100&&y<=604)||!(k>0)||mods.some(m=>!axes.has(m)))say('scenery '+q.id,'is wrong at '+n)
+ }
+ for(const id of Object.keys(scenery))if(!questBy[id])say('scenery '+id,'has no request')
  // Everything that changes must change into something real, and never round in a circle.
  const goesTo=(name,event)=>{const r=resultOf(name,event);return r&&r[0]!=='+'?r:null}
  for(const [who,o] of [...Object.entries(catalog),...Object.entries(materials).map(([k,m])=>['material '+k,m])]){

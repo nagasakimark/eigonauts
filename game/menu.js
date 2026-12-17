@@ -1,4 +1,4 @@
-// Actions and adjective entry share one modal so keyboard focus never escapes to the game.
+// Actions and adjective entry share one window so keyboard focus never escapes to the game.
 const icons={
  Add:'<path fill="#ffe368" d="M7 24 23 5l7 6-16 19-10 2z"/><path fill="#fa8472" d="m23 5 3-3 7 6-3 3z"/><path d="m7 24 7 6m-9-1 2 2"/><path fill="#fff" d="m8 3 2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>',
  Remove:'<circle cx="18" cy="18" r="14" fill="#ff6153"/><path d="M10 18h16" stroke="white" stroke-width="5"/>',
@@ -19,6 +19,62 @@ icons.Tie='<path d="M3 26q7-16 14-6t15-9" fill="none" stroke-width="7"/><path d=
 icons.Untie=icons.Tie
 icons.Stick=icons.Make=icons.Pull='<path fill="#fff6b8" d="M11 4h14v7l5 5v16H6V16l5-5z"/><path fill="#ff6153" d="M14 1h8v5h-8z"/><path d="M11 21h14"/>'
 icons.Cut='<path d="M8 28 26 4M28 28 10 4" stroke-width="3.4"/><circle cx="8" cy="29" r="4.5" fill="#ff6153"/><circle cx="28" cy="29" r="4.5" fill="#ff6153"/>'
+// One small picture for each verb. Two-word verbs may have their own line, or share the line of their first word.
+Object.assign(icons,{
+ Throw:'<circle cx="25" cy="11" r="8" fill="#ff6153"/><path fill="none" d="M3 31Q6 18 15 16M8 33q4-9 9-11"/>',
+ Open:'<path fill="#e0a05a" d="M5 18h26v14H5z"/><path fill="#ffc85a" d="M4 17 8 5h24l-1 12z"/><path fill="#ffe368" d="M15 18h6v6h-6z"/>',
+ Empty:'<path fill="#e0a05a" d="m4 14 20-9 7 14-20 10z"/><circle cx="27" cy="28" r="4" fill="#ffe368"/><circle cx="17" cy="32" r="3" fill="#ff6153"/>',
+ 'Put in':'<path fill="#e0a05a" d="M5 19h26v14H5z"/><path fill="#aeed5a" d="M14 3h8v9h6L18 22 8 12h6z"/>',
+ 'Put on':'<path fill="#57c8b1" d="m12 5 6 4 6-4 9 6-4 8-4-2v15H11V17l-4 2-4-8z"/>',
+ 'Put out':'<path fill="#ff8a3c" d="M18 32Q4 30 9 17q2 3 4 3Q12 9 20 3q0 8 6 13 5 13-8 16Z"/><path d="M5 5 31 31" stroke="#49b4e6" stroke-width="5"/>',
+ Place:'<path fill="#e0a05a" d="M4 20h28v6H4zM7 26h4v8H7zM25 26h4v8h-4z"/><path fill="#aeed5a" d="M14 2h8v7h5l-9 9-9-9h5z"/>',
+ Take:'<path fill="#fff" d="M6 33V19q0-4 4-4l4 2V6q3-3 5 0v9l9 2q4 1 3 6l-3 10z"/><path d="m30 4-7 0m0 0 3-3m-3 3 3 3" fill="none"/>',
+ 'Take a photo':'<path fill="#69758c" d="M3 11h8l3-5h9l3 5h7v20H3z"/><circle cx="18" cy="20" r="7" fill="#9adcf5"/><circle cx="28" cy="15" r="1.6" fill="#ffe368"/>',
+ Chop:'<path fill="#e0a05a" d="m6 31 15-20 4 3L10 34z"/><path fill="#cfd9e2" d="M17 7q8-7 15 1-1 8-5 12Z"/>',
+ Break:'<path fill="#b3bdc9" d="M5 8 18 3l13 8-2 18-14 4L4 25z"/><path d="m17 4-4 10 8 4-5 14" fill="none"/>',
+ Dig:'<path fill="#e0a05a" d="m27 3 5 5-14 14-4-4z"/><path fill="#cfd9e2" d="M14 16 4 24q-1 9 5 8 6 1 11-9z"/>',
+ Wash:'<path fill="#64c8ff" d="M12 3q9 12 9 17a9 9 0 1 1-18 0Q3 15 12 3Z"/><circle cx="26" cy="11" r="5" fill="#fff"/><circle cx="29" cy="25" r="4" fill="#fff"/>',
+ Water:'<path fill="#57c8b1" d="M3 14h17v18H3zM20 22l9-12 5 3-12 17z"/><path d="M26 24v4m5-8v5m0 4v4" stroke="#49b4e6"/><path d="M6 14q5-9 11 0" fill="none"/>',
+ Splash:'<path fill="#64c8ff" d="M4 27q3-13 8-5 1-18 6-19 5 2 6 19 5-8 8 5-14 11-28 0Z"/>',
+ Dry:'<path fill="#fff" d="M5 5h24v26H5z"/><path d="M5 11h24M5 25h24" stroke="#ff8a5c"/>',
+ Paint:'<path fill="#e0a05a" d="m33 3-15 13 4 4z"/><path fill="#ff6153" d="M18 16q5 2 4 7-4 10-18 9 6-3 6-9 2-6 8-7Z"/>',
+ Catch:'<path fill="none" d="M14 22 4 33"/><path fill="#fff" d="M12 22q-2-18 11-19 12 2 9 11-3 10-20 8Z"/><path d="M15 17 28 5M18 21 32 9M16 9l12 10" stroke-width="1.6"/>',
+ 'Catch a fish':'<path fill="#64c8ff" d="M4 18q10-13 21-2l8-6v17l-8-6Q14 31 4 18Z"/><circle cx="11" cy="16" r="1.8" fill="#36293a"/>',
+ Light:'<path fill="#ff8a3c" d="M18 33Q3 30 8 17q2 3 4 3Q11 9 20 2q0 8 7 14 5 14-9 17Z"/><path fill="#ffe368" d="M18 32q-7-2-5-9 3 2 5-5 7 8 5 11-1 3-5 3Z"/>',
+ Pop:'<path fill="#ffe368" d="m18 2 4 8 9-4-3 9 7 5-8 3 1 10-9-5-8 6 0-10-9-3 7-6-5-8 10 3z"/>',
+ Climb:'<path d="M9 34 12 3m12 31L25 3M11 10h14m-15 8h15m-16 8h16" stroke="#8a5a30" stroke-width="4"/>',
+ Sit:'<path fill="#e0a05a" d="M6 3h7v15h17v7H6zM7 25h4v8H7zM25 25h4v8h-4z"/>',
+ Read:'<path fill="#fff" d="M18 8Q9 3 3 6v23q7-3 15 2 8-5 15-2V6q-6-3-15 2Z"/><path d="M18 8v23M7 12h7m-7 6h7m8-6h7m-7 6h7"/>',
+ Fight:'<path fill="#cfd9e2" d="m4 3 21 19-4 4L3 6zM32 3 11 22l4 4L33 6z"/><path d="m6 24 7 8m17-8-7 8" stroke-width="4"/>',
+ Mix:'<path fill="#fff" d="M4 15h28q-2 17-14 17T4 15Z"/><path fill="#ff6153" d="M9 12a4 4 0 1 1 8 0z"/><path fill="#aeed5a" d="M18 12l5-9 5 9z"/>',
+ Repair:'<path fill="#94b3c7" d="M6 32 18 18q-4-10 4-14l1 7 6 1 4-6q3 9-6 13L11 34z"/>',
+ Wake:'<circle cx="18" cy="20" r="12" fill="#fff"/><path d="M18 13v7l5 3M6 8l5-5m19 5-5-5M9 31l-3 3m21-3 3 3"/>',
+ Unlock:'<path fill="#ffc85a" d="M6 16h24v17H6z"/><path d="M11 16V9q6-9 13-1" fill="none" stroke-width="4"/><circle cx="18" cy="24" r="3" fill="#36293a"/>',
+ Tickle:'<path fill="#ff9ac4" d="M4 32Q6 8 30 4q2 17-14 22Z"/><path d="M4 32 22 13"/>',
+ Brush:'<path fill="#ad86ef" d="M3 9h30v7H3z"/><path d="M6 16v12m6-12v12m6-12v12m6-12v12m6-12v12" stroke-width="3"/>',
+ Sweep:'<path d="M28 3 18 18" stroke="#8a5a30" stroke-width="4"/><path fill="#ffc85a" d="m14 15 9 6-3 12H5Z"/><path d="m13 22-3 9m7-8-2 9"/>',
+ Charge:'<path fill="#ffe368" d="M21 2 6 20h10l-3 14 17-20H19z"/>',
+ Pump:'<circle cx="22" cy="13" r="10" fill="#ff6153"/><path d="M22 23v5H6m0-8v13" stroke-width="3"/>',
+ Shake:'<circle cx="18" cy="13" r="10" fill="#8bda4f"/><path d="M18 20v13" stroke="#8a5a30" stroke-width="5"/><path d="m3 8 3 5-3 5m30-10-3 5 3 5" fill="none"/>',
+ Milk:'<path fill="#fff" d="M9 12 13 3h11l4 9v21H9z"/><path d="M9 12h19"/><path fill="#64c8ff" d="M9 18h19v8H9z"/>',
+ Erase:'<path fill="#ff9ac4" d="m4 22 15-15 12 11-14 14H9z"/><path d="m11 14 12 12"/>',
+ Create:'<path fill="#fff" d="M5 4h22v28H5z"/><path d="M10 11h11m-11 6h11m-11 6h6"/><path fill="#ffe368" d="m18 27 12-14 4 4-12 14-5 1z"/>',
+ Use:'<path fill="#aeed5a" d="M7 3h23v29H7z"/><path d="M3 9h8m-8 8h8m-8 8h8M16 11h9m-9 6h9"/>',
+ Help:'<path fill="#fff" d="M4 8h28v24H4z"/><path fill="#ff6153" d="M15 12h6v5h5v6h-5v5h-6v-5h-5v-6h5z"/>',
+ Grow:'<path fill="#8bda4f" d="M18 18Q4 18 4 5q14 0 14 13ZM18 22Q32 22 32 9q-14 0-14 13Z"/><path d="M18 34V17" stroke-width="3.4"/>',
+ Shoot:'<circle cx="18" cy="10" r="8" fill="#ff9f43"/><path d="M6 22h24l-5 12H11zm5 0 4 12m10-12-4 12" fill="none"/>',
+ Draw:'<path fill="#3f7a5c" d="M3 5h30v22H3z"/><path d="M9 20q5-12 9-3t9-5" stroke="#fff" fill="none"/><path d="M8 27v6m20-6v6"/>',
+ Cook:'<path fill="#69758c" d="M4 18h22q-1 11-11 11T4 18ZM26 20h8"/><path d="M10 13q-3-4 0-8m7 8q-3-4 0-8" fill="none"/>',
+ Buy:'<circle cx="18" cy="18" r="14" fill="#ffe368"/><path d="m12 9 6 8 6-8M18 17v11M12 19h12m-12 4h12" fill="none"/>',
+ Wish:'<path fill="#ffe368" d="m18 3 4 10 11 1-8 7 3 11-10-6-10 6 3-11-8-7 11-1z"/>',
+ Get:'<path fill="#64c8ff" d="M6 12h24l-3 21H9z"/><path d="M6 12q12-18 24 0" fill="none"/>',
+ Plant:'<path fill="#8a5c40" d="M4 25h28v8H4z"/><path fill="#8bda4f" d="M18 15Q8 15 8 5q10 0 10 10ZM18 18q10 0 10-10-10 0-10 10Z"/><path d="M18 26V14"/>',
+ Touch:'<path fill="#fff" d="M12 33 5 21q0-4 5-1V6q3-4 5 0v8l12 3q4 1 3 6l-3 10z"/>'
+})
+Object.assign(icons,{Cut:icons.Cut,Drop:'<path fill="#aeed5a" d="M14 3h8v14h7L18 29 7 17h7z"/><path d="M6 33h24" stroke-width="4"/>',Get_off:'',Feed:icons.Eat,'Give a drink':icons.Drink,Pour:icons.Drink,'Get off':'<path fill="#aeed5a" d="M14 3h8v14h7L18 29 7 17h7z"/><path d="M6 33h24" stroke-width="4"/>','Turn off':icons.Turn,Say:icons.Talk,Stay:icons.Wish,Print:icons.Create,Write:icons.Create,Scoop:icons.Get,Poke:icons.Fight})
+delete icons.Get_off
+const iconFor=en=>icons[en]||icons[en.split(' ')[0]]||icons.Go
+const iconSvg=en=>'<svg aria-hidden="true" viewBox="0 0 36 36" fill="none" stroke="#36293a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">'+iconFor(en)+'</svg>'
 let previewStart=0
 function portrait(o,now=previewStart){
  const thumb=$('#portrait'),world=c,paused=clock
@@ -31,58 +87,85 @@ function portrait(o,now=previewStart){
   c.translate(240,144+h*k*size(o)/2)
   oval(0,0,Math.min(150,w*k*size(o)*.86),10,'#a460263b',0)
   c.scale(k,k);c.translate(-o.x,-o.y);draw(o)
+  for(const item of ownedBy(o))drawItem(item)
  }finally{c.restore();c=world;clock=paused}
 }
-function menu(o,target=null){
+// The menu opens beside the thing that was touched, and the world stays in view behind it.
+function placeMenu(o){
+ const box=canvas.getBoundingClientRect?.()
+ if(!box||!dialog.style)return
+ const k=box.width/W,lift=gear.ride&&(o===player||equipped(o))?seatHeight(gear.ride):0
+ const wide=dialog.offsetWidth||360,tall=dialog.offsetHeight||300,x=box.left+(o.x-cam)*k,top=box.top+(topOf(o)-lift-14)*k
+ const roomAbove=top-tall>=2,half=Math.max(60,widthOf(o)*size(o))*k
+ // Above it when there is space. Otherwise at its side.
+ let left=x-wide/2,y=top-tall
+ if(!roomAbove){y=Math.max(2,Math.min(innerHeight-tall-54,box.top+60*k));left=x+half+18+wide<innerWidth?x+half+18:x-half-18-wide>0?x-half-18-wide:innerWidth-wide-6}
+ dialog.style.left=Math.max(4,Math.min(innerWidth-wide-4,left))+'px';dialog.style.top=y+'px'
+}
+function closeMenu(){dialog.close();if(dialog.style)dialog.style.left=dialog.style.top=''}
+// Choices for o. With options, only those: the things that could happen when o was dropped on target.
+function menu(o,target=null,options=null){
  if(!objects.includes(o))return
- selected=o;keys={};drag=route=dest=null
+ if(target)options??=dropOptions(o,target)
+ selected=o;keys={};drag=route=dest=errand=null
  dialog.className='picking'
  const list=$('#choices')
  list.replaceChildren()
- $('#caption').textContent=[...o.mods.map(spell),nameOf(o)].join(' ')
- $('#meaning').textContent=[...o.mods,o.name].map(w=>japanese[w]).join(' · ')
+ $('#caption').textContent=[...o.mods.map(spell),nameOf(o)].join(' ')+(target?'  +  '+(target===player?'me':nameOf(target)):'')
+ $('#meaning').textContent=[...o.mods,o.name].map(w=>japanese[w]).join(' · ')+(target?'  ＋  '+(target===player?'自分':japanese[target.name]):'')
  previewStart=performance.now();portrait(o)
- function add(en,jp,fn){
-  const b=document.createElement('button'),word=en.split(' ')[0]
-  b.className='action '+word
-  b.innerHTML='<svg aria-hidden="true" viewBox="0 0 36 36" fill="none" stroke="#36293a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">'+(icons[word]||icons.Go)+'</svg>'
-  const title=document.createElement('strong'),gloss=document.createElement('small')
+ function button(parent,en,jp,fn,kind=''){
+  const b=document.createElement('button'),title=document.createElement('strong'),gloss=document.createElement('small')
+  b.className='action '+en.split(' ')[0]+kind
+  b.innerHTML=iconSvg(en)
   title.textContent=en;gloss.textContent=jp;b.append(title,gloss)
-  b.onclick=()=>{dialog.close();fn()}
-  list.append(b)
+  b.onclick=fn;parent.append(b);return b
  }
- add('Add adjectives','ことばをつける',()=>notebook(o))
- if(!inLesson()){
- if(o===player)add('Use notebook','ノートを開く',()=>notebook())
+ const chosen=[],add=(en,jp,fn)=>{if(!chosen.some(a=>a[0]===en))chosen.push([en,jp,fn])}
+ if(options)for(const v of options)add(v.en,v.jp,v.run)
+ else if(!inLesson())things(o,add)
+ // The notebook folds away when there is something to do.
+ let first=null
+ if(!target){
+  const open=!chosen.length,book=document.createElement('section'),head=button(list,'Use notebook','ノートを使う',()=>{
+   book.hidden=!book.hidden;head.className='action Use'+(book.hidden?'':' open');placeMenu(o)
+  },open?' open':'')
+  book.className='fold';book.hidden=!open;list.append(book)
+  const write=(en,jp,fn)=>button(book,en,jp,()=>{closeMenu();fn()})
+  if(!inLesson())write('Create an object','ものを作る',()=>notebook())
+  write('Add adjectives','ことばをつける',()=>notebook(o))
+  if(!inLesson()&&loose(o)&&!o.bag)write('Erase','消す',()=>{burst(o.x,o.y-30);discard(o)})
+  first=open?book.children[inLesson()?0:o===player?0:1]:null
+ }
+ const buttons=chosen.map(([en,jp,fn])=>button(list,en,jp,()=>{closeMenu();fn()}))
+ dialog.showModal();dialog.scrollTop=0;placeMenu(target||o);(first||buttons[0]||list.firstChild).focus()
+}
+// Everything a thing offers when it is touched, best first.
+function things(o,add){
  if(o.id!=null&&o.done)add('Try again','もう一度やってみる',()=>tryAgain(o))
- if(o.id!=null)add('Talk','話す',()=>approach(o))
- if(target)dropActions(o,target,add)
+ if(o.id!=null&&!o.ko)add('Talk','話す',()=>approach(o))
  contextual(o,add)
- // Somebody's belongings can be petted and switched, but not removed.
- if(loose(o)){
-  if(airborne(o)&&!o.bag&&facts(o).has('alive')&&!equipped(o)){
-   const moving=o.flight?.roam||o.flight?.back
-   add(moving?'Hover here':'Fly around',moving?'ここでうかぶ':'飛びまわる',()=>{
-    hover(o,o.x,o.y,moving);o.flight.roam=!moving
-   })
-  }
-  if(kindOf(o)==='animal'&&closeTo(player,o,235))add('Pet','なでる',()=>{
-   o.joy=3;o.mods=o.mods.filter(m=>m!=='sad');o.dir=player.x<o.x?-1:1
+ // Somebody's belongings can be petted and switched, but not erased.
+ if(!loose(o))return
+ const near=fn=>()=>go(o,reachTo(o),fn)
+ if(facts(o).has('alive')&&airborne(o)&&!o.bag&&!equipped(o)){
+  const moving=o.flight?.roam||o.flight?.back
+  add(moving?'Stay here':'Fly around',moving?'ここでうかぶ':'飛びまわる',()=>{
+   hover(o,o.x,o.y,moving);o.flight.roam=!moving
   })
-  if(facts(o).has('instrument'))add('Play music','演奏する',()=>playInstrument(o))
-  if(facts(o).has('switchable')&&!has(o,'broken')){
-   add(o.off?'Turn on':'Turn off',o.off?'つける':'とめる',()=>{o.off=!o.off})
-  }
-  if(!o.bag)add('Remove','消す',()=>discard(o))
  }
- }
- dialog.showModal();dialog.scrollTop=0;list.firstChild.focus()
+ if(kindOf(o)==='animal')add('Pet','なでる',near(()=>{
+  o.joy=3;lose(o,'sad');o.dir=player.x<o.x?-1:1
+ }))
+ if(facts(o).has('human')&&!o.ko)add('Say hello','あいさつする',near(()=>{say(player,'Hello!',1.6);later(1,()=>{if(objects.includes(o)){o.dir=Math.sign(player.x-o.x)||1;o.joy=2;if(facts(o).has('human'))say(o,'Hi!')}})}))
+ if(facts(o).has('instrument'))add('Play music','演奏する',near(()=>playInstrument(o)))
+ if(facts(o).has('switchable')&&!has(o,'broken'))add(o.off?'Turn on':'Turn off',o.off?'つける':'とめる',near(()=>{o.off=!o.off}))
 }
 $('#dismiss').onclick=()=>dialog.close()
 dialog.onkeydown=e=>{
  if(dialog.className!=='picking'||!['ArrowDown','ArrowUp'].includes(e.key))return
  e.preventDefault()
- const buttons=[...$('#choices').children],i=buttons.indexOf(document.activeElement)
+ const buttons=[...$('#choices').querySelectorAll('button')].filter(b=>b.offsetParent),i=buttons.indexOf(document.activeElement)
  buttons[(i+(e.key==='ArrowDown'?1:-1)+buttons.length)%buttons.length].focus()
 }
 dialog.onclick=e=>{
