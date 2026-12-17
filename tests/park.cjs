@@ -8,7 +8,7 @@ try{
  p.on('pageerror',e=>errors.push(e.message))
  await p.addInitScript(()=>{try{localStorage['eigonauts.avatar.1']??='ren'}catch{}});await p.goto(require('url').pathToFileURL(require('path').resolve('index.html')).href)
  await p.waitForFunction(()=>scene==='title')
- await p.evaluate(()=>{taught=true;localStorage[tutorialKey]='yes';showMap()})
+ await p.evaluate(()=>{taught=true;localStorage[tutorialKey]='yes';friends.filter(o=>o.room<9).slice(0,3).forEach(o=>o.star=true);schoolSave=snapshotWorld();showMap();mapGoal=null})
  await p.mouse.click(...await p.evaluate(()=>{const a=mapPlaces.find(a=>a.id==='park');return [a.x-mapX,a.y-30]}));await p.waitForFunction(()=>scene==='school'&&room===13)
  const shot=n=>dir&&p.screenshot({path:dir+'/'+n+'.png'})
  const meet=async id=>{
@@ -31,7 +31,7 @@ try{
  for(const [id,w] of [['rainy','cloud'],['catch','fishing rod'],['island','boat'],['sick-duck','medicine'],['tired','bed'],['hide','box'],['space','rocket']]){await meet(id);await type(w);await won(id,id)}
  await p.waitForFunction(()=>!reward);assert.equal(await p.evaluate(()=>count()),15)
  await p.evaluate(()=>{room=player.room=13;player.x=500;cam=0;objects=objects.filter(a=>!loose(a)||a.bag);focusNPC=null;saveWorld()});await p.waitForTimeout(300);await shot('bloom')
- await p.reload();await p.waitForFunction(()=>scene==='title');await p.evaluate(()=>showMap());await p.mouse.click(...await p.evaluate(()=>{const a=mapPlaces.find(a=>a.id==='park');return [a.x-mapX,a.y-30]}))
+ await p.reload();await p.waitForFunction(()=>scene==='title');await p.evaluate(()=>{showMap();mapGoal=null});await p.mouse.click(...await p.evaluate(()=>{const a=mapPlaces.find(a=>a.id==='park');return [a.x-mapX,a.y-30]}))
  await p.waitForFunction(()=>scene==='school'&&room===13&&count()===15)
  await p.evaluate(()=>{showMap();enterArea(areas.lane)});assert.equal(await p.evaluate(()=>room+':'+count()),'9:0')
  assert.deepEqual(errors,[]);console.log('Passed all fifteen Pocket Park requests, the lost ball, doors, blossom and reload')

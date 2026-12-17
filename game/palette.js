@@ -16,6 +16,7 @@ function tint(fill){
  if(!pigment||fill===ink||typeof fill!=='string')return fill
  const {tones}=pigment
  if(tones.has(fill))return tones.get(fill)
+ if(pigment.see&&/^#[0-9a-f]{8}$/i.test(fill))return tint(fill.slice(0,7)).replace('rgb(','rgba(').replace(')',','+parseInt(fill.slice(7),16)/255+')')
  if(!/^#[0-9a-f]{6}$/i.test(fill))return fill
  const [r,g,b]=channels(fill),value=(.29*r+.59*g+.12*b)/255
  // Colorful gives every part of the picture its own bright colour.

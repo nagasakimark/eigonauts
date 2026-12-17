@@ -139,7 +139,7 @@ function settings(){
    try{
     if(all){localStorage.removeItem(tutorialKey);localStorage.removeItem(saveKey);localStorage.removeItem(favouriteKey);localStorage.removeItem(avatarKey);localStorage.removeItem(missedKey)}
     else localStorage[saveKey]=JSON.stringify({version:3,room:0,stars:[],badges:[],words:[...discovered]})
-    localStorage.removeItem('eigoSchool')
+    localStorage.removeItem('eigoSchool');localStorage.removeItem(toldKey)
    }catch{resetting=false;note.textContent='保存できませんでした。';return}
    location.reload()
   })

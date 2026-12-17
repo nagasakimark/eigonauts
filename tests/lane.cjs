@@ -8,7 +8,7 @@ try{
  p.on('pageerror',e=>errors.push(e.message))
  await p.addInitScript(()=>{try{localStorage['eigonauts.avatar.1']??='ren'}catch{}});await p.goto(require('url').pathToFileURL(require('path').resolve('index.html')).href)
  await p.waitForFunction(()=>scene==='title')
- await p.evaluate(()=>{taught=true;localStorage[tutorialKey]='yes';showMap()})
+ await p.evaluate(()=>{taught=true;localStorage[tutorialKey]='yes';friends.filter(o=>o.room<9).slice(0,6).forEach(o=>o.star=true);schoolSave=snapshotWorld();showMap();mapGoal=null})
  await p.mouse.click(...await p.evaluate(()=>{const a=mapPlaces.find(a=>a.id==='lane');return [a.x-mapX,a.y-30]}));await p.waitForFunction(()=>scene==='school'&&room===9)
  const shot=n=>dir&&p.screenshot({path:dir+'/'+n+'.png'})
  const meet=async id=>{
@@ -36,7 +36,7 @@ try{
  await meet('baby');await type('teddy bear');await won('baby','baby')
  await p.waitForFunction(()=>!reward);assert.equal(await p.evaluate(()=>count()),12)
  await p.evaluate(()=>{room=player.room=9;player.x=1500;cam=1000;objects=objects.filter(a=>!loose(a)||a.bag);focusNPC=null;saveWorld()});await p.waitForTimeout(300);await shot('all-lit')
- await p.reload();await p.waitForFunction(()=>scene==='title');await p.evaluate(()=>showMap());await p.mouse.click(...await p.evaluate(()=>{const a=mapPlaces.find(a=>a.id==='lane');return [a.x-mapX,a.y-30]}))
+ await p.reload();await p.waitForFunction(()=>scene==='title');await p.evaluate(()=>{showMap();mapGoal=null});await p.mouse.click(...await p.evaluate(()=>{const a=mapPlaces.find(a=>a.id==='lane');return [a.x-mapX,a.y-30]}))
  await p.waitForFunction(()=>scene==='school'&&room===9&&count()===12)
  await p.evaluate(()=>{showMap();enterArea(areas.school)});assert.equal(await p.evaluate(()=>room+':'+count()),'0:0')
  assert.deepEqual(errors,[]);console.log('Passed all twelve Lantern Lane requests, doors, belongings and reload')

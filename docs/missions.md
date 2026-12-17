@@ -96,7 +96,7 @@ A level is two files in `game/levels`: the plan (`arcade.js`) and the pictures (
 - `gravity` on a room changes how strongly the ground pulls. The moon has 0.45.
 - `earth` with `built:true` is a house below the ground: no soil and no stones.
 - `into:'park'` adds rooms to a place that is already there. The woods behind the pond are made like this.
-- **On the map:** there is one map. Add a line to `mapPlaces` in `game/atlas.js` (`id`, `x`, `y` for the ground under its front corner, `up` for how high the badge sits) and a drawing with the same id in `mapArt`. Build it from `block`, `ridge` and `peak` so it stands at the same angle as the rest. `tests/map.cjs` fails if a place is missing or two names overlap.
+- **On the map:** there is one map. Add a line to `mapPlaces` in `game/atlas.js` (`id`, `x`, `y` for the ground under its front corner, `up` for how high the badge sits) and a drawing with the same id in `mapArt`. Build it from `block`, `ridge` and `peak` so it stands at the same angle as the rest. `needs` is the number of stars, from anywhere in the game, that opens it, and `land` and `part` say which ground is grey until then. `tests/map.cjs` fails if a place asks for more than 60% of the stars that can be won before it, if a place is missing or two names overlap.
 
 ## Tests
 

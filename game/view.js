@@ -65,7 +65,7 @@ function render(){
  c.restore()
  if(flash>0){c.fillStyle='rgba(255,255,255,'+Math.min(.9,flash*2)+')';c.fillRect(0,0,W,H)}
  if(frozen())drawFrozen()
- hud();schoolSigns();drawReward()
+ hud();schoolSigns();drawReward();drawNews()
 }
 bootJourney()
 render()

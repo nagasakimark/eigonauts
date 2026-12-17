@@ -27,6 +27,7 @@ function showMap(){
  resetInput();scene='map';noteUntil=0;mapGoal=null;mapSpeed=0
  mapHere=area?Object.keys(areas).find(id=>areas[id]===area):'lesson'
  mapX=clamp(mapPlaces.find(p=>p.id===mapHere).x-W/2,0,mapLimit)
+ revealPlaces()
 }
 function beginLesson(){
  newField();scene='lesson';step=0;puppy=null
@@ -37,7 +38,7 @@ function enterArea(area=areas.school){
  if(!taught)return
  newField()
  restoreWorld({...schoolSave,room:schoolSave.room in area.rooms?schoolSave.room:area.start})
- scene='school';hint=6
+ scene='school';hint=6;enterUnlocked(area)
 }
 const enterSchool=()=>enterArea(areas.school)
 function bootJourney(){
@@ -45,7 +46,7 @@ function bootJourney(){
  widths[2]=W;platforms[2]=[]
  meadowLayer=cache(W,meadowArt)
  treeLayer=cache(W,meadowTrees)
- showTitle()
+ showTitle();bootUnlocks()
 }
 const lessonSteps=[
  ['歩いてみよう','黄色い丸をタップ！　→ キーでも歩けるよ。'],
@@ -138,7 +139,7 @@ function journeyKeys(key){
  if(scene==='map'){
   if(key==='Escape')showTitle()
   if(key==='ArrowLeft'||key==='ArrowRight')mapTo((mapGoal??mapX)+(key==='ArrowLeft'?-360:360))
-  if(key==='Enter'){if(taught&&mapHere!=='lesson')enterArea(areas[mapHere]);else taught?enterSchool():beginLesson()}
+  if(key==='Enter'){if(taught&&mapHere!=='lesson'&&openAt(mapPlaces.find(p=>p.id===mapHere)))enterArea(areas[mapHere]);else taught?enterSchool():beginLesson()}
   return true
  }
  if(inLesson()){lessonKey(key);return true}

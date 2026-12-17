@@ -52,6 +52,7 @@ function aimPointer(){
 function buttonAt(x,y){
  if(inLesson())return step===5?null:()=>lessonPoint(null,x,y)
  if(scene==='title'&&y>613&&Math.abs(x-640)<194)return showMap
+ if(scene==='school'&&newsHit(x,y))return showMap
  const icon=iconAt(x,y);if(icon)return icon[2]
  if(y>=(fingers?625:650)&&(y<=697||fingers)&&x>=(fingers?70:100)){
   if(gear.hand&&x<=440)return x<265?toss:release

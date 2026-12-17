@@ -2,7 +2,7 @@
 let reward=null
 function advanceReward(dt){
  reward.time+=dt
- if(reward.time>=2.12){reward=null;stamp=1.4;burst(player.x,player.y-155)}
+ if(reward.time>=2.12){reward=null;stamp=1.4;burst(player.x,player.y-155);checkUnlocks()}
 }
 function spinProgress(){return reward?clamp((reward.time-.94)/.98,0,1):0}
 function armSpin(){const p=spinProgress();return -.16+Math.PI*4*p*p*(3-2*p)}

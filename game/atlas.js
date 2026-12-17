@@ -1,14 +1,16 @@
 // The map: one long picture of every place in the game. Drag it, use the arrows or the wheel, and tap a place to go there.
 // The land and the buildings are painted once. Badges, names that count stars and everything that moves are drawn on top.
 const mapWide=3400,lands=[]
-let mapX=0,mapGoal=null,mapSpeed=0,mapLayer,greyLayer
+let mapX=0,mapGoal=null,mapSpeed=0,mapLayer,mapPainted='',mapBefore=null
+// needs: how many stars in the whole game open it. No place ever has to be finished first, and tests/map.cjs checks that.
+// land, part: which island, and which colour of it, goes grey while the place is locked (-1: whatever the other colours leave).
 // Where every place stands. x, y: the ground under its front corner. up: how high its badge sits. An area without a line here cannot be found.
 const mapPlaces=[
- {id:'lesson',name:'First Meadow',jp:'はじめの草原',x:236,y:500,up:150},
- {id:'farm',x:330,y:250,up:112},{id:'lane',x:576,y:246,up:124},{id:'school',x:560,y:526,up:158},{id:'park',x:772,y:330,up:128},{id:'arcade',x:812,y:570,up:118},
- {id:'junction',x:986,y:262,up:150},{id:'museum',x:1204,y:262,up:124},{id:'market',x:1000,y:478,up:124},{id:'buttonworks',x:1222,y:540,up:138},{id:'beach',x:1452,y:470,up:168,badge:52},
- {id:'ferns',x:1842,y:520,up:150},{id:'slopes',x:2010,y:282,up:160},{id:'caverns',x:2110,y:540,up:118},{id:'hotel',x:2452,y:284,up:176},{id:'canyon',x:2432,y:540,up:142},
- {id:'skyport',x:2872,y:270,up:150},{id:'orbit',x:3130,y:560,up:186,badge:88}
+ {id:'lesson',needs:0,land:0,part:1,name:'First Meadow',jp:'はじめの草原',x:236,y:500,up:150},
+ {id:'farm',needs:14,land:0,part:0,x:330,y:250,up:112},{id:'lane',needs:6,land:0,part:-1,x:576,y:246,up:124},{id:'school',needs:0,land:0,part:-1,x:560,y:526,up:158},{id:'park',needs:3,land:0,part:-1,x:772,y:330,up:128},{id:'arcade',needs:10,land:0,part:-1,x:812,y:570,up:118},
+ {id:'junction',needs:19,land:0,part:2,x:986,y:262,up:150},{id:'museum',needs:24,land:0,part:2,x:1204,y:262,up:124},{id:'market',needs:30,land:0,part:2,x:1000,y:478,up:124},{id:'buttonworks',needs:36,land:0,part:2,x:1222,y:540,up:138},{id:'beach',needs:42,land:0,part:3,x:1452,y:470,up:168,badge:52},
+ {id:'ferns',needs:49,land:1,part:-1,x:1842,y:520,up:150},{id:'slopes',needs:56,land:1,part:0,x:2010,y:282,up:160},{id:'caverns',needs:63,land:1,part:2,x:2110,y:540,up:118},{id:'hotel',needs:77,land:1,part:1,x:2452,y:284,up:176},{id:'canyon',needs:70,land:1,part:3,x:2432,y:540,up:142},
+ {id:'skyport',needs:85,x:2872,y:270,up:150},{id:'orbit',needs:93,land:2,part:-1,x:3130,y:560,up:186,badge:88}
 ]
 for(const p of mapPlaces)if(areas[p.id]){p.name=areas[p.id].name;p.jp=areas[p.id].jp}
 // ---------- Solid shapes. a runs up to the left, b runs up to the right and z is height, all from the corner that is nearest to us.
@@ -39,14 +41,17 @@ function coast(p){
  }
  return out
 }
+const outline=list=>{const p=new Path2D;for(const q of list){q.forEach((v,i)=>i%2||(i?p.lineTo(v,q[i+1]):p.moveTo(v,q[i+1])));p.closePath()}return p}
+const beyond=p=>{const all=new Path2D;all.rect(-50,-50,mapWide+100,H+100);all.addPath(p);return all}
 function land(plan,color,parts=[],[rock,rock2]=['#a9744d','#8c5b3e'],deep=34){
  const p=coast(plan),flat=p.flat(),low=p.flatMap(([x,y])=>[x,y+deep])
  for(const q of [low,flat]){path(q,'#ffffff',0);c.save();c.lineWidth=20;c.strokeStyle='#ffffff';c.beginPath();q.forEach((v,i)=>i%2||(i?c.lineTo(v,q[i+1]):c.moveTo(v,q[i+1])));c.closePath();c.stroke();c.restore()}
  p.map((a,i)=>[a,p[(i+1)%p.length],i]).filter(([a,b])=>b[0]<a[0]+2).sort((m,n)=>m[0][1]-n[0][1]).forEach(([[x,y],[u,v],i])=>{const h=deep+7*Math.sin(i*3.7),g=deep+7*Math.sin((i+1)*3.7);path([x,y-2,u,v-2,u,v+g,x,y+h],i%2?rock:rock2,2.6)})
  path(flat,color,0);c.save();c.beginPath();p.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.clip()
- for(const [q,f,edge] of parts){const r=coast(q).flat();path(r,f,0);c.globalAlpha=.8;line([...r,r[0],r[1]],5,edge);c.globalAlpha=1}
+ const pieces=[]
+ for(const [q,f,edge] of parts){const r=coast(q).flat();pieces.push(outline([r]));path(r,f,0);c.globalAlpha=.8;line([...r,r[0],r[1]],5,edge);c.globalAlpha=1}
  c.restore();line([...flat,flat[0],flat[1],flat[2],flat[3]],4)
- const whole=new Path2D;for(const q of [flat,low]){q.forEach((v,i)=>i%2||(i?whole.lineTo(v,q[i+1]):whole.moveTo(v,q[i+1])));whole.closePath()}lands.push(whole)
+ lands.push({whole:outline([flat,low]),pieces})
 }
 const road=(d,f='#efe3c2',e='#8f8360')=>{cut(d,null,20,e);cut(d,null,14,f)}
 const trail=(d,f)=>{c.save();c.setLineDash([5,14]);cut(d,null,6,f);c.restore()}
@@ -158,7 +163,30 @@ const mapArt={
   part(-16,18,0,()=>{path([-3,0,-2,-34,2,-34,3,0],'#6d7488',2.4);oval(0,-38,16,7,cream,2.6,-.5);line([0,-38,8,-50],2.6)})
  }
 }
-function paintMap(){
+const noColour={see:true,rgb:[176,178,180],tones:new Map(),washes:[]}
+// The ground that belongs to a place: its colour of the island, shared with the places nearest to it.
+const sameGround=p=>mapPlaces.filter(q=>q!==p&&q.land===p.land&&q.part===p.part)
+function greyLand(p){
+ const {whole,pieces}=lands[p.land]||{};if(!whole)return
+ let cell=[[-50,-50],[mapWide+50,-50],[mapWide+50,H+50],[-50,H+50]]
+ for(const q of sameGround(p)){
+  const side=([x,y])=>(x-p.x)**2+(y-p.y)**2-(x-q.x)**2-(y-q.y)**2,next=[]
+  cell.forEach((a,i)=>{const b=cell[(i+1)%cell.length],m=side(a),n=side(b);if(m<=0)next.push(a);if(m*n<0)next.push([a[0]+(b[0]-a[0])*m/(m-n),a[1]+(b[1]-a[1])*m/(m-n)])});cell=next
+ }
+ const shape=outline([cell.flat()])
+ c.save();c.clip(whole);if(p.part>=0)c.clip(pieces[p.part]);pieces.forEach((q,i)=>{if(i>p.part)c.clip(beyond(q),'evenodd')});c.clip(shape)
+ c.globalCompositeOperation='saturation';c.fillStyle='#808080';c.fill(shape)
+ c.globalCompositeOperation='multiply';c.fillStyle='#c9ccd0';c.fill(shape)
+ c.globalCompositeOperation='source-over';c.lineWidth=9;c.strokeStyle='#7c8186';if(sameGround(p).length)c.stroke(shape);c.restore()
+}
+const plain=document.createElement('canvas').getContext('2d')
+function ownerOf(x,y){
+ const land=lands.findIndex(l=>plain.isPointInPath(l.whole,x,y)),pieces=lands[land]?.pieces||[]
+ const part=pieces.reduce((n,q,i)=>plain.isPointInPath(q,x,y)?i:n,-1)
+ return mapPlaces.filter(p=>p.land===land&&p.part===part).sort((a,b)=>Math.hypot(a.x-x,a.y-y)-Math.hypot(b.x-x,b.y-y))[0]||mapPlaces[0]
+}
+function paintMap(open){
+ lands.length=0
  box(0,0,mapWide,H,'#8edbee',0,0)
  c.save();c.setLineDash([10,9]);c.strokeStyle='#6fc3dc';c.lineWidth=2;for(let i=0;i<=mapWide;i+=96){c.beginPath();c.moveTo(i,0);c.lineTo(i+6,H);c.stroke()}for(let i=40;i<H;i+=96){c.beginPath();c.moveTo(0,i);c.lineTo(mapWide,i+4);c.stroke()}c.restore()
  for(let i=0;i<190;i++)part((i*341)%mapWide,(i*137)%H,0,()=>cut('M-11 0l6 -4 6 4 6 -4 6 4',null,2.4,'#e4fbff'))
@@ -183,22 +211,33 @@ function paintMap(){
  trail('M2690 500Q2760 560 2960 570','#ffffff');trail('M2650 250Q2720 190 2780 220','#ffffff')
  // What grows between the places
  tufts(210,200,220,320,10,'#a3b04a');tufts(470,160,400,440,24,'#6fab48');tufts(920,130,380,470,18,'#86a878');tufts(1700,400,260,220,12,'#5f9a48')
- for(const [x,y,k] of [[160,330,.2],[190,352,.16],[450,212,.22],[440,420,.2],[412,444,.16],[690,206,.2],[668,232,.17],[690,470,.2],[706,604,.2],[560,606,.2],[592,616,.16],[880,210,.18],[900,620,.2],[1100,350,.16],[1120,610,.2],[1330,200,.2],[1320,330,.18],[1092,170,.16],[640,180,.15]])tree(x,y,k)
- for(const [x,y,k] of [[1740,300,.36],[1780,330,.3],[1880,210,.32],[2160,190,.36],[2200,230,.3],[2140,330,.28],[1850,340,.26]])pine(x,y,k)
- for(const [x,y,k] of [[1724,470,.34],[1960,470,.36],[1940,610,.36],[1780,600,.3]])treeFern(x,y,k)
- for(const [x,y,k] of [[2300,420,.36],[2590,450,.4],[2620,520,.3],[2330,590,.3],[2560,580,.34]])cactusPlant(x,y,k)
- for(const [x,y] of [[2340,200],[2570,230],[2590,300],[2330,320]]){path([x-5,y+4,x-3,y-26,x+3,y-26,x+5,y+4],'#4a3f6b',2.4);treetop(x,y-38,.2,'#6c7fb5')}
- for(const [x,y,k] of [[2030,420,.4],[2210,480,.3],[2200,600,.36]])toadstool(x,y,k*1.6,'#57d0d0');for(const [x,y] of [[2520,410],[2370,460],[2490,600]])cut(`M${x-40} ${y}q20 -16 40 -2q16 -12 36 2`,null,3,'#d3a052')
+ const things=[],grow=(x,y,fn,p)=>things.push({x,y,fn,p})
+ for(const [x,y,k] of [[160,330,.2],[190,352,.16],[450,212,.22],[440,420,.2],[412,444,.16],[690,206,.2],[668,232,.17],[690,470,.2],[706,604,.2],[560,606,.2],[592,616,.16],[880,210,.18],[900,620,.2],[1100,350,.16],[1120,610,.2],[1330,200,.2],[1320,330,.18],[1092,170,.16],[640,180,.15]])grow(x,y,()=>tree(x,y,k))
+ for(const [x,y,k] of [[1740,300,.36],[1780,330,.3],[1880,210,.32],[2160,190,.36],[2200,230,.3],[2140,330,.28],[1850,340,.26]])grow(x,y,()=>pine(x,y,k))
+ for(const [x,y,k] of [[1724,470,.34],[1960,470,.36],[1940,610,.36],[1780,600,.3]])grow(x,y,()=>treeFern(x,y,k))
+ for(const [x,y,k] of [[2300,420,.36],[2590,450,.4],[2620,520,.3],[2330,590,.3],[2560,580,.34]])grow(x,y,()=>cactusPlant(x,y,k))
+ for(const [x,y] of [[2340,200],[2570,230],[2590,300],[2330,320]])grow(x,y,()=>{path([x-5,y+4,x-3,y-26,x+3,y-26,x+5,y+4],'#4a3f6b',2.4);treetop(x,y-38,.2,'#6c7fb5')})
+ for(const [x,y,k] of [[2030,420,.4],[2210,480,.3],[2200,600,.36]])grow(x,y,()=>toadstool(x,y,k*1.6,'#57d0d0'));for(const [x,y] of [[2520,410],[2370,460],[2490,600]])cut(`M${x-40} ${y}q20 -16 40 -2q16 -12 36 2`,null,3,'#d3a052')
  for(const [x,y] of [[1400,420],[1540,430],[1500,500]]){oval(x,y,5,4,'#ff9a7a',2);oval(x+26,y+8,4,3,cream,2)}
  // The compass
  part(98,606,-.1,()=>{oval(3,6,57,57,'#2b1a3522',0);oval(0,0,56,56,'#e7ae5c',3.6);oval(0,0,45,45,'#ffe8bc',3);for(let j=0;j<4;j++)part(0,0,j*Math.PI/2,()=>{path([-11,-10,0,-60,0,0],j?'#f2b63d':red,2.6);path([11,-10,0,-60,0,0],j?'#c98a3c':'#b93f35',2.6)});oval(0,0,9,9,ink,0);for(const [t,x,y] of [['N',0,-67],['S',0,83],['E',74,8],['W',-76,8]])label(t,x,y,21)})
- for(const p of [...mapPlaces].sort((a,b)=>a.y-b.y)){oval(p.x,p.y-12,96,24,'#2b1a3514',0);part(p.x,p.y,0,()=>mapArt[p.id]?.())}
+ for(const p of mapPlaces)if(!open.has(p.id))greyLand(p)
+ for(const p of mapPlaces)grow(p.x,p.y,()=>{oval(p.x,p.y-12,96,24,'#2b1a3514',0);part(p.x,p.y,0,()=>mapArt[p.id]?.())},p)
+ // A grey thing is the same drawing with every colour taken out.
+ for(const t of things.sort((a,b)=>a.y-b.y)){if(!open.has((t.p||ownerOf(t.x,t.y)).id))pigment=noColour;try{t.fn()}finally{pigment=null}}
 }
 // ---------- What is drawn every frame
 const doneAt=p=>p.id==='lesson'?taught:starsIn(areas[p.id])===friendsOf(areas[p.id]).length
-const openAt=p=>p.id==='lesson'||taught
+const allStars=()=>friends.filter(o=>o.star).length
+// Stars that somebody already has in a place keep it open, whatever the numbers above say later.
+const openAt=p=>p.id==='lesson'||taught&&(allStars()>=p.needs||starsIn(areas[p.id])>0)
+const openIds=()=>new Set(mapPlaces.filter(openAt).map(p=>p.id))
+const shownOpen=p=>openAt(p)&&!(reveal?.fresh.includes(p)&&clock<reveal.at)
 function mapBadge(p){
- const open=openAt(p),done=doneAt(p),y=p.y-p.up+3*Math.sin(clock*3+p.x)
+ const open=shownOpen(p),done=doneAt(p),y=p.y-p.up+3*Math.sin(clock*3+p.x)
+ // A locked place carries a sign with the number of stars that opens it.
+ if(!open&&p.needs)return part(p.x,p.y-Math.min(70,p.up*.5)+2*Math.sin(clock*2+p.x),0,()=>{box(-44,-19,98,42,'#2b1a3533',21,0);box(-48,-23,98,42,'#ffffff',21,3.6);star(-30,-3,25);label(p.needs,20,10,28)})
+ if(open&&!done&&newPlace(p))part(p.x+(p.badge||78)+6,y+39,-.06+.05*Math.sin(clock*5),()=>{box(-33,-13,66,27,red,9,3);label('NEW!',0,8,20,cream)})
  part(p.x+(p.badge||78),y,0,()=>{
   oval(2,5,27,27,'#2b1a3526',0)
   if(done){for(let i=0;i<12;i++)oval(25*Math.cos(i*.5236),25*Math.sin(i*.5236),8,8,ink,0);for(let i=0;i<12;i++)oval(25*Math.cos(i*.5236),25*Math.sin(i*.5236),5.4,5.4,gold,0);oval(0,0,25,25,gold,0);oval(0,0,20,20,'#fff0b0',2.6);line([-9,0,-2,8,11,-8],6)}
@@ -209,41 +248,44 @@ function mapBadge(p){
 function mapName(p){
  const n=p.id==='lesson'?null:starsIn(areas[p.id]),all=p.id==='lesson'?0:friendsOf(areas[p.id]).length
  c.font='900 17px Trebuchet MS,sans-serif';const w=p.wide??=Math.max(c.measureText(p.name).width+30,(p.jp.length*13)+(all?78:24))
- part(p.x,p.y+30,0,()=>{box(-w/2,-14+4,w,42,'#2b1a3533',9,0);box(-w/2,-14,w,42,openAt(p)?cream:'#dfe2da',9,3);label(p.name,0,4,17);label(p.jp+(all?'  ★'+n+'/'+all:''),0,21,12.5,'#74503c')})
+ part(p.x,p.y+30,0,()=>{box(-w/2,-14+4,w,42,'#2b1a3533',9,0);box(-w/2,-14,w,42,shownOpen(p)?cream:'#d5d8da',9,3);label(p.name,0,4,17);label(p.jp+(all&&shownOpen(p)?'  ★'+n+'/'+all:''),0,21,12.5,'#74503c')})
 }
 function mapMoving(){
  windmill(236,500,.76,clock*.5)
- for(const [x,y] of [[1168,400],[1192,418]])for(let i=0;i<3;i++){const u=(clock*.2+i/3)%1;c.globalAlpha=.7*(1-u);oval(x+10*Math.sin(u*5+i),y-u*44,5+u*9,4+u*8,'#ffffff',0);c.globalAlpha=1}
- for(let i=0;i<3;i++){const u=(clock*.16+i/3)%1;c.globalAlpha=.55*(1-u);oval(1836+12*Math.sin(u*5+i),392-u*46,7+u*12,6+u*10,'#8a7a78',0);c.globalAlpha=1}
+ const awake=id=>shownOpen(mapPlaces.find(p=>p.id===id))
+ if(awake('buttonworks'))for(const [x,y] of [[1168,400],[1192,418]])for(let i=0;i<3;i++){const u=(clock*.2+i/3)%1;c.globalAlpha=.7*(1-u);oval(x+10*Math.sin(u*5+i),y-u*44,5+u*9,4+u*8,'#ffffff',0);c.globalAlpha=1}
+ if(awake('ferns'))for(let i=0;i<3;i++){const u=(clock*.16+i/3)%1;c.globalAlpha=.55*(1-u);oval(1836+12*Math.sin(u*5+i),392-u*46,7+u*12,6+u*10,'#8a7a78',0);c.globalAlpha=1}
  part(1640,250+3*Math.sin(clock*1.4),.04*Math.sin(clock*1.1),()=>{path([-34,0,34,-2,22,18,-24,18],'#c9744a',3);line([0,0,0,-50],4);path([4,-48,4,-8,34,-12],cream,3);path([-4,-44,-4,-10,-26,-12],red,3)})
  part(2740,620+3*Math.sin(clock*1.2+1),0,()=>{cut('M-40 8Q-34 -22 4 -22Q40 -20 46 8Z','#4f86b5',3);oval(22,-8,3,4,ink,0);const s=8+3*Math.sin(clock*3);cut(`M0 -22Q-10 ${-32-s} -18 ${-26-s}M0 -22Q10 ${-32-s} 18 ${-26-s}`,null,3.4,'#e4fbff')})
  part(2700,150+7*Math.sin(clock*.8),.03*Math.sin(clock),()=>{oval(0,-34,25,28,red,3);cut('M-9 -60Q-16 -34 -8 -8M9 -60Q16 -34 8 -8',null,2.4);line([-14,-10,-8,10],2);line([14,-10,8,10],2);path([-10,10,10,10,8,22,-8,22],'#d9a264',2.6)})
  for(let i=0;i<3;i++){const x=(i*1300+clock*14)%(mapWide+300)-150,y=70+i*190;c.globalAlpha=.1;oval(x+20,y+70,110,26,'#2b1a35',0);c.globalAlpha=1}
 }
-// Until the first lesson is done, every land but the first meadow is grey.
-function sleeping(){
- const a=document.createElement('canvas'),g=a.getContext('2d');a.width=mapWide;a.height=H
- g.drawImage(mapLayer,0,0);g.fillStyle=g.strokeStyle='#808080';g.lineWidth=18
- const cloud=new Path2D;cloud.ellipse(2872,220,170,120,0,0,7);cloud.moveTo(980,66);cloud.lineTo(936,114);cloud.lineTo(1024,114);cloud.closePath() // and the tip of the clock tower
- for(const [mode,alpha] of [['saturation',1],['multiply',.12]]){g.globalCompositeOperation=mode;g.globalAlpha=alpha;for(const p of [...lands,cloud]){g.fill(p);if(alpha===1)g.stroke(p)}}
- g.globalCompositeOperation='source-over';g.globalAlpha=1
- g.save();g.clip(lands[0]);g.beginPath();g.ellipse(236,480,168,120,0,0,7);g.save();g.clip();g.drawImage(mapLayer,0,0);g.restore();g.setLineDash([14,11]);g.lineWidth=4;g.strokeStyle=ink;g.stroke();g.restore()
- return a
-}
 const mapLimit=mapWide-W
 function atlas(){
- mapLayer??=cache(mapWide,paintMap)
- if(!taught)greyLayer??=sleeping()
- else greyLayer=null
- c.drawImage(greyLayer||mapLayer,mapX,0,W,H,0,0,W,H)
+ const open=openIds(),key=[...open].join()
+ if(key!==mapPainted){
+  mapBefore=reveal?cache(mapWide,()=>paintMap(new Set([...open].filter(id=>!reveal.fresh.some(p=>p.id===id))))):null
+  mapLayer=cache(mapWide,()=>paintMap(open));mapPainted=key
+ }
+ c.drawImage(mapBefore||mapLayer,mapX,0,W,H,0,0,W,H)
+ // The colour runs out from the middle of a place that has just opened.
+ if(reveal&&mapBefore){
+  const far=Math.max(0,clock-reveal.at)*420
+  if(far>0){c.save();c.beginPath();for(const p of reveal.fresh){c.moveTo(p.x-mapX+far,p.y-40);c.arc(p.x-mapX,p.y-40,far,0,7)}c.clip();c.drawImage(mapLayer,mapX,0,W,H,0,0,W,H);c.restore()}
+ }
  c.save();c.translate(-mapX,0);mapMoving()
  const seen=mapPlaces.filter(p=>p.x>mapX-140&&p.x<mapX+W+140)
  for(const p of seen)mapName(p);for(const p of seen)mapBadge(p)
  const me=mapPlaces.find(p=>p.id===mapHere);if(me)part(me.x-(me.id==='lesson'?70:88),me.y-me.up+4+4*Math.sin(clock*3.4),0,()=>{cut('M-30 -2Q-30 -32 0 -32Q30 -32 30 -2Q30 22 16 26L24 44L-2 29Q-30 26 -30 -2Z',gold,3.6);c.save();c.beginPath();c.arc(0,-3,25,0,7);c.clip();oval(0,-3,25,25,'#fff0b0',0);c.translate(0,-5);c.scale(.72,.72);hudArt.avatar();c.restore();oval(0,-3,25,25,null,2.6)})
+ if(reveal){
+  const t=clock-reveal.at
+  if(t>0)for(const p of reveal.fresh)for(let i=0;i<14;i++){const a=i*.449+t,k=1-t/1.8;if(k>0)star(p.x+Math.cos(a)*(40+t*190),p.y-50+Math.sin(a)*(30+t*140),15*k+3,i%2?gold:cream)}
+  if(t>1.8){reveal=null;mapBefore=null}
+ }
  c.restore()
  for(const way of [-1,1])if(way<0?mapX>8:mapX<mapLimit-8)part(way<0?50:W-50,H-56,0,()=>{const k=1+.05*Math.sin(clock*4);c.scale(way*k,k);oval(2,5,31,31,'#2b1a3533',0);oval(0,0,31,31,gold,4);path([-8,-15,14,0,-8,15],cream,3.4)})
- plaque(87,53,130,58,'←  もどる',cream,21);plaque(1170,53,170,58,'★  '+friends.filter(o=>o.star).length+' / '+friends.length,cream,26)
- if(clock<noteUntil||!taught)plaque(640,H-40,640,54,taught?mapNote:'はじめの草原を タップして、遊び方を おぼえよう！',cream,22)
+ plaque(87,53,130,58,'←  もどる',cream,21);plaque(1170,53,170,58,'★  '+allStars()+' / '+friends.length,cream,26)
+ if(clock<noteUntil||!taught)plaque(640,H-40,800,54,taught?mapNote:'はじめの草原を タップして、遊び方を おぼえよう！',cream,21)
 }
 const mapTo=x=>{mapGoal=clamp(x,0,mapLimit);mapSpeed=0}
 function stepMap(dt){
@@ -258,6 +300,8 @@ function mapTap(x,y){
  const near=p=>Math.hypot(mapX+x-p.x,(y-(p.y-40))*.9),p=mapPlaces.filter(p=>Math.abs(mapX+x-p.x)<118&&y>p.y-p.up-30&&y<p.y+62).sort((a,b)=>near(a)-near(b))[0]
  if(!p)return
  if(p.id==='lesson')return beginLesson()
- if(taught)return enterArea(areas[p.id])
- const first=mapPlaces[0];mapTo(first.x-W/2);noteUntil=clock+2
+ if(openAt(p))return enterArea(areas[p.id])
+ noteUntil=clock+3.5
+ if(taught)mapNote=p.jp+'は、★を あと '+(p.needs-allStars())+'こ あつめると ひらくよ！'
+ else mapTo(mapPlaces[0].x-W/2)
 }

@@ -16,7 +16,22 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
    const spot=id=>p.evaluate(id=>{const a=mapPlaces.find(a=>a.id===id);mapGoal=null;mapSpeed=0;mapX=clamp(a.x-W/2,0,mapLimit);return [a.x-mapX,a.y-40]},id)
    // Before the first lesson a place only says where to start.
    await press(...await spot('canyon'));await p.waitForFunction(()=>scene==='map'&&mapX<9&&clock<noteUntil)
-   await p.evaluate(()=>{taught=true})
+   // Stars open places, one after another, and half of what is open already is always enough for the next one.
+   await p.evaluate(()=>{taught=true;window.give=n=>{friends.forEach((o,i)=>o.star=o.done=i<n&&o.room<9);let left=n-friends.filter(o=>o.star).length;for(const o of friends)if(left>0&&!o.star){o.star=o.done=true;left--}}})
+   const gates=await p.evaluate(()=>{const s=mapPlaces.slice(1).sort((a,b)=>a.needs-b.needs);return s.map((a,i)=>({id:a.id,needs:a.needs,ready:s.slice(0,i).reduce((n,b)=>n+friendsOf(areas[b.id]).length,0)}))})
+   assert.equal(gates[0].needs,0);for(const g of gates)assert(g.needs<=g.ready*.6,g.id+' asks for '+g.needs+' of '+g.ready)
+   for(const g of gates.slice(1)){
+    const free=await p.evaluate(g=>{const a=areas[g.id],mine=new Set(friendsOf(a)),others=friends.filter(o=>!mine.has(o)),has=n=>{friends.forEach(o=>o.star=false);others.slice(0,n).forEach(o=>o.star=true);return openAt(mapPlaces.find(p=>p.id===g.id))},r=[has(g.needs-1),has(g.needs)];friends.forEach(o=>o.star=false);friendsOf(a)[0].star=true;r.push(openAt(mapPlaces.find(p=>p.id===g.id)));friends.forEach(o=>o.star=false);return r},g)
+    assert.deepEqual(free,[false,true,true],g.id)
+   }
+   await press(...await spot('park'));await p.waitForFunction(()=>scene==='map'&&/あと 3こ/.test(mapNote))
+   // The star that opens a place says so in the game, and the sign leads to the map, where it turns from grey to colour.
+   await p.evaluate(()=>{showMap();reveal=null;mapBefore=null;friends.filter(o=>o.room===4).slice(0,2).forEach(o=>o.star=o.done=true);schoolSave=snapshotWorld();enterSchool();player.x=600;solve(friends.find(o=>o.room===0))})
+   await p.waitForFunction(()=>newsNow()?.p.id==='park'&&news.length===1);await p.waitForTimeout(600);await press(780,60)
+   await p.waitForFunction(()=>scene==='map'&&reveal?.fresh[0].id==='park'&&!!mapBefore);await p.waitForFunction(()=>!reveal&&!mapBefore)
+   await p.evaluate(()=>{showMap()});assert(await p.evaluate(()=>!reveal&&shownTo.park===1),'told once')
+   // For the rest every place is open.
+   await p.evaluate(()=>{friends.forEach(o=>o.star=o.done=true);schoolSave={...snapshotWorld(),room:0};showMap()})
    for(const id of ids.slice(1)){
     await press(...await spot(id));assert(await p.evaluate(id=>scene==='school'&&areaOf(room)===areas[id],id),id)
     await p.evaluate(()=>showMap());assert(await p.evaluate(id=>mapHere===id&&Math.abs(mapPlaces.find(a=>a.id===id).x-mapX-W/2)<=W/2-60,id),'back at '+id)
