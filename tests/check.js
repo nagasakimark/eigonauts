@@ -77,7 +77,7 @@
  pairs.forEach((p,i)=>{if(pairs.indexOf(p)!==i)say('recipe '+p,'is listed twice')})
  for(const n of [...buried,...inThePond,...places.flatMap(p=>p.gives||[]),...doodleArt])if(!catalog[n])say('places.js','"'+n+'" is not in the game')
  for(const m of meets){for(const k of [m.a,m.b])if(!real(k))say('meeting','unknown "'+k+'"');for(const t of [m.says,m.answer])if(t&&!lines[t])say('meeting','"'+t+'" needs Japanese in lines')}
- for(const f of ['verbs','company','places','actions','menu'])for(const [,t] of fs.readFileSync('game/'+f+'.js','utf8').matchAll(/say\([a-z]+,'([^']+)'/g))if(!lines[t])say(f+'.js','"'+t+'" needs Japanese in lines')
+ for(const f of ['verbs','company','places','actions','menu','heights','follow','barriers','missions','fresh'])for(const [,t] of fs.readFileSync('game/'+f+'.js','utf8').matchAll(/say\([a-z]+,'([^']+)'/g))if(!lines[t])say(f+'.js','"'+t+'" needs Japanese in lines')
  for(const v of [...verbs,...spotVerbs]){
   for(const t of [...v.tools,...v.ons||[],...v.nots||[]])if(t!=='any'&&!traits[t]&&!purposes[t]&&!axes.has(t)&&!['soaks','metal','burns'].includes(t))say('verb '+v.en,'unknown ability "'+t+'"')
   if(iconFor(v.en)===icons.Go)say('verb '+v.en,'needs a picture in game/menu.js')
@@ -126,18 +126,30 @@
   if(k.hat)known(k.hat,[hats],'hat')
   if(k.holds)known(k.holds,[props,catalog],'thing to hold')
  }
- for(const q of quests){
-  if(!moods[q.needs])say('quest '+q.id,'needs is not a picture in game/moods.js')
- }
  if(new Set(quests.map(q=>q.who)).size<quests.length)say('quests','two requests come from the same character')
  const ids=new Set()
  for(const q of quests){
   if(ids.has(q.id))say('quest '+q.id,'id is used twice')
   ids.add(q.id)
-  for(const key of ['who','x','room','says','jp','thanks','hint','goal'])if(q[key]==null)say('quest '+q.id,'needs '+key)
+  for(const key of ['who','x','room','says','jp','thanks'])if(q[key]==null)say('quest '+q.id,'needs '+key)
+  // A mission: every step stands on its own, and everything it names exists.
+  const cast=Object.keys(q.cast||{})
+  for(const [k,p] of Object.entries(q.cast||{})){
+   if(!catalog[p.name])say('quest '+q.id,'cast '+k+' is "'+p.name+'", which is not in the game')
+   for(const m of p.mods||[])if(!axes.has(m))say('quest '+q.id,'cast '+k+' has the unknown word "'+m+'"')
+   if(p.up&&p.up.on&&!q.cast[p.up.on])say('quest '+q.id,'cast '+k+' sits on "'+p.up.on+'", which is not in cast')
+  }
+  for(const s of q.steps||[q]){
+   for(const key of ['says','jp','hint','goal','needs'])if(s[key]==null)say('quest '+q.id,'a step needs '+key)
+   if(/[A-Za-z]/.test(s.hint||''))say('quest '+q.id,'gives away an English word in its hint')
+   if(!moods[s.needs])say('quest '+q.id,'has no picture for needs "'+s.needs+'"')
+   for(const k of s.keep||[])if(!cast.includes(k))say('quest '+q.id,'keeps "'+k+'", which is not in cast')
+   if(s.trail&&!marks[s.trail.mark||'foot'])say('quest '+q.id,'unknown footprint "'+s.trail.mark+'"')
+   const d=s.goal?.deed;if(!d)continue
+   for(const v of wanted(d.do)||[])if(!events.includes(v)&&![...verbs,...spotVerbs].some(a=>a.en===v)&&!yieldWords[v]&&!['Put in','Put on','Play music','Say hello','Come with me'].includes(v))say('quest '+q.id,'unknown deed "'+v+'"')
+   for(const w of [...wanted(d.with)||[],...wanted(d.to)||[],...wanted(d.by)||[]])if(!cast.includes(w)&&!['me','player'].includes(w)&&!real(w))say('quest '+q.id,'unknown "'+w+'" in a deed')
+  }
   if(!catalog[q.who])say('quest '+q.id,'unknown character '+q.who)
-  if(/[A-Za-z]/.test(q.hint))say('quest '+q.id,'gives away an English word in its hint')
-  if(!moods[q.needs])say('quest '+q.id,'has no picture for needs "'+q.needs+'"')
  }
  for(const id of firstQuests)if(!questBy[id])say('quest '+id,'was renamed or removed, so old stars would disappear')
  // With a real canvas, look at the pictures themselves.

@@ -20,7 +20,10 @@ function starBook(){
    const card=document.createElement('button'),sheet=document.createElement('canvas'),words=document.createElement('span'),en=document.createElement('strong'),gloss=document.createElement('small'),go=document.createElement('em')
    sheet.width=sheet.height=224;en.textContent=o.star?o.thanks:o.msg;gloss.textContent=o.star?japanese[o.name]:o.jp;go.textContent=o.star?'↻ もう一度':'▶ 行ってみる'
    card.className='wish'+(o.star?' done':'');card.style.setProperty('--i',i);card.style.setProperty('--n',i%5);i++
-   words.append(en,gloss,go);card.append(sheet,words);cards.append(card)
+   words.append(en,gloss,go)
+   // The words that earned this star. The page becomes a record of the student's own ideas.
+   if(o.star&&usedWords[o.id]?.length){const mine=document.createElement('i');mine.textContent='✎ '+usedWords[o.id].map(spell).join(', ');gloss.after?.(mine)}
+   card.append(sheet,words);cards.append(card)
    card.onclick=()=>{dialog.close();visit(o);if(o.star)tryAgain(o)}
    wishes.push({o,sheet,card})
   }
@@ -40,6 +43,7 @@ function starFrame(){
    const w=catalog[o.name],k=Math.min(176/rigHeight(o),92/w.width)/size(o)
    oval(104,203,62,9,'#7a4a1a2e',0)
    c.save();c.translate(104,200);c.scale(k,k);draw({name:o.name,mods:o.star?o.mods:questBy[o.id].mods||[],x:0,y:0,dir:1,phase:o.phase,grounded:true,plain:true,dance:!!o.star&&questBy[o.id].id==='dance',joy:o.star?1:0,vy:0});c.restore()
+   const steps=stepsOf(o);if(steps&&!o.star)steps.forEach((s,i)=>oval(112+(i-(steps.length-1)/2)*24,18,8,8,i<(o.step||0)?gold:'#e7dcc4',3))
    if(o.star){star(176,48,36);starBits(176,48,33,4)}else star(178,46,28,'#d9cfc0')
   })
  }

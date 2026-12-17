@@ -64,6 +64,7 @@ const outcomes={
   else if(loose(o)){burst(o.x,o.y-40);discard(o)}
  },
  blow(o,source){
+  if(o.perch)return fallDown(o,Math.sign(o.x-source.x)||1)
   if(!loose(o)||o.bag||equipped(o))return
   const move=(Math.sign(o.x-source.x)||source.dir||1)*9
   o.x=clamp(o.x+move,55,widths[room]-55)
@@ -72,7 +73,7 @@ const outcomes={
  rouse(o){if(loose(o)&&!o.bag){lose(o,'sleepy');o.joy=1.5;react(o,'surprised',1.6);if(facts(o).has('human'))say(o,'I’m awake!')}},
  rest(o){lose(o,'sleepy','tired');o.joy=2},
  // An animal from a request that is finished is everybody's friend, like the bear that woke up.
- scare(o,source){if(source!==gear.ride&&!(source.bag&&friends.some(f=>f.done&&belongings[f.id]===source))){o.afraid=true;o.threat=source}},
+ scare(o,source){if(source!==gear.ride&&!(source.bag&&friend[source.part]?.done)){o.afraid=true;o.threat=source}},
  pull(o,source){
   const gap=Math.abs(o.x-source.x)
   if(!loose(o)||o.bag||equipped(o)||gap<=55)return
@@ -140,7 +141,7 @@ function environment(list){
    const source=r.near.length?find(r,o,causesAll):o
    if(source){done.add(r.does);results.push([o,r.does,source])}
   }
-  const dread=catalog[o.name].fears,terror=dread&&!self.has('brave')&&!self.has('broken')&&sources.find(a=>a!==o&&a.owner!==o&&!has(a,'invisible')&&!has(a,'friendly')&&dread.some(k=>isA(a,k)&&(k==='sunlight'||Math.abs(a.x-o.x)<240)))
+  const dread=catalog[o.name].fears,terror=dread&&!self.has('brave')&&!self.has('broken')&&sources.find(a=>a!==o&&a.owner!==o&&!a.blocks&&!has(a,'invisible')&&!has(a,'friendly')&&dread.some(k=>isA(a,k)&&(k==='sunlight'||Math.abs(a.x-o.x)<240)))
   if(terror)results.push([o,'scare',terror])
   if(o.growthBoost>0){
    o.growthBoost-=.1

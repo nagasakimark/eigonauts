@@ -144,7 +144,7 @@ function moodMouth(o,x,y,w){
 function attempt(thing){
  const gap=o=>Math.abs(o.x-thing.x)
  const o=focusNPC&&!focusNPC.done?focusNPC:friends.filter(a=>here(a)&&!a.done&&a.met&&gap(a)<420).sort((a,b)=>gap(a)-gap(b))[0]
- if(o)o.trying={thing,at:clock+1.5}
+ if(o){o.trying={thing,at:clock+1.5};o.lastTry=thing}
 }
 function onTrack(quest,thing){
  const tags=facts(thing),mat=material(thing)
@@ -155,8 +155,9 @@ function answerAttempts(state){
  for(const o of friends){
   if(!here(o)||o.done)continue
   const goal=goalOf(o)
-  if(goal.count&&goal.near){
-   const now=nearbySolutions(o,goal,state)
+  const score=tally(o,state)
+  if(score){
+   const now=score[0]
    if(now>(o.progress||0)&&o.met)react(o,'closer')
    if(now>(o.progress||0))o.trying=null
    o.progress=now
@@ -166,6 +167,6 @@ function answerAttempts(state){
   o.trying=null
   if(o.chew>0)continue
   const eats=goal.action==='eat'&&loose(thing)&&facts(thing).has(goal.need==='thirsty'?'drink':'edible')
-  react(o,eats?'no':onTrack(questBy[o.id],thing)?'closer':'confused')
+  react(o,eats?'no':onTrack(nowOf(o),thing)?'closer':'confused')
  }
 }

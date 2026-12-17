@@ -47,11 +47,12 @@ Words and progress stay on the device. Use the gear icon for Settings. Reset sta
 - **dictionary** is only for looking things up. It has no button to make a word, so students still type it themselves. Favourites are stored on the device under `eigonauts.favourites.1` and are cleared by Reset everything.
 - **reactions** is one table. Each row says which traits change, what must be near and how close. All results are decided before any is applied, so creation order does not matter. Temperature is in degrees: every source adds or takes away heat, and things drift toward it. Things in the air reach the ground below. Searches are bounded by the active room and the 40-created-object cap.
 - **changes** turns one thing into another. Words and materials say the result in becomes, and one function applies it. Wet, dry, frozen, melted and burning are ordinary adjectives that students can also type. Story characters and the quest bag can gain an adjective but never turn into another word.
+- **missions** A request with `steps` is a mission. `nowOf(o)` is what somebody needs right now, `castOf(o)` is everybody in it. **deeds** writes down every verb that is used, **heights** keeps things up in trees, **follow** has companions, trust and animals in the arms, **barriers** stops walkers in `stepTo`, **dark** hides what no light reaches, and **fresh** decides which words are worn out. See [How to write a mission](missions.md).
 - **moods** draws every feeling, need and reaction in one bubble shape. After a student makes or moves something, the person being helped answers in 1.5 seconds: confused, no thank you, or interested when it is a good start.
 - **shading** recolours fills for cold, hot, sick, dirty and similar words, and paints marks only inside the outline.
 - **wardrobe** holds the hair, clothes, hats and props that people are built from.
 - **pose and art** layer the existing articulated rigs with riding, carrying, eating, shivering, visibility and status effects. Use the same ground anchors for graphics and hit tests.
-- **save** keeps stars and badges by name, word history and the last school room. Versions 1 and 2 and the oldest flag list are upgraded on load. Progress this edition does not recognise is kept and written back. Never edit the firstQuests list or rename a quest id.
+- **save** keeps stars and badges by name, word history, the last room, the step and notes of every mission, and the words that earned each star. Versions 1 and 2 and the oldest flag list are upgraded on load. Progress this edition does not recognise is kept and written back. Never edit the firstQuests list or rename a quest id.
 
 ## Release checks
 
@@ -67,6 +68,6 @@ Pending work includes school Chromebook profiling, more complex terrain navigati
 
 * Buttons act when the finger lifts. A window ignores any press that did not begin inside it, so the tap that opens it cannot close it.
 * A finger may move 13 real screen pixels and still count as a tap. It also finds small things up to 15 pixels away.
-* One finger can walk while another jumps. Holding ↑ climbs ladders.
+* One finger can walk while another jumps. Holding ↑ climbs ladders. The student stays on the ladder after letting go, and comes off by walking, jumping or ↓.
 * When the on-screen keyboard opens, the notebook moves into the free space above it. `[data-keyboard]` in `ui.css` sets that layout.
 * `tests/touch.cjs` plays on an emulated phone and tablet, with the wobble of a real fingertip.

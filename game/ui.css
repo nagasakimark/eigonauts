@@ -209,3 +209,4 @@ dialog.dictionary[data-keyboard]{height:auto;padding:0}
  #entry>*{grid-column:2}#entry .back{grid-column:1;justify-self:start}
  #entry #plate{grid-column:1;grid-row:2/span 6}#entry header{grid-row:1;margin:0}#entry .place{justify-self:start}
 }
+#missed{flex:1 0 100%;width:100%;box-sizing:border-box;font:800 18px/1.5 Trebuchet MS,sans-serif;padding:10px 14px;border:3px solid #4a3020;border-radius:12px;background:#fffdf4;color:#4a3020;resize:none}

@@ -1,0 +1,89 @@
+# How to write a mission
+
+A mission is one entry in `game/quests.js`, like every other request, with `steps` and `cast`. No other code is needed. The ideas are in the [Mission plan](mission-plan.md). `tests/practice.js` has three complete examples that only the tests use.
+
+```js
+{id:'cat-in-tree',who:'aunt',x:620,room:13,says:'My cat is up there!',jp:'ねこが 上にいるよ！',thanks:'Thank you so much!',
+ cast:{
+  tree:{name:'tree',x:1080,free:true},
+  cat:{name:'cat',up:{on:'tree',h:.7},carry:true,follows:true},
+  puddle:{name:'puddle',x:840,mods:['big'],blocks:'water',free:true}
+ },
+ steps:[
+  {says:'My cat is up there!',jp:'…',needs:'scared',hint:'どうやったら とどくかな？',
+   goal:{when:({cat})=>onGround(cat)},
+   finish:(o,prop,{cat})=>{cat.perch=null;if(cat.landed&&!cat.landed.soft)o.notes.rough=true}},
+  {says:'She is scared!',jp:'…',needs:'friend',hint:'どうしたら なかよくなれるかな？',
+   skip:(cast,o)=>!o.notes.rough,
+   enter:(o,{cat})=>{cat.shy=!!o.notes.rough},
+   goal:{when:({cat})=>cat.trust},finish:(o,prop,{cat})=>{cat.trust=true}},
+  {says:'Bring her to me!',jp:'…',needs:'wet',hint:'ねこは 何が きらいかな？',goal:{when:({cat},o)=>beside(cat,o)}}
+ ]}
+```
+
+Add the lasting change for the star in `game/scenery.js`, as always.
+
+## A step
+
+| Field | What it is |
+|---|---|
+| `says` `jp` `needs` `hint` | The line, its Japanese, the picture in the bubble, and the question that comes up from below |
+| `goal` | When the step is done. See below |
+| `enter(o, cast, live)` | Runs when the step begins. `live` is false when a student comes back to it later |
+| `finish(o, prop, cast)` | Runs when it is done, and again when a saved mission is opened. Set how things are, do not add to them |
+| `skip(cast, o)` | Leave this step out, for example because the cat was brought down gently |
+| `thanks` | What the person says before the next step |
+| `keep:['tree']` | If this is destroyed, the person brings another one after four seconds |
+| `trail:{from,to,mark,color}` | Marks on the ground: `foot`, `paw`, `giant`, `crumb`, `drip` |
+| `within:30` | A game against the clock. "Start" appears in the menu. Also works on a request without steps |
+
+`o.notes` holds small facts for later steps. It is saved with the step.
+
+## Goals
+
+Everything a normal request can ask for still works: `near`, `any`, `selfAny`, `count`, `distinct`, `test`. Two are new.
+
+- **`when:(cast, o, state) => true`** looks at the world. Helpers: `onGround(a)`, `beside(a, b)`, `has(a, word)`, `facts(a).has(ability)`, `hidden(a)`.
+- **`deed:{do, with, to, by}`** asks for something that was done since the step began. Add `count` to ask for it several times.
+
+```js
+goal:{deed:{do:'Throw',to:'bottle'},count:5}            // hit it five times, with anything
+goal:{deed:{do:'Give',with:'sweet, flower',to:'me'}}     // a present for the person who asks
+goal:{deed:{do:'Win',to:'dragon'}}                       // somebody beats the dragon
+goal:{deed:{do:'Find',to:'mouse'}}                       // light falls on somebody in the dark
+goal:{deed:{do:'Feed',distinct:'to'},count:3}            // feed three different animals
+```
+
+`do` is any verb from a menu, or `Throw Give Feed Eat Win Land Find Trust Pet Carry Ride Wear melt freeze cook burn hatch grow`. `to` and `with` take names from `cast`, words, or abilities from `game/registry.js`. `me` is the person who asks.
+
+## The cast
+
+Every one has a `name`, and may have `x`, `y` and `mods`. Students cannot erase, break or drag them, unless you say so.
+
+| Field | What it does |
+|---|---|
+| `free:true` | An ordinary thing. Every tool works on it, and it can be dragged |
+| `up:{on:'tree',dx,h}` or `up:{}` with `x` and `y` | Sits up high. Comes down when hit, shaken, blown, chopped down or burned, when a hero fetches it, when it is brave, or when something soft is below |
+| `carry:true` | Can be picked up. Small animals are held in the arms |
+| `follows:true` | "Come with me" works. Stops at what it fears and at barriers |
+| `shy:true` | Runs away until it trusts the student: food, a favourite toy, petting, a present, or waiting quietly for seven seconds |
+| `blocks:'water'` or `'rock'` | Nobody walks past. Water can be bridged, frozen, dried, shrunk, flown over or ridden across. A rock can be broken or moved. The student can walk through a puddle |
+| `target:true` | Falls over when something hits it, then gets up |
+| `path:{kind,range,speed}` | Moves by itself: `slide`, `bob` or `float`. A throw at it can miss |
+| `offstage:true` | Not here yet. `show(a, x)` and `hide(a)` bring it on and take it off |
+
+On the request itself, `glooms:[{left,right}]` makes part of a room dark until the mission is finished. Cast inside it cannot be seen or touched without light. A stream that is part of a room goes into `gaps` in `game/barriers.js`.
+
+## Words that wear out
+
+In one area a typed word can earn two stars. After that the person says "Again? Try a new word!" and the hint names the tired word. The game works out which word did the job: in "a singing desk" it is "singing". Things found in the world never wear out, and trying a finished request again is free. The star book shows the words that earned each star. The rule is in `game/fresh.js`.
+
+## Words the game does not have
+
+They are kept on the device under `eigonauts.missed.1`. Settings → "Words we don't have" shows and copies them.
+
+## Tests
+
+- `node tests/run.cjs missions` takes a few seconds and tries every piece.
+- `node tests/run.cjs` also rejects a mission that names an unknown word, verb, picture or cast member, or has English in a hint.
+- `node tests/missions.cjs` plays a whole mission in Chrome with the mouse.

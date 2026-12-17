@@ -52,6 +52,7 @@ const traits={
  wakes:'a drink that ends sleepiness',
  shade:'keeps the hot sun off',
  glow:'gives light in the dark',shock:'gives a tiny electric surprise',cozy:'keeps people warm',party:'good at a birthday',muffle:'keeps noise out',drying:'takes water off',
+ bars:'nobody can walk through it',
  wind:'blows light things along',magnetic:'pulls metal things',
  predator:'frightens and chases prey',prey:'runs from predators',human:'runs from big wild animals',hazard:'dangerous up close',
  ties:'has two ends that join two things, like a rope',bonds:'makes things sticky, so they can be joined, like glue',cuts:'cuts things in two, and cuts ropes',

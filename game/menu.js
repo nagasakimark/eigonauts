@@ -73,6 +73,13 @@ Object.assign(icons,{
 })
 Object.assign(icons,{Cut:icons.Cut,Drop:'<path fill="#aeed5a" d="M14 3h8v14h7L18 29 7 17h7z"/><path d="M6 33h24" stroke-width="4"/>',Get_off:'',Feed:icons.Eat,'Give a drink':icons.Drink,Pour:icons.Drink,'Get off':'<path fill="#aeed5a" d="M14 3h8v14h7L18 29 7 17h7z"/><path d="M6 33h24" stroke-width="4"/>','Turn off':icons.Turn,Say:icons.Talk,Stay:icons.Wish,Print:icons.Create,Write:icons.Create,Scoop:icons.Get,Choose:'<path fill="#ffd69a" d="M7 14h22v13q-11 8-22 0z"/><path fill="#14b3b9" d="M5 15Q6 3 18 3t13 12z"/><path d="M13 20v2m10-2v2m-8 5q3 2 6 0" stroke-width="3"/>',Cast:'<path d="M5 32 21 15" stroke="#8a5a30" stroke-width="4.5"/><path fill="#ffe368" d="m25 2 3 7 7 1-5 5 1 7-6-3-7 3 2-7-5-5 7-1z"/>',Poke:icons.Fight})
 delete icons.Get_off
+Object.assign(icons,{
+ 'Come with me':'<circle cx="11" cy="8" r="5" fill="#ffd69a"/><path fill="#57c8b1" d="M5 15h12l2 9H3z"/><path d="M7 24v8m7-8v8"/><path fill="#ffe368" d="M20 15h7v-5l8 8-8 8v-5h-7z"/>',
+ 'Wait here':'<circle cx="18" cy="18" r="14" fill="#ff6153"/><path fill="#fff" d="M11 10h5v16h-5zM20 10h5v16h-5z"/>',
+ Pick:icons.Pet,'Put down':icons.Drop,
+ 'Put on a branch':'<path d="M3 30Q16 24 33 25" stroke="#8a5a30" stroke-width="5"/><path fill="#8bda4f" d="M27 24q-1-9 7-10 1 8-7 10Z"/><path fill="#ff6153" d="M13 3h8v7h5l-9 10-9-10h5z"/>',
+ Start:'<path fill="#8bda4f" d="M8 4 31 18 8 32z"/>'
+})
 const iconFor=en=>icons[en]||icons[en.split(' ')[0]]||icons.Go
 const iconSvg=en=>'<svg aria-hidden="true" viewBox="0 0 36 36" fill="none" stroke="#36293a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">'+iconFor(en)+'</svg>'
 function portrait(o){
@@ -133,7 +140,7 @@ function menu(o,target=null,options=null){
   if(!inLesson())write('Create an object','ものを作る',()=>notebook())
   write('Add adjectives','ことばをつける',()=>notebook(o))
   if(o===player&&!inLesson())write('Choose avatar','キャラクターをえらぶ',chooseAvatar)
-  if(!inLesson()&&loose(o)&&!o.bag)write('Erase','消す',()=>{burst(o.x,o.y-30);discard(o)})
+  if(!inLesson()&&loose(o)&&!o.bag&&!o.part)write('Erase','消す',()=>{burst(o.x,o.y-30);discard(o)})
   first=open?book.children[inLesson()?0:o===player?0:1]:null
  }
  const buttons=chosen.map(([en,jp,fn])=>button(list,en,jp,()=>{closeMenu();fn()}))
@@ -143,11 +150,13 @@ function menu(o,target=null,options=null){
 // Everything a thing offers when it is touched, best first.
 function things(o,add){
  if(o.id!=null&&o.done)add('Try again','もう一度やってみる',()=>tryAgain(o))
+ if(o.id!=null&&askGame(o))add('Start','スタート',()=>{approach(o);startGame(o)})
  if(o.id!=null&&!o.ko)add('Talk','話す',()=>approach(o))
  contextual(o,add)
  // Somebody's belongings can be petted and switched, but not erased.
  if(!loose(o))return
  const near=fn=>()=>go(o,reachTo(o),fn)
+ if(canFollow(o))add(...o.leader?['Wait here','ここで まっていて',()=>{o.leader=null;o.roam=null;o.joy=1}]:['Come with me','いっしょに来て',near(()=>invite(o))])
  if(facts(o).has('alive')&&airborne(o)&&!o.bag&&!equipped(o)){
   const moving=o.flight?.roam||o.flight?.back
   add(moving?'Stay here':'Fly around',moving?'ここでうかぶ':'飛びまわる',()=>{
@@ -155,10 +164,10 @@ function things(o,add){
   })
  }
  if(kindOf(o)==='animal')add('Pet','なでる',near(()=>{
-  o.joy=3;lose(o,'sad');o.dir=player.x<o.x?-1:1
+  o.joy=3;lose(o,'sad');o.dir=player.x<o.x?-1:1;did('Pet',player,null,o);warmTo(o)
  }))
- if(facts(o).has('human')&&!o.ko)add('Say hello','あいさつする',near(()=>{say(player,'Hello!',1.6);later(1,()=>{if(objects.includes(o)){o.dir=Math.sign(player.x-o.x)||1;o.joy=2;if(facts(o).has('human'))say(o,'Hi!')}})}))
- if(facts(o).has('instrument'))add('Play music','演奏する',near(()=>playInstrument(o)))
+ if(facts(o).has('human')&&!o.ko)add('Say hello','あいさつする',near(()=>{did('Say hello',player,null,o);say(player,'Hello!',1.6);later(1,()=>{if(objects.includes(o)){o.dir=Math.sign(player.x-o.x)||1;o.joy=2;if(facts(o).has('human'))say(o,'Hi!')}})}))
+ if(facts(o).has('instrument'))add('Play music','演奏する',near(()=>{did('Play music',player,null,o);playInstrument(o)}))
  if(facts(o).has('switchable')&&!has(o,'broken'))add(o.off?'Turn on':'Turn off',o.off?'つける':'とめる',near(()=>{o.off=!o.off}))
 }
 $('#dismiss').onclick=()=>dialog.close()

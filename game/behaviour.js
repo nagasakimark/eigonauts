@@ -12,13 +12,15 @@ function accepts(actor,item,need){
 const tasteResult={sweet:'happy',delicious:'happy',spicy:'hot',sour:'surprised',bitter:'sad',salty:'thirsty'}
 function consume(actor,item,need){
  if(!objects.includes(item)||!accepts(actor,item,need))return false
+ if(goalOf(actor)?.action==='eat'&&!actor.done&&tired(actor,item)){again(actor,item.name);return false}
+ did(actor===player?'Eat':'Feed',player,item,actor)
  discard(item)
  const wakes=facts(item).has('wakes')
  actor.mods=actor.mods.filter(m=>m!==need&&!(wakes&&(m==='sleepy'||m==='tired')))
  // The taste of the food shows on the eater.
  const taste=item.mods.find(m=>tasteResult[m])
  if(taste&&!actor.id)actor.mods=combine(actor.mods,tasteResult[taste])
- actor.chew=.85;actor.joy=2;actor.intent=null
+ actor.chew=.85;actor.joy=2;actor.intent=null;warmTo(actor)
  if(goalOf(actor)?.action==='eat'&&need===goalOf(actor).need)actor.fed=true
  return true
 }
@@ -54,7 +56,7 @@ function planActors(list){
  for(const o of list)if(o.intent?.kind==='return'&&o.intent.item.fetchable)reserved.add(o.intent.item)
  // Quest actors are first in creation order. Replan from scratch to release stale claims.
  for(const o of list){
-  if(o.ko||o.bout||o.mount||o.owner){o.intent=null;continue}
+  if(o.ko||o.bout||o.mount||o.owner||o===gear.hand||o.perch||o.escort||o.drop){o.intent=null;continue}
   if(o.intent?.kind==='return'&&objects.includes(o.intent.item)&&here(o.intent.item)&&
    o.intent.item.fetchable&&o!==drag?.o&&!equipped(o)&&!has(o,'sleepy')){
    reserved.add(o.intent.item);continue
@@ -65,16 +67,18 @@ function planActors(list){
   if(['work','pickup','fight'].includes(o.intent?.kind)&&clock<o.intent.until&&objects.includes(o.intent.item)&&here(o.intent.item)&&!equipped(o.intent.item)&&!o.intent.item.ko&&o!==drag?.o&&!has(o,'sleepy'))continue
   if(o.intent?.kind==='chase')o.puff=clock+5+3*Math.random() // out of breath
   o.intent=null
-  if(o.flight&&!o.flight.roam||!facts(o).has('alive')||o===player||o===gear.ride||o===drag?.o||o.bag||o.chew>0)continue
+  if(o.flight&&!o.flight.roam||!facts(o).has('alive')||o===player||o===gear.ride||o===drag?.o||o.bag&&!o.shy||o.chew>0)continue
   if(o.id!=null&&(!o.met||o.done||goalOf(o).action!=='eat'))continue
-  const need=want(o)
+  const need=want(o)||(o.shy&&!o.trust?'hungry':null)
   if(has(o,'sleepy')&&!need)continue
   if(need){
-   const item=closest(o,list,a=>!reserved.has(a)&&accepts(o,a,need),460)
+   const item=closest(o,list,a=>!reserved.has(a)&&accepts(o,a,need)&&!(o.id!=null&&tired(o,a)),460)
    if(item){reserved.add(item);o.intent={kind:need,item};continue}
    if(o.id!=null)continue
   }
   if(!loose(o))continue
+  const stuck=stuckNear(o,list)
+  if(stuck){o.intent={kind:'rescue',item:stuck};o.leader=null;continue}
   const rival=closestFoe(o,list)
   if(rival&&!(o.afraid&&o.threat&&catalog[o.name].fears?.some(k=>isA(o.threat,k)))){o.intent={kind:'fight',item:rival,until:clock+6};react(o,'angry',1.1);continue}
   if(o.afraid&&o.threat){
@@ -110,18 +114,24 @@ function planActors(list){
   const dear=catalog[o.name].fond
   if(dear?.length&&!o.kit?.hand){
    const item=closest(o,list,a=>dear.some(k=>isA(a,k)),520)
-   if(item)o.intent={kind:canHold(o,item)&&restless&&!spokenFor(item)&&!item.held?'pickup':'follow',item,until:clock+6}
+   if(item)o.intent={kind:!facts(item).has('alive')&&canHold(o,item)&&restless&&!spokenFor(item)&&!item.held?'pickup':'follow',item,until:clock+6}
   }
  }
 }
 function act(o,dt){
  if(has(o,'frozen')&&o!==player)return
- if(o===drag?.o||equipped(o)||o.arriving||o.mount||o.ko||o.bout||o.shot||o.fall)return
+ if(o===drag?.o||equipped(o)||o.arriving||o.mount||o.ko||o.bout||o.shot||o.fall||o.perch||o.escort||o.drop||o.path)return
+ if(o!==player){stepShy(o,dt);if(bolt(o,dt)||o.intent?.kind!=='flee'&&follow(o,dt))return}
  if(o.intent){
   o.roam=null
   const {kind,item}=o.intent
-  if(!facts(o).has('alive')||!objects.includes(item)||!here(item)||item===drag?.o||equipped(item)||Math.abs(o.x-item.x)>=660||(!airborne(o)&&!airborne(item)&&!closeTo(o,item,660))||has(item,'invisible')){
+  if(!facts(o).has('alive')||!objects.includes(item)||!here(item)||item===drag?.o||equipped(item)||Math.abs(o.x-item.x)>=660||(!airborne(o)&&!airborne(item)&&kind!=='rescue'&&!closeTo(o,item,660))||has(item,'invisible')){
    o.intent=null;return
+  }
+  if(kind==='rescue'){
+   if(Math.abs(o.x-item.x)>70){walkTo(o,item.x,dt,1.5);return}
+   o.intent=null;if(facts(o).has('human')){say(o,'I’ll save you!');perform(o,'reach')}
+   hop(o);bringDown(item,o);return
   }
   if(kind==='return'){
    if(!item.fetchable||facts(item).has('alive')){o.intent=null;return}
@@ -166,13 +176,13 @@ function act(o,dt){
    o.intent=null;o.busy=clock+5;o.dir=Math.sign(item.x-o.x)||1;item.snapped=clock+25;perform(o,'slam')
    later(strikeAt('slam'),()=>{if(!objects.includes(o)||!objects.includes(item))return;const row=rowsFor(o.kit?.hand,item,o).find(r=>o.kit?.hand&&r.kind);row?.run(o.kit.hand,item,o)});return
   }
-  if(kind==='follow'&&Math.abs(o.x-item.x)<68&&!(o.sated>clock))o.sated=clock+14 // stays a while, then looks around
+  if(kind==='follow'&&Math.abs(o.x-item.x)<68&&!(o.sated>clock)){o.sated=clock+14;warmTo(o)} // stays a while, then looks around
   const feeding=kind==='hungry'||kind==='thirsty'
   if(airborne(item)?Math.abs(o.x-item.x)>=68:!closeTo(o,item,feeding?45:68)){walkTo(o,item.x,dt);return}
   if(kind==='pickup'){o.intent=null;if(canHold(o,item))giveTo(o,item,true),o.joy=2;return}
   if(kind==='sneak')o.intent={kind:'steal',item,left:2.2,way:item.x<o.x?-1:1}
   if(kind==='fetch'&&item.fetchable)o.intent={kind:'return',item}
-  if(feeding&&want(o)===kind)consume(o,item,kind)
+  if(feeding&&(want(o)===kind||o.shy&&!o.trust))consume(o,item,kind)
   if(kind==='comfort'){
    item.mods=item.mods.filter(m=>m!=='sad'&&(m!=='sick'||!facts(o).has('helper')))
    item.joy=o.joy=2;o.intent=null
@@ -205,7 +215,8 @@ function stroll(o,dt){
   if(other)o.dir=Math.sign(other.x-o.x)||o.dir
   return
  }
- o.dir=Math.sign(step);o.walk=true;o.x+=step
+ o.dir=Math.sign(step);o.walk=true
+ if(!stepTo(o,o.x+step))r.to=null
 }
 // Is there still something underfoot over there? Nobody walks off a table.
 function footing(o,x){

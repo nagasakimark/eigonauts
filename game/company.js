@@ -8,6 +8,8 @@ const lines={
  'Cheese!':'はい、チーズ！','I look nice!':'きれいになった！','Ha ha ha!':'あはは！','Good morning!':'おはよう！','I’m awake!':'目がさめた！','It’s locked!':'かぎが かかっているよ！','Here you are.':'はい、どうぞ。','Hooray!':'やったー！','Help!':'助けて！',
  'I’ll save you!':'助けに来たよ！','Run away!':'にげろ！','Grrr!':'ガオー！','Kiss!':'チュッ！','Boo!':'ばあ！','Abracadabra!':'アブラカダブラ！','Merry Christmas!':'メリークリスマス！','Ta-da!':'ジャーン！','How are you?':'元気？','I’m fine!':'元気だよ！','I love you!':'大好きよ！','Hello, baby!':'こんにちは、赤ちゃん！',
  'Let’s dance!':'おどりましょう！','Yes, let’s!':'うん、そうしよう！','Take me to your leader!':'リーダーのところへ つれていって！','Wow!':'わあ！','Uuurgh…':'うぅ〜…','Wow! A dragon!':'わあ！ドラゴンだ！','Let’s play!':'遊ぼう！','So cute!':'かわいい！','How cute!':'かわいいなあ！','Cool robot!':'かっこいいロボット！',
+ 'Again? Try a new word!':'また？ 新しいことばを ためしてみて！','Great! Thank you!':'すごい！ありがとう！','Ready? Go!':'よーい、ドン！','Time’s up! Try again!':'時間切れ！もう一回やってみよう！','Here is another one.':'はい、もう１つどうぞ。',
+ 'It’s too high!':'高すぎて とどかないよ！','Here I go!':'行くよ！','OK! Let’s go!':'うん！行こう！','Splash!':'バシャーン！',
  'Hello, human!':'こんにちは、人間さん！','Hello!':'こんにちは！','Hi!':'やあ！','I need a coin!':'コインがいるよ！','Nice shot!':'ナイスシュート！','Goal!':'ゴール！','I caught a fish!':'つれた！','What is this?':'これは何だろう？','Let’s read!':'読もう！','I can’t hold it!':'持てないよ！','Nothing here!':'何もないよ！'
 }
 function say(o,text,time=2.2){if(text&&o)o.speech={text,time,full:time}}
@@ -31,7 +33,7 @@ const bodyScale=o=>size(o)*(catalog[o.name].looks?.size||1)
 const gripOf=o=>Math.min(capacity(o),Math.max(.02,mass(o))*(handy(o)?1.3:.35))
 const steady=o=>facts(o).has('alive')&&!has(o,'frozen')&&!has(o,'broken')&&!o.ko&&!o.away
 function canHold(o,item){
- return o!==player&&steady(o)&&!ropeLink(item)&&!item.rider&&!item.kit?.hand&&(movable(item)||item.carry)&&!facts(item).has('alive')&&mass(item)<=gripOf(o)&&!airborne(item)&&!has(item,'melted')&&
+ return o!==player&&steady(o)&&!ropeLink(item)&&!item.rider&&!item.kit?.hand&&(movable(item)||item.carry)&&(!facts(item).has('alive')||cuddly(item)&&facts(o).has('human'))&&mass(item)<=gripOf(o)&&!airborne(item)&&!has(item,'melted')&&
   widthOf(item)*size(item)<=Math.max(60,widthOf(o)*size(o)*(handy(o)?1.7:.9))&&kindOf(item)!=='person'
 }
 const canWear=(o,item)=>o!==player&&steady(o)&&movable(item)&&facts(item).has('wearable')&&!facts(item).has('alive')&&!o.kit?.hat&&!airborne(item)&&size(item)<=size(o)*1.7&&mass(o)>.2
@@ -54,6 +56,7 @@ function opinion(o,item){
 }
 function answerGift(o,item){
  const like=opinion(o,item)
+ if(like>0)warmTo(o)
  if(like>0){o.joy=2.4;if(handy(o))say(o,['Wow! I love it!','Thank you!'][o.gifts=((o.gifts||0)+1)%2])}
  else if(like<0){
   if(handy(o))say(o,'No, thank you.');else react(o,'no',2)
@@ -62,6 +65,7 @@ function answerGift(o,item){
  if(has(o,'sad')&&like>0&&loose(o))lose(o,'sad')
 }
 function giveTo(o,item,quiet=false){
+ if(!quiet)did('Give',player,item,o)
  if(handy(o)&&!quiet)perform(o,'reach')
  const kit=o.kit??={}
  if(kit.hand)dropFrom(o,kit.hand)
@@ -69,6 +73,7 @@ function giveTo(o,item,quiet=false){
  if(!quiet)answerGift(o,item)
 }
 function dress(o,item){
+ did('Put on',player,item,o)
  letGoOf(item);own(o,item,'hat')
  o.joy=2;if(handy(o))say(o,opinion(o,item)<0?'Thank you!':'I look nice!')
 }
@@ -90,6 +95,7 @@ function takeFrom(o,item){
  if(facts(o).has('human'))say(o,opinion(o,item)>0&&o.id==null?'Hey!':'Here you are.')
 }
 function mountUp(who,m){
+ did('Ride',who,m,who)
  if(who.kit?.hand&&mass(who.kit.hand)>5)dropFrom(who,who.kit.hand)
  who.mount=m;m.rider=who;who.intent=m.intent=null;who.roam=m.roam=null;m.joy=1.5;who.joy=2;syncKit(who);syncMount(m)
  if(facts(who).has('human'))say(who,'Wow!')
@@ -148,13 +154,13 @@ const spokenFor=a=>friends.some(f=>here(f)&&!f.done&&Math.abs(f.x-a.x)<280)
 function pickUpIdea(o,list){
  if(!restless||!speaksFor(o)||o.kit?.hand||o.mount||o.fancied>clock)return null
  o.fancied=clock+6+6*Math.random()
- const item=closest(o,list,a=>canHold(o,a)&&a.grounded&&!a.held&&!linksOn(a).length&&Math.abs(a.y-o.y)<5&&opinion(o,a)>0&&!spokenFor(a),230)
+ const item=closest(o,list,a=>!facts(a).has('alive')&&canHold(o,a)&&a.grounded&&!a.held&&!linksOn(a).length&&Math.abs(a.y-o.y)<5&&opinion(o,a)>0&&!spokenFor(a),230)
  return item?{kind:'pickup',item}:null
 }
 // Runs ten times a second, after the plans are made.
 function stepCompany(list){
  for(const o of list){
-  if(!facts(o).has('alive')||o===player)continue
+  if(!facts(o).has('alive')||o===player||o.owner||o.perch)continue
   const item=o.kit?.hand
   if(item&&!o.intent&&loose(o)){
    const age=clock-item.held
@@ -237,6 +243,7 @@ function stepBouts(dt){
 // Dizzy, then off as fast as it can, and gone. Whatever it was holding stays behind.
 function knockOut(o,by){
  if(o.ko||o===player)return
+ did('Win',by||null,null,o)
  dropAll(o);for(const l of linksOn(o))untie(l)
  o.intent=null;o.flight=null;o.hits=0;o.afraid=false;o.mood=null
  o.ko={time:0,way:Math.sign(o.x-(by?.x??o.x))||1}

@@ -5,10 +5,11 @@ function hud(){
  const down=climbing!=null
  part(1213,661,.03*Math.sin(clock*1.4),()=>{c.scale(down?.9:1,down?.9:1);oval(0,0,41,40,'#fffbeacc',4.4);path([-24,2,-1,-27,25,1,10,3,11,23,-9,24,-9,3],'#79bb34',4.4)})
  if(!inLesson())drawTip()
+ drawGame()
  if(piloting()&&!gear.hand)plaque(scene==='title'?986:635,665,scene==='title'?340:465,54,'↑ ↓  飛ぶ高さ  ·  タップで移動',cream,scene==='title'?18:22)
  if(hint>0&&!tip.o&&!gear.hand&&!piloting()){box(350,644,580,50,'#fffbeaee',19,3);label(fingers?'タップで歩く    •    ↑ でジャンプ    •    ノートで ことば':'Click to walk    •    Space to jump    •    N for words',640,677,22)}
  if(!reward&&gear.hand){
-  box(100,650,328,47,cream,16,3);label(fingers?'Throw 投げる      Drop はなす':'T  Throw 投げる    X  Drop はなす',264,681,18)
+  box(100,650,328,47,cream,16,3);const pet=facts(gear.hand).has('alive');label(pet?(fingers?'':'X  ')+'Put down おろす':fingers?'Throw 投げる      Drop はなす':'T  Throw 投げる    X  Drop はなす',264,681,18)
  }else if(!reward&&(gear.ride||gear.hat)){
   box(100,650,210,47,cream,16,3);label(fingers?'Get off / Drop':'X  Get off / Drop',205,681,19)
  }
@@ -34,17 +35,17 @@ function render(){
  line([0,39,17,62,-8,85,7,105],2);path([0,-43,38,-6,0,47,-38,-6],red);path([-38,-6,0,-43,0,-6,38,-6,0,47,0,-6],gold,2)})
  }
  if(dest!=null){oval(dest,floor,17,6,gold,2)}
- drawSpots();drawScenery()
- let local=objects.filter(a=>here(a)&&a!==placing?.o)
+ drawSpots();drawScenery();drawTrails()
+ let local=objects.filter(a=>here(a)&&a!==placing?.o&&!hidden(a)&&!knocked(a))
  for(let o of local)if(!equipped(o)&&!o.mount)oval(o.x,floor+2,42*size(o),7,'#28243736',0)
  drawSceneActors(local)
- drawCompany(local);drawSceneName()
+ drawGloom();drawCompany(local);drawSceneName()
  for(let o of friends.filter(here)){
  if(focusNPC===o)continue
  let y=marker(o)+5*Math.sin(clock*3+o.phase)
  if(o.star&&!o.done)star(o.x+30,y-30,11)
  if(o.done)star(o.x-(moodNow(o)?42:0),y,19)
- else if(!o.mood)moodBubble(questBy[o.id].needs,o.x-4,y+34,.96)
+ else if(!o.mood)moodBubble(nowOf(o).needs,o.x-4,y+34,.96)
  }
  if(focusNPC&&!reward&&!focusNPC.mood){
  let o=focusNPC,x=clamp(o.x,cam+195,cam+1085),y=Math.max(145,marker(o)-31)

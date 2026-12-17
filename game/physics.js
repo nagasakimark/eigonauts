@@ -31,7 +31,7 @@ function physics(list,dt){
   o.walk=false;o.bounced=false
   if(drag?.o===o)o.roam=null
   if(drag?.o===o&&drag.moved)o.hang=false
-  if(equipped(o)||o.mount||o.shot||o.ko||o.hang||ropeLink(o)?.b||drag?.o===o&&drag.moved)continue
+  if(equipped(o)||o.mount||o.shot||o.ko||o.hang||o.perch||o.escort||o.path||ropeLink(o)?.b||drag?.o===o&&drag.moved)continue
   if(airborne(o)){fly(o,dt);continue}
   const wasFlying=!!o.flight
   o.flight=null
@@ -51,6 +51,7 @@ function physics(list,dt){
    const hop=bounceOf(o,o.vy,ground,list)
    o.vx=Math.abs(o.vx||0)>25?hop?o.vx*.6:facts(o).has('rolls')?o.vx*Math.exp(-3.5*dt):0:0
    o.arriving=false;o.y=ground;o.bounced=hop>0;o.vy=-hop;o.grounded=!hop;o.on=hop?null:stoodOn
+   if(o.drop)landed(o,hop&&!stoodOn?list.find(a=>a!==o&&spongy(a)&&Math.abs(a.x-o.x)<widthOf(a)*size(a)):stoodOn)
   }
  }
  separate(list,dt)

@@ -82,11 +82,15 @@ function notebook(o=null){
  }
  refresh();dialog.showModal();dialog.scrollTop=0;input.focus()
 }
-$('#close').onclick=()=>dialog.close()
+$('#close').onclick=()=>{
+ // Gave up on a word: the teacher can read it later.
+ if(dialog.className==='writing'&&!inLesson()&&input.value.trim()&&!complete(input.value,!!selected).length)recordMissed(input.value)
+ dialog.close()
+}
 $('form').onsubmit=e=>{
  e.preventDefault();if(inLesson())return lessonSubmit()
  let p=parse(input.value)
- if(!p||selected&&selected.name!==p.name){$('p').textContent='Choose words below • 下の言葉を選んでね';return}
+ if(!p||selected&&selected.name!==p.name){if(!p)recordMissed(input.value);$('p').textContent='Choose words below • 下の言葉を選んでね';return}
  if(!selected&&whichWord(input.value)){asking=true;$('#matches').className='ask';$('p').textContent='Which '+whichWord(input.value)+'?   下から えらんでね';return}
  if(selected){
   if(selected.id!=null)selected.met=true
@@ -122,6 +126,7 @@ function settings(){
   list.replaceChildren()
   note.textContent='地図にもどると作ったものは消えます。星とバッジは残ります。'
   option('How to play  遊び方',()=>{dialog.close();help()})
+  option('Words we don’t have  ゲームにない ことば',()=>missedPage(list,note,option,home))
   option('Reset stars & badges  星とバッジを消す',()=>confirmReset(false))
   option('Reset everything  すべてリセット',()=>confirmReset(true))
  }
@@ -132,7 +137,7 @@ function settings(){
   option('Confirm reset  リセットする',()=>{
    resetting=true
    try{
-    if(all){localStorage.removeItem(tutorialKey);localStorage.removeItem(saveKey);localStorage.removeItem(favouriteKey);localStorage.removeItem(avatarKey)}
+    if(all){localStorage.removeItem(tutorialKey);localStorage.removeItem(saveKey);localStorage.removeItem(favouriteKey);localStorage.removeItem(avatarKey);localStorage.removeItem(missedKey)}
     else localStorage[saveKey]=JSON.stringify({version:3,room:0,stars:[],badges:[],words:[...discovered]})
     localStorage.removeItem('eigoSchool')
    }catch{resetting=false;note.textContent='保存できませんでした。';return}

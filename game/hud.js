@@ -72,9 +72,10 @@ function wrapJapanese(text,size,wide){
 }
 function drawTip(){
  const want=nearbyAsker()
- if(want!==tip.o){
+ const asks=want?want.id+(want.step||0)+(tiredTip?.o===want&&tiredTip.until>clock?tiredTip.word:''):''
+ if(want!==tip.o||want&&asks!==tip.asks){
   if(tip.o&&!tip.gone)tip.gone=clock // the old one goes down first
-  if(!tip.o||clock-tip.gone>.2){tip.o=want;tip.gone=0;tip.from=clock+.35;tip.lines=want?wrapJapanese(questBy[want.id].hint,21,540):[]}
+  if(!tip.o||clock-tip.gone>.2){tip.o=want;tip.gone=0;tip.from=clock+.35;tip.asks=asks;tip.lines=want?wrapJapanese(asks.endsWith(tiredTip?.word)&&tiredTip.o===want?'「'+spell(tiredTip.word)+'」は、もう '+wearsOutAfter+'回 つかったね。ほかに どんなことばが あるかな？':nowOf(want).hint,21,540):[]}
  }else if(tip.gone)tip.gone=0
  const o=tip.o;if(!o||clock<tip.from)return
  const u=Math.min(1,(clock-tip.from)/.42),out=tip.gone?clamp((clock-tip.gone)/.18,0,1):0
@@ -88,12 +89,12 @@ function drawTip(){
   line([-268,-34,-266,36],2,'#f2a59a')
   part(-304,0,0,()=>{star(0,0,31,'#d9cfc0');label('?',1,11,29,hudInk)})
   part(-206,-46,-.05,()=>{path([-52,-15,50,-16,54,13,-50,14],'#ffc62e',4);label('ヒント',0,7,20,hudInk)})
-  const goal=goalOf(o),many=goal.count>1
-  tip.lines.forEach((text,i)=>{c.textAlign='left';c.font='900 21px Trebuchet MS,sans-serif';c.fillStyle=hudInk;c.fillText(text,-250,(tip.lines.length>1?-3:9)+i*26)})
-  if(many){
-   const state=new Map(objects.filter(a=>here(a)&&!a.arriving).map(a=>[a,facts(a)])),have=Math.min(goal.count,nearbySolutions(o,goal,state))
-   for(let i=0;i<goal.count;i++)star(322-(goal.count-1-i)*40,-38,17,i<have?gold:'#d9cfc0')
-  }
+   tip.lines.forEach((text,i)=>{c.textAlign='left';c.font='900 21px Trebuchet MS,sans-serif';c.fillStyle=hudInk;c.fillText(text,-250,(tip.lines.length>1?-3:9)+i*26)})
+  const score=tally(o),steps=stepsOf(o)
+  if(score&&score[1]<=8)for(let i=0;i<score[1];i++)star(322-(score[1]-1-i)*(score[1]>5?30:40),-38,score[1]>5?13:17,i<score[0]?gold:'#d9cfc0')
+  else if(score)label(score.join(' / '),300,-28,24)
+  // A mission shows how far it is: one big dot for each step.
+  if(steps)steps.forEach((s,i)=>{const x=-128+i*34;if(i)line([x-24,-46,x-10,-46],4,i<=(o.step||0)?gold:'#b9ab98');oval(x,-46,i===(o.step||0)?12:9,i===(o.step||0)?12:9,i<(o.step||0)?gold:i===(o.step||0)?'#fffbe6':'#d9cfc0',3.4);if(i<(o.step||0))line([x-4,-46,x-1,-42,x+5,-50],2.6);else if(i===(o.step||0))label(i+1,x,-40,15)})
  })
 }
 // ---------- Choosing who to be

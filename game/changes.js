@@ -29,7 +29,7 @@ function become(o,event){
   recordWords(o)
   syncGear()
  }
- (o.did??={})[event]=true
+ (o.did??={})[event]=true;did(event,null,null,o)
  burst(o.x,o.y-30)
  return true
 }
@@ -56,7 +56,7 @@ function temperature(o,outside){
  // "melted ice" is water and "frozen water" is ice, however they came about.
  for(const [state,event] of [['melted','melt'],['frozen','freeze']])
   if(has(o,state)&&resultOf(o.name,event,o)&&resultOf(o.name,event,o)[0]!=='+')become(o,event)
- for(const [state,ends] of Object.entries(stateEnds))if(has(o,state)&&ends(o.temp))lose(o,state)
+ for(const [state,ends] of Object.entries(stateEnds))if(has(o,state)&&ends(o.temp)&&!(o.blocks&&state==='frozen'&&!(outside>=15)))lose(o,state) // a frozen puddle on a path stays until something warms it
  for(const r of heatTriggers){
   if(!resultOf(o.name,r.event,o)||!r.when(o.temp,mat)||r.outside&&!outside){if(r.wait)o.waited=0;continue}
   if(r.wait&&(o.waited=(o.waited||0)+1)<r.wait)continue

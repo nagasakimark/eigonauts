@@ -11,7 +11,7 @@ function hitAt(x,y,exclude=null){
   const rope=ropeLink(a)
   if(rope?.b)return !exclude?nearRope(rope,x,y):facts(exclude).has('cuts')&&nearRope(rope,x,y,30)
   if(exclude&&glued(a,exclude))return false
-  return a!==exclude&&here(a)&&Math.abs(a.x-x)<widthOf(a)*scale&&
+  return a!==exclude&&here(a)&&!knocked(a)&&!hidden(a)&&Math.abs(a.x-x)<widthOf(a)*scale&&
    relY<a.y+9&&relY>(a.id!=null&&!exclude?marker(a)-31:a.y-rigHeight(a)*scale)
  }
  if(exclude&&hit(player))return player
@@ -27,6 +27,8 @@ function hitAt(x,y,exclude=null){
 }
 // ---------- mouse, pen and finger share one set of handlers
 let fingers=matchMedia('(pointer:coarse)').matches,climbing=null
+// Things that belong to a mission stay where the mission put them, unless the student has them in the hand.
+const pinned=o=>!!(o.path||o.target||o.escort||o.drop||o.part&&o!==gear.hand&&(o.perch||o.bag&&keyOf(o)!==o.part))
 // How far a press may wobble and still be a tap. A finger is measured in real screen pixels, so phones are as easy as big screens.
 const slop=px=>px*W/canvas.getBoundingClientRect().width
 const wobble=()=>fingers?slop(13):7
@@ -107,7 +109,7 @@ canvas.onpointermove=e=>{
   drag.tap=false;drag.screenX=x;drag.screenY=y;aimPointer()
   return
  }
- if((!loose(drag.o)&&!airborne(drag.o))||ropeLink(drag.o)?.b||equipped(drag.o)&&drag.o!==gear.hand||drag.o.ko||drag.o.bout||drag.o.shot||drag.o.fall)return
+ if((!loose(drag.o)&&!airborne(drag.o))||ropeLink(drag.o)?.b||equipped(drag.o)&&drag.o!==gear.hand||drag.o.ko||drag.o.bout||drag.o.shot||drag.o.fall||pinned(drag.o))return
  let [x,y]=pos(e);x+=cam;let d=drag
  d.screenX=x-cam;d.screenY=y
  if(Math.hypot(x-d.x,y-d.y)>wobble())d.moved=true
@@ -139,7 +141,7 @@ canvas.onpointerup=e=>{
  if(inLesson()){
   if(Math.abs(puppy.x-858)>91){puppy.x=575;puppy.y=floor;puppy.grounded=true}
  }else if(drag.fresh&&!drag.moved){drag=null;settle();return}
- else if(!drag.moved)menu(drag.o)
+ else if(!drag.moved){const o=drag.o;if(o.target&&gear.hand&&playing()){drag=null;go(o,620,()=>{if(gear.hand)throwAt(gear.hand,o,player)},false,'throw');return}menu(o)}
  else{
   const [x,y]=pos(e)
   dropAt(drag.o,x+cam,y);return

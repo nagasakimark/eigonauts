@@ -2,6 +2,8 @@
 
 **What to build next** — The [Mission plan](mission-plan.md): 12 levels with 24 missions and 36 jobs, and the engine pieces they need.
 
+**How to build one** — [How to write a mission](missions.md): steps, deeds, high places, followers, barriers, the dark and games.
+
 **Location planning** — [The Postcard Atlas](world-atlas.md) lists 48 proposed destinations and a build queue.
 
 **Current build** — See the [simulation guide](runtime.md) for implemented systems and controls. The tables and pilot below are historical planning snapshots.

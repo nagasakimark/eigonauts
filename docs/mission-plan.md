@@ -2,7 +2,7 @@
 
 This replaces the one-wish-per-place list in [The Postcard Atlas](world-atlas.md) as the plan for content. The map and the place names stay. What people ask for there changes.
 
-**12 levels, 24 missions, 36 new jobs, and 19 of the 45 old requests rebuilt.** Nothing here is in the game yet.
+**12 levels, 24 missions, 36 new jobs, and 19 of the 45 old requests rebuilt.** None of these missions is in the game yet. The shared pieces they need are.
 
 ## Why change
 
@@ -355,7 +355,7 @@ The teacher: **"We have a new friend today."** A small alien, three eyes, very s
 
 # What to build, in order
 
-Each piece is used by many missions, so nothing is made for one puzzle.
+Each piece is used by many missions, so nothing is made for one puzzle. **All of them are built and tested, except the one-off pieces.** [How to write a mission](missions.md) shows how to use them.
 
 | Piece | What it does | Used by |
 |---|---|---|
@@ -370,7 +370,7 @@ Each piece is used by many missions, so nothing is made for one puzzle.
 | **Counting and time** | Three sheep, ten throws, one minute | all games, 3 missions |
 | **One-off pieces** | Flowing water, moving trains, deep water, gravity, a play with actors, a mouse that hides, a torn map | 1 mission each. Last |
 
-1. **First:** steps, deeds, worn words, high places, carrying, followers, blocked paths. Then **The Lost Cat**, which tests nearly all of them.
+1. **First:** the shared pieces (done). Then **The Lost Cat**, which uses nearly all of them.
 2. **Second:** the 19 rebuilt requests and the other five missions in the three levels we have. No new places are needed.
 3. **Then one level at a time**, starting with Saturday Arcade and Terrace Farm.
 

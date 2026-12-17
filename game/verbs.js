@@ -45,7 +45,7 @@ const fitsIn=(item,o)=>roomy(o)&&movable(o)&&movable(item)&&!ropeLink(item)&&!it
  (widthOf(item)*size(item)<=widthOf(o)*size(o)*1.12&&mass(item)<=Math.max(30,capacity(o)))&&!airborne(item)
 function putIn(item,o){
  if(facts(item).has('flame')&&facts(o).has('burns'))return outcomes.burn(o)
- letGoOf(item);insideOf(o).push(item);objects.splice(objects.indexOf(item),1)
+ did('Put in',player,item,o);letGoOf(item);insideOf(o).push(item);objects.splice(objects.indexOf(item),1)
  item.owner=null;o.opened=true;o.joy=0;hop(o);burst(o.x,topOf(o))
 }
 const hop=o=>{if(!airborne(o)&&loose(o)&&o.grounded){o.vy=-210;o.grounded=false}}
@@ -72,7 +72,7 @@ function mix(item,o){
  letGoOf(o);discard(o);burst(made.x,topOf(made));burst(made.x,topOf(made))
 }
 // ---------- What happens
-const strike=(o,way=1)=>{o.jolt=.4;o.joltWay=way}
+const strike=(o,way=1)=>{o.jolt=.4;o.joltWay=way;shakeLoose(o,Math.sign(way))}
 // Trees fall over first, and leave their pieces behind.
 function chop(item,o,by){
  const way=Math.sign(o.x-(by||player).x)||1
@@ -211,7 +211,7 @@ function yieldRow(o,item){
  const y=catalog[o.name].yields
  if(!y||!movable(o)||o.picked>clock||(o.gave||0)>=6||has(o,'broken')||has(o,'frozen')||o.off)return null
  if(y[2]?!item||!facts(item).has(y[2])&&!(y[2]==='cuts'&&facts(item).has('chops')):false)return null
- return {en:y[0],jp:yieldWords[y[0]],run:yieldFrom,now:!!y[2]}
+ return {en:y[0],jp:yieldWords[y[0]],run:told(y[0],yieldFrom),now:!!y[2],bare:!y[2]} // bare: hands are enough
 }
 const splitList=s=>s?s.split(' '):[]
 for(const v of verbs)Object.assign(v,{tools:splitList(v.tool),ons:splitList(v.on),nots:splitList(v.not)})
@@ -233,7 +233,7 @@ function dropOptions(item,o){
   return list
  }
  const alive=facts(o).has('alive')
- for(const v of rowsFor(item,o))if(!v.hands)list.push({en:v.en,jp:v.jp,now:v.now,run:()=>v.run(item,o,player)})
+ for(const v of rowsFor(item,o))if(!v.hands&&!v.bare)list.push({en:v.en,jp:v.jp,now:v.now,run:()=>v.run(item,o,player)})
  if(list.some(v=>v.now))return list
  if(alive){
   const need=wantsNow(o,item)
@@ -247,6 +247,7 @@ function dropOptions(item,o){
   }
  }else{
   if(canRide(item,o))put('Ride','乗せる',()=>mountUp(item,o))
+  if(!list.length&&canPerch(item,o))put('Put on a branch','えだに のせる',()=>putUp(item,o))
   if(fitsIn(item,o))put('Put in','入れる',()=>putIn(item,o))
   else if(facts(o).has('surface')&&o.grounded&&!equipped(o)&&!has(o,'broken')&&!airborne(item))put('Place on '+nameOf(o),japanese[o.name]+'の上に置く',()=>{
    item.x=o.x;item.y=standOn(o);item.vx=item.vy=0;item.arriving=false
@@ -266,7 +267,7 @@ function touchOptions(o,add){
    else if(canWear(o,item))add('Put on','着せる・つける',()=>go(o,reachTo(o),()=>{if(gear.hand===item){gear.hand=null;dress(o,item)}},false,'reach'))
    else if(canHold(o,item))add('Give','あげる',()=>go(o,reachTo(o),()=>{if(gear.hand===item){gear.hand=null;giveTo(o,item)}},false,'reach'))
   }else if(fitsIn(item,o))add('Put in','入れる',()=>go(o,reachTo(o),()=>{if(gear.hand===item){gear.hand=null;putIn(item,o)}},false,'reach'))
-  if(o!==gear.ride)add('Throw','投げる',()=>go(o,560,()=>{if(gear.hand===item)throwAt(item,o,player)},false,'throw'))
+  if(o!==gear.ride&&!facts(item).has('alive'))add('Throw','投げる',()=>go(o,560,()=>{if(gear.hand===item)throwAt(item,o,player)},false,'throw'))
  }
  for(const v of rowsFor(null,o))add(v.en,v.jp,()=>go(o,v.near||reachTo(o),()=>{if(objects.includes(o))v.run(null,o,player)},!!v.near))
  const held=o.kit?.hand||o.kit?.hat
@@ -282,11 +283,15 @@ function go(o,reach,run,quiet=false,kind=gear.hand?'slam':'reach'){
 }
 function stepErrand(dt){
  if(!errand)return
- const {o,reach}=errand
+ const {o}=errand,reach=o.perch&&errand.kind!=='throw'?Math.max(errand.reach,150):errand.reach
  if(!o.spot&&(!objects.includes(o)||!here(o))||keys.ArrowLeft||keys.ArrowRight||keys.a||keys.d||(errand.time+=dt)>9){errand=null;dest=null;return}
  const gap=o.x-player.x
  if(Math.abs(gap)>reach){dest=clamp(o.x-Math.sign(gap)*Math.max(0,reach-8),50,widths[room]-50);return}
  dest=null
+ if(tooHigh(o)&&errand.kind!=='throw'){
+  if(piloting()){hover(player,player.x,o.y+70);return} // fly up to it
+  errand=null;say(player,'It’s too high!');return
+ }
  if(!errand.quiet&&Math.abs(gap)>4)player.dir=Math.sign(gap)
  if(!errand.quiet&&!errand.swing)perform(player,errand.kind)
  errand.swing+=dt
@@ -303,27 +308,32 @@ function throwAt(item,o,by){
  letGoOf(item)
  const [x,y]=chest(o),x0=by.x+by.dir*30,y0=by.y-85*Math.min(1.4,size(by))
  Object.assign(item,{x:x0,y:y0,vx:0,vy:0,grounded:false,arriving:false,flight:null,intent:null})
- item.shot={o,by,x0,y0,time:0,full:clamp(Math.hypot(x-x0,y-y0)/820,.22,.75)}
-
+ item.shot={o,by,x0,y0,time:0,full:clamp(Math.hypot(x-x0,y-y0)/820,.22,.75),aim:o.path?[x,y]:null} // a moving target can be missed
 }
 function flyShot(item,dt){
  const s=item.shot
  if(!s.o.spot&&(!objects.includes(s.o)||!here(s.o))){item.shot=null;return}
  s.time+=dt
- const u=Math.min(1,s.time/s.full),[x,y]=chest(s.o)
+ const u=Math.min(1,s.time/s.full),[x,y]=s.aim||chest(s.o)
  item.x=s.x0+(x-s.x0)*u;item.y=s.y0+(y-s.y0)*u-Math.sin(u*Math.PI)*(40+110*s.full)
  item.spin=(item.spin||0)+dt*11*(x<s.x0?-1:1)
  if(u<1)return
  item.shot=null;item.spin=0
- impact(item,s.o,s.by,x<s.x0?-1:1)
+ const way=x<s.x0?-1:1
+ if(s.aim&&(knocked(s.o)||Math.abs(s.o.x-x)>widthOf(s.o)*size(s.o)+22||Math.abs(chest(s.o)[1]-y)>rigHeight(s.o)*size(s.o)*.6+22))return bounceOff(item,way)
+ impact(item,s.o,s.by,way)
 }
-function bounceOff(item,way){Object.assign(item,{vx:-way*170,vy:-300,grounded:false,fetchable:true})}
+function bounceOff(item,way){Object.assign(item,{vx:-way*170,vy:-300,grounded:false,fetchable:true});comeBack(item)}
 // What a thrown thing does when it arrives. The first line that fits wins.
 function impact(item,o,by,way){
  if(o.spot){const v=spotRows(item,o)[0];if(v)v.run(item,o,by);else bounceOff(item,way);return}
  const tags=facts(o),it=facts(item),alive=tags.has('alive')
- if(o===player){if(!gear.hand&&allows(item,'hand')){gear.hand=item;syncGear();say(player,'I got it!')}else bounceOff(item,way);return}
+ if(o!==player)did('Throw',by,item,o)
+ if(o.target){hitTarget(o,item,way);bounceOff(item,way);return}
+ if(o===player){if(!gear.hand&&allows(item,'hand')){gear.hand=item;syncGear();if(!item.quiet)say(player,'I got it!');item.quiet=false}else bounceOff(item,way);return}
  if(alive&&wantsNow(o,item)){say(o,'Yummy!');consume(o,item,wantsNow(o,item));return}
+ // Whatever sits up high comes down when it is hit.
+ if(o.perch){burst(item.x,item.y);if(alive)react(o,'surprised',1.4);fallDown(o,way);bounceOff(item,way);return}
  if(recipeFor(item,o))return mix(item,o)
  if((it.has('water')||it.has('irrigate'))&&!alive&&!tags.has('drink'))return void(pour(item,o),objects.includes(item)&&bounceOff(item,way))
  if((it.has('pokes')||it.has('cuts'))&&tags.has('pops')&&movable(o))return void(pop(item,o),bounceOff(item,way))

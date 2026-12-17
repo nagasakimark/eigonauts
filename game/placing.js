@@ -27,7 +27,7 @@ function settle(){
 }
 // What letting go here would do. null: it simply lands. An empty list over somebody: not possible.
 function resultAt(item,x,y){
- if(binAt(x-cam,y)&&loose(item)&&!item.bag)return {bin:true}
+ if(binAt(x-cam,y)&&loose(item)&&!item.bag&&!item.part)return {bin:true}
  const o=hitAt(x,y,item)
  if(o&&!o.ko){
   const options=dropOptions(item,o)
@@ -44,6 +44,8 @@ function dropAt(item,x,y){
  placing=null;preview=null;drag=null
  if(r?.bin){burst(item.x,item.y-30);discard(item);return}
  if(airborne(item)){hover(item,item.x,item.y);item.intent=null}
+ // Somebody from a mission is put down beside the player, not across the room.
+ if(item.part&&item.bag&&facts(item).has('alive')&&!r?.options?.length)item.x=clamp(item.x,player.x-150,player.x+150)
  const sure=r?.options.find(v=>v.now)||(r?.options.length===1?r.options[0]:null)
  if(sure)sure.run()
  else if(r?.options.length)menu(item,r.o)

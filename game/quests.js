@@ -171,22 +171,45 @@ const quests=[
   goal:{selfAny:['flying','strong','bouncy'],near:[],any:['crossing','lift'],test:a=>a!==player,radius:260,height:visible},
   hint:'池をこえる方法は、１つだけじゃないよ。'}
 ]
+// A mission is a request with steps. docs/missions.md shows everything that one can say.
 const questBy=Object.fromEntries(quests.map(q=>[q.id,q]))
-const goalOf=o=>questBy[o.id]?.goal
-const friends=quests.map(q=>Object.assign(add(q.who,q.x,floor,[...q.mods||[]]),{id:q.id,msg:q.says,jp:q.jp,thanks:q.thanks,room:q.room,dir:-1}))
-const friend=Object.fromEntries(friends.map(o=>[o.id,o]))
-// Things and animals that belong to a request. They stay in the room and cannot be removed or used up.
-const belongings=Object.fromEntries(quests.filter(q=>q.prop).map(q=>{
- const {name,x,y=floor,hang,mods,look,carry}=q.prop
- return [q.id,Object.assign(add(name,x,y,[...mods]),{room:q.room,bag:true,hang,look,carry})]
-}))
+// What somebody needs right now: the request itself, or the step that a mission has reached.
+const nowOf=o=>{const q=questBy[o.id];return q?.steps?q.steps[Math.min(o.step||0,q.steps.length-1)]:q}
+const goalOf=o=>nowOf(o)?.goal
+const friends=[],friend={}
+// Things and animals that belong to a request. prop is stored under the id, and each one of cast under id/name.
+const belongings={},casts={}
+const castOf=o=>casts[o.id]||{}
+const propOf=o=>belongings[o.id]
+// How everybody looked before anything happened. Saves and "Try again" go back to this.
+const initialFriends=[],initialThings={}
+const memory=o=>({...o,mods:[...o.mods]})
+function enlistActor(q){
+ const s=q.steps?.[0]||q
+ const o=Object.assign(add(q.who,q.x,floor,[...q.mods||[]]),{id:q.id,msg:s.says||q.says,jp:s.jp||q.jp,thanks:q.thanks,room:q.room,dir:-1})
+ friends.push(o);friend[q.id]=o;initialFriends.push(memory(o))
+}
+// free: an ordinary thing, so every tool works on it. Without it nobody can break it, use it up or erase it.
+function enlistThings(q){
+ const mine=casts[q.id]={}
+ for(const [key,p] of [...q.prop?[['',q.prop]]:[],...Object.entries(q.cast||{})]){
+  const {name,x=q.x,y=floor,mods=[],free,up,...rest}=p,id=key?q.id+'/'+key:q.id
+  const o=Object.assign(add(name,x,y,[...mods]),{room:q.room,...rest,part:q.id,bag:!free})
+  if(up){const on=mine[up.on];o.perch=on?{on,is:on.name,dx:up.dx||0,h:up.h||.7}:{x,y};if(on)o.x=on.x+(up.dx||0)}
+  if(key)mine[key]=o
+  belongings[id]=o;initialThings[id]=memory(o)
+ }
+}
+// Add one request after the game has loaded. The tests use it.
+function enlist(q){questBy[q.id]=q;if(!quests.includes(q))quests.push(q);enlistActor(q);enlistThings(q)}
+quests.forEach(enlistActor);quests.forEach(enlistThings)
 const bag=belongings.bag
 const doors=[1910,135],widths=[2640,3560,W,W,W,W,W,W,W,3960,W,W,W,4700,W,W,W],platforms=[[[729,990,392],[1000,1220,484],[2120,2500,496]],[[335,590,480],[853,1095,480]],[],[],[],[],[],[],[],[[812,1312,250],[2112,2560,342]],[],[],[],[[1640,1960,470]],[],[],[]]
 function nearbySolutions(o,goal,state){
  const found=new Set()
  for(const [a,tags] of state){
   if((a===o&&!(goal.includeSelf&&goal.selfTest(o)))||a===player&&goal.selfTest&&!goal.selfTest(a)||a===drag?.o||Math.abs(a.x-o.x)>=(goal.radius||218)||Math.abs(a.y-o.y)>=(goal.height||175))continue
-  if(a.bag||!goal.near.every(tag=>tags.has(tag))||goal.any&&!goal.any.some(tag=>tags.has(tag))||goal.test&&!goal.test(a))continue
+  if(a.bag||a.part||goal.near&&!goal.near.every(tag=>tags.has(tag))||goal.any&&!goal.any.some(tag=>tags.has(tag))||goal.test&&!goal.test(a))continue
   const key=goal.distinct?goal.distinct(a):a
   if(key)found.add(key)
  }
@@ -200,9 +223,11 @@ function fulfilled(o,state,dt){
  const born=inborn(o),given=t=>own.has(t)&&(!born.includes(t)||has(o,t))
  if(goal.without&&!own.has(goal.without)&&!goal.still?.some(t=>own.has(t))||goal.self&&own.has(goal.self)||goal.selfAny?.some(given))return true
  if(goal.prop&&belongings[o.id]!==drag?.o&&goal.prop(belongings[o.id],o,state))return true
+ if(goal.when&&goal.when(castOf(o),o,state))return true
+ if(goal.deed)return deedsFor(o,goal.deed)>=(goal.count||1)
  if(goal.bag)return bag!==drag?.o&&(matches(bag,['portable'])||!has(bag,'heavy')||has(o,'strong')||
   [...state.keys()].some(a=>a!==o&&a!==drag?.o&&Math.abs(a.x-o.x)<240&&canCarry(a,bag)))
- if(goal.near&&nearbySolutions(o,goal,state)>=(goal.count||1))return true
+ if((goal.near||goal.any)&&nearbySolutions(o,goal,state)>=(goal.count||1))return true
  if(goal.action==='eat')return !!o.fed
  if(goal.action==='kite'){
   // Anything that floats, reaches high or is simply very tall will do.

@@ -20,6 +20,7 @@ const jobs={
  scoops:'bucket, cup, glass, mug, kettle, pot, dish, vase, measuring cup, ladle, spoon',
  inflates:'bicycle pump',
  rings:'alarm clock, cuckoo clock, grandfather clock, bell, cowbell, whistle, trumpet, megaphone, gong, cymbals, drum, fire alarm, doorbell, telephone, jingle bell, party popper, kettle, security guard, opera singer',
+ bars:'wall, fence, gate',
  // Who fights whom. Nobody is hurt. See game/company.js.
  fights:'sword, trident, bow, boxing gloves, magic wand, hockey stick, bat, rolling pin, frying pan, scepter, pillow, broom, cane, javelin, arrow',
  guards:'shield, armor, knight helmet, umbrella, wall, cape',

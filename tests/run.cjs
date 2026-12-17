@@ -1,8 +1,11 @@
 // Run with Node 18+. Optional real canvas: npm install --no-save @napi-rs/canvas
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict')
-let createCanvas
-try{createCanvas=require('@napi-rs/canvas').createCanvas}catch{
- const noop=()=>{},ctx=new Proxy({createLinearGradient:()=>({addColorStop:noop})},{get:(o,k)=>o[k]||noop})
+let createCanvas,tidy=()=>{}
+try{
+  createCanvas=require('@napi-rs/canvas').createCanvas
+ require('node:v8').setFlagsFromString('--expose_gc');tidy=vm.runInNewContext('gc')
+}catch{
+ const noop=()=>{},ctx=new Proxy({createLinearGradient:()=>({addColorStop:noop}),createRadialGradient:()=>({addColorStop:noop}),measureText:()=>({width:99})},{get:(o,k)=>o[k]||noop})
  createCanvas=()=>({getContext:()=>ctx})
 }
 function element(){return {addEventListener(){},toggleAttribute(){},style:{},children:[],append(x){this.children.push(x)},replaceChildren(){this.children=[]},focus(){},showModal(){this.open=true},close(){this.open=false},click(){this.onclick()}}}
@@ -20,8 +23,12 @@ if(process.argv[2]==='fuzz'){
  vm.runInContext('showMap();beginLesson();taught=true;enterSchool();function tick(t){for(let i=0;i<60*t;i++)update(1/60)}',context)
  load('fuzz.js');return
 }
-load('check.js')
-vm.runInContext(`
+// node tests/run.cjs missions   only the shared pieces of missions, a few seconds
+if(process.argv[2]==='missions'){
+ vm.runInContext('showMap();beginLesson();taught=true;enterSchool();function tick(t){for(let i=0;i<60*t;i++)update(1/60)}',context)
+ load('practice.js');load('missions.js');return
+}
+const first=()=>vm.runInContext(`
 restless=false // characters stand still until tests/alive.js
 assert.equal(scene,'title');showMap();beginLesson();taught=true;enterSchool()
 function tick(t){for(let i=0;i<60*t;i++)update(1/60)}
@@ -98,7 +105,7 @@ approach(doors);tick(4);assert.equal(room,0)
 assert(facts({name:'ice',mods:['hot']}).has('cooling')===false)
 const ladder=add('ladder',player.x,floor)
 tick(.1);keys.ArrowUp=true;tick(1);assert.equal(player.y,topOf(ladder))
-keys={};tick(1);assert.equal(player.y,floor)
+keys={};tick(1);assert.equal(player.y,topOf(ladder),'holds on');keys.ArrowDown=true;tick(3);keys={};tick(1);assert.equal(player.y,floor)
 const girl=friends[0]
 ladder.x=588;girl.y=floor;girl.x=538
 for(let j=0;j<100;j++)fulfilled(girl,perceive([girl,ladder]),1/60)
@@ -106,9 +113,6 @@ assert(fulfilled(girl,perceive([girl,ladder]),1/60))
 console.log('Passed pilot art, inheritance, dual reactions, climbing and aliases')
 console.log('Passed vocabulary, reactions, notebook, doors, six quests, reward freeze and resume')
 `,context)
-load('systems.js')
-load('expect.js')
-load('solutions.js')
-load('saves.js')
-load('alive.js')
-load('verbs.js')
+// Unused pictures are only thrown away between two turns of the event loop, so every part gets its own turn.
+const parts=['check.js',first,'systems.js','expect.js','solutions.js','saves.js','alive.js','verbs.js','practice.js','missions.js']
+;(async()=>{for(const file of parts){for(let i=0;i<3;i++){tidy();await new Promise(setImmediate)};typeof file==='string'?load(file):file()}})().catch(e=>{console.error(e);process.exitCode=1})

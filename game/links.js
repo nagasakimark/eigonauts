@@ -9,7 +9,7 @@ const linksOn=o=>links.filter(l=>l.a===o||l.b===o)
 const glued=(a,b)=>links.some(l=>l.kind==='glue'&&(l.a===a&&l.b===b||l.a===b&&l.b===a))
 // Held and ridden things move with the player.
 const mover=o=>carried(o)?player:o.owner||o.mount||o
-const rooted=o=>o.id!=null||!!o.hang||o===bag&&friend.bag.done
+const rooted=o=>o.id!=null||!!o.hang||!!o.path||!!o.perch||!!o.target||o===bag&&friend.bag.done
 // Where a rope is tied on: a little below the middle of the picture.
 function tiePoint(o){
  const lift=gear.ride&&(o===player||o===gear.hand||o===gear.hat)?seatHeight(gear.ride):0

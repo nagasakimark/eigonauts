@@ -9,6 +9,7 @@ const equipped=o=>carried(o)||!!o.owner
 function toss(){
  const item=gear.hand
  if(!item)return
+ if(facts(item).has('alive'))return detach('hand') // nobody throws a cat
  perform(player,'throw');player.use.at-=.16
  detach('hand')
  item.y=player.y-75*size(player)
@@ -35,9 +36,9 @@ function detach(slot){
  player.grounded=false
 }
 function allows(o,slot){
- if(!o||ropeLink(o)||o.owner||o.mount||o.rider||o.ko||o.fall||o.shot||has(o,'melted')||!loose(o)||o.bag&&!(o.carry&&slot==='hand')||!here(o)||!objects.includes(o)||has(o,'broken'))return false
+ if(!o||ropeLink(o)||o.owner||o.mount||o.rider||o.ko||o.fall||o.shot||o.path||o.escort||has(o,'melted')||!loose(o)||o.bag&&!(o.carry&&slot==='hand')||!here(o)||!objects.includes(o)||has(o,'broken'))return false
  const tags=facts(o)
- if(slot==='hand')return mass(o)<=capacity(player)&&!tags.has('alive')&&!has(o,'hot')
+ if(slot==='hand')return mass(o)<=capacity(player)&&(!tags.has('alive')||cuddly(o))&&!has(o,'hot')
  if(slot==='hat')return tags.has('wearable')&&!tags.has('alive')&&size(o)<=size(player)*1.6
  if(slot==='ride')return rideable(o)&&
   !has(o,'frozen')&&size(o)>=.6&&capacity(o)>=mass(player)+(gear.hand?mass(gear.hand):0)
@@ -48,7 +49,7 @@ function attach(o,slot){
  detach(slot)
  gear[slot]=o;o.intent=null;o.vx=0;o.fetchable=false;o.arriving=false;o.vy=0
  if(slot==='ride'){player.flight=null;player.x=o.x;player.y=o.y;player.vy=0}
- o.held=clock;syncGear();return true
+ o.perch=null;o.leader=null;o.held=clock;did(slot==='hand'?'Carry':slot==='hat'?'Wear':'Ride',player,null,o);syncGear();return true
 }
 function seatHeight(o){
  const w=catalog[o.name]
@@ -77,9 +78,9 @@ function contextual(o,add){
    const need=['hungry','thirsty'].find(n=>accepts(player,held,n))
    if(need)add(need==='hungry'?'Eat':'Drink',need==='hungry'?'食べる':'飲む',()=>consume(player,held,need))
    if(facts(held).has('readable'))add('Read','読む',()=>readIt(held))
-   add('Throw','投げる',toss)
+   if(!facts(held).has('alive'))add('Throw','投げる',toss)
   }
-  if(o===held){add('Drop','はなす',()=>detach('hand'));return}
+  if(o===held){add(...facts(held).has('alive')?['Put down','おろす']:['Drop','はなす'],()=>detach('hand'));return}
   for(const [slot,item] of Object.entries(gear))if(item)add(slot==='ride'?'Get off':slot==='hat'?'Take off '+nameOf(item):'Drop '+nameOf(item),slot==='ride'?'降りる':slot==='hat'?'ぬぐ':'はなす',()=>detach(slot))
   linkActions(player,add)
   return
@@ -90,7 +91,7 @@ function contextual(o,add){
  if(slot){add(slot==='ride'?'Get off':'Take off '+nameOf(o),slot==='ride'?'降りる':'ぬぐ',()=>detach(slot));return}
  if(!loose(o)||ropeLink(o)||o.bag&&!o.carry)return
  for(const [key,en,jp] of [['hat','Wear','身につける'],['ride','Ride','乗る'],['hand','Carry','持つ']]){
-  if(allows(o,key))add(en,jp,()=>go(o,60,()=>attach(o,key)))
+  if(allows(o,key))add(...key==='hand'&&facts(o).has('alive')?['Pick up','だっこする']:[en,jp],()=>go(o,60,()=>attach(o,key)))
  }
  if(o.bag)return
  for(const need of ['hungry','thirsty'])if(accepts(player,o,need)){
