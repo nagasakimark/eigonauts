@@ -16,6 +16,9 @@ function hud(){
  if(stamp>0){box(460,24,360,64,cream,18);star(500,55,24);label(stampText||count()===friendsOf(areaOf(room)).length?stampText||'Everyone helped!':'Thank you!',661,65,25)}
 }
 function localBalloon(){return objects.some(o=>here(o)&&o.name==='balloon'&&o.x===609&&!has(o,'heavy'))}
+// How wide what somebody asks has to be drawn. A long line gets a longer bubble.
+const speechWide=new Map()
+function speechHalf(en,jp){const key=en+jp;if(!speechWide.has(key)){c.font='900 23px Trebuchet MS,sans-serif';const a=c.measureText(en).width;c.font='900 18px Trebuchet MS,sans-serif';speechWide.set(key,Math.max(184,Math.ceil(Math.max(a,c.measureText(jp).width)/2)+22))}return speechWide.get(key)}
 function render(){
  c.clearRect(0,0,W,H)
  if(scene==='map')return atlas()
@@ -50,11 +53,11 @@ function render(){
  else if(!o.mood)moodBubble(nowOf(o).needs,o.x-4,y+34,.96)
  }
  if(focusNPC&&!reward&&!focusNPC.mood){
- let o=focusNPC,x=clamp(o.x,cam+195,cam+1085),y=Math.max(camY+145,marker(o)-31)
+ let o=focusNPC,half=speechHalf(o.done?o.thanks:o.msg,o.done?'':o.jp),x=clamp(o.x,cam+half+11,cam+W-half-11),y=Math.max(camY+145,marker(o)-31)
  // See-through while it would hide the player.
  const cover=Math.abs(player.x-x)<235&&player.y-75<y+75&&player.y>y-60
  c.save();if(cover)c.globalAlpha=.3
- box(x-184,y-42,368,82,cream,20,3)
+ box(x-half,y-42,half*2,82,cream,20,3)
  path([x-12,y+38,x,y+55,x+14,y+38],cream,0);line([x-12,y+40,x,y+55,x+14,y+40])
  label(o.done?o.thanks:o.msg,x,y-4,23);label(o.done?'★':o.jp,x,y+23,18,'#74503c');c.restore()
  }

@@ -43,7 +43,7 @@ level('slopes',{name:'Cloudberry Slopes',jp:'クラウドベリーの雪山',sta
   {id:'hug-yeti',who:'yeti',x:2860,room:30,says:'Everybody runs away from me!',jp:'みんな ぼくから にげちゃう！',thanks:'A hug! I’m so happy!',needs:'friend',hint:'こわがらないのは だれ？ それとも、こわくない 見た目に する？',
    goal:{selfAny:['cute','friendly','funny','tiny','happy','kind','pretty','beautiful'],near:[],test:a=>a!==player&&loose(a)&&facts(a).has('alive')&&(any(facts(a),'brave','friendly','hero','kind','companion')||any(facts(a),'strong')&&!facts(a).has('villain')),radius:260,height:visible,deed:{do:['Pet','Put on','Give'],to:'me'}}},
   {id:'snow-targets',who:'hockey player',x:840,room:29,says:'Hit the targets five times!',jp:'まとに ５回 当てよう！',thanks:'Great shot! You’re so good!',needs:'sport',hint:'雪山で 投げるものと いえば？ まとは 動くよ！',within:50,
-   cast:{a:{name:'bucket',x:1040,y:470,mods:['red','big'],target:true,path:{kind:'slide',range:70,speed:1.2}},b:{name:'bucket',x:560,y:470,mods:['yellow','big'],target:true,path:{kind:'bob',range:60,speed:1.5}}},
+   cast:{a:{name:'bucket',x:960,y:440,mods:['red','big'],target:true,path:{kind:'slide',range:70,speed:1.2}},b:{name:'bucket',x:560,y:470,mods:['yellow','big'],target:true,path:{kind:'bob',range:60,speed:1.5}}},
    goal:{deed:{do:'Throw',to:['a','b'],radius:3000},count:5}},
   {id:'fast-husky',who:'tennis player',x:1560,room:30,says:'My dog is too fast! Stop!',jp:'うちの犬、速すぎる！ 止まって！',thanks:'Good dog! Slow down!',needs:'speed',hint:'走って 追いつくのは むずかしい。犬を ゆっくりに するには？ 好きなものは？',
    cast:{dog:{name:'husky',x:1150,wild:true,home:[760,1500],follows:true}},
