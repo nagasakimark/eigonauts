@@ -60,7 +60,8 @@ const tufts=(x0,y0,w,h,n,f)=>{for(let i=0;i<n;i++){const x=x0+(i*97)%w,y=y0+(i*6
 const roofRed='#e4573f',roofRed2='#b93f35'
 const mapArt={
  farm(){
-  for(const [k,f] of [[3,'#8fbf55'],[2,'#a5cf5e'],[1,'#b9dc6a'],[0,'#cbe67c']]){cut(`M${-112+k*9} ${-4-k*17}Q${-40} ${18-k*17} ${40-k*4} ${-2-k*17}L${40-k*4} ${-18-k*17}L${-112+k*9} ${-20-k*17}Z`,f,2.8);cut(`M${-98+k*9} ${-12-k*17}Q${-40} ${4-k*17} ${28-k*4} ${-10-k*17}`,null,4,'#8fd8ea')}
+  // rice terraces climbing the hill, each with water along it
+  part(-52,10,0,()=>{for(let k=3;k>=0;k--){block([k*16,0,0],[64-k*16,62,10+k*12],['#a77248','#8c5b3e',['#cbe67c','#b9dc6a','#a5cf5e','#8fbf55'][k]],2.6);line([...at(k*16+5,6,10+k*12),...at(k*16+5,56,10+k*12)],3,'#8fd8ea')}})
   part(70,-4,0,()=>{block([0,0,0],[62,44,44],['#d9604a','#b84a3e']);ridge([0,0,44],[62,44,28],['#8d5a44','#c9523f','#6f4436']);flat4(cream,2.4,[20,0,0],[44,0,0],[44,0,28],[20,0,28]);line([...at(20,0,0),...at(44,0,28)],2.4);line([...at(44,0,0),...at(20,0,28)],2.4);paneR(0,14,50,14,11,cream)})
   part(118,-22,0,()=>{cut('M-13 0L-13 -54Q0 -74 13 -54L13 0Q0 8 -13 0Z','#b9c6cc',3);line([-13,-36,13,-36],2);line([-13,-18,13,-18],2)})
   for(let i=0;i<4;i++)path([-104+i*30,12,-104+i*30,-6,-99+i*30,-11,-94+i*30,-6,-94+i*30,12],cream,2);line([-108,3,-4,3],3.4,cream);line([-108,3,-4,3],1.4)
@@ -85,19 +86,44 @@ const mapArt={
   oval(0,-10,78,26,'#8fd8ea',3);oval(-10,-13,48,13,'#b9ecf4',0)
   part(6,-12,0,()=>{path([-18,4,-12,-12,12,-12,18,4],'#d9d4c6',2.8);path([-4,-12,-3,-34,3,-34,4,-12],'#d9d4c6',2.4);oval(0,-34,13,5,'#d9d4c6',2.6);cut('M0 -36Q-20 -62 -26 -36M0 -36Q20 -62 26 -36M0 -38L0 -58',null,3.4,'#7cc8ee')})
   for(const [x,y,k] of [[-84,-34,.5],[70,-44,.56],[-26,-58,.44],[104,-8,.4]]){path([x-7,y+4,x-4,y-34,x+4,y-34,x+8,y+4],'#8a5c4a',2.6);treetop(x,y-46*k*2,k*.62,'#ffb3cf')}
-  part(-62,14,0,()=>{timber(-26,-16,52,7,'#d9704e',0);timber(-26,-28,52,7,'#d9704e',0);for(const x of [-20,17])path([x-2,-10,x-2,2,x+3,2,x+3,-10],'#3f5f6f',2)})
+  part(-70,8,0,()=>{for(const [a,b] of [[2,1],[34,1],[2,9],[34,9]])line([...at(a,b,0),...at(a,b,12)],3);block([0,0,12],[38,11,3],['#d9704e','#b85c40','#e8875e'],2.4);flat4('#d9704e',2.4,[0,11,15],[38,11,15],[38,11,26],[0,11,26])})
  },
  arcade(){
-  const shop=(b,wall,cloth,goods)=>part(...at(0,b,0),0,()=>{block([0,0,0],[46,48,52],['#d9c3a0',wall]);paneR(0,8,6,32,22,'#8fd8ea');for(let i=0;i<4;i++)flat4(i%2?cream:cloth,2.2,[-1,i*12,36],[-1,i*12+12,36],[-16,i*12+12,24],[-16,i*12,24]);flat4(cloth,3,[-2,-3,52],[-2,51,52],[-2,51,66],[-2,-3,66]);const [x,y]=at(-2,24,59);goods(x,y)})
-  part(-66,0,0,()=>{shop(100,'#cfe6df','#4fa99c',(x,y)=>oval(x,y,5,5,gold,2));shop(50,'#f6c79c','#f2b63d',(x,y)=>star(x,y,7,cream));shop(0,'#fff0d0',red,(x,y)=>oval(x,y,6,4.6,cream,2))})
-  cut('M-118 -24Q-30 -150 92 -94',null,9);cut('M-118 -24Q-30 -150 92 -94',null,4.4,'#5fb3a8');strip(-70,-118,84,26,'#fff3d0',-4,3);label('ARCADE',-28,-99,16)
+  // A covered shopping street: a long hall under an arched glass roof, shops along the front, the way in at the end.
+  const L=128,D=40,H=40,R=20,arch=u=>H+R*Math.sin(Math.PI*u)
+  part(-58,-6,0,()=>{
+   yard(D,L,'#e6d3a8',10)
+   block([0,0,0],[D,L,H],['#e9dcc0','#d8c49a'])
+   // shop fronts and their awnings, each its own colour
+   ;[['#4fa99c','#cfe6df'],['#f2b63d','#fff0d0'],[red,'#fde3d0']].forEach(([cloth,wall],i)=>{
+    const b0=8+i*40
+    flat4(wall,2.4,[0,b0,0],[0,b0+34,0],[0,b0+34,30],[0,b0,30]);paneR(0,b0+4,2,26,22,'#8fd8ea');line([...at(0,b0+17,2),...at(0,b0+17,24)],2)
+    for(let k=0;k<4;k++)flat4(k%2?cream:cloth,2.2,[0,b0+k*8.5,32],[0,b0+(k+1)*8.5,32],[-12,b0+(k+1)*8.5,25],[-12,b0+k*8.5,25])
+   })
+   // the end wall, with the way in
+   const end=[];for(let k=0;k<=12;k++){const u=k/12;end.push(at(u*D,0,arch(u)))}
+   path([...at(D,0,0),...at(0,0,0),...end.flat()],'#f0e4c8',3)
+   const door=[];for(let k=0;k<=10;k++){const u=k/10;door.push(at(6+u*28,0,26+10*Math.sin(Math.PI*u)))}
+   path([...at(34,0,0),...at(6,0,0),...door.flat()],'#5a4a52',2.6)
+   // the glass roof: back strips first
+   const ribs=[];for(let k=0;k<=8;k++)ribs.push([k/8*D,arch(k/8)])
+   for(let k=7;k>=0;k--){const [a1,z1]=ribs[k],[a2,z2]=ribs[k+1];flat4(k<4?'#a9e0ee':'#8fd0e4',2,[a1,0,z1],[a2,0,z2],[a2,L,z2],[a1,L,z1])}
+   for(let b=32;b<L;b+=32)line(ribs.flatMap(([a,z])=>at(a,b,z)),2.4)
+   line(ribs.flatMap(([a,z])=>at(a,0,z)),3.4)
+   const [sx,sy]=at(D/2,0,H+R+12);strip(sx-46,sy-14,92,26,'#fff3d0',-2,3);label('ARCADE',sx,sy+5,16)
+  })
  },
  junction(){
   cut('M-130 18L-10 -38L122 24',null,17,'#8f8360');for(let i=0;i<9;i++)line([-124+i*14,11-i*6.2,-112+i*14,19-i*6.2],4,'#8c5b3e');for(let i=0;i<9;i++)line([2+i*14,-36+i*6.6,-8+i*14,-27+i*6.6],4,'#8c5b3e')
   for(const d of ['M-130 13L-10 -43L122 19','M-130 22L-10 -33L122 29'])cut(d,null,4,'#6d7488')
   part(-18,-30,0,()=>{block([0,0,0],[64,50,50],['#d98a64','#b8664a']);for(let i=0;i<3;i++)paneL(8+i*20,0,12,12,20);ridge([0,0,50],[64,50,24],['#4f8fb5','#d98a64','#39708f'])
    part(...at(-34,9,0),0,()=>{block([0,0,0],[34,32,104],['#f0d2a4','#cfa273']);peak([0,0,104],[34,32,42],['#4f8fb5','#39708f'],7);for(const [x,y] of [at(17,0,84),at(0,16,84)]){oval(x,y,11,12,cream,3);line([x,y,x,y-8],2.2);line([x,y,x+6,y+1],2.2)}paneR(0,9,0,14,24,'#7d4a38')})})
-  part(78,22,.44,()=>{path([-34,-6,-34,-32,30,-32,36,-18,36,-6],red,3);for(let i=0;i<3;i++)path([-28+i*19,-15,-28+i*19,-26,-15+i*19,-26,-15+i*19,-15],'#bfe9f2',2);for(const x of [-22,-4,20])oval(x,-5,6,6,'#3f4a5c',2.4)})
+  // a little tram on the line that runs into the station
+  {const g=(a,b,z)=>at(a,b,z).map((v,i)=>v+[-18,-30][i]),car=(a0)=>{const P=(a,b,z)=>g(a0+a,b,z),f=(fill,w,...q)=>path(q.flatMap(v=>P(...v)),fill,w)
+   f(red,3,[0,30,6],[56,30,6],[56,30,40],[0,30,40]);f('#c9443f',3,[0,30,6],[0,52,6],[0,52,40],[0,30,40]);f(cream,3,[0,30,40],[56,30,40],[56,52,40],[0,52,40])
+   for(let k=0;k<3;k++)f('#bfe9f2',2,[6+k*17,30,20],[18+k*17,30,20],[18+k*17,30,34],[6+k*17,30,34])
+   f('#bfe9f2',2,[0,34,20],[0,48,20],[0,48,34],[0,34,34]);for(const a of [10,46]){const [x,y]=P(a,30,6);oval(x,y,7,7,'#3f4a5c',2.4)}}
+  car(-112)}
  },
  museum(){
   yard(96,70,'#d8d3c4',12);block([0,0,0],[96,70,10],['#e6dcc6','#cfc3a8',cream]);block([8,12,10],[82,54,52],['#f3e6cc','#d9c7a4'])
@@ -149,8 +175,16 @@ const mapArt={
   for(const [x,y,k] of [[-98,8,.26],[104,0,.24]]){path([x-5,y+4,x-3,y-30,x+3,y-30,x+5,y+4],'#4a3f6b',2.4);treetop(x,y-44,k,'#6c7fb5')}
  },
  canyon(){
-  const rock=(x,y,w,h)=>{path([x-w-10,y,x-w,y-h*.5,x-w+3,y-h,x+w-4,y-h-4,x+w,y-h*.45,x+w+12,y+2],'#dd7d54',3.4);path([x-w+2,y-h*.8,x-w+3,y-h,x+w-4,y-h-4,x+w-2,y-h*.82],'#f0a46c',0);line([x-w,y-h*.5,x+w,y-h*.46],2.8,'#b85c40')}
-  rock(-64,-22,30,84);rock(-16,-36,22,60)
+  // flat-topped rocks, striped where the layers show
+  // buttes: narrower at the top than at the foot, layers on the sides and stones fallen at the foot
+  const mesa=(x,y,la,lb,h)=>part(x,y,0,()=>{
+   const t=Math.min(la,lb)*.16,side=(u,z)=>u*t*z/h
+   flat4('#e08458',3.2,[la,0,0],[0,0,0],[t,t,h],[la-t,t,h]);flat4('#b9603f',3.2,[0,0,0],[0,lb,0],[t,lb-t,h],[t,t,h]);flat4('#f3b27a',3.2,[t,t,h],[la-t,t,h],[la-t,lb-t,h],[t,lb-t,h])
+   for(const k of [.33,.66]){const z=h*k,e=t*k;line([...at(la-e,e,z),...at(e,e,z),...at(e,lb-e,z)],2.2,'#a24f34')}
+   line([...at(0,0,0),...at(t,t,h)],3.2)
+   for(const [a,b,r] of [[-6,lb*.3,6],[-9,lb*.62,4.5],[la*.4,-7,5],[la*.75,-5,3.6]]){const [u,v]=at(a,b,0);path([u-r,v,u-r*.6,v-r*1.1,u+r*.7,v-r,u+r,v],'#d9774c',2.2)}
+  })
+  mesa(-96,-4,52,46,58);mesa(-36,-30,40,34,40)
   part(50,6,0,()=>{for(let i=0;i<4;i++){const k=62-i*15;block([i*7.5,i*7.5,i*15],[k,k,15],['#f6d596','#d9a860','#fbe4b0'],2.8)}paneR(0,24,0,14,16,'#7a4538')})
   cactusPlant(-104,10,.42);cactusPlant(116,10,.32);cut('M-96 18Q-60 4 -34 18Q-10 28 14 20',null,9,'#57bbeb')
  },
