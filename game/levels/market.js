@@ -1,8 +1,7 @@
 // Night Market Stage: stalls on two hills, and a stage in the hollow between them. Behind the stage there are stairs and a catwalk.
 // English: Do you like…?  What can you do?  I can…
 const bangs=(a,t)=>any(t,'music','song','instrument')||has(a,'singing')||has(a,'loud')&&t.has('alive')
-level('market',{name:'Night Market Stage',jp:'夜市のステージ',start:25,x:150,pin:[940,380],region:2,
- icon(){path([-120,34,120,30,126,44,-124,48],'#6b5a8e',3);path([-60,30,-60,-50,60,-54,60,30],'#4a3f6e',3);path([-74,-46,0,-92,76,-50],red,3);path([-60,30,-60,-44,-30,-44,-46,30],'#c9525a',2);path([60,30,60,-46,30,-46,46,30],'#c9525a',2);star(0,-64,13);for(const x of [-104,96]){line([x,30,x,-20],3);oval(x,-30,12,15,[gold,'#ff8a4d'][x>0?1:0],3)}},
+level('market',{name:'Night Market Stage',jp:'夜市のステージ',start:25,x:150,
  signs:{MARKET:'夜市',BACKSTAGE:'舞台うら'},
  rooms:{
   25:{sign:'MARKET',width:4420,rise:120,hills:[[0,470],[720,470],[1140,604],[2260,604],[2640,440],[3340,440],[3352,370],[3900,370],[4420,500]],ledges:[[2760,3060,220]],ladders:[[3030,216,440]]},

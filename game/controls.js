@@ -50,7 +50,6 @@ function aimPointer(){
 }
 // Buttons act when the finger lifts, so the tap that opens a window can never also press something inside it.
 function buttonAt(x,y){
- if(scene==='map')return()=>mapClick(x,y)
  if(inLesson())return step===5?null:()=>lessonPoint(null,x,y)
  if(scene==='title'&&y>613&&Math.abs(x-640)<194)return showMap
  const icon=iconAt(x,y);if(icon)return icon[2]
@@ -83,6 +82,7 @@ canvas.onpointerdown=e=>{
   drag={id:e.pointerId,x:wx,y:wy,o,ox:o.x,oy:o.y,screenX:x,screenY:y,moved:!near,fresh:true};if(!near)aimDrop()
   canvas.setPointerCapture(e.pointerId);return
  }
+ if(scene==='map'){mapGoal=null;mapSpeed=0;drag={press:()=>mapTap(x,y),pan:mapX,id:e.pointerId,x,y};canvas.setPointerCapture(e.pointerId);return}
  const press=buttonAt(x,y)
  if(press){drag={press,id:e.pointerId,x,y};canvas.setPointerCapture(e.pointerId);return}
  if(inLesson())return lessonPoint(e,x,y)
@@ -103,6 +103,7 @@ canvas.onpointerdown=e=>{
 }
 canvas.onpointermove=e=>{
  pointerAt=pos(e)
+ if(drag?.pan!=null&&drag.id===e.pointerId)return mapDrag(pointerAt[0])
  if(!drag||drag.id!==e.pointerId||drag.press)return
  if(drag.steer){
   const [x,y]=pos(e)
@@ -124,12 +125,14 @@ canvas.onpointermove=e=>{
  d.o.y=clamp(d.oy+y-d.y,airborne(d.o)?ceiling(d.o):camY+120,groundAt(d.o.x))
  aimDrop();syncCompany()
 }
+canvas.onwheel=e=>{if(scene==='map'){mapGoal=null;mapX=clamp(mapX+(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY),0,mapLimit)}}
 canvas.onpointerup=e=>{
  letGo(e)
  if(!drag||drag.id!==e.pointerId)return
  if(drag.press){
-  const {press,x:a,y:b}=drag,[x,y]=pos(e)
+  const {press,x:a,y:b,pan,moved,last}=drag,[x,y]=pos(e)
   drag=null
+  if(pan!=null){if(moved){if(performance.now()-(last||0)>90)mapSpeed=0}else press();return}
   if(Math.hypot(x-a,y-b)<Math.max(45,wobble()*2))press()
   return
  }

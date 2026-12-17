@@ -7,7 +7,7 @@ const areas={
 }
 // into: more rooms for a place that is already there, such as a wood behind the pond.
 for(const l of levels)if(l.into)Object.assign(areas[l.into].rooms,Object.fromEntries(Object.entries(l.rooms).map(([n,r])=>[n,r.sign])))
-for(const l of levels)if(!l.into)areas[l.id]={name:l.name,jp:l.jp,start:l.start,x:l.x,pin:l.pin,region:l.region,rooms:Object.fromEntries(Object.entries(l.rooms).map(([n,r])=>[n,r.sign]))}
+for(const l of levels)if(!l.into)areas[l.id]={name:l.name,jp:l.jp,start:l.start,x:l.x,rooms:Object.fromEntries(Object.entries(l.rooms).map(([n,r])=>[n,r.sign]))}
 const areaOf=id=>Object.values(areas).find(a=>id in a.rooms)||areas.school
 const friendsOf=area=>friends.filter(o=>o.room in area.rooms)
 const starsIn=area=>friendsOf(area).filter(o=>o.star).length

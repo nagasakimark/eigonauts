@@ -2,9 +2,7 @@
 // English: I can swim.  I went to…  It was fun.  Summer words.
 const nearTo=(state,x,d,test)=>[...state].some(([a,t])=>a!==player&&loose(a)&&!a.part&&Math.abs(a.x-x)<d&&test(a,t))
 const any=(t,...list)=>list.some(k=>t.has(k))
-level('beach',{name:'Kitefin Beach',jp:'カイトフィン海岸',start:23,x:150,pin:[640,330],region:4,
- land:['#f0d79a','#c9925a','#f7e6b8'],
- icon(){path([-30,20,-24,-104,22,-106,30,18],cream,3);path([-27,-40,26,-42,27,-18,-28,-16],red,2);path([-25,-86,23,-88,24,-66,-26,-64],red,2);box(-19,-128,38,24,gold,2,3);path([-26,-126,0,-152,26,-128],red,3);cut('M-150 34q18 -12 36 0t36 0t36 0t36 0t36 0t36 0t36 0',null,5,'#57bbeb');part(96,20,0,()=>{path([-5,0,-9,-60,-3,-60,4,0],'#8f5a3c',2.4);for(const a of [-1.2,-.4,.5,1.3])part(-6,-60,a,()=>cut('M0 0Q-9 -26 0 -44Q12 -24 0 0Z','#75a552',2.4))})},
+level('beach',{name:'Kitefin Beach',jp:'カイトフィン海岸',start:23,x:150,
  signs:{BEACH:'海岸',CAVE:'どうくつ'},
  gaps:[{room:23,left:2480,right:3140,is:'water'}],
  rooms:{

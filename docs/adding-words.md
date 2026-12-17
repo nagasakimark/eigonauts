@@ -179,5 +179,5 @@ A goal can offer several ways at once: `selfAny` (the asker gains one of these),
 1. Add it to `areas` in `game/areas.js` with the next free room numbers, and its widths and platforms in `game/quests.js`.
 2. Join its rooms with `linkRooms` in `game/school.js`, and give each room name Japanese in `portalNames`.
 3. Draw each room and put it in `roomArt`, as `game/lane.js` does. Read docs/art-direction.md first.
-4. Add a pin in `game/atlas.js` and `mapClick` in `game/journey.js`.
+4. Add a line in `mapPlaces` and a drawing in `mapArt`, both in `game/atlas.js`.
 5. Copy `tests/lane.cjs` for the new area, and list likely answers, good and bad, in `tests/solutions.js`.

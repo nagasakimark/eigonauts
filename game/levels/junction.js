@@ -1,9 +1,7 @@
 // Clocktower Junction: two platforms with the rails in a trench between them, and a street up to the tower. Inside, the tower goes a long way up.
 // English: What time is it?  Go straight. Turn left.  By bus, by train.
 const gearSpot=[880,90]
-level('junction',{name:'Clocktower Junction',jp:'時計塔の駅',start:21,x:150,pin:[300,360],region:2,
- land:['#b7cfa0','#8d7a6a','#d4dca0'],
- icon(){path([-120,36,130,30,130,44,-120,50],'#6d7488',2);for(let i=0;i<8;i++)line([-110+i*32,30,-112+i*32,52],3);path([-28,22,-22,-96,24,-98,30,20],'#f0d3a6',3);path([-34,-94,0,-146,36,-96],'#4f8fb5',3);campusClock(1,-66,.42);house(-86,24,.5,'#c9525a',cream);house(92,20,.46,'#4f8fa8','#f3d7a6')},
+level('junction',{name:'Clocktower Junction',jp:'時計塔の駅',start:21,x:150,
  signs:{STATION:'駅',TOWER:'時計塔'},
  gaps:[{room:21,left:1960,right:2370,is:'track'}],
  rooms:{

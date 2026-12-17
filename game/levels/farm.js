@@ -1,9 +1,7 @@
 // Terrace Farm: rice terraces like stairs, a pasture on the far side of the hill, an orchard in the valley and a barn.
 // English: What's the weather?  Let's grow…  It's hungry.
 const scaredOff=(b,list,extra=[])=>list.find(a=>a!==b&&!a.part&&Math.abs(a.x-b.x)<290&&!has(a,'friendly')&&(catalog[b.name].fears?.some(k=>isA(a,k))||['loud','rings','scary','fierce',...extra].some(t=>facts(a).has(t))||['scarecrow','mirror'].includes(a.name)))
-level('farm',{name:'Terrace Farm',jp:'だんだん畑',start:19,x:150,pin:[640,330],region:1,
- land:['#b9d96a','#a77248','#d9df63'],
- icon(){path([-150,40,-120,10,-40,8,-40,40],'#8cc46a',3);path([-60,14,-30,-14,50,-16,60,14],'#a9d86a',3);path([40,-12,70,-40,150,-42,160,-10],'#c4df6e',3);house(0,-18,.7,red,'#f3cf9c');for(const [x,y] of [[-110,12],[-84,12],[112,-38],[136,-38]])tree(x,y,.2)},
+level('farm',{name:'Terrace Farm',jp:'だんだん畑',start:19,x:150,
  signs:{FARM:'農場',BARN:'なや'},
  rooms:{
   19:{sign:'FARM',width:4420,rise:150,

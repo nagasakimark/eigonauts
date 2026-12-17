@@ -1,9 +1,7 @@
 // Buttonworks on Tinker Island: a toy yard with a scrap hill and a crane, and the factory where the toys are made.
 // English: What color do you like?  It can run. It can’t jump.  What do you want?
 const painted=a=>{const k=colorOf(a);return !!k&&k!=='gray'}
-level('buttonworks',{name:'Buttonworks',jp:'おもちゃ工場',start:38,x:150,pin:[640,330],region:3,
- land:['#e6cf9a','#9a6a4c','#f3e3b8'],
- icon(){path([-110,36,-106,-50,-60,-84,-58,-50,-12,-84,-10,-50,36,-84,38,-50,84,-84,90,36],'#e9825c',3);for(let i=0;i<4;i++)path([-92+i*46,-26,-62+i*46,-27,-62+i*46,2,-92+i*46,3],'#a9dcec',2.2);path([54,-66,56,-104,80,-105,84,-80],'#c9574a',3);path([-130,38,110,36,116,50,-134,52],'#d9b07a',3)},
+level('buttonworks',{name:'Buttonworks',jp:'おもちゃ工場',start:38,x:150,
  signs:{YARD:'おもちゃ広場',FACTORY:'工場'},
  rooms:{
   38:{sign:'YARD',width:3560,rise:360,hills:[[0,604],[560,604],[860,470],[1240,470],[1252,330],[1720,330],[2060,520],[2500,520],[2800,380],[3010,380],[3022,240],[3560,240]],ledges:[[1310,1650,140]],ladders:[[1340,136,330]]},

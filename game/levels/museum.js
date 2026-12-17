@@ -1,7 +1,6 @@
 // Little Big Museum: a hall with stairs and balconies, and a sculpture garden that runs into a dark wood.
 // English: It’s big. It’s small.  How long is it?  Look at that!
-level('museum',{name:'Little Big Museum',jp:'小さな大博物館',start:27,x:150,pin:[620,285],region:2,
- icon(){path([-92,28,-92,-34,92,-36,92,28],cream,3);path([-104,-32,0,-84,104,-34],'#8fb6c9',3);for(let i=0;i<5;i++)path([-76+i*34,28,-75+i*34,-30,-63+i*34,-30,-62+i*34,28],'#e0d0b4',2.4);path([-110,28,110,26,120,40,-120,42],'#c9b69a',3);star(0,-50,9)},
+level('museum',{name:'Little Big Museum',jp:'小さな大博物館',start:27,x:150,
  signs:{MUSEUM:'博物館',SCULPTURES:'ちょうこくの庭'},
  rooms:{
   27:{sign:'MUSEUM',width:3040,rise:60,hills:[[0,604],[780,604],[1080,470],[1740,470],[2040,604],[3040,604]],ledges:[[256,680,330],[2240,2760,320]],ladders:[[640,326,604],[2280,316,604]]},

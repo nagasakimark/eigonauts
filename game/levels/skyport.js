@@ -1,10 +1,7 @@
 // Cloud Port in The Paper Sky: an airport on a cliff, and a walk over the clouds where everybody jumps high.
 // English: How’s the weather?  Whose bag is this?  I want to fly to…
 const fluffy=(a,t)=>/cloud|cotton|marshmallow|snow|popcorn|milk|cream|pillow|sheep/.test(a.name)||t.has('edible')&&any(t,'white','soft')
-level('skyport',{name:'Cloud Port',jp:'雲の空港',start:46,x:150,pin:[640,330],region:9,
- land:['#f4f9fc','#a8c6da','#ffffff'],
- tree:(x,y,k)=>paperBird(x,y,k*2.2,['#ff9ac4','#8fd0ea',gold][Math.round(x)%3]),
- icon(){cut('M-130 38Q-150 6 -112 0Q-104 -34 -62 -24Q-40 -56 4 -38Q44 -58 70 -24Q112 -28 118 4Q146 12 130 38Z','#ffffff',3);path([-16,-30,-12,-112,20,-113,24,-30],'#e8edf6',3);path([-30,-110,-22,-142,32,-143,40,-112],'#8fd0ea',3);path([-34,-142,4,-160,44,-143],red,3);paperBird(-76,-76,.9,'#ffffff');paperBird(92,-60,.7,'#ff9ac4')},
+level('skyport',{name:'Cloud Port',jp:'雲の空港',start:46,x:150,
  signs:{AIRPORT:'空港',CLOUDS:'雲の上'},
  rooms:{
   46:{sign:'AIRPORT',width:3660,rise:400,hills:[[0,604],[520,604],[860,460],[1300,460],[1312,330],[1760,330],[2100,500],[2560,500],[2572,370],[2860,370],[3100,250],[3660,250]],ledges:[[1380,1700,150]],ladders:[[1400,146,330]]},

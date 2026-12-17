@@ -67,7 +67,7 @@ function approach(o){
 // Stars in the area being visited.
 function count(){return starsIn(areaOf(room))}
 function update(dt){
- if(scene==='map'){clock+=dt;return}
+ if(scene==='map'){clock+=dt;stepMap(dt);return}
  if(reward){advanceReward(dt);return}
  if(frozen()){clock+=dt;slideView(dt);return}
  clock+=dt;hint-=dt;stamp-=dt

@@ -43,7 +43,7 @@ Run `node tests/wing.cjs` with Playwright and Chrome for the hint book, doors, a
 
 ## Lantern Lane
 
-Open it from the map, pin ③. Each star lights one of the twelve lanterns. The whole street brightens after the police officer is helped.
+Open Lantern Lane from the map. Each star lights one of the twelve lanterns. The whole street brightens after the police officer is helped.
 
 * **Street** — Grandmother: `car`, `elephant`, or make her `young` or `strong`. Police officer: `light`, `fire`, `moon`. Wet shirt: `sun`, `fan`, `hair dryer`. Photographer: any cute animal, or `cute` on anything. Scary dog: write `friendly`, feed it, play with it or move it. Ghost: any person or animal.
 * **Bakery** — Baker: `bread` or `egg` beside `fire` or `oven`. Birthday: any two different treats, such as `cake` and `present`.
@@ -52,7 +52,7 @@ Open it from the map, pin ③. Each star lights one of the twelve lanterns. The 
 
 ## Pocket Park
 
-Open it from the map, pin ④. It is the last day of winter. Each of the fifteen stars makes one cherry tree bloom.
+Open Pocket Park from the map. It is the last day of winter. Each of the fifteen stars makes one cherry tree bloom.
 
 * **Park** — Sister: carry her blue ball back from the playground, or make a new `ball` or `toy`. Classmate: `ladder`, `chair`, `elephant`, or make her `tall`. Monkey: `game`, `music`, `friend`, almost anything fun. Turtle: `fast`, `car`, `skateboard`. Sleeping bear: `alarm clock`, `drum`, `coffee`, `rain`, or write `awake`. Picnic: three different foods or drinks. Queen: clothes, jewellery, `flower`, `beautiful`. Soccer player: any ball, sports kit or player.
 * **Lodge** — Sick duck: `medicine`, `soup`, `bed`, `doctor`, or write `healthy`. Tired mountaineer: `bed`, `chocolate`, `coffee`, or anything restful.

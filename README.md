@@ -18,7 +18,7 @@ Run `node tests/animals.cjs animals.png` with @napi-rs/canvas installed to compa
 
 ## Opening and first lesson
 
-START opens the Windmill Town area of the world map. 世界地図 zooms out to the 12-region overview. The meadow is intentionally temporary. School saves are parked while the title, map or lesson is active. Completing the Japanese dance lesson unlocks the school on this browser. The school map button or M returns to the map. The meadow pin replays the lesson. Resetting the world clears the completion flag too.
+START opens the map. It is one long picture with every place on it once: drag it, use the arrows or the wheel, and tap a place. Everything but the first meadow is grey until the first lesson is done. The meadow is intentionally temporary. School saves are parked while the title, map or lesson is active. Completing the Japanese dance lesson unlocks the school on this browser. The school map button or M returns to the map. The meadow pin replays the lesson. Resetting the world clears the completion flag too.
 
 Keyboard route from the title — Enter, Enter, Right, Space, Enter, N, type dog and press Enter, Enter to inspect, Enter to edit, type dancing and press Enter, Right to deliver the dog. Wait for the celebration, then Enter twice to reach the school.
 

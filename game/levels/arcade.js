@@ -2,7 +2,7 @@
 // English: I'd like…  How much is it?  What would you like?
 const coldSweet=a=>{const t=facts(a);return (t.has('edible')||t.has('drink'))&&!t.has('alive')&&(['cold','cooled','cooling','frozen','snowy'].some(w=>t.has(w))||['parfait'].includes(a.name))&&(['sweet','snack','fruit','party','delicious'].some(w=>t.has(w)))&&!has(a,'melted')}
 const inStack=a=>{let n=1;for(let b=a.on;b&&n<9;b=b.on)n++;return n}
-level('arcade',{name:'Saturday Arcade',jp:'土曜アーケード',start:17,x:150,pin:[868,366],region:0,plaque:'⑤ 土曜アーケード',
+level('arcade',{name:'Saturday Arcade',jp:'土曜アーケード',start:17,x:150,
  signs:{ARCADE:'アーケード',CHEESE:'チーズ屋'},
  rooms:{
   17:{sign:'ARCADE',width:4340,rise:240,

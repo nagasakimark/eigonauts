@@ -1,10 +1,7 @@
 // Orbit School: a school in space with floors at many heights, and the moon outside, where everybody jumps twice as high.
 // English: What time do you get up?  I want to be…  Thank you, goodbye!
 const heldDown=(k,state)=>['heavy','sticky','big','broken','frozen','wet'].some(m=>has(k,m))||nearTo(state,k.x,120,(a,t)=>a!==k&&!a.path&&(any(t,'bonds','ties','magnetic','catches')||roomy(a)||mass(a)>60&&!t.has('alive')))
-level('orbit',{name:'Orbit School',jp:'うちゅう学校',start:33,x:150,pin:[640,330],region:11,
- land:['#c9cfe0','#6b7396','#dfe4f0'],
- tree:(x,y,k)=>oval(x,y,90*k,26*k,'#aab2ca',2.4),
- icon(){path([-60,20,-70,-60,-30,-112,30,-114,70,-62,62,18],'#e8edf6',3);cut('M-46 -58Q0 -110 48 -60L44 -30L-42 -28Z','#57bbeb',3);for(const x of [-30,0,30])oval(x,-4,9,9,gold,2.4);path([-84,34,-60,10,62,8,88,32],'#6d7aa8',3);part(0,-34,-.12,()=>{const d='M-104 0a104 26 0 0 0 208 0';cut(d,null,13);cut(d,null,7,'#8fd0ea')});line([0,-114,0,-146],4);star(0,-152,14)},
+level('orbit',{name:'Orbit School',jp:'うちゅう学校',start:33,x:150,
  signs:{SPACE:'うちゅう学校',MOON:'月'},
  rooms:{
   33:{sign:'SPACE',width:3200,rise:260,hills:[[0,604],[700,604],[1000,480],[1500,480],[1512,350],[2000,350],[2300,520],[3200,520]],ledges:[[240,600,350],[1580,1900,110]],ladders:[[270,346,604],[1870,106,350]]},

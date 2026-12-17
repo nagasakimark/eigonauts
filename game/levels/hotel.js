@@ -2,10 +2,7 @@
 // English: I’m sleepy.  Good night.  There is a…
 const listener=a=>a!==player&&loose(a)&&!a.part&&facts(a).has('alive')&&!facts(a).has('fierce')
 const yummyRed=a=>any(facts(a),'edible','drink')&&facts(a).has('red')&&a.name!=='garlic'
-level('hotel',{name:'The Sleepy Hotel',jp:'おやすみホテル',start:31,x:150,pin:[640,330],region:10,
- land:['#8f86c4','#4a3f6b','#a79fd6'],
- tree:(x,y,k)=>{path([x-22*k,y,x-12*k,y-110*k,x+12*k,y-110*k,x+22*k,y],'#4a3f6b',2);treetop(x,y-150*k,k*1.3,'#5f7fa8')},
- icon(){path([-84,36,-80,-70,82,-74,86,36],'#b98ac0',3);path([-100,-66,-52,-124,-4,-70,44,-130,104,-70],'#4f4a86',3);for(let r=0;r<2;r++)for(let i=0;i<4;i++)path([-66+i*36,-50+r*38,-46+i*36,-51+r*38,-46+i*36,-26+r*38,-66+i*36,-25+r*38],(i+r)%3?'#ffd98a':'#6d6aa8',2);path([-12,36,-12,12,12,11,12,36],'#5f3f52',2.4);cut('M112 -142a26 26 0 1 0 24 34a20 20 0 1 1 -24 -34Z','#fff0c4',3)},
+level('hotel',{name:'The Sleepy Hotel',jp:'おやすみホテル',start:31,x:150,
  signs:{LOBBY:'ロビー',ROOF:'屋根の上'},
  rooms:{
   31:{sign:'LOBBY',width:3300,rise:280,hills:[[0,604],[900,604],[1280,430],[1900,430],[1912,310],[2420,310],[2780,470],[3300,470]],ledges:[[300,720,340],[1420,1780,170]],ladders:[[330,336,604],[1750,166,430]]},

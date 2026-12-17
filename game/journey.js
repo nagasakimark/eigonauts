@@ -1,8 +1,8 @@
 // Returning to the map ends the current school visit.
 const tutorialKey='eigonauts.lesson.dance.1'
 let sandboxActive=false
-let mapNote='',noteUntil=0
-let scene='school',taught=false,schoolSave,step=0,pupil,puppy,meadowLayer,treeLayer,atlasLayer,lessonStart=0
+let mapNote='',noteUntil=0,mapHere=null // mapHere: the place the student was in last
+let scene='school',taught=false,schoolSave,step=0,pupil,puppy,meadowLayer,treeLayer,lessonStart=0
 try{taught=localStorage[tutorialKey]==='yes'}catch{}
 const inLesson=()=>scene==='lesson'
 function resetInput(){
@@ -22,10 +22,11 @@ function showTitle(){
 }
 function showMap(){
  if(scene==='school')saveWorld()
- const from=scene==='school'?areaOf(room).region:0
+ const area=scene==='school'?areaOf(room):taught?areaOf(schoolSave.room):null
  if(scene==='school')newField()
- resetInput();scene='map';overview=!!from;regionOpen=from||null;noteUntil=0
- if(!atlasLayer)atlasLayer=cache(W,mapArt)
+ resetInput();scene='map';noteUntil=0;mapGoal=null;mapSpeed=0
+ mapHere=area?Object.keys(areas).find(id=>areas[id]===area):'lesson'
+ mapX=clamp(mapPlaces.find(p=>p.id===mapHere).x-W/2,0,mapLimit)
 }
 function beginLesson(){
  newField();scene='lesson';step=0;puppy=null
@@ -45,34 +46,6 @@ function bootJourney(){
  meadowLayer=cache(W,meadowArt)
  treeLayer=cache(W,meadowTrees)
  showTitle()
-}
-function mapClick(x,y){
- if(regionOpen!=null){
-  if(y<100&&x<176){regionOpen=null;return}
-  const l=regionLevels(regionOpen).find(l=>Math.abs(x-l.pin[0])<150&&y>l.pin[1]-140&&y<l.pin[1]+150)
-  if(l){if(taught)return enterArea(areas[l.id]);mapNote='まずは ① の草原で遊び方をおぼえよう！';noteUntil=clock+2}
-  return
- }
- if(overview){const i=regions.findIndex(([a,b],i)=>i&&openRegion(i)&&Math.abs(x-a)<120&&Math.abs(y-b)<100);if(i>0){regionOpen=i;return}
-  if((x<185&&y<100)||(x<295&&y<285)){overview=false;noteUntil=0}else{mapNote='ここは まだ工事中だよ。';noteUntil=clock+2};return}
- if(x<200&&y>624){overview=true;noteUntil=0;return}
- if(y<100&&x<176)return showTitle()
- if(x>185&&x<442&&y>273&&y<552)return beginLesson()
- const near=levels.find(l=>!l.region&&!l.into&&Math.abs(x-l.pin[0])<90&&y>l.pin[1]-70&&y<l.pin[1]+100)
- if(near){
-  if(taught)return enterArea(areas[near.id])
-  mapNote='まずは ① の草原で遊び方をおぼえよう！'
- }else if(x>685&&x<850&&y>112&&y<300){
-  if(taught)return enterArea(areas.park)
-  mapNote='まずは ① の草原で遊び方をおぼえよう！'
- }else if(x>375&&x<550&&y>180&&y<352){
-  if(taught)return enterArea(areas.lane)
-  mapNote='まずは ① の草原で遊び方をおぼえよう！'
- }else if(x>499&&x<768&&y>155&&y<498){
-  if(taught)return enterSchool()
-  mapNote='まずは ① の草原で遊び方をおぼえよう！'
- }else mapNote='ここは まだ工事中だよ。'
- noteUntil=clock+2
 }
 const lessonSteps=[
  ['歩いてみよう','黄色い丸をタップ！　→ キーでも歩けるよ。'],
@@ -163,10 +136,9 @@ function lessonOverlay(){
 }
 function journeyKeys(key){
  if(scene==='map'){
-  if(regionOpen!=null){if(key==='Escape')regionOpen=null;return true}
-  if(overview){if(key==='Escape'||key==='Enter')overview=false;return true}
   if(key==='Escape')showTitle()
-  if(key==='Enter')taught?enterSchool():beginLesson()
+  if(key==='ArrowLeft'||key==='ArrowRight')mapTo((mapGoal??mapX)+(key==='ArrowLeft'?-360:360))
+  if(key==='Enter'){if(taught&&mapHere!=='lesson')enterArea(areas[mapHere]);else taught?enterSchool():beginLesson()}
   return true
  }
  if(inLesson()){lessonKey(key);return true}

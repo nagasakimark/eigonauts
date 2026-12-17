@@ -1,10 +1,7 @@
 // Sandglass Canyon in Sunwheel Desert: red cliffs with a dry river, and a temple where a stone cat asks riddles.
 // English: Where is…?  I’m yellow and long. What am I?  I’m thirsty.
 const desertLife=/camel|snake|scorpion|lizard|vulture|roadrunner|meerkat|prairie dog|tortoise|fox|armadillo|ostrich|spider|cactus|gecko|iguana|hedgehog|jackalope|beetle|cobra/
-level('canyon',{name:'Sandglass Canyon',jp:'すなどけいの谷',start:42,x:150,pin:[640,330],region:7,
- land:['#f0c078','#b5654a','#f8d9a0'],
- tree:(x,y,k)=>cactusPlant(x,y,k*2.4),
- icon(){path([-140,38,-120,-40,-70,-48,-60,-96,-6,-100,4,-40,30,-44,40,-120,104,-124,116,-30,142,38],'#d9774f',3);path([-130,0,-68,-10,-60,-40,-2,-44,6,-6,34,-10,40,-70,110,-74,116,-30,134,4],'#e9955f',0);cut('M-20 38Q-6 0 18 -6Q30 10 26 38Z','#57bbeb',2.6);cactusPlant(-92,38,.6);oval(-112,-84,20,20,gold,3)},
+level('canyon',{name:'Sandglass Canyon',jp:'すなどけいの谷',start:42,x:150,
  signs:{CANYON:'赤い谷',TEMPLE:'しんでん'},
  rooms:{
   42:{sign:'CANYON',width:3700,rise:420,hills:[[0,604],[500,604],[860,440],[1240,440],[1252,300],[1700,300],[2050,500],[2560,500],[2572,380],[2860,380],[3140,220],[3700,220]],ledges:[[1330,1660,110]],ladders:[[1350,106,300]]},

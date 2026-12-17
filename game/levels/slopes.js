@@ -1,10 +1,7 @@
 // Cloudberry Slopes: a village at the foot of a mountain, a lift over the long slope, and a frozen lake on the other side.
 // English: It’s cold.  Fast and slow.  I want to go to…
 const cosyUp=(a,t)=>any(t,'warming','flame','cozy','warmed')
-level('slopes',{name:'Cloudberry Slopes',jp:'クラウドベリーの雪山',start:29,x:150,pin:[640,330],region:6,
- tree:(x,y,k)=>pine(x,y,k*1.9),
- land:['#f3f8fb','#8ba3b5','#ffffff'],
- icon(){path([-150,36,-60,-90,-20,-50,40,-146,150,36],'#b9d3e2',3);path([-86,-54,-60,-90,-20,-50,-40,-40,-58,-58],cream,2);path([4,-88,40,-146,84,-74,56,-84,40,-64,24,-90],cream,2);line([-140,-20,130,-120],3);for(const [a,b] of [[-70,-46],[40,-87]])part(a,b,0,()=>{line([0,0,0,18],2.4);path([-12,18,12,18,12,36,-12,36],red,2.4)});house(-96,38,.5,'#c9525a',cream)},
+level('slopes',{name:'Cloudberry Slopes',jp:'クラウドベリーの雪山',start:29,x:150,
  signs:{SLOPES:'雪の山',LAKE:'こおった みずうみ'},
  rooms:{
   29:{sign:'SLOPES',width:3600,rise:400,hills:[[0,604],[820,604],[1000,560],[1340,560],[1800,350],[2240,350],[2252,240],[2560,240],[3000,70],[3600,70]],ledges:[[300,640,390]],ladders:[[330,386,604]]},

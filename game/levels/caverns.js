@@ -1,10 +1,7 @@
 // Glowcap Caverns, under the map: a path that goes down past glowing mushrooms to a lake, and a hall full of echoes.
 // English: Where is it?  Can you hear me?  What’s under the ground?
 const bright=(a,t)=>any(t,'glow','flame','sunlight')&&!a.off
-level('caverns',{name:'Glowcap Caverns',jp:'ひかりキノコの洞くつ',start:40,x:150,pin:[640,330],region:5,
- land:['#8d86b8','#5b4f7c','#a9a3d0'],
- tree:(x,y,k)=>toadstool(x,y,k*3,'#57c9c9'),
- icon(){path([-124,38,-112,-60,-60,-118,10,-132,80,-104,118,-40,126,38],'#6f668f',3);path([-74,38,-66,-30,-24,-66,30,-64,70,-26,76,38],'#2d2750',3);for(const [x,k,f] of [[-34,.7,'#57d0d0'],[30,1,'#ff9ac4'],[4,.5,gold]])toadstool(x,36,k,f);for(const x of [-30,6,40])path([x,-60,x+14,-60,x+7,-34],'#8fe0ff',2.2)},
+level('caverns',{name:'Glowcap Caverns',jp:'ひかりキノコの洞くつ',start:40,x:150,
  signs:{CAVES:'洞くつ',HALL:'こだまの広間'},
  rooms:{
   40:{sign:'CAVES',width:3600,rise:420,hills:[[0,300],[420,300],[760,470],[1160,470],[1172,604],[1940,604],[2240,440],[2620,440],[2632,290],[3600,290]],ledges:[[1300,1720,370]],ladders:[[1330,366,604]]},

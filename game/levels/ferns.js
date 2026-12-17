@@ -1,9 +1,6 @@
 // Fern Valley on Wild Yesterday: giant ferns and a nest on a hill, and a small volcano behind it.
 // English: Whose egg is this?  Is it big or small?  It was…  I want to eat…
-level('ferns',{name:'Fern Valley',jp:'シダの谷',start:44,x:150,pin:[640,330],region:8,
- land:['#9ccf7a','#7d6148','#c4e39a'],
- tree:(x,y,k)=>treeFern(x,y,k*1.5),
- icon(){path([-130,38,-40,-100,-18,-92,8,-96,26,-104,124,38],'#8a6f66',3);path([-58,-74,-40,-100,-18,-92,8,-96,26,-104,44,-72,24,-60,4,-76,-16,-58,-36,-70],'#ff8a4a',2.6);treeFern(-92,40,.62);treeFern(92,42,.74);part(20,30,.1,()=>{cut('M-24 8Q-30 -34 0 -44Q30 -34 24 8Z',cream,3);for(const [a,b] of [[-8,-20],[10,-8],[2,-32]])oval(a,b,4,4,'#7fb356',0)})},
+level('ferns',{name:'Fern Valley',jp:'シダの谷',start:44,x:150,
  signs:{VALLEY:'シダの谷',VOLCANO:'火山'},
  rooms:{
   44:{sign:'VALLEY',width:3700,rise:420,hills:[[0,604],[460,604],[820,450],[1200,450],[1212,310],[1620,310],[1980,520],[2560,520],[2900,360],[3080,360],[3092,220],[3700,220]],ledges:[[1270,1580,120]],ladders:[[1290,116,310]]},

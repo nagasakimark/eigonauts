@@ -8,7 +8,7 @@ A student finds a stack of blank postcards at Windmill School. Each region fills
 
 ## Reading the map
 
-World map → region page → destination pin → walkable landmarks → door → linked rooms. Each row lists an entrance followed by areas reached through it. Landmarks share a scrolling scene wherever practical. Rooms can be alcoves or floors within one interior. Avoid a loading transition for every named space.
+The game has one map with every place on it, with no separate region pages. Regions below are only a way to group ideas. Map → place → walkable landmarks → door → linked rooms. Each row lists an entrance followed by areas reached through it. Landmarks share a scrolling scene wherever practical. Rooms can be alcoves or floors within one interior. Avoid a loading transition for every named space.
 
 Map numbers are permanent planning references. Build order is separate. Introduce one pin per region through a physical connection, then allow direct revisits. Connecting routes are optional shortcuts. Let stars reveal hints, stickers and alternate paths. Never require every quest or a particular spelling to travel. Every destination has a return to the map and an obvious route home.
 

@@ -95,8 +95,8 @@ A level is two files in `game/levels`: the plan (`arcade.js`) and the pictures (
 - `earth(id, colours)` in `kit.js` paints grass, path, soil and cliff faces along that line, so the picture and the ground can never disagree. `building`, `awning`, `stall`, `shopSign` and `farView` do the rest.
 - `gravity` on a room changes how strongly the ground pulls. The moon has 0.45.
 - `earth` with `built:true` is a house below the ground: no soil and no stones.
-- `into:'park'` instead of `pin` and `region` adds rooms to a place that is already there. The woods behind the pond are made like this.
-- `region` is the island on the world map (0 is Windmill Town), `pin` is the place on it.
+- `into:'park'` adds rooms to a place that is already there. The woods behind the pond are made like this.
+- **On the map:** there is one map. Add a line to `mapPlaces` in `game/atlas.js` (`id`, `x`, `y` for the ground under its front corner, `up` for how high the badge sits) and a drawing with the same id in `mapArt`. Build it from `block`, `ridge` and `peak` so it stands at the same angle as the rest. `tests/map.cjs` fails if a place is missing or two names overlap.
 
 ## Tests
 
