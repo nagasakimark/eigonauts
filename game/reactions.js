@@ -23,6 +23,7 @@ const reactionTable=[
  {does:'mend',on:'broken mendable',near:'repair',within:185},
  {does:'mend',on:'broken alive',not:'mendable',near:'helper',within:185},
  {does:'mend',on:'broken plant',near:'cultivate',within:185},
+ {does:'heal',on:'alive sick',near:'helper',within:130},
  {does:'scare',on:'alive',not:'brave',near:'scary',unless:'invisible friendly',within:185},
  {does:'scare',on:'alive prey',not:'brave',near:'predator',unless:'friendly invisible sleepy',within:185},
  {does:'burn',on:'burns',not:'alive wet waterproof flame',near:'flame',within:touching},
@@ -45,6 +46,7 @@ const outcomes={
  dry(o,source){if(!facts(source).has('rain')){lose(o,'wet');o.damp=null}},
  wash(o){lose(o,'dirty')},
  mend(o){repairObject(o)},
+ heal(o){lose(o,'sick');o.joy=2},
  burn(o){if(loose(o)&&!o.bag){o.fuel=50;gain(o,'burning')}},
  douse(o){
   if(has(o,'burning')){lose(o,'burning');o.fuel=null;o.damp=80;gain(o,'wet')}

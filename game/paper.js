@@ -143,3 +143,8 @@ function door(x,y,sign=x===135?'YARD':'SCHOOL'){
   label(sign,0,-263,23);label(portalNames[sign],0,-239,17,'#74503c')
  })
 }
+// A road wheel that turns while its owner moves.
+function roadWheel(o,x,r,f='#c9d3dc'){oval(x,-r,r,r,ink,3);part(x,-r,o.walk?o.x/r:0,()=>{oval(0,0,r*.52,r*.52,f,2);line([-r*.38,0,r*.38,0],2);line([0,-r*.38,0,r*.38],2)})}
+// Crawler tracks for diggers.
+function tracks(x,w,r=15){box(x,-r*2,w,r*2,'#3f3d4a',r,3.4);for(let i=0;i<4;i++)oval(x+r+i*(w-r*2)/3,-r,r*.6,r*.6,'#9fb2c0',2.2)}
+const siren=(x,y,t,a=red,b='#4fa8e8')=>{const on=Math.sin(t*9)>0;path([x-13,y,x-10,y-13,x,y-14,x,y],on?a:'#f2b6b0',2.4);path([x,y,x,y-14,x+10,y-13,x+13,y],on?'#c9dff0':b,2.4)}

@@ -418,7 +418,7 @@ words('Home','thing',{
   color:'#f2e6c6',height:100,width:46,draw(o,t,f){
   cut('M-18 -60Q-20 -98 0 -98Q20 -98 18 -62',null,9);cut('M-18 -60Q-20 -98 0 -98Q20 -98 18 -62',null,4,'#7bb661');cut('M4 -66Q10 -84 18 -80Q26 -84 28 -66Z','#78b94a',2.8);path([-26,-62,-20,-84,-13,-83,-13,-62],'#e0a052',2.8);path([-38,-64,38,-66,42,-2,-40,0],f);path([20,-65,38,-66,42,-2,23,-1],shade,0);leafPair(0,-18,.72);cut('M0 -16Q-2 -10 0 -6',null,3)
  }},
- racket:{jp:'ラケット',aka:['tennis racket'],made:'plastic',fits:['reach','fun','sport'],kg:0.3,
+ racket:{jp:'ラケット',aka:['tennis','tennis racket'],made:'plastic',fits:['reach','fun','sport'],kg:0.3,
   color:'#df5847',height:114,width:46,draw(o,t,f){
   part(-22,-4,.42,()=>{path([-4,2,-5,-34,5,-34,5,2],'#4c5266',3);for(const y of [-26,-18,-10])line([-4,y,5,y-3],1.6);path([-4,-32,5,-32,10,-50,-9,-50],f,3);oval(0,-78,25,31,'#fff9e9',0);c.save();c.beginPath();c.ellipse(0,-78,23,29,0,0,7);c.clip();for(let i=-4;i<5;i++){line([i*6.4,-110,i*6.4,-46],1.3);line([-26,-78+i*7.4,26,-78+i*7.4],1.3)}c.restore();oval(0,-78,25,31,null,8.6);c.lineWidth=4.6;c.strokeStyle=tint(f);c.stroke()});oval(31,-13,12,12,'#d9ec4f',3);cut('M21 -18Q30 -14 25 -3M41 -19Q33 -14 40 -5',null,1.8,cream)
  }},

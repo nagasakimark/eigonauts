@@ -399,3 +399,18 @@ cheetah + donkey -> donkey is not afraid
 friendly leopard + meerkat -> meerkat is not afraid
 player can ride rhino
 player can ride mammoth
+
+# Sports, toys and vehicles
+player can ride surfboard
+player can ride submarine
+player can ride hot air balloon
+player can climb monkey bars
+player can wear roller skates
+player cannot carry ferris wheel
+ice cream truck + child -> child dances
+fire truck + fire -> fire goes out
+ambulance + sick cat -> sick cat feels better
+tractor + seed -> seed grows
+hovercraft + balloon -> balloon blows away
+bowling ball + trampoline -> bowling ball does not bounce
+medicine + sick dog -> sick dog feels better
