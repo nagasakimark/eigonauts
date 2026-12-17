@@ -43,7 +43,7 @@ words('Garden','thing',{
    crest(0,0,35,f,12);oval(-15,-16,10,4,cream,0,-.7)
   })
  }},
- cloud:{jp:'雲',made:'cloud',fits:['hiding'],is:['white'],kg:200,does:['sky','rain'],
+ cloud:{jp:'雲',made:'cloud',fits:['hiding','crossing'],is:['white'],kg:200,does:['sky','rain'],
   color:'#a3c6da',height:128,width:65,moves:true,draw:(...a)=>cloudRig(...a)},
  'watering can':{jp:'じょうろ',aka:['water can'],made:'metal',fits:['alarm'],is:['blue'],kg:1.5,does:['irrigate'],
   color:'#56b4ab',height:84,width:66,draw(o,t,f,dance){

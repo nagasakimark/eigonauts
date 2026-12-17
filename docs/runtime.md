@@ -1,6 +1,6 @@
 # Simulation guide
 
-This is the current implementation record. The original CSV files are the planning baseline. There are **508 nouns and 106 adjectives**, plus aliases. The school has 18 star requests and two activity badges. Lantern Lane has 12 requests. See [School solutions](school-solutions.md) for the room guide, vocabulary rules and test coverage.
+This is the current implementation record. The original CSV files are the planning baseline. There are **549 nouns and 106 adjectives**, plus aliases. The school has 18 star requests and two activity badges. Lantern Lane has 12 requests and Pocket Park has 15. See [School solutions](school-solutions.md) for the room guide, vocabulary rules and test coverage.
 
 ## Try it in the notebook
 
@@ -53,3 +53,13 @@ Run `node tests/run.cjs` from the root. It first rejects incomplete words, rules
 With local Playwright and Chrome, run `node tests/browser.cjs`. Optional arguments are the game URL, contact sheet path and equipment screenshot path. The isolated test context exercises keyboard, pointer, reload, discovery, legacy progress, reset, two quests and fetching. The timing sample measures JavaScript update and draw submission, excluding display latency and GPU completion.
 
 Pending work includes school Chromebook profiling, more complex terrain navigation, deeper swimming and underwater physics, multi-sense vocabulary, progression unlocks and more animation clips. Keep the vocabulary freeze until the project owner reopens content development.
+
+## Mouse and touch
+
+`game/controls.js` handles mouse, pen and finger with the same pointer events.
+
+* Buttons act when the finger lifts. A window ignores any press that did not begin inside it, so the tap that opens it cannot close it.
+* A finger may move 13 real screen pixels and still count as a tap. It also finds small things up to 15 pixels away.
+* One finger can walk while another jumps. Holding ↑ climbs ladders.
+* When the on-screen keyboard opens, the notebook moves into the free space above it. `[data-keyboard]` in `ui.css` sets that layout.
+* `tests/touch.cjs` plays on an emulated phone and tablet, with the wobble of a real fingertip.

@@ -29,7 +29,7 @@ function detach(slot){
  player.grounded=false
 }
 function allows(o,slot){
- if(!o||has(o,'melted')||!loose(o)||o.bag||!here(o)||!objects.includes(o)||has(o,'broken'))return false
+ if(!o||has(o,'melted')||!loose(o)||o.bag&&!(o.carry&&slot==='hand')||!here(o)||!objects.includes(o)||has(o,'broken'))return false
  const tags=facts(o)
  if(slot==='hand')return mass(o)<=capacity(player)&&!tags.has('alive')&&!has(o,'hot')
  if(slot==='hat')return tags.has('wearable')&&!tags.has('alive')&&size(o)<=size(player)*1.6
@@ -98,7 +98,7 @@ function contextual(o,add){
  if(gear.hand&&facts(o).has('alive')&&need&&accepts(o,gear.hand,need)&&closeTo(player,o,235)){
   add('Give '+gear.hand.name,'あげる',()=>consume(o,gear.hand,need))
  }
- if(!loose(o)||o.bag)return
+ if(!loose(o)||o.bag&&!o.carry)return
  const slot=slotOf(o)
  if(slot==='hand')add('Throw','投げる',toss)
  if(slot){add(slot==='ride'?'Get off':'Drop','はなす',()=>detach(slot));return}

@@ -22,37 +22,62 @@ function hitAt(x,y,exclude=null){
  }
  return hit(player)?player:gear.ride&&hit(gear.ride)?gear.ride:null
 }
+// ---------- mouse, pen and finger share one set of handlers
+let fingers=matchMedia('(pointer:coarse)').matches,climbing=null
+// How far a press may wobble and still be a tap. A finger is measured in real screen pixels, so phones are as easy as big screens.
+const slop=px=>px*W/canvas.getBoundingClientRect().width
+const wobble=()=>fingers?slop(13):7
+// A finger is wider than an ant: look around the tap before giving up.
+function pick(x,y){
+ const exact=hitAt(x,y)
+ if(exact&&exact!==player||!fingers)return exact
+ for(const r of [slop(8),slop(15)])for(let i=0;i<8;i++){
+  const near=hitAt(x+r*Math.cos(i*Math.PI/4),y+r*Math.sin(i*Math.PI/4))
+  if(near&&near!==player)return near
+ }
+ return exact
+}
 function aimPointer(){
  if(!drag?.steer||drag.tap)return
  dest=clamp(drag.screenX+cam,50,widths[room]-50)
  route=null
  if(piloting())hover(player,dest,drag.screenY)
 }
+// Buttons act when the finger lifts, so the tap that opens a window can never also press something inside it.
+function buttonAt(x,y){
+ if(scene==='map')return()=>mapClick(x,y)
+ if(inLesson())return step===5?null:()=>lessonPoint(null,x,y)
+ if(scene==='title'&&y>613&&Math.abs(x-640)<194)return showMap
+ if(scene==='school'&&y<99&&Math.abs(x-145)<45)return starBook
+ if(scene==='school'&&Math.abs(x-255)<65&&y<97)return showMap
+ if(y<110&&Math.abs(x-1102)<54)return settings
+ if(y<115&&x>1156)return()=>notebook()
+ if(y<110&&x<120)return help
+ if(y>=(fingers?625:650)&&(y<=697||fingers)&&x>=(fingers?70:100)){
+  if(gear.hand&&x<=440)return x<265?toss:release
+  if(!gear.hand&&(gear.ride||gear.hat)&&x<=(fingers?340:310))return release
+ }
+}
+function holdJump(e){
+ if(piloting())hover(player,player.x,player.y-130)
+ else if(!supportAt(player,objects))jump()
+ climbing=e.pointerId;keys.ArrowUp=!piloting()
+ canvas.setPointerCapture(climbing)
+}
 canvas.onpointerdown=e=>{
- if(drag||e.isPrimary===false||e.button>0)return
- if(reward)return
- let [x,y]=pos(e);hint=0
- if(scene==='map')return mapClick(x,y)
+ if(e.button>0||reward)return
+ fingers=e.pointerType!=='mouse'
+ let [x,y]=pos(e)
+ // A second finger may jump or climb while the first one is walking.
+ if(climbing==null&&['school','title'].includes(scene)&&y>(fingers?595:615)&&x>(fingers?1135:1160))return holdJump(e)
+ if(drag||e.isPrimary===false)return
+ hint=0
+ const press=buttonAt(x,y)
+ if(press){drag={press,id:e.pointerId,x,y};canvas.setPointerCapture(e.pointerId);return}
  if(inLesson())return lessonPoint(e,x,y)
- if(scene==='title'&&y>613&&Math.abs(x-640)<194)return showMap()
  if(scene==='title')sandboxActive=true
- if(scene==='school'&&y<99&&Math.abs(x-145)<45)return starBook()
- if(scene==='school'&&Math.abs(x-255)<65&&y<97)return showMap()
- if(y<106&&Math.abs(x-1102)<49)return settings()
- if(y<110&&x>1160)return notebook()
- if(y<110&&x<120)return help()
- if(y>615&&x>1160){
-  if(piloting())hover(player,player.x,player.y-130)
-  else jump()
-  return
- }
- if(y>=650&&y<=697&&x>=100){
-  if(gear.hand&&x<=428)return x<265?toss():release()
-  if(!gear.hand&&(gear.ride||gear.hat)&&x<=310)return release()
- }
  x+=cam
- const o=hitAt(x,y)
- const exit=portalNear(x,70)
+ const exit=portalNear(x,70),o=exit?hitAt(x,y):pick(x,y)
  if((!o||o!==player&&!loose(o))&&exit&&y>225&&y<580)return approach(exit)
  if(!o&&touchFixture(x,y))return
  if(!o||o===player){
@@ -65,16 +90,16 @@ canvas.onpointerdown=e=>{
  drag={id:e.pointerId,x,y,o,ox:o.x,oy:o.y-(o===gear.hand&&gear.ride?seatHeight(gear.ride):0)};canvas.setPointerCapture(e.pointerId)
 }
 canvas.onpointermove=e=>{
- if(!drag||drag.id!==e.pointerId)return
+ if(!drag||drag.id!==e.pointerId||drag.press)return
  if(drag.steer){
   const [x,y]=pos(e)
-  if(drag.tap&&Math.hypot(x-drag.x,y-drag.y)<=7)return
+  if(drag.tap&&Math.hypot(x-drag.x,y-drag.y)<=wobble())return
   drag.tap=false;drag.screenX=x;drag.screenY=y;aimPointer()
   return
  }
  if((!loose(drag.o)&&!airborne(drag.o))||equipped(drag.o)&&drag.o!==gear.hand)return
  let [x,y]=pos(e);x+=cam;let d=drag
- if(Math.hypot(x-d.x,y-d.y)>7)d.moved=true
+ if(Math.hypot(x-d.x,y-d.y)>wobble())d.moved=true
  if(!d.moved)return
  if(d.o===gear.hand)gear.hand=null
  d.o.fetchable=d.o.grounded=false
@@ -84,7 +109,14 @@ canvas.onpointermove=e=>{
  if(!inLesson())d.target=hitAt(x,y,d.o)
 }
 canvas.onpointerup=e=>{
+ letGo(e)
  if(!drag||drag.id!==e.pointerId)return
+ if(drag.press){
+  const {press,x:a,y:b}=drag,[x,y]=pos(e)
+  drag=null
+  if(Math.hypot(x-a,y-b)<Math.max(45,wobble()*2))press()
+  return
+ }
  if(drag.steer){
   const tap=drag.tap
   drag=null
@@ -103,13 +135,38 @@ canvas.onpointerup=e=>{
  }
  drag=null
 }
+function letGo(e){
+ if(climbing==null||e&&e.pointerId!==climbing)return
+ climbing=null;keys.ArrowUp=false
+}
 function cancelPointer(e){
+ letGo(e)
  if(!drag||e&&drag.id!==e.pointerId)return
- if(inLesson()){puppy.x=575;puppy.y=floor}
+ if(inLesson()&&puppy){puppy.x=575;puppy.y=floor}
  if(drag.steer&&!drag.tap){dest=null;if(piloting())hover(player,player.x,player.y)}
  drag=null
 }
 canvas.onpointercancel=canvas.onlostpointercapture=cancelPointer
+// The pointer events above do everything. Stop the browser's own reaction to a finger: late clicks, zoom, text selection.
+canvas.addEventListener('touchstart',e=>e.preventDefault(),{passive:false})
+window.oncontextmenu=e=>{if(e.target!==input)e.preventDefault()}
+// A window only listens to presses that began inside it after it opened.
+let pressedInside=false
+dialog.addEventListener('pointerdown',()=>pressedInside=true,true)
+dialog.addEventListener('click',e=>{if(e.detail&&!pressedInside){e.preventDefault();e.stopImmediatePropagation()}},true)
+dialog.addEventListener('close',()=>{if(dialog.open)return;pressedInside=false;input.blur();scrollTo(0,0)})
+// Tapping a suggestion keeps the on-screen keyboard where it is.
+$('#matches').onmousedown=e=>e.preventDefault()
+// Keep the notebook in the part of the screen that the keyboard leaves free.
+function fitKeyboard(){
+ const v=window.visualViewport;if(!v)return
+ const covered=innerHeight-v.height>90&&v.scale<1.05
+ dialog.toggleAttribute('data-keyboard',covered)
+ dialog.style.maxHeight=covered?v.height+'px':''
+ dialog.style.top=covered?v.offsetTop+'px':''
+}
+window.visualViewport?.addEventListener('resize',fitKeyboard)
+window.visualViewport?.addEventListener('scroll',fitKeyboard)
 window.onkeydown=e=>{
  if(dialog.open||reward)return
  if(e.repeat&&['Enter','m','n','e'].includes(e.key))return

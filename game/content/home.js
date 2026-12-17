@@ -178,7 +178,7 @@ words('Home','thing',{
   })
   one(-15,-6,true);one(17,0)
  }},
- clock:{jp:'時計',aka:['alarm clock'],made:'metal',fits:['alarm'],kg:0.8,
+ clock:{jp:'時計',made:'metal',fits:['alarm'],kg:0.8,
   color:red,height:100,width:48,draw(o,t,f){
   for(const i of [-1,1])path([i*28,-12,i*18,-12,i*27,1,i*36,1],'#9a5a37',3)
   for(const i of [-1,1])part(i*27,-82,i*.6,()=>cut('M-15 0Q-12 -17 0 -17Q12 -17 15 0Z',gold,3));line([0,-86,0,-97],5)

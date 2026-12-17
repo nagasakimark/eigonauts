@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Eigonauts • Windmill School</title>
 <link rel="stylesheet" href="game/ui.css">
 <canvas width="1280" height="720" aria-label="Eigonauts. Click to walk. Space to jump. N opens the notebook. H for help." tabindex="0"></canvas>
@@ -14,7 +14,7 @@
  <section id="book">
   <button id="close" aria-label="Close">×</button>
   <header id="heading"><strong id="title"></strong><span id="subject"></span></header>
-  <form><input maxlength="74" autocomplete="off" spellcheck="false" aria-label="English words"><button id="ok">Create</button></form>
+  <form><input maxlength="74" autocomplete="off" autocapitalize="none" autocorrect="off" enterkeyhint="done" lang="en" spellcheck="false" aria-label="English words"><button id="ok">Create</button></form>
   <p aria-live="polite"></p><section id="matches"></section><nav id="tabs"></nav><div></div>
  </section>
 </dialog>
@@ -46,6 +46,7 @@
 <script src="game/campus.js"></script>
 <script src="game/wing.js"></script>
 <script src="game/lane.js"></script>
+<script src="game/park.js"></script>
 <script src="game/art.js"></script>
 <script src="game/garden.js"></script>
 <script src="game/moods.js"></script>

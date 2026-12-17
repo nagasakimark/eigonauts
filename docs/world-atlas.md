@@ -38,7 +38,7 @@ Each checkbox covers one destination. Begin with one exterior, one linked interi
 
 - [ ] 01 · Map 01 · Windmill School — Existing
 - [x] 02 · Map 03 · Lantern Lane — Existing
-- [ ] 03 · Map 02 · Pocket Park — Delivery
+- [x] 03 · Map 02 · Pocket Park — Existing
 - [ ] 04 · Map 04 · Saturday Arcade — Thermal
 - [ ] 05 · Map 05 · Terrace Farm — Water
 - [ ] 06 · Map 06 · Pawprint Clinic — Care

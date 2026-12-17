@@ -49,7 +49,10 @@ function mapClick(x,y){
  if(x<200&&y>624){overview=true;noteUntil=0;return}
  if(y<100&&x<176)return showTitle()
  if(x>185&&x<442&&y>273&&y<552)return beginLesson()
- if(x>375&&x<550&&y>180&&y<352){
+ if(x>685&&x<850&&y>112&&y<300){
+  if(taught)return enterArea(areas.park)
+  mapNote='まずは ① の草原で遊び方をおぼえよう！'
+ }else if(x>375&&x<550&&y>180&&y<352){
   if(taught)return enterArea(areas.lane)
   mapNote='まずは ① の草原で遊び方をおぼえよう！'
  }else if(x>499&&x<768&&y>155&&y<498){

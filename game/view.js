@@ -18,11 +18,11 @@ function hud(){
  if(inLesson()&&step!==1)return
  oval(1213,661,40,39,'#fffbeaab',3);path([1190,659,1213,633,1236,659,1221,659,1221,681,1205,681,1205,659],mint,3)
  if(piloting()&&!gear.hand)plaque(scene==='title'?986:635,665,scene==='title'?340:465,54,'↑ ↓  飛ぶ高さ  ·  タップで移動',cream,scene==='title'?18:22)
- if(hint>0&&!gear.hand&&!piloting()){box(350,644,580,50,'#fffbeaee',19,3);label('Click to walk    •    Space to jump    •    N for words',640,677,22)}
+ if(hint>0&&!gear.hand&&!piloting()){box(350,644,580,50,'#fffbeaee',19,3);label(fingers?'タップで歩く    •    ↑ でジャンプ    •    ノートで ことば':'Click to walk    •    Space to jump    •    N for words',640,677,22)}
  if(!reward&&gear.hand){
-  box(100,650,328,47,cream,16,3);label('T  Throw 投げる    X  Drop はなす',264,681,18)
+  box(100,650,328,47,cream,16,3);label(fingers?'Throw 投げる      Drop はなす':'T  Throw 投げる    X  Drop はなす',264,681,18)
  }else if(!reward&&(gear.ride||gear.hat)){
-  box(100,650,210,47,cream,16,3);label('X  Get off / Drop',205,681,19)
+  box(100,650,210,47,cream,16,3);label(fingers?'Get off / Drop':'X  Get off / Drop',205,681,19)
  }
  if(stamp>0){box(460,24,360,64,cream,18);star(500,55,24);label(count()===friendsOf(areaOf(room)).length?'Everyone helped!':'Thank you!',661,65,25)}
 }
@@ -31,8 +31,10 @@ function render(){
  c.clearRect(0,0,W,H)
  if(scene==='map')return atlas()
  if(scene!=='school')return fieldScene()
- if(!maps[room])maps[room]=cache(widths[room],roomArt[room])
  if(room===9&&!laneBack)laneBack=cache(2640,laneSky)
+ if(room>12&&!parkBack)parkBack=cache(3000,parkSky)
+ if(!maps[room])maps[room]=cache(widths[room],roomArt[room])
+ if(room===13){c.drawImage(parkBack,-cam*.48,0);c.save();c.translate(-cam*.48,0);parkWindmill();c.restore()}
  if(room===9){c.drawImage(laneBack,-cam*.48,0);c.save();c.translate(-cam*.48,0);laneTram();c.restore()}
  if(!room){c.globalAlpha=.75;c.fillStyle='#fff4d7';c.fillRect(0,0,W,H);c.globalAlpha=1;c.drawImage(skyline,-cam*.48,0);c.fillStyle='#fff4db77';c.fillRect(0,0,W,H)}
  c.drawImage(maps[room],-cam,0)

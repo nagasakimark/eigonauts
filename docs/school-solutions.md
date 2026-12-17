@@ -49,3 +49,12 @@ Open it from the map, pin ③. Each star lights one of the twelve lanterns. The 
 * **Bakery** — Baker: `bread` or `egg` beside `fire` or `oven`. Birthday: any two different treats, such as `cake` and `present`.
 * **House** — Dirty cat: `soap`, `water`, `towel`. Cold grandfather: `stove`, `sweater`, `tea`, `kotatsu`, or remove `cold`.
 * **Upstairs** — Noisy radio: turn it off, make it `quiet` or `broken`, move it away, or make `headphones`. Crying baby: a toy, music, milk, or anybody kind.
+
+## Pocket Park
+
+Open it from the map, pin ④. It is the last day of winter. Each of the fifteen stars makes one cherry tree bloom.
+
+* **Park** — Sister: carry her blue ball back from the playground, or make a new `ball` or `toy`. Classmate: `ladder`, `chair`, `elephant`, or make her `tall`. Monkey: `game`, `music`, `friend`, almost anything fun. Turtle: `fast`, `car`, `skateboard`. Sleeping bear: `alarm clock`, `drum`, `coffee`, `rain`, or remove `sleepy`. Picnic: three different foods or drinks. Queen: clothes, jewellery, `flower`, `beautiful`. Soccer player: any ball, sports kit or player.
+* **Lodge** — Sick duck: `medicine`, `soup`, `bed`, `doctor`, or remove `sick`. Tired mountaineer: `bed`, `chocolate`, `coffee`, or anything restful.
+* **Treehouse** — Ninja: `box`, `curtain`, `tree`, `invisible`, `tiny`. Astronaut: `rocket`, `ufo`, `flying`.
+* **Pond** — Frog: `rain`, `cloud`, `water`, `wet`. Uncle: `fishing rod`, `net`, `fish`, `cat`. Island: `boat`, `bridge`, `whale`, `swim ring`, `ice`, `flying`.

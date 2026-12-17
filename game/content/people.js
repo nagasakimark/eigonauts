@@ -136,5 +136,17 @@ words('People','person',{
  clown:{jp:'ピエロ',aka:['clowns'],made:'skin',fits:['song','media','lovely','fun'],is:['friendly','colorful'],kg:60,color:gold,height:192,width:60,
   looks:{hair:['curly','#f2604a'],top:'#ffd23f',legs:'#4f8fd8',shoes:red,sleeve:'#8fd6a4',wear:[['bow',red],['buttoned',red]],hat:['beanie','#8a6bd0',gold],face:['blush','clownNose'],holds:['balloon',.8,.1,40,-78]}},
  witch:{jp:'魔女',aka:['witches'],made:'skin',does:['wings'],kg:50,color:gold,height:220,width:62,
-  looks:{hair:['straight','#5c4a8a'],top:'#4a3f78',skirt:'#4a3f78',legs:'#8a6bd0',wear:[['cape','#6a55a8'],'vneck',['belt',gold,cream]],hat:['witch'],face:['blush']}}
+  looks:{hair:['straight','#5c4a8a'],top:'#4a3f78',skirt:'#4a3f78',legs:'#8a6bd0',wear:[['cape','#6a55a8'],'vneck',['belt',gold,cream]],hat:['witch'],face:['blush']}},
+ angel:{jp:'天使',aka:['angels'],made:'skin',is:['friendly','cute'],fits:['song','space','heal','crossing'],kg:30,does:['wings','glow'],color:gold,height:200,width:66,
+  looks:{hair:['curly','#f2c84c'],top:'#fffaf0',skirt:'#fffaf0',legs:'#ffe0aa',wear:['whiteWings','vneck',['belt',gold,cream]],hat:['halo'],face:['blush'],holds:['star',.42]}},
+ fairy:{jp:'妖精',aka:['fairies'],made:'skin',is:['friendly','cute'],fits:['song','space','heal','crossing','clever'],kg:12,does:['wings','glow'],color:gold,height:170,width:66,
+  looks:{size:.86,hair:['topBun','#e88a5a'],top:'#8fd6a4',skirt:'#8fd6a4',legs:'#ffe0aa',wear:[['whiteWings','#c9f0fb'],'vneck','sparkle'],hat:['flower'],face:['blush'],holds:['pointer','#ff9ac4']}},
+ fisherman:{jp:'漁師',aka:['fishermen','fisher'],made:'skin',is:['strong'],fits:['fishing','crossing'],kg:70,color:gold,height:190,width:60,
+  looks:{skin:'#e0a56c',hair:['short','#3b3342'],top:'#4f8fa8',legs:'#f2b63d',wear:[['stripes',cream,3],['overalls','#f2b63d']],hat:['beanie','#d9564a',cream],face:[['moustache','#3b3342']],holds:['fish',.6]}},
+ swimmer:{jp:'水泳選手',aka:['swimmers'],made:'skin',is:['strong'],fits:['sport','crossing','speedy'],kg:62,color:gold,height:184,width:56,
+  looks:{hair:['none','#3b3342'],top:'#ffe0aa',legs:'#ffe0aa',shoes:'#ffe0aa',wear:[['shorts','#3f6fc4'],'medal'],hat:['swimcap','#4f8fd8'],face:[]}},
+ 'tennis player':{jp:'テニス選手',aka:['tennis players'],made:'skin',is:['strong'],fits:['sport','speedy'],kg:62,color:gold,height:186,width:58,
+  looks:{hair:['ponytail','#4a352f'],top:'#fffaf0',skirt:'#fffaf0',legs:'#ffe0aa',wear:['vneck',['band','#75b55a',-62]],hat:['headband','#75b55a'],holds:['racket',.55]}},
+ 'basketball player':{jp:'バスケットボール選手',aka:['basketball players'],made:'skin',is:['strong'],fits:['sport','reach'],kg:85,color:gold,height:206,width:60,
+  looks:{size:1.12,skin:'#a5663f',hair:['short','#2f2b38'],top:'#e0563f',legs:'#a5663f',wear:['round',['text','7'],['shorts','#e0563f']],hat:['headband',cream],holds:['basketball',.55,0,40,-26]}}
 })
