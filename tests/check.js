@@ -72,7 +72,7 @@
   for(const key of ['fears','fond'])for(const n of w[key]||[])if(!real(n))say(name,key+' "'+n+'", which is not in the game')
   if(w.yields&&(!catalog[w.yields[1]]||!yieldWords[w.yields[0]]||w.yields[2]&&!traits[w.yields[2]]))say(name,'yields is wrong')
  }
- for(const [a,b,made] of recipes)for(const n of [a,b,made])if(n[0]==='+'?!axes.has(n.slice(1)):!catalog[n])say('recipe '+a+' + '+b,'"'+n+'" is not in the game')
+ for(const [a,b,made,kept=a] of recipes)for(const n of [a,b,made,kept])if(n[0]==='+'?!axes.has(n.slice(1)):!catalog[n])say('recipe '+a+' + '+b,'"'+n+'" is not in the game')
  const pairs=recipes.map(r=>[r[0],r[1]].sort().join('+'))
  pairs.forEach((p,i)=>{if(pairs.indexOf(p)!==i)say('recipe '+p,'is listed twice')})
  for(const n of [...buried,...inThePond,...places.flatMap(p=>p.gives||[]),...doodleArt])if(!catalog[n])say('places.js','"'+n+'" is not in the game')

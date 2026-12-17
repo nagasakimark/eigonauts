@@ -71,7 +71,7 @@ Object.assign(icons,{
  Plant:'<path fill="#8a5c40" d="M4 25h28v8H4z"/><path fill="#8bda4f" d="M18 15Q8 15 8 5q10 0 10 10ZM18 18q10 0 10-10-10 0-10 10Z"/><path d="M18 26V14"/>',
  Touch:'<path fill="#fff" d="M12 33 5 21q0-4 5-1V6q3-4 5 0v8l12 3q4 1 3 6l-3 10z"/>'
 })
-Object.assign(icons,{Cut:icons.Cut,Drop:'<path fill="#aeed5a" d="M14 3h8v14h7L18 29 7 17h7z"/><path d="M6 33h24" stroke-width="4"/>',Get_off:'',Feed:icons.Eat,'Give a drink':icons.Drink,Pour:icons.Drink,'Get off':'<path fill="#aeed5a" d="M14 3h8v14h7L18 29 7 17h7z"/><path d="M6 33h24" stroke-width="4"/>','Turn off':icons.Turn,Say:icons.Talk,Stay:icons.Wish,Print:icons.Create,Write:icons.Create,Scoop:icons.Get,Poke:icons.Fight})
+Object.assign(icons,{Cut:icons.Cut,Drop:'<path fill="#aeed5a" d="M14 3h8v14h7L18 29 7 17h7z"/><path d="M6 33h24" stroke-width="4"/>',Get_off:'',Feed:icons.Eat,'Give a drink':icons.Drink,Pour:icons.Drink,'Get off':'<path fill="#aeed5a" d="M14 3h8v14h7L18 29 7 17h7z"/><path d="M6 33h24" stroke-width="4"/>','Turn off':icons.Turn,Say:icons.Talk,Stay:icons.Wish,Print:icons.Create,Write:icons.Create,Scoop:icons.Get,Cast:'<path d="M5 32 21 15" stroke="#8a5a30" stroke-width="4.5"/><path fill="#ffe368" d="m25 2 3 7 7 1-5 5 1 7-6-3-7 3 2-7-5-5 7-1z"/>',Poke:icons.Fight})
 delete icons.Get_off
 const iconFor=en=>icons[en]||icons[en.split(' ')[0]]||icons.Go
 const iconSvg=en=>'<svg aria-hidden="true" viewBox="0 0 36 36" fill="none" stroke="#36293a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">'+iconFor(en)+'</svg>'

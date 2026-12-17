@@ -58,7 +58,7 @@ const traits={
  // Jobs. game/content/jobs.js says which words do them, and game/verbs.js says what happens.
  chops:'cuts down trees and chops wood',smashes:'breaks hard things',digs:'digs in the ground',pokes:'sharp, so it pops balloons',paints:'changes the colour of things',
  cleans:'takes dirt off',sweeps:'clears rubbish away',grooms:'makes somebody look nice',tickles:'makes somebody laugh',unlocks:'opens locks',catches:'catches small animals and fish',
- photographs:'takes photos',charges:'gives electricity',scoops:'can hold water or milk',inflates:'blows things up',rings:'a loud noise that wakes sleepers',
+ photographs:'takes photos',charges:'gives electricity',magic:'casts spells',scoops:'can hold water or milk',inflates:'blows things up',rings:'a loud noise that wakes sleepers',
  fights:'helps its owner win a fight',guards:'protects its owner in a fight',hero:'stands up to monsters',villain:'a monster that heroes stand up to',kid:'a child',gives:'hands out presents',royal:'a king, queen, prince or princess',
  readable:'can be read',pops:'bursts when something sharp touches it',launches:'shoots into the sky when it is lit',litter:'rubbish that can be swept up',locked:'needs a key',sits:'somebody can sit on it',shows:'open at the top, so you can see what is inside',
  woody:'made of wood, so it can be chopped',brittle:'breaks when it is hit'

@@ -4,7 +4,7 @@ This is the current implementation record. The original CSV files are the planni
 
 ## Try it in the notebook
 
-Press N, enter an English phrase and press Enter. Click an object or character to see its portrait and available actions. Add adjectives always comes first. Click ! to talk directly. Use the arrow keys and Enter to select an action, or Escape to close the menu. The notebook has no word lists to browse. It shows up to six suggestions for what has been typed, or a few starters. Spelling suggestions preserve valid words and require a selection before creation. Drag distant objects closer or choose Walk closer. Use H for controls.
+Press N, enter an English phrase and press Enter. The new thing waits in the middle of the screen: drag it into place, or press Enter again. Click an object or character to see what can be done with it. See [Tools and characters](interactions.md). Click ! to talk directly. Use the arrow keys and Enter to select an action, or Escape to close the menu. The notebook has no word lists to browse. It shows up to six suggestions for what has been typed, or a few starters. Spelling suggestions preserve valid words and require a selection before creation. Actions walk over by themselves. Use H for controls.
 
 | Experiment | Expected result |
 |---|---|

@@ -107,13 +107,13 @@ function drawItem(item){
 }
 // A character with what it holds, what it wears and whoever is riding on it.
 function drawWithKit(o){
- const r=o.rider,inside=!!r&&!!catalog[o.name].inside
+ const r=o.rider,inside=!!r&&!!catalog[o.name].inside,sitter=!!r&&kindOf(r)==='person'
  if(o.bout)return // somewhere inside the cloud of dust
  const peek=o.inside?.length&&facts(o).has('shows')?o.inside[0]:null
  if(peek)part(o.x,o.y-rigHeight(o)*size(o)*.52,0,()=>{const k=Math.min(.8,widthOf(o)*size(o)*.8/widthOf(peek),70/rigHeight(peek));c.scale(k,k);draw({...peek,x:0,y:0,dir:o.dir||1,plain:true})})
- if(r)draw(r,inside?'full':'far')
+ if(r&&(inside||sitter))draw(r,inside?'full':'far')
  draw(o)
- if(r){if(!inside)draw(r,kindOf(r)==='person'?'near':'full');for(const item of ownedBy(r))drawItem(item)}
+ if(r){if(!inside)draw(r,sitter?'near':'full');for(const item of ownedBy(r))drawItem(item)}
  for(const item of ownedBy(o))drawItem(item)
 }
 function drawSceneActors(local){

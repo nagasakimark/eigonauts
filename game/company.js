@@ -6,7 +6,7 @@
 const lines={
  'Thank you!':'ありがとう！','No, thank you.':'いいえ、けっこうです。','Wow! I love it!':'わあ！大好き！','Yummy!':'おいしい！','I got it!':'とった！','Catch!':'とって！','Be careful!':'気をつけて！','Oh!':'わっ！','Hey!':'ちょっと！',
  'Cheese!':'はい、チーズ！','I look nice!':'きれいになった！','Ha ha ha!':'あはは！','Good morning!':'おはよう！','I’m awake!':'目がさめた！','It’s locked!':'かぎが かかっているよ！','Here you are.':'はい、どうぞ。','Hooray!':'やったー！','Help!':'助けて！',
- 'I’ll save you!':'助けに来たよ！','Run away!':'にげろ！','Grrr!':'ガオー！','Kiss!':'チュッ！','Merry Christmas!':'メリークリスマス！','Ta-da!':'ジャーン！','How are you?':'元気？','I’m fine!':'元気だよ！','I love you!':'大好きよ！','Hello, baby!':'こんにちは、赤ちゃん！',
+ 'I’ll save you!':'助けに来たよ！','Run away!':'にげろ！','Grrr!':'ガオー！','Kiss!':'チュッ！','Boo!':'ばあ！','Abracadabra!':'アブラカダブラ！','Merry Christmas!':'メリークリスマス！','Ta-da!':'ジャーン！','How are you?':'元気？','I’m fine!':'元気だよ！','I love you!':'大好きよ！','Hello, baby!':'こんにちは、赤ちゃん！',
  'Let’s dance!':'おどりましょう！','Yes, let’s!':'うん、そうしよう！','Take me to your leader!':'リーダーのところへ つれていって！','Wow!':'わあ！','Uuurgh…':'うぅ〜…','Wow! A dragon!':'わあ！ドラゴンだ！','Let’s play!':'遊ぼう！','So cute!':'かわいい！','How cute!':'かわいいなあ！','Cool robot!':'かっこいいロボット！',
  'Hello, human!':'こんにちは、人間さん！','Hello!':'こんにちは！','Hi!':'やあ！','I need a coin!':'コインがいるよ！','Nice shot!':'ナイスシュート！','Goal!':'ゴール！','I caught a fish!':'つれた！','What is this?':'これは何だろう？','Let’s read!':'読もう！','I can’t hold it!':'持てないよ！','Nothing here!':'何もないよ！'
 }

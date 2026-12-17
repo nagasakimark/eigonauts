@@ -18,6 +18,7 @@ The 4,104 source lines contain 4,077 distinct English keys. This is primarily an
 | [Modifiers](adjectives.csv) | Compare Japanese glosses, effects, applicability, conflicts, puzzle uses and priorities. Filter by reusable system to plan a batch. |
 | [Actions](actions.csv) | Shortlist of verbs. Exact means the spelling occurs. Some entries are predominantly nouns. Related forms are string matches only. |
 | [Mechanic counts](mechanics.csv) | Count vocabulary per modifier implementation and distinguish existing keys. |
+| [Tools and characters](interactions.md) | How tools, presents, throwing, fights, recipes, places and lasting changes work in our game, and how to add more. |
 | [Interaction notes](interaction-notes.md) | How Scribblenauts handles tools, giving, throwing and characters, seen by playing it. |
 | [Puzzle review](puzzle-review.md) | How our requests compare with Scribblenauts Unlimited, and what to build next. |
 | [Words to fix later](words-to-fix.md) | Names, and words with several meanings that still make only one thing. |

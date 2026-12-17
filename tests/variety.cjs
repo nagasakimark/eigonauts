@@ -28,7 +28,7 @@ function ask(id){
  return a
 }
 function answers(id,word){
- const a=ask(id);notebook();input.value=word;$('form').onsubmit({preventDefault(){}})
+ const a=ask(id);notebook();input.value=word;$('form').onsubmit({preventDefault(){}});settle()
  for(let i=0;i<150&&!reward;i++)update(1/60)
  return reward?.source===a
 }

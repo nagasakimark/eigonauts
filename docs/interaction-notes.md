@@ -54,9 +54,11 @@ A horse dropped on a person is a red cross.
 
 "Add adjective" and "Edit object" are greyed out on the rusty car, because that puzzle is meant to be solved another way.
 
-## What this means for Eigonauts
+## What this meant for Eigonauts
 
-| Today | Should be |
+All of this is now built. See [Tools and characters](interactions.md).
+
+| Before | Now |
 |---|---|
 | Throw always goes forward | Throw **at** what you touched, and it reacts |
 | Same few buttons on everything | Verbs from a table of tool and target traits |

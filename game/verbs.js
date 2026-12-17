@@ -56,6 +56,14 @@ function recipeFor(a,b){
 }
 function mix(item,o){
  const r=recipeFor(item,o);if(!r)return
+ const tool=r[3]&&(item.name===r[3]?item:o),base=tool===o?item:o
+ if(tool){
+  const made=produce(r[2],base.x,Math.min(floor,base.y),base.mods.filter(m=>scales[m]||colors[m]))
+  if(!made)return
+  if(base!==item)made.grounded=o.grounded
+  else made.x=o.x+60
+  made.turned=2.6;strike(tool);letGoOf(base);discard(base);burst(made.x,topOf(made));burst(made.x,topOf(made));return
+ }
  letGoOf(item);discard(item)
  if(r[2][0]==='+'){gain(o,r[2].slice(1));o.joy=2;burst(o.x,topOf(o));return}
  const mods=o.mods.filter(m=>scales[m]||colors[m])
@@ -154,6 +162,14 @@ function swing(item,o,by){
  if(o.hits>=need)knockOut(o,by)
  else react(o,'angry',1.6)
 }
+// A spell gives something a surprising word. The student reads what happened.
+let spellTurn=0
+function castSpell(item,o,by){
+ const list=['flying','giant','singing','colorful','tiny','dancing','invisible','bouncy','gold','friendly'].filter(w=>o.id==null||!['invisible','tiny','giant','flying'].includes(w))
+ const word=list[spellTurn++%list.length]
+ gain(o,word);say(by||player,'Abracadabra!');for(let i=0;i<3;i++)burst(o.x,o.y-30-i*30)
+ bonks.push({x:o.x,y:topOf(o)-10,time:1.4,word:spell(word)+'!',wide:true})
+}
 // ---------- The table
 const verbs=[
  {en:'Repair',jp:'直す',tool:'repair',on:'broken mendable',now:true,kind:true,run:(i,o)=>repairObject(o)},
@@ -181,6 +197,7 @@ const verbs=[
  {en:'Charge',jp:'電気を入れる',tool:'charges',on:'switchable',not:'electric',run:(i,o)=>{o.off=false;gain(o,'electric');burst(o.x,topOf(o))}},
  {en:'Pump up',jp:'ふくらませる',tool:'inflates',when:(i,o)=>movable(o)&&(facts(o).has('pops')||facts(o).has('rolls')&&material(o)===materials.rubber),run:(i,o)=>{if(resize(o,1))burst(o.x,topOf(o));else pop(i,o)}},
  {en:'Wake up',jp:'起こす',tool:'rings',on:'alive sleepy',now:true,when:(i,o)=>loose(o),run:(i,o)=>{outcomes.rest(o);if(facts(o).has('human'))say(o,'Good morning!')}},
+ {en:'Cast a spell',jp:'魔法をかける',tool:'magic',when:(i,o,by)=>!recipeFor(i,o)&&o!==by&&(loose(o)||!o.done),run:castSpell},
  {en:'Mix',jp:'合わせる',now:true,tool:'any',when:(i,o)=>!!recipeFor(i,o),run:mix},
  // With empty hands
  {en:'Open',jp:'開ける',hands:true,when:(i,o)=>roomy(o)&&!o.opened&&!!catalog[o.name].stores.length&&movable(o),run:(i,o,by)=>{
@@ -363,6 +380,6 @@ function drawEffects(){
   }
  }
  for(const p of pops)part(p.x,p.y,0,()=>{c.scale(1.6-p.time,1.6-p.time);c.globalAlpha=Math.min(1,p.time*4);crest(0,0,48,gold,12);label('Pop!',0,9,27)})
- for(const p of bonks)part(p.x,p.y-30*(.6-p.time),-.1,()=>{c.globalAlpha=Math.min(1,p.time*4);crest(0,0,46,'#ffe27a',11);label(p.word,0,8,23)})
+ for(const p of bonks)part(p.x,p.y-30*(.6-p.time),-.1,()=>{c.globalAlpha=Math.min(1,p.time*4);crest(0,0,p.wide?62:46,'#ffe27a',11);label(p.word,0,8,23)})
  for(const d of drops)oval(d.x,d.y,4,6,'#57bbeb',1.8)
 }

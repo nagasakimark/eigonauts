@@ -16,6 +16,7 @@ const jobs={
  catches:'net, basket, fishing rod, cage, hook, bucket',
  photographs:'camera, smartphone, video camera, tablet, security camera, film',
  charges:'battery, lightning, generator, extension cord, solar panel, tesla coil',
+ magic:'magic wand',
  scoops:'bucket, cup, glass, mug, kettle, pot, dish, vase, measuring cup, ladle, spoon',
  inflates:'bicycle pump',
  rings:'alarm clock, cuckoo clock, grandfather clock, bell, cowbell, whistle, trumpet, megaphone, gong, cymbals, drum, fire alarm, doorbell, telephone, jingle bell, party popper, kettle, security guard, opera singer',
@@ -61,10 +62,11 @@ const yields={
  chicken:['Pet','egg'],duck:['Pet','egg'],goose:['Pet','egg'],ostrich:['Pet','egg'],dragon:['Pet','dragon egg'],
  faucet:['Turn on','water'],'water cooler':['Pour','mineral water'],fountain:['Wish','coin'],'wishing well':['Wish','coin'],printer:['Print','picture'],
  typewriter:['Write','paper'],'coffee maker':['Pour','coffee'],'rice cooker':['Open','rice'],'chocolate fountain':['Scoop','chocolate','scoops'],loom:['Use','quilt'],'sewing machine':['Use','dress'],'hot dog stand':['Buy','hot dog'],
- 'lemonade stand':['Buy','lemonade'],'popcorn cart':['Buy','popcorn'],volcano:['Poke','fire'],piano:['Open','sheet music'],genie:['Wish','pot of gold']
+ 'lemonade stand':['Buy','lemonade'],'popcorn cart':['Buy','popcorn'],volcano:['Poke','fire'],piano:['Open','sheet music'],genie:['Wish','pot of gold'],soil:['Dig','earthworm','digs'],sandbox:['Dig','seashell','digs']
 }
-const yieldWords={Shake:'ゆらす',Milk:'ちちをしぼる',Cut:'切る',Pet:'なでる','Turn on':'つける',Pour:'注ぐ',Wish:'ねがいごとをする',Print:'印刷する',Write:'書く',Open:'あける',Scoop:'すくう',Use:'使う',Buy:'買う',Poke:'つつく'}
+const yieldWords={Shake:'ゆらす',Milk:'ちちをしぼる',Cut:'切る',Pet:'なでる','Turn on':'つける',Pour:'注ぐ',Wish:'ねがいごとをする',Print:'印刷する',Write:'書く',Open:'あける',Scoop:'すくう',Use:'使う',Buy:'買う',Poke:'つつく',Dig:'ほる'}
 // Two things that make a new thing. The order does not matter. "+word" adds an adjective to the second one.
+// A fourth word names the one that is a tool and is kept.
 const recipes=[
  ['bread','ham','sandwich'],['bread','lettuce','sandwich'],['bread','egg','sandwich'],['bread','cheese','pizza'],['bread','steak','hamburger'],['bread','meatball','hamburger'],['bread','sausage','hot dog'],['bread','garlic','garlic bread'],
  ['bread','meat','hamburger'],['rice','fish','sushi'],['rice','salmon','sushi'],['rice','tuna','tuna bowl'],['rice','beef','beef bowl'],['rice','nori','rice ball'],['rice','egg','omelet'],['rice','shrimp','sushi'],['rice','curry and rice','lunch box'],
@@ -80,15 +82,18 @@ const recipes=[
  ['seed','soil','sprout'],['seed','water','sprout'],['flower bulb','soil','tulip'],['nut','soil','sapling'],['pinecone','soil','pine tree'],['sun','rain','rainbow'],['sun','cloud','rainbow'],['cloud','cloud','thunderstorm'],['rain','wind','typhoon'],['cloud','snow','blizzard'],
  ['clay','water','vase'],['clay','fire','brick'],['brick','brick','wall'],['wall','door','house'],['string','gem','necklace'],['string','pearl','necklace'],['coin','string','medal'],['ring','gem','+shiny'],['lantern','candle','+glowing'],
  ['balloon','basket','hot air balloon'],['caterpillar','leaf','cocoon'],['horse','wings','pegasus'],['horse','carrot','+happy'],['dragon egg','fire','dragon'],['egg','quilt','chick'],['computer','gamepad','game'],['engine','wheel','car'],['engine','box','robot'],['battery','robot','+electric'],
- ['ball','glove','baseball'],['drum','drum','drum set'],['shirt','tie','suit'],['water','herbs','potion'],['mushroom','water','soup'],['blocks','blocks','dollhouse']
+ ['ball','glove','baseball'],['drum','drum','drum set'],['shirt','tie','suit'],['water','herbs','potion'],['mushroom','water','soup'],['blocks','blocks','dollhouse'],
+ ['frying pan','egg','fried egg','frying pan'],['frying pan','rice','fried rice','frying pan'],['frying pan','noodles','fried noodles','frying pan'],['frying pan','flour','pancake','frying pan'],['frying pan','beef','steak','frying pan'],
+ ['blender','apple','juice','blender'],['blender','orange fruit','juice','blender'],['blender','banana','milkshake','blender'],['blender','strawberry','milkshake','blender'],['blender','tomato','ketchup','blender'],['pot','vegetables','soup','pot'],['pot','noodles','ramen','pot'],['cauldron','mushroom','potion','cauldron'],
+ ['magic wand','frog','prince','magic wand'],['magic wand','pumpkin','carriage','magic wand'],['magic wand','mouse','horse','magic wand'],['magic wand','caterpillar','butterfly','magic wand'],['magic wand','hat','rabbit','magic wand']
 ]
 // Who is afraid of what, and who runs after what they love. Each entry is a word or an ability from registry.js.
 const fears={
- vampire:'garlic, sunlight',werewolf:'ring',witch:'bucket',elephant:'mouse',zombie:'sunlight',skeleton:'dog',ghost:'vacuum cleaner, lamp',cat:'vacuum cleaner, cucumber, water',dog:'fireworks, vacuum cleaner, thunderstorm',lion:'fire, chair',
+ vampire:'garlic, sunlight',werewolf:'ring',witch:'bucket',elephant:'mouse',zombie:'sunlight',skeleton:'dog',ghost:'vacuum cleaner, lamp',cat:'dog, vacuum cleaner, cucumber, water',dog:'fireworks, vacuum cleaner, thunderstorm',lion:'fire, chair',
  wolf:'fire',bear:'fire, whistle',mosquito:'smoke, fan',cockroach:'slippers',crow:'mirror',bee:'smoke',yeti:'fire',monster:'mirror, lamp',oni:'bean',robot:'magnet',mouse:'cat',shark:'dolphin',gargoyle:'sunlight',mummy:'scissors, fire',troll:'sunlight, goat',goblin:'bell',snail:'salt',slug:'salt',kappa:'ladle'
 }
 const fond={
- pirate:'treasure, coin, parrot',bee:'flower',monkey:'banana',dog:'bone',cat:'fish, yarn, box',mouse:'cheese',bear:'honey, salmon',panda:'bamboo',rabbit:'carrot',horse:'apple, carrot',pigeon:'bread',frog:'lotus, puddle, rain',crow:'coin, ring',raccoon:'garbage',
+ pirate:'treasure, coin, parrot',bee:'flower',monkey:'banana',dog:'bone, cat',boxer:'punching bag, boxing gloves',cat:'fish, yarn, box',mouse:'cheese',bear:'honey, salmon',panda:'bamboo',rabbit:'carrot',horse:'apple, carrot',pigeon:'bread',frog:'lotus, puddle, rain',crow:'coin, ring',raccoon:'garbage',
  witch:'cauldron, broom, cat',dwarf:'gem, coal, anvil',leprechaun:'pot of gold, coin, rainbow',dragon:'treasure, gem',princess:'horse, crown',prince:'princess, horse',queen:'crown, gem',king:'crown, scepter',santa:'cookie, milk, reindeer',child:'ice cream, balloon',girl:'ice cream, balloon',boy:'ball, robot',
  baby:'teddy bear, milk',grandmother:'tea, cat',grandfather:'newspaper, dog',cowboy:'horse, cowboy hat',astronaut:'rocket, moon',farmer:'tractor, cow',fisherman:'fish, boat',artist:'paint, picture',cook:'frying pan, pot',musician:'instrument',scientist:'telescope, robot','fire fighter':'fire truck, hose','police officer':'police car, donut',
  lumberjack:'axe, tree',photographer:'camera, flower',mechanic:'car, wrench',duck:'bread, water',penguin:'fish, ice',squirrel:'nut, chestnut',koala:'willow',moth:'lamp, lantern',kappa:'cucumber',oni:'rice ball',mermaid:'comb, pearl',detective:'magnifying glass, footprints',archaeologist:'fossil, shovel',goat:'paper',robot:'battery, gear',alien:'ufo, cow',ninja:'sword',samurai:'sword',knight:'sword, horse'
@@ -103,6 +108,7 @@ const meets=[
  {a:'mother',b:'baby',says:'I love you!',answer:''},{a:'father',b:'baby',says:'Hello, baby!',answer:''},
  {a:'royal',b:'royal',says:'Let’s dance!',answer:'Yes, let’s!'},
  {a:'alien',b:'human',says:'Take me to your leader!',answer:'Wow!'},
+ {a:'ghost',b:'human',says:'Boo!',answer:'Help!'},
  {a:'zombie',b:'human',says:'Uuurgh…',answer:'Help!'},
  {a:'human',b:'dragon',says:'Wow! A dragon!',answer:''},
  {a:'kid',b:'kid',says:'Let’s play!',answer:'Yes, let’s!'},

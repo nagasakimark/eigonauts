@@ -6,15 +6,20 @@ try{createCanvas=require('@napi-rs/canvas').createCanvas}catch{
  createCanvas=()=>({getContext:()=>ctx})
 }
 function element(){return {addEventListener(){},toggleAttribute(){},style:{},children:[],append(x){this.children.push(x)},replaceChildren(){this.children=[]},focus(){},showModal(){this.open=true},close(){this.open=false},click(){this.onclick()}}}
-const dom={canvas:createCanvas(1280,720)}
+const dom={canvas:createCanvas(1280,720),'#portrait':createCanvas(480,270)}
 dom.canvas.addEventListener??=()=>{};dom.canvas.getBoundingClientRect??=()=>({left:0,top:0,width:1280,height:720})
 const document={querySelector:s=>dom[s]??=element(),createElement:s=>s==='canvas'?createCanvas(1280,720):element()}
 const Path2D=createCanvas(1,1).toBuffer?require('@napi-rs/canvas').Path2D:class{}
-const context=vm.createContext({createCanvas,Path2D,window:{},matchMedia:()=>({matches:false}),document,requestAnimationFrame(){},assert,console,fs,localStorage:{}})
+const context=vm.createContext({createCanvas,performance,innerWidth:1280,innerHeight:720,Path2D,window:{},matchMedia:()=>({matches:false}),document,requestAnimationFrame(){},assert,console,fs,localStorage:{}})
 for(const [,file] of fs.readFileSync('index.html','utf8').matchAll(/<script src="([^"]+)"/g)){
  vm.runInContext(fs.readFileSync(file,'utf8'),context,{filename:file})
 }
 const load=file=>vm.runInContext(fs.readFileSync('tests/'+file,'utf8'),context,{filename:'tests/'+file})
+// node tests/run.cjs fuzz   only random actions, about 15 seconds
+if(process.argv[2]==='fuzz'){
+ vm.runInContext('showMap();beginLesson();taught=true;enterSchool();function tick(t){for(let i=0;i<60*t;i++)update(1/60)}',context)
+ load('fuzz.js');return
+}
 load('check.js')
 vm.runInContext(`
 restless=false // characters stand still until tests/alive.js

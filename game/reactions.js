@@ -139,7 +139,7 @@ function environment(list){
    const source=r.near.length?find(r,o,causesAll):o
    if(source){done.add(r.does);results.push([o,r.does,source])}
   }
-  const dread=catalog[o.name].fears,terror=dread&&!self.has('brave')&&!self.has('broken')&&sources.find(a=>a!==o&&a.owner!==o&&!has(a,'invisible')&&dread.some(k=>isA(a,k)&&(k==='sunlight'||Math.abs(a.x-o.x)<240)))
+  const dread=catalog[o.name].fears,terror=dread&&!self.has('brave')&&!self.has('broken')&&sources.find(a=>a!==o&&a.owner!==o&&!has(a,'invisible')&&!has(a,'friendly')&&dread.some(k=>isA(a,k)&&(k==='sunlight'||Math.abs(a.x-o.x)<240)))
   if(terror)results.push([o,'scare',terror])
   if(o.growthBoost>0){
    o.growthBoost-=.1
