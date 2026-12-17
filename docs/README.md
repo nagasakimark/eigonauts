@@ -18,6 +18,7 @@ The 4,104 source lines contain 4,077 distinct English keys. This is primarily an
 | [Modifiers](adjectives.csv) | Compare Japanese glosses, effects, applicability, conflicts, puzzle uses and priorities. Filter by reusable system to plan a batch. |
 | [Actions](actions.csv) | Shortlist of verbs. Exact means the spelling occurs. Some entries are predominantly nouns. Related forms are string matches only. |
 | [Mechanic counts](mechanics.csv) | Count vocabulary per modifier implementation and distinguish existing keys. |
+| [Puzzle review](puzzle-review.md) | How our requests compare with Scribblenauts Unlimited, and what to build next. |
 | [Words to fix later](words-to-fix.md) | Names, and words with several meanings that still make only one thing. |
 | [Design and tests](systems.md) | Data model, dependency map, animation, interactions and acceptance checks. |
 
