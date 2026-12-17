@@ -5,15 +5,17 @@ const flip=p=>{const q=[];for(let i=p.length-2;i>=0;i-=2)q.push(p[i],p[i+1]);ret
 const band=(id,from,to,a,b,f,w=0)=>path([...groundLine(id,from,to,a),...flip(groundLine(id,from,to,b))],f,w)
 const onGroundAt=(id,x,fn,lean=1)=>part(x,groundAt(x,id),lean?Math.atan2(groundAt(x+20,id)-groundAt(x-20,id),40)*lean:0,fn)
 // The earth from the grass down to the bottom of the picture.
+//   built: a house below the ground, so no soil and no stones
 //   grass, light, dark: the top   way: stones|planks|dirt|snow|sand|tiles|none   path, path2: its colours   soil, deep: the cut below
 function earth(id,k){
  const w=widths[id],deep=k.deep||'#8f5e3f'
  band(id,0,w,-40,-2,k.back||k.grass);band(id,0,w,-46,-36,k.light)
  path([0,H,...groundLine(id,0,w,0),w,H],k.soil,0)
  // layers of soil, stones and small surprises under the hills
- for(let r=0;r<7;r++)band(id,0,w,x=>96+r*74+10*Math.sin(x*.011+r*2),x=>116+r*74+14*Math.sin(x*.013+r*3),r%2?deep+'66':'#ffffff14')
+ if(!k.built){for(let r=0;r<7;r++)band(id,0,w,x=>96+r*74+10*Math.sin(x*.011+r*2),x=>116+r*74+14*Math.sin(x*.013+r*3),r%2?deep+'66':'#ffffff14')
  for(let i=0;i<w/62;i++){const x=(i*397)%w,y=groundAt(x,id)+112+(i*61)%330;if(y>H+10)continue;const q=7+(i*7)%9;part(x,y,i,()=>{cut(`M${-q} 2Q${-q} ${-q*.8} 0 ${-q*.8}Q${q} ${-q*.7} ${q} 1Q${q*.6} ${q*.7} 0 ${q*.6}Q${-q*.8} ${q*.7} ${-q} 2Z`,i%3?deep:'#d9b48a',2)})}
  for(let i=0;i<w/700;i++){const x=340+i*700+90*Math.sin(i*5),y=groundAt(x,id)+170;if(y>H-30)continue;part(x,y,.3*Math.sin(i*3),[()=>{line([-24,0,24,0],12);line([-24,0,24,0],6,cream);for(const a of [-26,26])for(const b of [-6,6])oval(a,b,7,7,cream,2.6)},()=>{cut('M-20 8Q-22 -18 2 -18Q22 -14 16 4Q8 14 0 4Q-2 -4 6 -6',null,9);cut('M-20 8Q-22 -18 2 -18Q22 -14 16 4Q8 14 0 4Q-2 -4 6 -6',null,4,'#f0d3a6')},()=>{path([-16,-8,0,-18,16,-8,8,12,-8,12],'#7fd6e8',3);line([-16,-8,16,-8],2);line([-6,-8,0,12,6,-8],2)}][i%3])}
+ }
  // where people walk
  const way=k.way||'stones'
  if(way!=='none'){
