@@ -2,6 +2,7 @@
 // it is hit, shaken, blown, fetched, or the thing below it goes.
 //   o.perch = {on, is, dx, h}   on a tree or another object, h is how far up it (0 to 1)
 //   o.perch = {x, y}            on part of the picture, such as a roof
+//   o.seated                    it stays up there, whatever happens, until the mission says otherwise
 //   o.drop  = {from, kind}      on its way down.   o.landed = {soft, at}  how it came down
 const perchAt=({perch:p})=>p.on?[p.on.x+p.dx*size(p.on),p.on.y-rigHeight(p.on)*size(p.on)*p.h]:[p.x,p.y]
 const holdsUp=({perch:p})=>!p.on||objects.includes(p.on)&&here(p.on)&&!p.on.fall&&!p.on.ko&&p.on.name===p.is&&!equipped(p.on)&&!['broken','melted','tiny'].some(m=>has(p.on,m))
@@ -18,7 +19,7 @@ function putUp(item,o){
  ;[item.x,item.y]=perchAt(item);burst(item.x,item.y)
 }
 function fallDown(o,way=0,kind='fall'){
- if(!o.perch)return
+ if(!o.perch||o.seated)return
  o.drop={from:o.y,kind};o.perch=null;o.grounded=false;o.intent=null
  o.vx=way*70;o.vy=kind==='jump'?-330:-90
 }
@@ -56,7 +57,7 @@ function stepHeights(list,dt){
   if(!holdsUp(o)){fallDown(o,Math.sign(o.x-(o.perch.on?.x??o.x)));continue}
   if(airborne(o)&&o.id==null){o.perch=null;o.flight=null;o.landed={soft:true,at:clock};continue}
   [o.x,o.y]=perchAt(o);o.vx=o.vy=0;o.grounded=true;o.arriving=false;o.walk=false
-  if(!facts(o).has('alive')||has(o,'sleepy')||has(o,'frozen')){o.dare=0;continue}
+  if(o.seated||!facts(o).has('alive')||has(o,'sleepy')||has(o,'frozen')){o.dare=0;continue}
   // Brave ones jump by themselves. The others jump when there is something soft to land on.
   if(daring(o)||cushion(o,list)){if((o.dare=(o.dare||0)+dt)>1.1){o.dare=0;say(o,facts(o).has('human')?'Here I go!':'',1.4);fallDown(o,0,'jump')}}
   else o.dare=0
@@ -79,5 +80,5 @@ function holdOn(list,move){
 const rescuer=o=>steady(o)&&!facts(o).has('villain')&&!facts(o).has('scary')&&(facts(o).has('hero')||facts(o).has('helper')||kindOf(o)==='person'&&(airborne(o)||facts(o).has('reach')))
 function stuckNear(o,list){
  if(!rescuer(o))return null
- return list.find(a=>a.perch&&a!==o&&a!==drag?.o&&(facts(a).has('alive')||a.part)&&Math.abs(a.x-o.x)<560)||null
+ return list.find(a=>a.perch&&!a.seated&&a!==o&&a!==drag?.o&&(facts(a).has('alive')||a.part)&&Math.abs(a.x-o.x)<560)||null
 }

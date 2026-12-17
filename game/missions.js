@@ -86,10 +86,10 @@ function stepMissions(list,dt){
   for(const s of new Set([questBy[o.id],nowOf(o)]))s?.tick?.(o,castOf(o),dt,list)
   // Something the step needs is gone. Somebody brings another one.
   for(const key of nowOf(o).keep||[]){
-   const a=castOf(o)[key],gone=!objects.includes(a)||a.name!==initialThings[keyOf(a)].name||has(a,'broken')&&!initialThings[keyOf(a)].mods.includes('broken')
+   const a=castOf(o)[key],base=initialThings[keyOf(a)],gone=!objects.includes(a)||a.name!==base.name||['broken','melted'].some(m=>has(a,m)&&!base.mods.includes(m))
    if(!gone){a.lost=0;continue}
    if((a.lost=(a.lost||0)+dt)<4)continue
-   const base=initialThings[keyOf(a)];if(objects.includes(a))discard(a)
+   if(objects.includes(a))discard(a)
    for(const k of Object.keys(a))delete a[k]
    Object.assign(a,base,{mods:[...base.mods]});objects.push(a);burst(a.x,a.y-40);say(o,'Here is another one.')
   }

@@ -53,6 +53,8 @@ roomLooks[23]={
  live(){
   path([...waveLine(2480,3140,566,5,clock*1.5),3140,H,3060,650,2920,694,2700,694,2560,650,2480,H].slice(0),'#57bbebcc',0)
   for(let i=0;i<5;i++){const u=(clock*.07+i*.2)%1,x=1500+i*420+120*Math.sin(clock*.3+i),y=150+40*Math.sin(clock*.7+i*2);cut(`M${Math.round(x)-22} ${Math.round(y)}q11 -13 22 0q11 -13 22 0`,null,3)}
+  // Somebody from the mountains is on holiday here.
+  if(friend['snowman-holiday'].star)part(1550,groundAt(1550)-34,.05*Math.sin(clock*1.4),()=>{c.scale(.62,.62);draw({name:'snowman',mods:['happy'],x:0,y:0,phase:1,dir:1,plain:true});part(0,-112,0,()=>{c.scale(.8,.8);draw({name:'sunglasses',mods:[],x:0,y:10,phase:0,dir:1,plain:true})});part(0,-12,0,()=>draw({name:'swim ring',mods:['small'],x:0,y:10,phase:0,dir:1,plain:true}))})
   const s=friend['beached-whale'];if(s.star)for(let i=0;i<6;i++){const u=(clock*.8+i/6)%1;oval(2860+(i%2?1:-1)*u*34,430-70*Math.sin(u*3.1),5,7,sea.light,1.8)}
  },
  front(){ // the water in front of whoever swims

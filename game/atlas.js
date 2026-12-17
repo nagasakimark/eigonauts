@@ -142,7 +142,7 @@ function regionPage(i){
   part(640,372,0,()=>{c.scale(1.16,1.08);island('M-470 60L-430 -40 -330 -110 -240 -190 -90 -176 10 -230 150 -200 250 -212 380 -120 462 -60 440 60 486 130 360 196 230 180 120 236 -40 206 -170 230 -300 190 -420 160Z',look[0],look[1]);cut('M-462 62L-424 -34 -326 -102 -120 -60 60 -84 240 -20 430 66 350 186 228 170 118 226 -42 196 -168 220 -296 180 -414 152Z',look[2],0)})
   if(list.length>1)for(let k=1;k<list.length;k++){const [a,b]=list[k-1].pin,[x,y]=list[k].pin,d=`M${a} ${b+40}Q${(a+x)/2} ${(b+y)/2+90} ${x} ${y+40}`;cut(d,null,17,'#66784b');cut(d,null,12,'#fff0b0')}
   for(const l of list)part(l.pin[0],l.pin[1]+34,0,()=>{const k=list.length<2?1.9:1.35;c.scale(k,k);l.icon?.()})
-  for(const [x,y,k] of [[300,430,.3],[350,446,.22],[420,250,.2],[930,250,.24],[980,470,.3],[900,492,.2],[560,520,.24]])if(!list.some(l=>Math.abs(x-l.pin[0])<190&&Math.abs(y-l.pin[1])<200))tree(x,y,k)
+  for(const [x,y,k] of [[300,430,.3],[350,446,.22],[420,250,.2],[930,250,.24],[980,470,.3],[900,492,.2],[560,520,.24]])if(!list.some(l=>Math.abs(x-l.pin[0])<190&&Math.abs(y-l.pin[1])<200))(list[0].tree||tree)(x,y,k)
  })
  c.drawImage(regionSheets[i],0,0)
  plaque(640,54,420,67,regions[i][2],gold,35);plaque(87,53,130,58,'←  もどる',cream,21)
