@@ -35,6 +35,10 @@ const L={}
   for(const o of objects)if(o!==player&&here(o))o.away=true
   for(const way of [1,-1]){L.go(way>0?60:widths[id]-60);let stuck=0,x=player.x;while(Math.abs(player.x-(way>0?widths[id]-60:60))>30&&stuck<4){dest=player.x+way*300;tick(1);const b=gaps.find(b=>b.room===id&&Math.abs(player.x-(way>0?b.left:b.right))<30);if(b&&(b.is==='water'||climbingZones.some(z=>z.room===id&&Math.abs(z.x-(way>0?b.left:b.right))<70))){player.x=way>0?b.right+20:b.left-20;player.y=groundAt(player.x)}stuck=Math.abs(player.x-x)<8?stuck+1:0;x=player.x;assert(player.y<=groundAt(player.x)+1,'fell through the ground in room '+id)}assert(stuck<4,'the student gets stuck at '+Math.round(player.x)+' in room '+id+' going '+(way>0?'right':'left'))}
  }
+ // Words that are simply put beside somebody: L.say('apple, red ball')
+ L.say=(list,x)=>Object.fromEntries(list.split(/, ?/).map(w=>[w,(o,cast)=>L.put(w,typeof x==='function'?x(cast,o):x)]))
+ // A try at a throwing game.
+ L.toss=(w,from)=>(o,cast)=>{startGame(o);L.go(from);const t=L.hold(w),list=Object.values(cast);for(let i=0;i<60&&!reward;i++){if(!t.shot){gear.hand=t;throwAt(t,list.find(k=>!knocked(k))||list[0],player)}tick(.7)}}
  L.seen=new Set();const ways=L.ways;L.ways=(id,list,step,s)=>{L.seen.add(id);assert(Object.keys(list).length>=3,id+' needs three ways');ways(id,list,step,s)}
  L.finish=id=>{const l=levels.find(l=>l.id===id);for(const n of Object.keys(l.rooms))L.walk(+n);for(const q of l.quests)assert(L.seen.has(q.id),q.id+' has no test');console.log('Passed '+l.name+': '+l.quests.length+' requests, '+l.quests.filter(q=>q.steps).length+' missions')}
 }
