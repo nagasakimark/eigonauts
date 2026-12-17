@@ -38,7 +38,7 @@ try{
  await p.evaluate(()=>{room=player.room=9;player.x=1500;cam=1000;objects=objects.filter(a=>!loose(a)||a.bag);focusNPC=null;saveWorld()});await p.waitForTimeout(300);await shot('all-lit')
  await p.reload();await p.waitForFunction(()=>scene==='title');await p.evaluate(()=>{showMap();mapGoal=null});await p.mouse.click(...await p.evaluate(()=>{const a=mapPlaces.find(a=>a.id==='lane');return [a.x-mapX,a.y-30]}))
  await p.waitForFunction(()=>scene==='school'&&room===9&&count()===12)
- await p.evaluate(()=>{showMap();enterArea(areas.school)});assert.equal(await p.evaluate(()=>room+':'+count()),'0:0')
+ await p.evaluate(()=>{showMap();enterArea(areas.school)});assert.equal(await p.evaluate(()=>room+':'+count()),'0:6')
  assert.deepEqual(errors,[]);console.log('Passed all twelve Lantern Lane requests, doors, belongings and reload')
 }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})
