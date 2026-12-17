@@ -8,7 +8,7 @@ words('Garden','thing',{
   color:'#81bd4a',height:112,width:48,moves:true,draw:(...a)=>plantRig(...a)},
  sapling:{jp:'若木',kind:'plant',made:'leaf',is:['green'],kg:3,becomes:{grow:'tree'},
   color:'#81bd4a',height:112,width:48,moves:true,draw:(...a)=>plantRig(...a)},
- tree:{jp:'木',aka:['palm tree','pine tree','maple tree'],kind:'plant',made:'wood',fits:['reach','hiding'],is:['green'],kg:400,does:['climbable','shade'],
+ tree:{jp:'木',aka:['maple tree'],kind:'plant',made:'wood',fits:['reach','hiding'],is:['green'],kg:400,does:['climbable','shade'],
   color:gold,height:232,width:80,draw(o,t,f,dance){
   tree(0,0,.66)
  }},

@@ -86,7 +86,7 @@ words('Clothes','thing',{
   cut('M-44 -42Q-34 -46 -20 -42Q-12 -30 10 -27Q42 -24 48 -10L-44 -8Z',f);cut('M-44 -20Q0 -10 46 -16L48 -10L-44 -8Z',shade,0);path([-16,-38,-2,-29,-24,-10,-34,-11],cream,2.2);path([4,-28,15,-26,2,-10,-9,-11],cream,2.2)
   for(const i of [0,1,2])line([-8+i*8,-38+i*3,0+i*8,-41+i*4],2.6);path([-46,-10,49,-11,48,-5,-45,-4],ink,0);for(const x of [-38,-22,10,24,38])path([x-5,-5,x+5,-5,x+3,2,x-3,2],gold,1.8)
  }},
- ribbon:{jp:'リボン',aka:['bow'],made:'fabric',fits:['fancy'],is:['pink','cute'],kg:0.01,worn:[150,.5],does:['wearable','party'],
+ ribbon:{jp:'リボン',made:'fabric',fits:['fancy'],is:['pink','cute'],kg:0.01,worn:[150,.5],does:['wearable','party'],
   color:'#ef5f86',height:76,width:54,draw(o,t,f){
   path([-6,-42,-26,-4,-14,-8,-6,0,4,-38],f);path([6,-42,26,-5,14,-8,7,0,-4,-38],f);path([12,-36,26,-5,14,-8,7,0,2,-30],shade,0);cut('M-4 -46Q-30 -78 -46 -70Q-56 -50 -46 -30Q-28 -26 -4 -46Z',f);cut('M4 -46Q30 -78 46 -71Q56 -50 46 -31Q28 -26 4 -46Z',f);cut('M-12 -46Q-28 -50 -38 -44M12 -46Q28 -50 38 -45',null,2.4);cut('M-38 -62Q-32 -66 -24 -62',null,3.4,rim);path([-9,-54,9,-55,10,-38,-9,-37],f,3.2)
  }},

@@ -72,6 +72,12 @@ function treetop(x,y,k,f='#96be4d'){
   cut('M-84 0L-17 3 17 -27 56 -18 97 -58 118 -23 96 12 28 31 -38 26Z','#145d5247',0)
  })
 }
+// A tree that carries any fruit in the game. The fruit is the same drawing a student gets by typing it.
+function fruitTree(f,fruit){
+ cut('M-18 0Q-8 -34 -12 -88L12 -88Q8 -34 20 0Z','#996040')
+ part(0,-116,0,()=>{c.scale(.72,.72);cut('M-93 3L-114 -47 -84 -88 -46 -90 -21 -119 27 -115 51 -81 92 -79 121 -24 99 14 23 35 -40 29Z',null,9)});treetop(0,-116,.72,f)
+ for(const [x,y] of [[-54,-122],[-20,-152],[14,-124],[-22,-98],[46,-148],[54,-104]])vignette(x,y+10,.34,0,()=>catalog[fruit].draw({name:fruit,mods:[]},0,catalog[fruit].color))
+}
 function pane(x,y,w,h,r=0){
  part(x,y,r,()=>{
   const frame=[-4,0,w+6,-5,w-1,h,2,h+2]

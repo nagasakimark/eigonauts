@@ -303,7 +303,7 @@ words('Things','thing',{
  }},
  medal:{jp:'メダル',aka:['medals'],made:'metal',is:['gold','shiny'],fits:['fancy','fun','sport'],kg:0.1,worn:[40,.5],does:['wearable','party','glow'],
   color:gold,height:86,width:34,draw(o,t,f){path([-26,-84,-10,-84,4,-46,-8,-44],red,3);path([26,-84,10,-84,-4,-46,8,-44],'#4f8fd8',3);oval(0,-26,25,25,f);oval(0,-26,17,17,'#ffe98a',2.4);label('1',0,-17,25)}},
- cane:{jp:'つえ',aka:['walking stick','stick','sticks'],made:'wood',is:['brown'],fits:['walkhelp','reach','heal'],kg:0.4,
+ cane:{jp:'つえ',aka:['walking stick'],made:'wood',is:['brown'],fits:['walkhelp','reach','heal'],kg:0.4,
   color:'#a9683f',height:108,width:34,draw(o,t,f){cut('M0 -4L2 -78Q4 -100 24 -96Q32 -92 28 -82',null,14);cut('M0 -4L2 -78Q4 -100 24 -96Q32 -92 28 -82',null,7.4,f);path([-6,-10,6,-10,6,-1,-6,-1],'#3a3038',2.4)}},
  iron:{jp:'アイロン',aka:['irons'],made:'metal',is:['blue'],fits:['fancy'],kg:1,does:['drying','switchable'],heat:34,
   color:'#4f9ccf',height:64,width:62,draw(o,t,f){cut('M-52 -4L-46 -30Q-30 -40 10 -38Q46 -34 58 -4Z',f);path([-56,-10,60,-10,60,-1,-57,-1],'#c9d3dc',3);cut('M-40 -34Q-46 -62 -14 -62L14 -60Q28 -56 24 -36',null,9);cut('M-40 -34Q-46 -62 -14 -62L14 -60Q28 -56 24 -36',null,4,'#3a3f5c');oval(-4,-24,7,6,gold,2)}},

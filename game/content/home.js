@@ -315,7 +315,7 @@ words('Home','thing',{
    if(on){for(let j=0;j<3;j++)for(let i=0;i<2;i++)box(-13+i*15,-66+j*16,11,11,[red,gold,mint,'#b283ec',cream,'#ff9a3c'][j*2+i],3,1.6);if(Math.sin(t*3)>.6)oval(13,-66,3.4,3.4,red,1.4)}
    oval(0,-5,3.4,3,'#c9d3dc',1.4);line([-5,-77,5,-77],2.4)})
  }},
- lamp:{jp:'ランプ',aka:['light','lights','bulb','street light','night light'],made:'metal',fits:['alarm'],is:['yellow'],kg:2,does:['switchable','glow'],
+ lamp:{jp:'ランプ',aka:['light','lights','bulb','night light'],made:'metal',fits:['alarm'],is:['yellow'],kg:2,does:['switchable','glow'],
   color:gold,height:108,width:44,moves:true,draw(o,t,f){
   const on=!o.off&&!has(o,'broken');if(on)path([-34,-62,36,-64,52,-6,-50,-4],'#fff3a866',0)
   path([-4,-64,5,-64,6,-8,-5,-8],'#b4703c',2.8);path([-24,-9,24,-10,29,0,-28,0],'#b4703c',3)
@@ -468,7 +468,7 @@ words('Home','thing',{
   for(const i of [-1,1]){oval(i*25,-10,14,12,f);oval(i*27,-9,7,6.4,'#f0d0a0',1.8);oval(i*28,-40,10,14,f,3.6,-i*.6);oval(i*21,-86,11,11,f);oval(i*21,-86,5,5,'#f0d0a0',0)}
   oval(0,-28,25,25,f);oval(0,-26,14,15,'#f0d0a0',0);oval(0,-66,29,26,f);oval(0,-58,13,10,'#f0d0a0',2.4);path([-5,-65,5,-65,0,-59],ink,0);line([0,-60,0,-55],2);for(const x of [-12,12])oval(x,-70,3,3.6,ink,0);path([0,-42,-15,-50,-14,-35],red,2.4);path([0,-42,15,-50,14,-35],red,2.4);oval(0,-42,4,4,red,2)
  }},
- toy:{jp:'おもちゃ',aka:['building blocks','toys','blocks','toy blocks'],made:'wood',fits:['lovely','companion','fun'],is:['colorful'],kg:0.5,does:['toy','party'],
+ toy:{jp:'おもちゃ',aka:['toys'],made:'wood',fits:['lovely','companion','fun'],is:['colorful'],kg:0.5,does:['toy','party'],
   color:'#5aa4d6',height:88,width:50,draw(o,t,f){
   path([-46,-34,-8,-35,-8,0,-46,0],red);path([4,-34,42,-35,42,0,4,0],f);path([-22,-68,16,-69,16,-34,-22,-34],gold);path([-22,-68,-3,-88,16,-69],mint);label('A',-27,-9,22,cream);label('B',23,-9,22,cream);label('C',-3,-43,22,ink)
  }},
@@ -547,7 +547,7 @@ words('Home','thing',{
   color:gold,height:89,width:34,draw(o,t,f){cut('M-18 -46Q-20 -82 0 -82Q20 -82 18 -46',null,13);cut('M-18 -46Q-20 -82 0 -82Q20 -82 18 -46',null,6.4,'#c9d3dc');cut('M-32 -48Q0 -54 32 -48L30 -4Q0 2 -30 -4Z',f);oval(0,-30,7,7,ink,0);path([-4,-28,4,-28,6,-12,-6,-12],ink,0);cut('M-24 -42Q-26 -24 -22 -10',null,3.4,rim)}},
  hook:{jp:'フック・かぎ',aka:['hooks'],made:'metal',is:['silver'],fits:['fishing'],kg:.2,
   color:'#b9c6d2',height:94,width:35,draw(o,t,f){path([-16,-92,16,-92,16,-76,-16,-76],'#c98f55',3);oval(-8,-84,2,2,ink,0);oval(8,-84,2,2,ink,0);const d='M0 -76L0 -44Q32 -40 26 -18Q14 2 -10 -6Q-24 -12 -24 -28';cut(d,null,14);cut(d,null,7.6,f);path([-34,-24,-24,-42,-14,-26],f,2.8)}},
- string:{jp:'ひも・毛糸玉',aka:['knitting','yarn','ball of yarn','wool','thread ball'],made:'fabric',is:['pink','soft'],fits:['fun','lovely'],kg:.1,does:['toy','rolls'],
+ string:{jp:'ひも・毛糸玉',aka:['thread ball'],made:'fabric',is:['pink','soft'],fits:['fun','lovely'],kg:.1,does:['toy','rolls'],
   color:'#ff8fb5',height:66,width:80,draw(o,t,f){oval(0,-32,33,32,f);for(const d of ['M-28 -46Q0 -30 26 -52','M-33 -34Q0 -14 33 -36','M-26 -14Q4 -2 28 -18','M-14 -62Q-22 -34 -6 -2','M6 -64Q4 -34 14 -3'])cut(d,null,2.2);cut('M20 -8Q44 4 56 -8Q68 -18 78 -4',null,6);cut('M20 -8Q44 4 56 -8Q68 -18 78 -4',null,2.8,f)}},
  wire:{jp:'はりがね・電線',aka:['wires','cable'],made:'metal',is:['orange'],fits:['clever'],kg:.5,
   color:'#f08a3c',height:62,width:78,draw(o,t,f){for(const y of [-16,-26,-36]){oval(0,y,38,14,null,8);oval(0,y,38,14,null,4);c.strokeStyle=tint(f);c.stroke()}cut('M36 -18Q62 -10 70 -34',null,8);cut('M36 -18Q62 -10 70 -34',null,4,f);path([64,-34,76,-32,78,-48,66,-50],'#4a4558',2.6);line([69,-50,70,-60],3);line([75,-49,76,-59],3)}},
@@ -801,7 +801,7 @@ words('Home','thing',{
   color:'#e8554a',height:54,width:63,draw(o,t,f){path([-44,0,-44,-10,46,-10,46,0],'#3d3a4e',3.2);path([-20,-10,-20,-28,20,-28,20,-10],'#8a98aa',3);cut('M-40 -26Q-36 -52 0 -52Q38 -52 44 -24Q20 -34 0 -34Q-24 -34 -40 -26Z',f);cut('M-26 -40Q-12 -46 4 -46',null,3,rim);for(const [x,y,q] of [[52,-4,gold],[60,-2,mint],[54,-14,'#ff9ac4']])oval(x,y,3.4,3,q,1.4)}},
  'paint roller':{jp:'ペンキローラー',aka:['paint rollers'],kind:'tool',made:'plastic',is:['blue'],kg:.5,
   color:'#4fa8e8',height:100,width:41,draw(o,t,f){path([-9,0,-7,-40,7,-40,9,0],red,3.2);line([0,-40,0,-58,40,-58,40,-84,32,-84],4.4);box(-36,-98,68,28,f,8);line([-28,-90,20,-90],3,rim);cut('M-30 -70L-30 -60Q-26 -54 -22 -60L-22 -70Z',f,2.4)}},
- 'safety cone':{jp:'カラーコーン',aka:['safety cones','traffic cone','cone','pylon','construction barrel','road block','roadblock'],made:'plastic',is:['orange'],fits:['sport'],kg:1,does:['wearable'],worn:[138,.6],
+ 'safety cone':{jp:'カラーコーン',aka:['safety cones','traffic cone','cone','pylon','construction barrel'],made:'plastic',is:['orange'],fits:['sport'],kg:1,does:['wearable'],worn:[138,.6],
   color:'#ff7a2c',height:86,width:40,draw(o,t,f){path([-8,-84,8,-84,26,-10,-26,-10],f);path([-14,-58,14,-58,18,-42,-18,-42],cream,2.8);path([-21,-30,21,-30,23.5,-20,-23.5,-20],cream,2.8);path([-38,0,-34,-10,34,-10,38,0],f,3.4)}},
  scarecrow:{jp:'かかし',aka:['scarecrows'],made:'fabric',is:['funny'],fits:['companion','fun'],kg:10,does:['cultivate'],
   color:'#e8604f',height:160,width:72,draw(o,t,f){path([-4,0,-4,-60,4,-60,4,0],'#8a5c40',3);path([-64,-84,64,-84,64,-78,-64,-78],'#8a5c40',3);for(const i of [-1,1])for(const k of [-1,0,1])line([i*52,-80+k*3,i*70,-80+k*9],3,'#d9a82c');path([-52,-92,52,-92,52,-72,22,-70,26,-32,-26,-32,-22,-70,-52,-72],f);path([-22,-32,-22,-40,22,-40,22,-32],'#4f7fb8',2.4);path([6,-62,18,-64,18,-50,6,-50],gold,2);cut('M-24 -112Q-26 -92 0 -92Q26 -92 24 -112Q22 -132 0 -132Q-22 -132 -24 -112Z','#f2d9a0');for(const x of [-9,9]){line([x-4,-118,x+4,-110],2.8);line([x+4,-118,x-4,-110],2.8)}path([-3,-108,3,-108,0,-103],'#ff8a3c',1.8);cut('M-10 -100Q0 -96 10 -100',null,2.4);cut('M-40 -126Q-22 -132 -18 -134Q-16 -156 2 -158Q18 -154 20 -134Q30 -132 42 -126Q0 -116 -40 -126Z','#c99a4c',3.2);path([-19,-134,20,-134,20,-141,-18,-141],'#8a4a2c',2)}},
