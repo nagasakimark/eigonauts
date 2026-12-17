@@ -146,7 +146,7 @@ const quests=[
  {id:'sick-duck',needs:'sick',who:'vet',x:430,room:14,says:'This duck is sick!',jp:'アヒルが病気なの！',thanks:'Quack! All better!',
   prop:{name:'duck',x:590,mods:['sick']},
   tries:['medicine','soup','bed'],goal:{prop:(p,o,state)=>!has(p,'sick')||['happy','strong','active','clean','warm'].some(m=>has(p,m))||
-    [...state.keys()].some(a=>loose(a)&&!a.bag&&a!==drag?.o&&Math.abs(a.x-p.x)<170&&['heal','helper','restful','cozy','friendly'].some(t=>facts(a).has(t)))},
+    [...state.keys()].some(a=>loose(a)&&!a.bag&&a!==drag?.o&&Math.abs(a.x-p.x)<170&&['heal','helper','restful','cozy','friendly'].some(t=>facts(a).has(t))&&!facts(a).has('scary'))},
   finish:(o,p)=>{p.mods=['happy'];p.joy=3},
   hint:'病気のとき、何があるとうれしい？ 薬、あたたかいスープ、ベッド…'},
  {id:'tired',needs:'tired',who:'mountaineer',x:850,room:14,mods:['tired'],says:'I’m so tired!',jp:'ああ、つかれた！',thanks:'I feel great!',

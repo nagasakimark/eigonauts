@@ -571,7 +571,7 @@ words('Home','thing',{
   color:'#a06bd0',height:55,width:58,draw(o,t,f){part(0,-8,-.25,()=>{path([-50,-34,50,-34,50,-18,-50,-18],f,3);for(let i=0;i<13;i++)path([-50+i*7.8,-18,-45+i*7.8,-18,-46+i*7.8,6,-49+i*7.8,6],f,1.8);line([-42,-28,30,-28],3);c.strokeStyle=tint(rim);c.stroke()})}},
  hairbrush:{jp:'ヘアブラシ',aka:['hairbrushes','hair brush'],made:'plastic',is:['pink'],fits:['fancy'],kg:.1,
   color:'#ff7fa8',height:102,width:63,draw(o,t,f){part(0,-4,.5,()=>{path([-6,0,-5,-46,5,-46,6,0],f,3);oval(0,-74,24,32,f);oval(0,-74,17,25,'#ffd9e4',2.4);for(const y of [-90,-78,-66,-56])for(const x of [-8,0,8])oval(x,y,1.8,1.8,ink,0)})}},
- toilet:{jp:'トイレ・べん器',aka:['toilets','potty'],made:'stone',is:['white','clean'],fits:['refreshing'],kg:40,does:['surface'],top:46,
+ toilet:{jp:'トイレ・べん器',aka:['toilets','potty'],made:'stone',is:['white','clean'],kg:40,does:['surface'],top:46,
   color:'#f7fbff',height:103,width:50,draw(o,t,f){path([-44,-46,-44,-92,-16,-92,-16,-46],f);path([-48,-92,-12,-92,-12,-101,-48,-101],f,3);path([-24,-84,-16,-84,-16,-78,-24,-78],'#c9d3dc',2);cut('M-44 -46L38 -46Q42 -22 14 -14L18 0 -30 0 -28 -14Q-44 -24 -44 -46Z',f);cut('M-20 -54Q10 -60 42 -52Q46 -44 38 -44L-20 -44Z',f,3);cut('M-24 -50Q-26 -92 -12 -96Q0 -92 -6 -52Z','#d4e6f0',3);cut('M-28 -38Q-24 -26 -12 -20',null,3,rim)}},
  'toilet paper':{jp:'トイレットペーパー',aka:['toilet roll'],made:'paper',is:['white','soft'],fits:['lovely'],kg:.1,does:['rolls'],
   color:'#fffdf8',height:67,width:45,draw(o,t,f){cut('M-28 -56L22 -56L22 -8Q-4 2 -28 -8Z',f);path([22,-50,40,-48,44,0,26,-2,22,-12],f,3);for(const y of [-34,-18])line([24,y,42,y+1],1.6);oval(-3,-56,25,9,f);oval(-3,-56,9,3.6,'#c9a07a',2.6);cut('M-20 -44L-20 -14',null,3,shade)}},
