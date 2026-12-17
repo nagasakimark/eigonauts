@@ -64,6 +64,8 @@ const outcomes={
   o.x=clamp(o.x+Math.sign(source.x-o.x)*Math.min(gap-55,40/Math.sqrt(Math.max(1,mass(o)))),55,widths[room]-55)
  }
 }
+// Heat that is part of a room, such as the bakery's brick oven.
+const fixedHeat={10:{x:384,heat:62}}
 const list=words=>words?words.split(' '):[]
 const reactions=reactionTable.map(r=>({...r,on:list(r.on),not:list(r.not),near:list(r.near),unless:list(r.unless)}))
 const feelings=reactions.filter(r=>r.feels),changes=reactions.filter(r=>!r.feels)
@@ -129,6 +131,8 @@ function environment(list){
    if(h>heat){heat=h;hotGap=gap}
    if(h<chill){chill=h;coldGap=gap}
   }
+  const hearth=fixedHeat[room]
+  if(hearth&&hearth.heat>heat&&Math.abs(o.x-hearth.x)<185&&floor-o.y<120){heat=hearth.heat;hotGap=Math.max(30,Math.abs(o.x-hearth.x))}
   // Between hot and cold, the closer one counts for more.
   if(heat&&chill)hotGap<coldGap?chill*=hotGap/coldGap:heat*=coldGap/hotGap
   results.push([o,null,heat+chill])

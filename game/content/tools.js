@@ -18,7 +18,7 @@ words('Tools','tool',{
    strip(-8,-77,16,78,'#be773e');cut('M-34 -88L12 -90 35 -75 11 -79 5 -64 -31 -65Z',f)
   })
  }},
- toolbox:{jp:'工具箱',aka:['tool box','tool','tools','repair kit','tool kit'],made:'metal',kg:8,does:['surface'],
+ toolbox:{jp:'工具箱',aka:['tool box','tool','tools','repair kit','tool kit'],made:'metal',fits:['hiding'],kg:8,does:['surface'],
   color:'#94b3c7',height:95,width:54,draw(o,t,f,dance){
   strip(-19,-76,38,24,'#69554f');strip(-47,-59,94,58,red,-2)
   strip(-51,-59,102,25,'#f9784b',-2);strip(-8,-39,16,21,gold)

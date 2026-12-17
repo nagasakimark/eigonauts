@@ -17,7 +17,7 @@ function blotches(w,h,n,fill,r,ring){
  }
 }
 // The colour each effect pulls every fill toward, how strongly, and how light the darkest part becomes. See tint() in palette.js.
-const shadeTone={cold:['#c4e8ff',.76,.7],frozen:['#b2e4fb',.76,.7],snowy:['#e6f2fa',.3],warm:['#ffab63',.26],hot:['#ff6238',.56],
+const shadeTone={cooked:['#b8682c',.3],cold:['#c4e8ff',.76,.7],frozen:['#b2e4fb',.76,.7],snowy:['#e6f2fa',.3],warm:['#ffab63',.26],hot:['#ff6238',.56],
  burning:['#6a3430',.55],sick:['#a4c24c',.64],dirty:['#8d6543',.4],wet:['#4a7cc6',.26],angry:['#ff5b41',.3],nervous:['#d3e1f6',.42]}
 // Marks painted on top.
 const shaders={
@@ -30,6 +30,7 @@ const shaders={
  frozen(w,h){wash(w,h,[[0,'rgba(255,255,255,.4)'],[.4,'rgba(255,255,255,.1)'],[1,'rgba(60,140,220,.2)']])},
  snowy(w,h){wash(w,h,[[0,'rgba(255,255,255,.85)'],[.16,'rgba(255,255,255,.7)'],[.2,'rgba(255,255,255,0)'],[1,'rgba(255,255,255,0)']])},
  warm(){},
+ cooked(){},
  hot(w,h,t){wash(w,h,[[0,'rgba(255,190,60,.1)'],[1,`rgba(226,30,14,${.3+.08*Math.sin(t*5)})`]])},
  burning(w,h){wash(w,h,[[0,'rgba(44,28,32,0)'],[1,'rgba(44,28,32,.5)']])},
  sick(w,h){blotches(w,h,9,'rgba(112,104,36,.6)',8,'rgba(82,66,30,.45)');blotches(w*.8,h*.9,7,'rgba(150,98,44,.55)',4.6)},

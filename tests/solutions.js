@@ -41,7 +41,7 @@
  for(const plant of Object.keys(plants))for(const method of ['sun','rain','water','watering can','sprinkler','fertilizer','gardener','hose','cloud','soil'])win(8,[plant,method])
  win(8,['growing seed']);reject(8,['big tree'])
  win(9,[],()=>enter('flying',player))
- win(9,['living flying desk']);reject(9,['flying box'])
+ win(9,['living flying desk']);win(9,['flying box']);win(9,['airplane']);reject(9,['moon'])
  win(10,[],a=>enter('fixed',a));win(10,['robot'])
  reject(10,['broken robot'])
  for(const mod of ['','working','repaired','fix','not broken'])win(10,[],a=>enter(mod,a))
@@ -96,7 +96,7 @@
  for(const n of ['rose','flower','tulip','sunflower'])win(4,['red '+n]);reject(4,['red tree'])
  win(4,['rose']);win(4,['tulip']);reject(4,['sunflower']);reject(4,['blue rose'])
  win(5,[],a=>enter('strong',a));win(5,[],()=>enter('',bag))
- for(const w of ['strong man','elephant','car','superhero','cart'])win(5,[w]);reject(5,['cat']);reject(5,['man'])
+ for(const w of ['strong man','elephant','car','superhero','cart'])win(5,[w]);reject(5,['cat']);win(5,['man']);reject(5,['rock'])
  for(const mod of ['tiny','small','flying','light'])win(5,[],()=>enter(mod,bag))
  for(const name of nouns){
   // Floating balloons need to be brought into the same vertical range.
@@ -105,19 +105,19 @@
  }
  // Lantern Lane, by name.
  const at=id=>friends.indexOf(friend[id])
- const lane={hill:'car|elephant|wheelchair|helicopter|superhero|horse|bus|strong man|taxi|balloon|elevator',lights:'light|big light|fireworks|lamp|fire|moon|star|candle|lantern|flashlight|shiny rock|sun|car|firefly|smartphone',
-  laundry:'sun|fan|hair dryer|fire|stove|towel|hot rock|oven',photo:'kitten|puppy|cat|panda|rabbit|cute rock|teddy bear|penguin|cute monster',  'big-dog':'bone|meat|ball|bread|toy|fish',
-  ghost:'friend|cat|boy|ghost|robot|teacher',bath:'water|soap|towel|bath|pool|hose|rain|washing machine|brush',
-  'warm-up':'hot pack|hot pot|pillow|stove|sweater|coat|fire|tea|hot chocolate|kotatsu|scarf|sun|ramen|quilt',noise:'headphones',baby:'toy|teddy bear|milk|cat|music|singer|mother|balloon|ball'}
+ const lane={hill:'nurse|father|chair|robot|trampoline|car|elephant|wheelchair|helicopter|superhero|horse|bus|strong man|taxi|balloon|elevator',lights:'rainbow|dragon|camera|robot|train|light|big light|fireworks|lamp|fire|moon|star|candle|lantern|flashlight|shiny rock|sun|car|firefly|smartphone',
+  laundry:'t-shirt|dress|coat|washing machine|air conditioner|sun|fan|hair dryer|fire|stove|towel|hot rock|oven',photo:'flower|cake|tiny lion|happy rock|idol|clown|fox|puppy|cat|panda|rabbit|cute rock|teddy bear|penguin|cute monster',  'big-dog':'police officer|zookeeper|music|bed|robot|bone|meat|ball|bread|toy|fish',
+  ghost:'teddy bear|doll|snowman|friend|cat|boy|ghost|robot|teacher',bath:'vet|nurse|fire fighter|water|soap|towel|bath|pool|hose|rain|washing machine|brush',
+  'warm-up':'cat|hat|curry and rice|pizza|bed|hot pack|hot pot|pillow|stove|sweater|coat|fire|tea|hot chocolate|kotatsu|scarf|sun|ramen|quilt',noise:'headphones|water|mother|teacher|pillow|box|bed',bake:'bread|pizza|steak|rice ball|carrot|fish',duet:'bird|idol|radio|mother|music|smartphone',dance:'tv|smartphone|bird|dancer|clown',fix:'scientist|programmer|doctor|computer|tape',cool:'juice|watermelon|hat|tree|milk|pool',drink:'pool|watermelon|rain|ice cream|lemonade',flyer:'duck|witch|helicopter|superhero|airplane',kite:'stairs|giraffe|monkey|tall desk|trampoline|huge cat|elevator',snack:'flower|salad|rice ball',bag:'father|police officer|robot|soccer player|train',baby:'cookie|clown|ice cream|bird|robot|toy|teddy bear|milk|cat|music|singer|mother|balloon|ball'}
  for(const [id,list] of Object.entries(lane))for(const w of list.split('|')){if(parse(w))win(at(id),[w]);else if(!/monster/.test(w))throw Error('missing word '+w)}
  for(const pair of [['bread','toaster'],['potato','microwave'],['bread','oven'],['egg','fire'],['fish','fire'],['potato','hot rock'],['corn','stove'],['meat','oven']])win(at('bake'),pair)
- for(const pair of [['cake','present'],['balloon','candle'],['ice cream','flower']])win(at('birthday'),pair)
- for(const [id,w] of [['hill','cat'],['hill','apple'],['lights','apple'],['lights','broken lamp'],['laundry','water'],['laundry','apple'],['photo','rock'],['big-dog','desk'],['ghost','apple'],['bath','apple'],['bath','dirty dog'],['warm-up','ice'],['warm-up','fan'],['noise','apple'],['baby','rock'],['bake','bread'],['birthday','cake']])reject(at(id),[w])
- reject(at('birthday'),['cake','cake'])
+ for(const pair of [['cake','present'],['balloon','candle'],['ice cream','flower'],['book','hat'],['cat','music'],['pizza','juice'],['soccer ball','friend']])win(at('birthday'),pair)
+ for(const [id,w] of [['hill','cat'],['hill','apple'],['lights','apple'],['lights','broken lamp'],['laundry','water'],['laundry','apple'],['photo','rock'],['big-dog','desk'],['ghost','apple'],['bath','apple'],['bath','dirty dog'],['warm-up','ice'],['warm-up','fan'],['noise','apple'],['baby','rock'],['bake','rock'],['photo','desk'],['duet','apple'],['fix','apple'],['dance','apple'],['cool','rock'],['drink','rock'],['laundry','wet t-shirt'],['birthday','cake']])reject(at(id),[w])
+ reject(at('birthday'),['cake','cake']);start(at('baby'));enter('angry',friend.baby);tick(2);assert(!reward,'an angry baby is not cheered up')
  const props=belongings
  for(const [id,w] of [['laundry','dry'],['laundry','hot'],['big-dog','friendly'],['big-dog',''],['big-dog','sleepy'],['big-dog','small'],['bath','clean'],['bath',''],['noise','quiet'],['noise','broken'],['noise','silent']])win(at(id),[],()=>enter(w,props[id]))
  win(at('noise'),[],()=>{props.noise.off=true});win(at('noise'),[],()=>{props.noise.x=300});win(at('big-dog'),[],()=>{props['big-dog'].x=2600})
- for(const [id,w] of [['hill','young'],['hill','strong'],['hill','flying'],['lights','shiny'],['photo','cute'],['big-dog','brave'],['warm-up','hot'],['warm-up',''],['baby','happy'],['baby','']])win(at(id),[],a=>enter(w,a))
+ for(const [id,w] of [['hill','young'],['hill','strong'],['hill','flying'],['lights','shiny'],['photo','cute'],['big-dog','brave'],['warm-up','hot'],['warm-up',''],['baby','happy'],['baby',''],['cool','windy'],['fix','new'],['hill','bouncy'],['kite','bouncy']])win(at(id),[],a=>enter(w,a))
  // A finished request stays finished after leaving, with its belongings put right.
  assert(restoreWorld({version:3,room:12,stars:['noise','laundry','big-dog'],badges:[],words:[]}))
  assert.equal(room,12);assert.equal(count(),3);assert(props.noise.off&&!has(props.laundry,'wet')&&!has(props['big-dog'],'scary')&&has(props.bath,'dirty'))

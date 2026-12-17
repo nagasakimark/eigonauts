@@ -25,12 +25,20 @@ const kinds={
 // becomes is the usual result for that material. See game/changes.js.
 const burnsAway={burn:'ash'}
 const materials={
- skin:{soaks:true},leaf:{soaks:true,burns:true,becomes:burnsAway},fruit:{},meat:{},bread:{soaks:true},
+ skin:{soaks:true},leaf:{soaks:true,burns:true,becomes:burnsAway},fruit:{becomes:{cook:'+cooked'}},meat:{becomes:{cook:'+cooked'}},bread:{soaks:true},
  wood:{soaks:true,burns:true,becomes:burnsAway},paper:{soaks:true,burns:true,becomes:burnsAway},fabric:{soaks:true,burns:true,becomes:burnsAway},
  metal:{metal:true},glass:{},plastic:{},rubber:{},stone:{},soil:{soaks:true},cloud:{},star:{},
  ice:{melts:28,rest:0,becomes:{melt:'water'}},cream:{melts:28,rest:0,becomes:{melt:'+melted'}},liquid:{freezes:0,becomes:{freeze:'+frozen'}}
 }
 // Every ability a word can have. The meaning is for people. The checker rejects any other spelling.
+// What a word is good for. Requests read these. They never cause a reaction, so add them freely to any word.
+const purposes={
+ song:'sings, or plays a song',media:'plays music or shows',reach:'helps somebody get up high',refreshing:'cools somebody down',
+ clever:'could work out how to mend something',walkhelp:'helps somebody who finds walking hard',lovely:'cute to look at',companion:'a friend, though not alive',
+ warming:'warms somebody up',fun:'something to play with or enjoy',sport:'for sports',heal:'good for somebody sick',fancy:'makes somebody look nice',
+ hiding:'somebody could hide in or behind it',space:'goes to space, or is already there',fishing:'a fish, or helps catch one',crossing:'gets somebody over water',
+ speedy:'fast, or makes somebody fast',alarm:'wakes a sleeper'
+}
 const traits={
  alive:'thinks, moves, dances and feels',plant:'grows with water, sun or care',edible:'food for most characters',
  fruit:'food',root:'food',leaf:'food for grazing animals',seafood:'food',snack:'food',meat:'food',dairy:'food mice and cats love',drink:'ends thirst',

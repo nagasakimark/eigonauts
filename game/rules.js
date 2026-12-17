@@ -11,6 +11,7 @@ const breaks=['instrument','music','repair','irrigate','cultivate','rain','sunli
 const sizeByWeight=w=>w.kg>=150?['big']:w.kg<=5?['small']:[]
 const natural=new Map(Object.entries(catalog).map(([name,w])=>[name,[...w.is||[],...w.kind==='person'?[]:sizeByWeight(w)]]))
 function inborn(o){
+ if(o===player)return [] // the player only counts for what a student adds
  const taken=new Set(o.mods.map(m=>axes.get(m)))
  return natural.get(o.name).filter(w=>!taken.has(axes.get(w)))
 }
@@ -40,6 +41,7 @@ function compiled(o){
  const tags=new Set(baseFacts.get(o.name))
  if(o.off)for(const key of ['music','glow'])tags.delete(key)
  for(const w of inborn(o))tags.add(w)
+ for(const w of o===player?[]:catalog[o.name].fits||[])if(!tags.has('broken')&&(!o.off&&!tags.has('quiet')||w!=='song'&&w!=='media'))tags.add(w)
  for(const m of o.mods){
   tags.add(m)
   for(const effect of effects[m]||[])tags.add(effect)

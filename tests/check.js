@@ -1,7 +1,7 @@
 // Rejects incomplete or misspelled words, rules and quests before they can reach a student. Loaded by run.cjs.
 {
  const faults=[],say=(who,what)=>faults.push(' ✗ '+who+': '+what)
- const fields=new Set('group kind jp aka made kg does eats likes heat carries seat sound color height width moves draw rig face looks write speed inside top worn becomes is'.split(' '))
+ const fields=new Set('group kind jp aka made kg does eats likes heat carries seat sound color height width moves draw rig face looks write speed inside top worn becomes is fits'.split(' '))
  const meanings={}
  for(const [name,w] of Object.entries(catalog)){
   const bad=what=>say(name,what)
@@ -71,6 +71,7 @@
  }
  // Inborn words are adjectives, and people are only built from pieces that exist.
  for(const [name,w] of Object.entries(catalog)){
+  for(const m of w.fits||[])if(!purposes[m])say(name,'fits "'+m+'", which is not in purposes')
   for(const a of w.is||[])if(!axes.has(a))say(name,'is "'+a+'", which is not an adjective')
   const k=w.looks
   if(!k)continue

@@ -19,6 +19,7 @@ Object.assign(lexicon,{
  Speed:{fast:'速い',slow:'遅い'},
  Temperature:{warm:'暖かい',hot:'熱い・暑い',cold:'冷たい・寒い'},
  Feelings:{happy:'うれしい',sad:'悲しい',angry:'おこった',tired:'つかれた',excited:'わくわくした',surprised:'おどろいた',nervous:'きんちょうした',sleepy:'ねむい',hungry:'おなかがすいた',full:'おなかがいっぱいの'},
+ Cooking:{cooked:'料理した'},
  Volume:{quiet:'静かな',loud:'うるさい'},
  Weight:{heavy:'重い',light:'軽い'},
  Needs:{thirsty:'のどがかわいた',sick:'具合が悪い'},

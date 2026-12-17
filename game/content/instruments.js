@@ -4,7 +4,7 @@ words('Instruments','instrument',{
   color:gold,height:84,width:52,draw(o,t,f,dance){
   box(-48,-63,96,61,f);for(let j=-4;j<4;j++)box(j*11,-39,11,29,cream,1,2);for(let j of [-3,-2,0,1,2])box(j*11-3,-39,7,15,ink,0,0)
  }},
- drum:{jp:'たいこ',aka:['taiko','bass drum','snare drum'],made:'wood',is:['yellow'],kg:5,sound:'drum',
+ drum:{jp:'たいこ',aka:['taiko','bass drum','snare drum'],made:'wood',fits:['alarm'],is:['yellow'],kg:5,sound:'drum',
   color:gold,height:84,width:52,draw(o,t,f,dance){
   box(-34,-52,68,50,f);path([-33,-45,-17,-6,0,-45,17,-6,33,-45],null,3);oval(0,-49,34,10,cream)
  }},
@@ -50,7 +50,7 @@ words('Instruments','instrument',{
   color:'#9cbace',height:108,width:44,draw:(...a)=>pipeRig(...a)},
  saxophone:{jp:'サックス',aka:['sax'],made:'metal',is:['yellow'],kg:3,sound:'wind',
   color:gold,height:102,width:67,draw:(...a)=>brassRig(...a)},
- trumpet:{jp:'トランペット',made:'metal',is:['yellow'],kg:1,sound:'wind',
+ trumpet:{jp:'トランペット',made:'metal',fits:['alarm'],is:['yellow'],kg:1,sound:'wind',
   color:gold,height:102,width:67,draw:(...a)=>brassRig(...a)},
  trombone:{jp:'トロンボーン',made:'metal',is:['yellow'],kg:2,sound:'wind',
   color:gold,height:102,width:67,draw:(...a)=>brassRig(...a)},
@@ -91,11 +91,11 @@ words('Instruments','instrument',{
    path([-17,-67,-7,-60,4,-66,17,-60,16,-52,-5,-54,-16,-57],gold,2)
   })
  }},
- cymbals:{jp:'シンバル',aka:['cymbal'],made:'metal',is:['yellow'],kg:3,
+ cymbals:{jp:'シンバル',aka:['cymbal'],made:'metal',fits:['alarm'],is:['yellow'],kg:3,
   color:gold,height:93,width:61,draw(o,t,f,dance){
   shellPair(gold,'#ed9939')
  }},
- bell:{jp:'ベル',made:'metal',is:['yellow'],kg:2,
+ bell:{jp:'ベル',made:'metal',fits:['alarm'],is:['yellow'],kg:2,
   color:gold,height:93,width:61,draw(o,t,f,dance){
   strip(-8,-91,16,49,'#9a4e32');oval(0,-10,10,9,ink,2)
   cut('M-37 -15Q-26 -21 -25 -48Q-2 -80 23 -52Q26 -20 40 -14Z',gold)
@@ -105,7 +105,7 @@ words('Instruments','instrument',{
   color:gold,height:93,width:61,draw(o,t,f,dance){
   shellPair('#b15435',red,true)
  }},
- 'drum set':{jp:'ドラムセット',aka:['drum kit','drums','drumset'],made:'metal',kg:35,sound:'drum',
+ 'drum set':{jp:'ドラムセット',aka:['drum kit','drums','drumset'],made:'metal',fits:['alarm'],kg:35,sound:'drum',
   color:gold,height:93,width:61,draw(o,t,f,dance){
   bongoPair()
   oval(0,-30,32,30,cream,4);star(0,-30,14,red);line([46,-4,44,-79]);oval(42,-79,22,6,gold,2,-.14)

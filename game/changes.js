@@ -19,7 +19,7 @@ function become(o,event){
  const result=resultOf(o.name,event),fixed=!loose(o)||o.bag
  if(!result||result===o.name||changeEvents[event].hurts&&facts(o).has('alive'))return false
  if(result[0]==='+'){
-  if(has(o,result.slice(1)))return false
+  if(has(o,result.slice(1))||inborn(o).includes(result.slice(1)))return false
   lose(o,...changeEvents[event].drops);gain(o,result.slice(1))
  }else{
   if(fixed)return false // story characters and the quest bag keep their names
