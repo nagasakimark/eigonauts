@@ -13,6 +13,7 @@ The 4,104 source lines contain 4,077 distinct English keys. This is primarily an
 | File | Use |
 |---|---|
 | [Inventory](inventory.csv) | Filter by primary use, family, evidence, possible aliases or secondary roles. Source lines are one-based. |
+| [Scribblenauts words](scribblenauts-words.csv) | The part of the inventory that suits elementary students. Each row says whether the word has its own drawing or is a nickname for another word. Weapons, body parts, places, medical terms, alcohol and real names were left out. |
 | [Coverage](coverage.csv) | Estimate the addressable vocabulary per family and see how much is provisional. |
 | [Modifiers](adjectives.csv) | Compare Japanese glosses, effects, applicability, conflicts, puzzle uses and priorities. Filter by reusable system to plan a batch. |
 | [Actions](actions.csv) | Shortlist of verbs. Exact means the spelling occurs. Some entries are predominantly nouns. Related forms are string matches only. |

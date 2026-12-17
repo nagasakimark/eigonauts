@@ -115,12 +115,17 @@ function corrections(raw,editing){
  const s=normalize(raw).trim()
  if(!/^[a-z '-]+$/.test(s)||s.length<3)return []
  const tokens=s.split(' '),out=new Map()
+ // Letters to change, add, drop or swap with a neighbour.
  function distance(a,b){
-  let row=Array.from({length:b.length+1},(_,i)=>i)
-  for(const char of a){
+  let above=null,row=Array.from({length:b.length+1},(_,i)=>i)
+  for(let j=0;j<a.length;j++){
    const next=[row[0]+1]
-   for(let i=0;i<b.length;i++)next.push(Math.min(next[i]+1,row[i+1]+1,row[i]+Number(char!==b[i])))
-   row=next
+   for(let i=0;i<b.length;i++){
+    let d=Math.min(next[i]+1,row[i+1]+1,row[i]+Number(a[j]!==b[i]))
+    if(above&&i&&a[j]===b[i-1]&&a[j-1]===b[i])d=Math.min(d,above[i-1]+1)
+    next.push(d)
+   }
+   above=row;row=next
   }
   return row[b.length]
  }
@@ -128,8 +133,9 @@ function corrections(raw,editing){
   const limit=bad.length<5?1:2
   for(const w of candidates){
    if(Math.abs(w.length-bad.length)>limit)continue
-   const score=distance(bad,w)
-   if(!score||score>limit)continue
+   const gap=distance(bad,w)
+   if(!gap||gap>limit)continue
+   const score=gap+(aliases[w]?.5:0)-(w.startsWith(bad)||w.endsWith(bad)?.3:0)
    const key=aliases[w]||w,text=[...before,key,...after].join(' ')
    if(!parse(text)&&!axes.has(key))continue
    if(!out.has(text)||out.get(text).score>score)out.set(text,{text,score,gloss:japanese[key]})
@@ -137,7 +143,7 @@ function corrections(raw,editing){
  }
  for(let i=0;i<tokens.length;i++){
   const prefix=tokens.slice(0,i)
-  if(!editing)consider(tokens.slice(i).join(' '),forms,prefix,[])
+  if(!editing)consider(tokens.slice(i).join(' '),nearest,prefix,[]) // textbook words first when two are equally close
   if(!axes.has(tokens[i])){
    consider(tokens[i],adjectives,prefix,tokens.slice(i+1))
    break

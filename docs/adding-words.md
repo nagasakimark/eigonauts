@@ -1,6 +1,6 @@
 # Adding words
 
-This page is all you need to read. Do not open inventory.csv or the other game files to add words.
+This page is all you need to read. Do not open inventory.csv, scribblenauts-words.csv or the other game files to add words.
 Work in batches of 20 to 30 related words. `node tests/next-words.cjs 30` lists the next ones, most common first.
 The ranked textbook list is `docs/word-queue.csv`. No proper nouns.
 
@@ -42,11 +42,12 @@ Add it to the matching file in `game/content/`. Nothing else needs editing.
 Draw each word for itself. A student learns the word from the picture, so do not recolour another object.
 Feet or base at y = 0, up is negative, facing right. Use `f` for the main colour so colour adjectives work.
 
-Helpers: `cut(path,fill,line)`, `path(points,fill,line)`, `line(points,width)`, `oval(x,y,rx,ry,fill,line,turn)`,
+Helpers: `cut(path,fill,line)`, `path(points,fill,line)`, `line(points,width,colour)`, `oval(x,y,rx,ry,fill,line,turn)`, `hoop(x,y,rx,ry,width,colour)` for an empty ring,
 `strip(x,y,w,h,fill)`, `box(x,y,w,h,fill,corner)`, `crest(x,y,r,fill,sides)`, `star(x,y,r,fill)`,
 `part(x,y,turn,()=>{})`, `leafPair(x,y,scale)`. Colours: ink, cream, gold, red, mint, shade, rim, or a hex string.
 
-Shared pieces: `birdLegs`, `ripples`, `bigCat`, `grazer` and `spots` in `animal-heads.js`, and `roadWheel`, `tracks`, `siren`, `foodBowl`, `foodPlate` and `hotSteam` in `paper.js`.
+Shared pieces: `birdLegs`, `ripples`, `bigCat`, `grazer` and `spots` in `animal-heads.js`, and `roadWheel`, `tracks`, `siren`, `foodBowl`, `foodPlate`, `hotSteam` and `fruitTree(f,'apple')` in `paper.js`.
+For a thin coloured wire or handle, draw it twice: a thick `line` in ink, then a thinner one in the colour.
 When a line is coloured with `c.strokeStyle`, wrap the colour in `tint()`, or a student's "blue" will miss it.
 
 Animals share the four-legged body. Give a new one a `rig` line like the others **and its own head** with
@@ -65,16 +66,16 @@ Everyone shares one body, dressed like a paper doll from `game/wardrobe.js`. A n
 
 - hair: `[style, colour]`. messy short side bob fringe curly spiky swept balding none long straight bun topBun ponytail pigtails wild.
 - top, sleeve, legs, skirt, shoes, skin: colours. size: 0.6 for a baby, 1.07 for a tall man.
-- wear (costumes): ribs fishTail smokeTail kimono lamellar tabard singlet mawashi tutu vstripes ragged pelt bolt number skis flippers sleevelessFur batWings shell tanks.
+- wear (costumes): ribs fishTail smokeTail kimono lamellar tabard singlet mawashi tutu vstripes ragged pelt bolt number skis flippers sleevelessFur batWings shell tanks horse goatLegs ribbonSash robe drape pads padded grass lei chainVest pack quiver veilBack parachutePack.
 - wear: round vneck collar tie bow scarf neckerchief beads medal coat jacket apron overalls vest hivis buttoned cape armour spacesuit
   hood neckwrap stripes stripesDown band reflect belt sash pocket badge wingsPin epaulettes flower heart starred text paint sparkle fur
   pawprint tooth cross stethoscope measure strap randoseru backpack airpack skates shorts socks.
 - hat: cap officer hardhat fire straw sun chef pleated beret nurse mirror headband hachimaki hairband ribbon clip flower garland crown tiara
   beanie press pillbox headphones helmet goggles pencil mask hood.
-  wizard pirate knight kabuto kappa horns viking cowboy elf sailor topHat deerstalker bikeHelmet antennae turban halo witch swimcap goggles.
-- face: pointEars wolf fangs tusks longNose beak skull warts stitches eyepatch shades scuba alienEyes.
+  wizard pirate knight kabuto kappa horns viking cowboy elf sailor topHat deerstalker bikeHelmet antennae turban halo witch swimcap goggles nemes cowl bee football sombrero veil maid kerchief miner bowler bull visor.
+- face: pointEars wolf fangs tusks longNose beak skull warts stitches eyepatch shades scuba alienEyes oneEye robotEye mesh monocle beauty snout mime.
 - face: glasses roundGlasses moustache beard longBeard freckles blush earrings surgical brows.
-- holds: flask cane medicine paints blocks pickaxe briefcase suitcase gamepad laptop lens clipboard mic bouquet feed loaf pointer ladle book
+- holds: flask cane medicine paints blocks pickaxe briefcase suitcase gamepad laptop lens clipboard mic bouquet feed loaf pointer ladle book bow heartBow stopPaddle foil pan boxes hooks brush turntable news cue
   mirror ball club, or any word in the game with a size, such as `['violin',.6]`.
 
 A hat or uniform should show the job at a glance. Add a piece to the wardrobe only when nothing there fits, and give it a colour so other jobs can use it.
