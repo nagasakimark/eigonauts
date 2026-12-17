@@ -60,9 +60,9 @@ for(const word of nouns){
  if(!aliases[plural]&&!catalog[plural])aliases[plural]=word
 }
 const forms=[...nouns,...Object.keys(aliases)].sort((a,b)=>b.length-a.length)
-// Suggestions list textbook words first, then the shortest match.
+// Suggestions list textbook words first, then words before their nicknames, then the shortest match.
 const schoolWords=new Set(Object.values(textbook).flat())
-const nearest=[...forms].reverse().sort((a,b)=>schoolWords.has(aliases[b]||b)-schoolWords.has(aliases[a]||a))
+const nearest=[...forms].reverse().sort((a,b)=>schoolWords.has(aliases[b]||b)-schoolWords.has(aliases[a]||a)||!!catalog[b]-!!catalog[a])
 // "yellow green tea" is green tea that is yellow, not yellow-green tea.
 const twoWordColour=(pattern,second)=>new RegExp('\\b'+pattern+'[ -]'+second+'\\b(?! (?:'+forms.filter(f=>f.startsWith(second+' ')).map(f=>f.slice(second.length+1)).join('|')+')\\b)','g')
 const yellowGreen=twoWordColour('yellow','green'),lightBlue=twoWordColour('(?:light|sky)','blue')

@@ -12,7 +12,9 @@ function face(o,y){
  else moodMouth(o,0,y+9,7)
 }
 function part(x,y,r,draw){c.save();c.translate(x,y);c.rotate(r);draw();c.restore()}
-const line=(pts,w=3)=>path(pts,null,w)
+function stroke(w,q){c.lineWidth=w;c.strokeStyle=q===ink?ink:tint(q);c.stroke()}
+function line(pts,w=3,q=ink){c.beginPath();for(let i=0;i<pts.length;i+=2)c.lineTo(pts[i],pts[i+1]);stroke(w,q)}
+function hoop(x,y,a,b,w=4,q=ink){c.beginPath();c.ellipse(x,y,a,b,0,0,7);stroke(w,q)}
 function star(x,y,r,f=gold){
  let pts=[];for(let i=0;i<10;i++){let t=i*Math.PI/5,l=i%2?r*.56:r;pts.push(x+Math.sin(t)*l,y-Math.cos(t)*l)}
  path(pts,f,3)
