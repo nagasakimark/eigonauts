@@ -71,7 +71,8 @@ const outcomes={
  },
  rouse(o){if(loose(o)&&!o.bag){lose(o,'sleepy');o.joy=1.5;react(o,'surprised',1.6);if(facts(o).has('human'))say(o,'I’m awake!')}},
  rest(o){lose(o,'sleepy','tired');o.joy=2},
- scare(o,source){if(source!==gear.ride){o.afraid=true;o.threat=source}},
+ // An animal from a request that is finished is everybody's friend, like the bear that woke up.
+ scare(o,source){if(source!==gear.ride&&!(source.bag&&friends.some(f=>f.done&&belongings[f.id]===source))){o.afraid=true;o.threat=source}},
  pull(o,source){
   const gap=Math.abs(o.x-source.x)
   if(!loose(o)||o.bag||equipped(o)||gap<=55)return
