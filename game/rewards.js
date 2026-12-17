@@ -30,7 +30,7 @@ function drawReward(){
 }
 function doorCue(exit){
  const x=exit.x,near=Math.abs(player.x-x)<155
- if(exit.to>=3){
+ if(exit.to>=3&&exit.to!==areaOf(exit.to).start){
   const tasks=friends.filter(o=>o.room===exit.to)
   tasks.forEach((o,i)=>star(x-21+42*i,202,17,o.done?gold:'#a28479'))
  }

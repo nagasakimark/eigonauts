@@ -1,8 +1,8 @@
 const roomArt={3:musicRoom,4:roofGarden,5:labRoom,6:lunchRoom,7:gymRoom,8:studioRoom}
-function roomBase(base,shadow,boards,tiles){
+function roomBase(base,shadow,boards,tiles,sign='CLASS'){
  wall(base,shadow,boards)
  floorboards(tiles||'#dba166',W,!!tiles)
- door(130,564,'CLASS')
+ door(130,564,sign)
 }
 function musicRoom(){
  roomBase('#e8b980','#a97152','#914836')

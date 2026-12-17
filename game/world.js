@@ -1,5 +1,7 @@
 function burst(x,y){for(let i=0;i<17;i++)particles.push({x,y,vx:Math.random()*500-250,vy:-Math.random()*360,life:1})}
 function solve(o){
+ questBy[o.id].finish?.(o,belongings[o.id])
+ o.mood=o.trying=null
  o.done=true;focusNPC=o;reward={source:o,time:0};keys={};dest=route=drag=null;player.walk=false;
  particles=[];saveWorld()
 }
@@ -23,7 +25,8 @@ function approach(o){
  if(!o)return
  route=o;dest=o.to!=null?o.x:o.x+(player.x>o.x?132:-132)
 }
-function count(){return friends.filter(o=>o.done).length}
+// Stars in the area being visited.
+function count(){return starsIn(areaOf(room))}
 function update(dt){
  if(scene==='map'){clock+=dt;return}
  if(reward){advanceReward(dt);return}
@@ -65,7 +68,7 @@ function update(dt){
  for(let o of local){
  if(o.id==='kite'&&o.done&&!airborne(o))o.y=Math.min(floor,o.y+dt*165)
  if(scene==='school'&&loose(o)&&!equipped(o)&&o!==drag?.o&&!has(o,'flying')&&o.name==='balloon'&&friend.kite.met&&!friend.kite.done&&Math.abs(o.x-538)<188){o.x=609;o.y=friend.kite.y-145}
- if(o.bag&&!airborne(o)&&friend.bag.done&&drag?.o!==o){o.x=1102;o.y=573}
+ if(o===bag&&!airborne(o)&&friend.bag.done&&drag?.o!==o){o.x=1102;o.y=573}
  }
  for(let p of particles){p.life-=dt;p.x+=p.vx*dt;p.vy+=dt*725;p.y+=p.vy*dt}
  particles=particles.filter(p=>p.life>0)

@@ -53,21 +53,22 @@ function menu(o,target=null){
  if(o.id!=null)add('Talk','話す',()=>approach(o))
  if(target)dropActions(o,target,add)
  contextual(o,add)
- if(loose(o)&&!o.bag){
-  if(airborne(o)&&facts(o).has('alive')&&!equipped(o)){
+ // Somebody's belongings can be petted and switched, but not removed.
+ if(loose(o)){
+  if(airborne(o)&&!o.bag&&facts(o).has('alive')&&!equipped(o)){
    const moving=o.flight?.roam
    add(moving?'Hover here':'Fly around',moving?'ここでうかぶ':'飛びまわる',()=>{
     hover(o,o.x,o.y);o.flight.roam=!moving
    })
   }
   if(kindOf(o)==='animal'&&closeTo(player,o,235))add('Pet','なでる',()=>{
-   o.joy=3;o.mods=o.mods.filter(m=>m!=='sad');o.dir=player.x<o.x?-1:1
+   o.joy=3;o.mods=o.mods.filter(m=>m!=='sad'&&!(o.bag&&m==='scary'));o.dir=player.x<o.x?-1:1
   })
   if(facts(o).has('instrument'))add('Play music','演奏する',()=>playInstrument(o))
   if(facts(o).has('switchable')&&!has(o,'broken')){
    add(o.off?'Turn on':'Turn off',o.off?'つける':'とめる',()=>{o.off=!o.off})
   }
-  add('Remove','消す',()=>discard(o))
+  if(!o.bag)add('Remove','消す',()=>discard(o))
  }
  }
  dialog.showModal();dialog.scrollTop=0;list.firstChild.focus()

@@ -50,8 +50,10 @@ function mapArt(){
  house(634,406,1.1,'#f26940','#ffeaae',true)
  house(550,410,.58,'#e45a39','#ffe9a5')
  house(699,397,.58,'#e45a39','#ffe9a5')
+ // Lantern Lane climbs the hill above the meadow.
+ house(431,314,.65,'#4d5f8f','#f0b48c');house(494,275,.55,'#a5485a','#f2c48c')
+ for(const [x,y] of [[398,318],[462,292],[468,318],[522,276]]){line([x,y,x,y-26],2);oval(x,y-30,6,8,'#ff6a4d',1.8)}
  c.save();c.filter='grayscale(1)'
- house(431,314,.65,red,cream);house(494,275,.55,red,cream)
  house(710,211,.68,red,cream);house(769,233,.46,mint,cream)
  // The neighbouring pins are silhouettes of the orchard, tram district and harbour.
  for(let j=0;j<5;j++)cut('M'+(14+j*18)+' 311l65 -58 20 2 -65 61Z','#888',1)
@@ -81,7 +83,7 @@ function mapArt(){
   for(let i=0;i<3;i++)box(x+i*13,366,6,11,cream,0,0)
  }
  c.restore()
- for(const [x,y] of [[440,246],[742,151],[866,333],[1135,180],[1050,492],[114,160]]){
+ for(const [x,y] of [[742,151],[866,333],[1135,180],[1050,492],[114,160]]){
   oval(x,y,20,21,'#65757b',3);box(x-8,y-12,16,19,'#677574',7,2)
   box(x-11,y-3,22,15,cream,3,2);oval(x,y+4,2,3,ink,0)
  }
@@ -107,12 +109,13 @@ function townMap(){
  plaque(107,663,154,49,'世界地図',gold,21)
  plaque(640,54,363,67,'Windmill Town',gold,35)
  plaque(87,53,130,58,'←  もどる',cream,21)
- plaque(1170,53,170,58,'★  '+count()+' / '+friends.length,cream,26)
- pin(301,319,true,taught);pin(627,211,taught,false)
+ plaque(1170,53,170,58,'★  '+friends.filter(o=>o.done).length+' / '+friends.length,cream,26)
+ pin(301,319,true,taught);pin(627,211,taught,starsIn(areas.school)===friendsOf(areas.school).length);pin(462,214,taught,starsIn(areas.lane)===friendsOf(areas.lane).length)
  plaque(317,505,227,54,taught?'もう一度 れんしゅう':'① はじめの草原',taught?cream:gold,22)
- plaque(630,454,239,55,'② 風車の学校',taught?gold:'#e0e1d7',23)
+ plaque(652,454,239,55,'② 風車の学校',taught?gold:'#e0e1d7',23)
+ plaque(448,357,226,46,'③ ちょうちん通り',taught?gold:'#e0e1d7',20)
  label('工事中',1135,372,20)
- plaque(640,663,661,59,clock<noteUntil?mapNote:taught?'学校をえらんで、自由に遊ぼう！':'① の草原をタップして、遊び方をおぼえよう！',cream,25)
+ plaque(640,663,661,59,clock<noteUntil?mapNote:taught?'行きたい場所をえらんで、自由に遊ぼう！':'① の草原をタップして、遊び方をおぼえよう！',cream,25)
 }
 
 const regions=[

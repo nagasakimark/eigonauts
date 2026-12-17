@@ -1,6 +1,6 @@
 // Things that travel. "inside" draws the rider behind the bodywork. "seat" is where the rider's feet go.
 words('Vehicles','thing',{
- car:{jp:'車',aka:['auto','automobile'],made:'metal',is:['red'],kg:1100,does:['rolls'],carries:400,seat:14,speed:2,inside:true,
+ car:{jp:'車',aka:['auto','automobile'],made:'metal',is:['red'],kg:1100,does:['rolls','glow'],carries:400,seat:14,speed:2,inside:true,
   color:'#e8553f',height:98,width:104,moves:true,draw(o,t,f){
   path([22,-58,40,-96,48,-94,36,-56],'#a5dcec',3)
   cut('M-100 -20L-97 -50Q-88 -62 -62 -62L-52 -74 -38 -74 -32 -60 28 -60Q84 -58 98 -42L101 -18Z',f)
@@ -9,7 +9,7 @@ words('Vehicles','thing',{
   oval(91,-38,8,9,'#fff2a8',3);strip(-101,-44,10,12,gold,0,2.4);strip(84,-22,20,8,'#c9d3dc',0,2.4)
   for(const x of [-60,58]){oval(x,-19,20,19,ink,3);part(x,-19,o.walk?o.x/19:0,()=>{oval(0,0,10,10,'#c9d3dc',2);line([-7,0,7,0],2);line([0,-7,0,7],2)})}
  }},
- bus:{jp:'バス',aka:['buses','school bus'],made:'metal',is:['yellow'],kg:8000,does:['rolls'],carries:3000,seat:118,speed:1.7,
+ bus:{jp:'バス',aka:['buses','school bus'],made:'metal',is:['yellow'],kg:8000,does:['rolls','glow'],carries:3000,seat:118,speed:1.7,
   color:gold,height:132,width:124,moves:true,draw(o,t,f){
   cut('M-120 -18L-120 -116Q-118 -130 -102 -130L86 -132Q106 -130 112 -100L122 -66 122 -18Z',f);path([-120,-52,119,-54,121,-40,-120,-38],red,2.4)
   cut('M-120 -32L122 -32 122 -18 -120 -18Z',shade,0);cut('M-112 -112Q-112 -123 -100 -124L-20 -125',null,4,rim)
@@ -18,14 +18,14 @@ words('Vehicles','thing',{
   path([-48,-143,14,-145,16,-131,-47,-129],cream,2.6);oval(115,-42,6,8,cream,2.6)
   for(const x of [-70,72]){oval(x,-20,23,20,ink,3);part(x,-20,o.walk?o.x/20:0,()=>{oval(0,0,11,10,'#c9d3dc',2);line([-8,0,8,0],2)})}
  }},
- truck:{jp:'トラック',aka:['lorry'],made:'metal',kg:5000,does:['rolls'],carries:3000,seat:104,speed:1.6,
+ truck:{jp:'トラック',aka:['lorry'],made:'metal',kg:5000,does:['rolls','glow'],carries:3000,seat:104,speed:1.6,
   color:'#4f9ccf',height:122,width:122,moves:true,draw(o,t,f){
   path([-118,-116,38,-120,42,-30,-116,-28],cream);path([-116,-46,41,-48,42,-30,-116,-28],shade,0);star(-40,-78,17,red);line([-104,-108,20,-111],3)
   cut('M44 -24L44 -86Q46 -96 60 -96L86 -96Q98 -94 104 -68L118 -58 120 -22Z',f);path([58,-86,84,-86,96,-62,58,-60],'#a5dcec',3);path([62,-83,72,-83,66,-64,61,-64],'#ffffff99',0)
   path([46,-38,119,-38,120,-22,44,-24],shade,0);strip(-118,-32,164,10,'#5b6173');oval(113,-44,6,7,'#fff2a8',2.6);line([64,-50,74,-50],3)
   for(const x of [-82,-34,84]){oval(x,-19,20,19,ink,3);part(x,-19,o.walk?o.x/19:0,()=>{oval(0,0,9,9,'#c9d3dc',2);line([-7,0,7,0],2)})}
  }},
- train:{jp:'電車',aka:['railway'],made:'metal',kg:30000,does:['rolls'],carries:9000,seat:112,speed:2.2,
+ train:{jp:'電車',aka:['railway'],made:'metal',kg:30000,does:['rolls','glow'],carries:9000,seat:112,speed:2.2,
   color:'#58b368',height:126,width:134,moves:true,draw(o,t,f){
   cut('M-131 -20L-130 -112Q-128 -120 -116 -120L74 -121Q112 -118 126 -70Q132 -44 130 -20Z',cream)
   cut('M-131 -54L129 -54Q131 -38 130 -20L-131 -20Z',f,3);path([-131,-34,130,-34,130,-20,-131,-20],shade,0);cut('M-122 -113L72 -114',null,3,'#ffffff')
@@ -61,14 +61,14 @@ words('Vehicles','thing',{
   path([8,-44,-34,-6,-10,-5,44,-42],'#4f8fc4');for(const x of [10,62]){line([x,-24,x,-8],3.5);oval(x,-7,8,7,ink,2)}
   oval(113,-50,6,8,gold,3);c.globalAlpha*=.55;oval(120,-50,4,28+6*Math.sin(t*30),cream,1.6);c.globalAlpha/=.55
  }},
- van:{jp:'バン',aka:['minivan'],made:'metal',is:['green'],kg:1800,does:['rolls'],carries:900,seat:108,speed:1.8,
+ van:{jp:'バン',aka:['minivan'],made:'metal',is:['green'],kg:1800,does:['rolls','glow'],carries:900,seat:108,speed:1.8,
   color:'#7bb661',height:120,width:108,moves:true,draw(o,t,f){
   cut('M-103 -18L-102 -104Q-100 -118 -84 -118L48 -119Q64 -118 74 -92L84 -70Q102 -66 103 -46L104 -18Z',f);path([-103,-32,104,-32,104,-18,-103,-18],shade,0);cut('M-92 -104Q-90 -110 -80 -110L40 -111',null,3.6,rim)
   path([-90,-102,-44,-103,-43,-68,-89,-66],'#a5dcec',3);path([-34,-103,8,-104,9,-68,-33,-67],'#a5dcec',3);path([20,-104,46,-104,64,-68,21,-68],'#a5dcec',3);path([27,-100,37,-100,30,-72,25,-72],'#ffffff88',0)
   line([14,-64,14,-24],2.4);line([-38,-64,-38,-24],2.4);strip(-30,-54,13,5,cream,0,2);path([-101,-48,103,-50,103,-43,-101,-41],cream,0);oval(97,-52,6,7,'#fff2a8',2.8)
   for(const x of [-62,62]){oval(x,-19,21,19,ink,3);part(x,-19,o.walk?o.x/19:0,()=>{oval(0,0,10,10,'#c9d3dc',2);line([-7,0,7,0],2);line([0,-7,0,7],2)})}
  }},
- taxi:{jp:'タクシー',aka:['cab'],made:'metal',is:['yellow'],kg:1300,does:['rolls'],carries:500,seat:84,speed:2,
+ taxi:{jp:'タクシー',aka:['cab'],made:'metal',is:['yellow'],kg:1300,does:['rolls','glow'],carries:500,seat:84,speed:2,
   color:'#ffc93c',height:112,width:106,moves:true,draw(o,t,f){
   path([-16,-94,16,-95,18,-110,-18,-109],cream,3);label('TAXI',0,-97,13,red)
   cut('M-101 -20L-99 -50Q-90 -58 -66 -60L-44 -90Q-38 -95 -26 -95L26 -96Q38 -96 46 -86L64 -60Q96 -56 101 -40L102 -18Z',f);path([-100,-31,102,-31,102,-18,-101,-20],shade,0)
@@ -97,16 +97,16 @@ words('Vehicles','thing',{
   color:'#e8604a',height:118,width:112,moves:true,draw(o,t,f){
   path([-30,-62,-104,-74,-108,-64,-30,-40],f);part(-104,-70,t*14,()=>{path([-3,-20,3,-20,3,20,-3,20],'#9fb2c0',2)});path([-110,-76,-98,-92,-92,-72],f,3);cut('M-40 -54Q-36 -88 10 -88Q62 -86 68 -48Q66 -22 20 -20Q-34 -20 -40 -54Z',f);cut('M22 -80Q58 -76 62 -46L26 -44Z','#a5dcec',3);path([-18,-74,8,-76,10,-46,-18,-46],'#a5dcec',3);line([-28,-14,56,-14],5);line([-12,-22,-14,-14],4);line([36,-22,40,-14],4);cut('M56 -14Q68 -14 70 -24',null,5);path([4,-100,14,-100,16,-86,2,-86],'#4a4558',3);const r=Math.abs(Math.cos(t*16));oval(9,-104,30+72*r,4,'#dfe6ea',2.4);oval(9,-104,6,6,gold,2.4)
  }},
- motorcycle:{jp:'オートバイ',aka:['motorbike'],made:'metal',is:['blue'],kg:180,does:['rolls'],carries:220,seat:48,speed:2.1,
+ motorcycle:{jp:'オートバイ',aka:['motorbike'],made:'metal',is:['blue'],kg:180,does:['rolls','glow'],carries:220,seat:48,speed:2.1,
   color:'#3f7fd0',height:98,width:80,draw(o,t,f){
   for(const x of [-50,52]){oval(x,-24,24,24,'#3a3f5c',4);oval(x,-24,12,12,'#c9d3dc',3);oval(x,-24,3.6,3.6,ink,0)}
   line([52,-24,34,-78],7);line([52,-24,34,-78],3);line([34,-80,20,-90],7);cut('M-50 -30Q-30 -52 -12 -50L30 -50Q40 -60 30 -70Q6 -74 -4 -56L-58 -60 -66 -50Z',f);path([-60,-62,-6,-60,-4,-52,-56,-52],'#3a3038',3);path([-14,-46,24,-46,20,-18,-10,-18],'#9fb2c0',3);for(const y of [-38,-30])line([-10,y,20,y],2);path([-12,-16,-66,-12,-66,-4,-10,-8],'#c9d3dc',2.6);oval(42,-70,9,9,'#ffe98a',3)
  }},
- rocket:{jp:'ロケット',aka:['spaceship','space ship'],made:'metal',is:['white'],kg:2500,does:['lift'],carries:800,seat:60,speed:2.4,inside:true,
+ rocket:{jp:'ロケット',aka:['spaceship','space ship'],made:'metal',is:['white'],kg:2500,does:['lift','glow'],carries:800,seat:60,speed:2.4,inside:true,
   color:'#f3f1e6',height:176,width:60,moves:true,draw(o,t,f){
   for(const i of [-1,1])path([i*24,-70,i*56,-20,i*52,-8,i*20,-28],red);part(0,-18,0,()=>{const k=1+.14*Math.sin(t*20);cut(`M-14 0Q-12 ${12*k} 0 ${17*k}Q12 ${12*k} 14 0Z`,'#ff9a30',2.6)});cut('M0 -174Q36 -130 30 -70L22 -20L-22 -20L-30 -70Q-36 -130 0 -174Z',f);cut('M0 -174Q22 -146 27 -124Q0 -134 -27 -124Q-22 -146 0 -174Z',red,3);oval(0,-94,16,16,'#8ed3ea',4);cut('M-8 -98Q-4 -105 3 -105',null,2.6,'#ffffff');path([-29,-60,29,-60,27,-48,-27,-48],'#4f8fc4',2);path([-5,-44,6,-44,5,-12,-5,-12],red,3)
  }},
- ufo:{jp:'ユーフォー',write:'UFO',made:'metal',is:['green'],kg:900,does:['lift','sky'],carries:500,seat:34,speed:2.2,inside:true,
+ ufo:{jp:'ユーフォー',write:'UFO',made:'metal',is:['green'],kg:900,does:['lift','sky','glow'],carries:500,seat:34,speed:2.2,inside:true,
   color:'#8fd6a4',height:88,width:92,moves:true,draw(o,t,f){
   for(const x of [-40,40])line([x,-20,x*1.2,-2],4);cut('M-36 -46Q-34 -86 0 -86Q34 -86 36 -46Z','#bfeaf5',3.6);part(0,-50,0,()=>{oval(0,-8,14,15,'#b9de3a',2.8);for(const x of [-5,6])oval(x,-9,3,5,ink,0)});cut('M-90 -36Q-60 -56 0 -56Q60 -56 90 -36Q60 -12 0 -12Q-60 -12 -90 -36Z',f);cut('M-84 -32Q0 -14 84 -32Q56 -12 0 -12Q-56 -12 -84 -32Z',shade,0);for(let i=0;i<5;i++)oval(-56+i*28,-32+Math.abs(i-2)*-2.4,6,5,Math.sin(t*6+i*1.3)>0?gold:red,2.2)
  }}

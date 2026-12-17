@@ -3,8 +3,8 @@ const kindOf=o=>catalog[o.name].kind
 const effects={singing:['music'],dancing:['rhythm'],living:['alive'],flying:['airborne','portable'],
  small:['portable'],light:['portable'],tiny:['portable'],giant:['tall'],huge:['tall'],
  kind:['friendly'],gentle:['friendly'],funny:['friendly'],smart:['repair'],angry:['scary'],round:['rolls'],
- delicious:['edible','snack'],high:['airborne'],fun:['friendly'],sunny:['sunlight'],rainy:['rain'],windy:['wind']}
-const breaks=['instrument','music','repair','irrigate','cultivate','rain','sunlight','lift','climbable','rhythm']
+ delicious:['edible','snack'],shiny:['glow'],burning:['glow'],high:['airborne'],fun:['friendly'],sunny:['sunlight'],rainy:['rain'],windy:['wind']}
+const breaks=['instrument','music','repair','irrigate','cultivate','rain','sunlight','lift','climbable','rhythm','glow']
 // What a thing is like without being told, such as a red apple or a tiny ant.
 // These count for quests and reactions but never show as its adjectives.
 // A student's own word of the same kind wins, so a blue rose is not red.
@@ -38,7 +38,7 @@ function compiled(o){
  const old=cacheFacts.get(o)
  if(old&&old.off===o.off&&old.name===o.name&&old.mods.length===o.mods.length&&old.mods.every((m,i)=>m===o.mods[i]))return old
  const tags=new Set(baseFacts.get(o.name))
- if(o.off)tags.delete('music')
+ if(o.off)for(const key of ['music','glow'])tags.delete(key)
  for(const w of inborn(o))tags.add(w)
  for(const m of o.mods){
   tags.add(m)
@@ -50,6 +50,7 @@ function compiled(o){
   if(tags.has('edible'))tags.add('drink')
   for(const key of ['edible','snack','surface','rolls','climbable'])tags.delete(key)
  }
+ if(tags.has('quiet'))tags.delete('music')
  if(tags.has('frozen'))for(const key of ['water','irrigate','music'])tags.delete(key)
  if(tags.has('smart')&&!tags.has('alive'))tags.delete('repair')
  if(tags.has('hard'))tags.delete('burns')
@@ -59,6 +60,8 @@ function compiled(o){
  if(tags.has('burning')&&!tags.has('alive'))tags.add('flame')
  const heat=heatOf(o,tags)
  if(heat<0)tags.add('cooling')
+ if(heat>=20)tags.add('cozy')
+ if(tags.has('hot')||tags.has('warm'))tags.add('warmed')
  if(tags.has('cold')||tags.has('cool'))tags.add('cooled')
  if(tags.has('heavy'))tags.delete('lift')
  // Story characters wait at their posts. Anything heavy or bouncy comes down to the ground.

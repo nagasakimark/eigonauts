@@ -12,13 +12,13 @@ words('Garden','thing',{
   color:gold,height:232,width:80,draw(o,t,f,dance){
   tree(0,0,.66)
  }},
- flower:{jp:'花',kind:'plant',made:'leaf',is:['yellow'],kg:0.05,does:['flower','wearable'],
+ flower:{jp:'花',kind:'plant',made:'leaf',is:['yellow'],kg:0.05,does:['flower','wearable','party'],
   color:gold,height:84,width:52,draw(o,t,f,dance){
   path([0,0,0,-53],null,6);for(let r=0;r<6;r++)oval(20*Math.cos(r*1.047),-54+20*Math.sin(r*1.047),12,12,f);oval(0,-54,13,13,cream)
  }},
  sunflower:{jp:'ひまわり',kind:'plant',made:'leaf',is:['yellow'],kg:0.3,does:['flower','wearable'],
   color:'#81bd4a',height:112,width:48,moves:true,draw:(...a)=>plantRig(...a)},
- rose:{jp:'バラ',kind:'plant',made:'leaf',is:['red'],kg:0.05,does:['flower','wearable'],
+ rose:{jp:'バラ',kind:'plant',made:'leaf',is:['red'],kg:0.05,does:['flower','wearable','party'],
   color:'#81bd4a',height:112,width:48,moves:true,draw:(...a)=>plantRig(...a)},
  tulip:{jp:'チューリップ',kind:'plant',made:'leaf',is:['red'],kg:0.05,does:['flower','wearable'],
   color:'#81bd4a',height:112,width:48,moves:true,draw:(...a)=>plantRig(...a)},
@@ -36,7 +36,7 @@ words('Garden','thing',{
  }},
  rain:{jp:'雨',aka:['rain cloud','raincloud','rainfall','rainstorm'],made:'cloud',is:['blue'],kg:200,does:['sky','rain'],
   color:'#a3c6da',height:128,width:65,moves:true,draw:(...a)=>cloudRig(...a)},
- sun:{jp:'太陽',aka:['sunlight','sunshine'],made:'star',is:['yellow'],kg:1000,does:['sky','sunlight'],heat:25,
+ sun:{jp:'太陽',aka:['sunlight','sunshine'],made:'star',is:['yellow'],kg:1000,does:['sky','sunlight','glow'],heat:25,
   color:gold,height:102,width:53,moves:true,draw(o,t,f,dance){
   part(0,-51,t*.29,()=>{
    for(let i=0;i<10;i++)part(0,0,i*.628,()=>path([-9,-32,4,-51,11,-30],'#ff9a30',2))

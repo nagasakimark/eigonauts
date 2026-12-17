@@ -113,7 +113,7 @@ function drawEntity(o,layer){
  c.save();c.scale(wide,high)
  if(has(o,'melted')&&!live){
   oval(0,-6,48,8,f,2);oval(10,-8,15,2,cream,0)
- }else if(o.bag){box(-22,-72,44,24,'#a56544');box(-43,-59,86,58,'#a76542');box(-42,-58,84,29,'#d89655');box(-7,-34,14,15,gold)
+ }else if(o.look==='case'){box(-22,-72,44,24,'#a56544');box(-43,-59,86,58,'#a76542');box(-42,-58,84,29,'#d89655');box(-7,-34,14,15,gold)
  }else if(word.rig)quadruped(o,t,f,dance)
  else if(p){
   const k=o!==player&&word.looks.size||1

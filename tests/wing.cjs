@@ -6,7 +6,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
   const errors=[];p.on('pageerror',e=>errors.push(e.message))
   p.setDefaultTimeout(6500)
   await p.goto(process.argv[2]||require('url').pathToFileURL(require('path').resolve('index.html')).href)
-  await p.waitForFunction(()=>scene==='title'&&friends.length===18)
+  await p.waitForFunction(()=>scene==='title'&&friends.length>=18)
   const click=(x,y)=>p.mouse.click(x,y)
   const shot=async name=>{
    if(process.argv[2])return

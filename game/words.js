@@ -19,6 +19,7 @@ Object.assign(lexicon,{
  Speed:{fast:'速い',slow:'遅い'},
  Temperature:{warm:'暖かい',hot:'熱い・暑い',cold:'冷たい・寒い'},
  Feelings:{happy:'うれしい',sad:'悲しい',angry:'おこった',tired:'つかれた',excited:'わくわくした',surprised:'おどろいた',nervous:'きんちょうした',sleepy:'ねむい',hungry:'おなかがすいた',full:'おなかがいっぱいの'},
+ Volume:{quiet:'静かな',loud:'うるさい'},
  Weight:{heavy:'重い',light:'軽い'},
  Needs:{thirsty:'のどがかわいた',sick:'具合が悪い'},
  Traits:{strong:'力の強い',friendly:'やさしい',scary:'こわい',brave:'勇気のある',invisible:'見えない',magnetic:'磁石の力がある',waterproof:'水を通さない'},
@@ -69,7 +70,7 @@ function combine(list,word,toggle=false){
  return out
 }
 const adjectiveNames={repaired:'fixed',working:'fixed',repair:'fixed',fix:'fixed',grown:'growing',grow:'growing',sprouting:'growing',little:'small',large:'big',enormous:'giant',quick:'fast',grey:'gray',golden:'gold',colourful:'colorful',pretty:'beautiful',tasty:'delicious',yummy:'delicious',
- scared:'nervous',mad:'angry',clever:'smart',naughty:'bad',mischievous:'bad',elderly:'old',icy:'frozen',soaked:'wet',sing:'singing',dance:'dancing',fly:'flying',jump:'bouncy',jumping:'bouncy',bounce:'bouncy',bouncing:'bouncy',run:'fast',running:'fast',melting:'melted',melt:'melted',freeze:'frozen',burn:'burning',smile:'happy',cry:'sad',crying:'sad',mini:'tiny',muscle:'strong',colour:'colorful',color:'colorful',rainbow:'colorful'}
+ scared:'nervous',mad:'angry',clever:'smart',naughty:'bad',mischievous:'bad',elderly:'old',icy:'frozen',soaked:'wet',sing:'singing',dance:'dancing',fly:'flying',jump:'bouncy',jumping:'bouncy',bounce:'bouncy',bouncing:'bouncy',run:'fast',running:'fast',melting:'melted',melt:'melted',freeze:'frozen',burn:'burning',smile:'happy',cry:'sad',crying:'sad',mini:'tiny',muscle:'strong',noisy:'loud',silent:'quiet',bright:'shiny',colour:'colorful',color:'colorful',rainbow:'colorful'}
 function parse(text){
  const s=normalize(text).trim(),form=selected&&axes.has(s.split(' ').at(-1))?null:nounForm(s)
  const name=form?(aliases[form]||form):selected?.name

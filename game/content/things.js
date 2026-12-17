@@ -79,11 +79,11 @@ words('Things','thing',{
   color:gold,height:84,width:52,moves:true,draw(o,t,f,dance){
   box(-18,-12,36,12,f);oval(0,-44,34,34,cream);for(let j=0;j<3;j++){let r=(o.off||has(o,'broken')?0:t*12)+j*2.094;oval(15*Math.cos(r),-44+15*Math.sin(r),13,6,f,2,r)}
  }},
- balloon:{jp:'風船',made:'rubber',is:['red'],kg:0.01,does:['lift'],
+ balloon:{jp:'風船',made:'rubber',is:['red'],kg:0.01,does:['lift','party'],
   color:red,height:84,width:52,draw(o,t,f,dance){
   path([0,0,6,-23,0,-41],null,2);oval(0,-66,28,34,f)
  }},
- star:{jp:'星',made:'star',is:['yellow'],kg:1,does:['wearable'],
+ star:{jp:'星',made:'star',is:['yellow'],kg:1,does:['wearable','glow'],
   color:gold,height:84,width:52,draw(o,t,f,dance){
   star(0,-38,40,f)
  }},
@@ -138,7 +138,7 @@ words('Things','thing',{
   for(const x of [-46,44]){oval(x,-12,12,12,'#3a3f5c',3);oval(x,-12,4.6,4.6,cream,2)}
   path([-54,-22,22,-20,24,-10,-50,-12],f,3);path([20,-14,30,-12,44,-102,34,-104],f,3);line([40,-100,28,-108],8);line([40,-100,54,-100],8);oval(27,-108,5,5,red,2);path([-58,-28,-38,-30,-34,-22,-56,-20],'#9fb2c0',2.4)
  }},
- kite:{jp:'たこ',made:'paper',is:['red'],kg:0.2,does:['lift','toy'],
+ kite:{jp:'たこ',made:'paper',is:['red'],kg:0.2,does:['lift','toy','party'],
   color:red,height:124,width:44,moves:true,draw(o,t,f){
   const s=3*Math.sin(t*3);cut(`M4 -44Q${18+s} -32 ${-4+s} -22Q${-18-s} -12 6 0`,null,2.4);for(const [x,y] of [[8+s/2,-31],[-6+s/2,-15]]){path([x,y,x-12,y-7,x-11,y+7],gold,2.2);path([x,y,x+12,y-7,x+11,y+7],gold,2.2)}
   path([0,-122,38,-84,2,-40,-38,-82],f);path([-38,-82,0,-122,0,-82,2,-40],gold,0);path([0,-122,38,-84,2,-40,-38,-82],null,4);line([0,-122,2,-40,0,-122],2.4);line([-38,-82,38,-84],2.4);path([0,-122,38,-84,2,-40,-38,-82,0,-122],null,4)
@@ -170,7 +170,7 @@ words('Things','thing',{
   color:'#d3a15f',height:150,width:30,draw(o,t,f){
   cut('M0 -148Q8 -100 -2 -60T4 -8',null,13);cut('M0 -148Q8 -100 -2 -60T4 -8',null,7.6,f);for(let i=0;i<9;i++)line([-3+3*Math.sin(i),-138+i*14,5+3*Math.sin(i),-132+i*14],1.8);cut('M-22 -4Q-24 -18 0 -18Q24 -18 22 -4Q0 6 -22 -4Z',f);cut('M-14 -6Q0 -13 14 -6',null,2.4);oval(1,-112,9,8,f,3);oval(-1,-62,9,8,f,3)
  }},
- candle:{jp:'ろうそく',made:'plastic',is:['white'],kg:0.1,does:['flame'],heat:20,
+ candle:{jp:'ろうそく',made:'plastic',is:['white'],kg:0.1,does:['flame','party'],heat:20,
   color:'#fff3da',height:104,width:34,moves:true,draw(o,t,f){
   cut('M-32 -8Q-34 2 0 2Q34 2 32 -8Q0 -16 -32 -8Z',gold);path([-15,-64,15,-66,16,-7,-16,-6],f);cut('M-15 -64Q-16 -44 -10 -44Q-6 -44 -6 -56Q2 -36 6 -52Q10 -46 15 -50L15 -66Z','#ffffff',2.2);line([0,-66,1,-76],3);part(1,-74,.06*Math.sin(t*7),()=>{cut('M0 2Q-13 -8 0 -29Q13 -8 0 2Z','#ff9a30',2.8);cut('M0 0Q-6 -6 0 -16Q6 -6 0 0Z','#ffe98a',0)})
  }},
@@ -209,7 +209,7 @@ words('Things','thing',{
   color:'#d99a55',height:150,width:74,draw(o,t,f){
   for(let i=4;i>=0;i--){const x=-70+i*28,h=30*(i+1);path([x,-h,72,-h,72,0,x,0],f,3);path([x-4,-h-2,74,-h-2,74,-h+6,x-4,-h+6],'#f2c681',2.6);path([x+2,-h+8,x+12,-h+8,x+12,0,x+2,0],shade,0)}
  }},
- bouquet:{jp:'花束',made:'leaf',is:['colorful'],kg:0.4,does:['flower'],
+ bouquet:{jp:'花束',made:'leaf',is:['colorful'],kg:0.4,does:['flower','party'],
   color:'#fff3da',height:96,width:46,draw(o,t,f){
   for(const r of [-.5,-.2,.2,.5])part(0,-30,r,()=>line([0,0,0,-34],4));path([-30,-46,32,-48,8,0,-8,0],f);path([-30,-46,0,-24,32,-48,10,-40,0,-36,-12,-40],rim,0);for(const [x,y,q] of [[-28,-58,red],[-8,-74,'#ff9ac4'],[16,-76,gold],[31,-58,'#b283ec'],[2,-54,red]])blossom(x,y,q,'rose');path([-12,-18,0,-13,12,-19,13,-7,0,-11,-12,-6],red,2.4)
  }}

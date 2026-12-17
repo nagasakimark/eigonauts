@@ -29,12 +29,14 @@ function beginLesson(){
  newField();scene='lesson';step=0;puppy=null
  pupil=fieldObject('girl',1010)
 }
-function enterSchool(){
+// scene 'school' means any real area. A visit starts where the student last was in that area.
+function enterArea(area=areas.school){
  if(!taught)return
  newField()
- restoreWorld(schoolSave)
+ restoreWorld({...schoolSave,room:schoolSave.room in area.rooms?schoolSave.room:area.start})
  scene='school';hint=6
 }
+const enterSchool=()=>enterArea(areas.school)
 function bootJourney(){
  schoolSave=snapshotWorld()
  widths[2]=W;platforms[2]=[]
@@ -47,7 +49,10 @@ function mapClick(x,y){
  if(x<200&&y>624){overview=true;noteUntil=0;return}
  if(y<100&&x<176)return showTitle()
  if(x>185&&x<442&&y>273&&y<552)return beginLesson()
- if(x>499&&x<768&&y>155&&y<498){
+ if(x>375&&x<550&&y>180&&y<352){
+  if(taught)return enterArea(areas.lane)
+  mapNote='まずは ① の草原で遊び方をおぼえよう！'
+ }else if(x>499&&x<768&&y>155&&y<498){
   if(taught)return enterSchool()
   mapNote='まずは ① の草原で遊び方をおぼえよう！'
  }else mapNote='ここは まだ工事中だよ。'

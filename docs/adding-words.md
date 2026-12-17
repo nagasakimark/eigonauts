@@ -121,3 +121,16 @@ while a student is typing. It has no word lists to browse, so students think of 
 Add one entry to `game/quests.js` with a new `id`. Stars are saved by id, so quests can be added or moved freely.
 Never rename an id. `needs` names the picture in the asker's bubble. `towards` lists facts that are a good start, so the asker looks
 interested and not confused. Each request needs its own character.
+
+A request can have its own thing or animal: `prop:{name,x,mods}`. It stays in the room and cannot be removed.
+A goal can offer several ways at once: `selfAny` (the asker gains one of these), `prop` (a test on the belonging), and `near` or `any`
+(something close has all, or one, of these traits). Write traits and never word names, so every new word joins in by itself.
+`finish(o,prop)` puts things right after the star, and again when a student comes back.
+
+## Adding an area
+
+1. Add it to `areas` in `game/areas.js` with the next free room numbers, and its widths and platforms in `game/quests.js`.
+2. Join its rooms with `linkRooms` in `game/school.js`, and give each room name Japanese in `portalNames`.
+3. Draw each room and put it in `roomArt`, as `game/lane.js` does. Read docs/art-direction.md first.
+4. Add a pin in `game/atlas.js` and `mapClick` in `game/journey.js`.
+5. Copy `tests/lane.cjs` for the new area, and list likely answers, good and bad, in `tests/solutions.js`.

@@ -100,8 +100,9 @@ $('form').onsubmit=e=>{
 function starBook(){
  keys={};drag=dest=route=selected=null
  dialog.className='stars'
- $('#title').textContent='★  '+count()+' / '+friends.length+'   School stars'
- $('#subject').textContent='学校のおねがい'
+ const area=areaOf(room),total=friendsOf(area).length
+ $('#title').textContent='★  '+count()+' / '+total+'   '+area.name+' stars'
+ $('#subject').textContent=area.jp+'のおねがい'
  $('form').style.display='none';$('#tabs').hidden=$('#matches').hidden=true
  $('p').textContent='部屋を選んで、おねがいをタップするとヒントが読めるよ。'
  const tabs=$('#tabs'),list=$('div')
@@ -118,9 +119,8 @@ function starBook(){
    card.append(title,tip);list.append(card)
   }
  }
- for(const [i,key] of ['YARD','CLASS',null,...wing].entries()){
-  if(!key)continue
-  const group=friends.filter(o=>o.room===i),b=document.createElement('button')
+ for(const [id,key] of Object.entries(area.rooms)){
+  const i=+id,group=friends.filter(o=>o.room===i),b=document.createElement('button')
   b.textContent=(i===room?'▶ ':'')+portalNames[key]+' '+group.filter(o=>o.done).length+'/'+group.length
   b.onclick=()=>page(i,b);tabs.append(b)
   if(i===room)page(i,b)
@@ -138,7 +138,7 @@ function settings(){
  keys={};drag=dest=route=selected=null
  dialog.className='settings'
  $('#title').textContent='Settings  設定'
- $('#subject').textContent='★ '+count()+' / '+friends.length
+ $('#subject').textContent='★ '+friends.filter(o=>o.done).length+' / '+friends.length
  $('form').style.display='none';$('#tabs').hidden=$('#matches').hidden=true
  const list=$('div'),note=$('p')
  function option(text,fn){
@@ -146,14 +146,14 @@ function settings(){
  }
  function home(){
   list.replaceChildren()
-  note.textContent='学校を出ると作ったものは消えます。星とバッジは残ります。'
+  note.textContent='地図にもどると作ったものは消えます。星とバッジは残ります。'
   option('How to play  遊び方',()=>{dialog.close();help()})
   option('Reset stars & badges  星とバッジを消す',()=>confirmReset(false))
   option('Reset everything  すべてリセット',()=>confirmReset(true))
  }
  function confirmReset(all){
   list.replaceChildren()
-  note.textContent=all?'星とバッジを消して、チュートリアルからやり直しますか？':'星とバッジを消して学校をやり直しますか？ チュートリアルの記録は残ります。'
+  note.textContent=all?'星とバッジを消して、チュートリアルからやり直しますか？':'星とバッジを消してやり直しますか？ チュートリアルの記録は残ります。'
   option('Cancel  やめる',home)
   option('Confirm reset  リセットする',()=>{
    resetting=true

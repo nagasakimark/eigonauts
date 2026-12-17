@@ -369,3 +369,12 @@ candle + book -> book becomes ash
 player can ride skateboard
 player can ride motorcycle
 player can climb stairs
+
+# Lantern Lane reactions
+fan + wet shirt -> wet shirt dries
+towel + wet dog -> wet dog dries
+rain + shirt -> shirt gets wet
+soap + dirty cat -> dirty cat gets clean
+quiet radio + boy -> boy does not dance
+loud radio + boy -> boy dances
+oven + bread -> bread becomes toast

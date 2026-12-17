@@ -11,7 +11,7 @@ words('Nature','thing',{
   cut('M-54 -2Q-58 -18 -40 -22Q-38 -38 -20 -36Q-8 -54 10 -44Q26 -48 30 -30Q50 -28 54 -2Z',null)
   for(const [x,y,k] of [[-30,-60,.8],[26,-64,1]])for(let j=0;j<3;j++)part(x,y,j*Math.PI/3+.2,()=>{line([0,-11*k,0,11*k],5.5);c.strokeStyle=tint(cream);c.lineWidth=2.2;c.stroke()})
  }},
- moon:{jp:'月',made:'stone',is:['yellow'],kg:1000,does:['sky'],
+ moon:{jp:'月',made:'stone',is:['yellow'],kg:1000,does:['sky','glow'],
   color:'#ffe27a',height:100,width:46,moves:true,draw(o,t,f){
   part(0,-48,-.22+.04*Math.sin(t),()=>{
    cut('M12 -46Q-40 -42 -42 2Q-38 46 14 45Q32 43 40 32Q4 34 -6 4Q-10 -28 12 -46Z',f);cut('M-38 12Q-26 44 14 45Q32 43 40 32Q0 38 -20 8Z',shade,0)

@@ -8,7 +8,7 @@ const firstBadges={3:'music',4:'garden'}
 // Progress this version does not recognise. It is kept and written back untouched.
 let unknown={stars:[],badges:[],words:[]}
 const initialFriends=friends.map(o=>({...o,mods:[...o.mods]}))
-const initialBag={...bag,mods:[...bag.mods]}
+const initialThings=Object.fromEntries(Object.entries(belongings).map(([id,o])=>[id,{...o,mods:[...o.mods]}]))
 const knownWord=w=>!!catalog[w]||axes.has(w)
 const knownBadge=id=>Object.values(activities).some(a=>a.id===id)
 function snapshotWorld(){
@@ -41,10 +41,10 @@ function restoreWorld(saved){
   const fixed=goalOf(o).without
   if(o.done&&fixed)o.mods=o.mods.filter(m=>m!==fixed)
  })
- reset(bag,initialBag)
- if(friend.bag.done)bag.mods=['light']
- objects=[player,...friends,bag]
- Object.assign(player,{room,x:room?220:255,y:floor,dir:1,mods:[],vx:0,vy:0,grounded:true,flight:null})
+ for(const [id,o] of Object.entries(belongings))reset(o,initialThings[id])
+ for(const o of friends)if(o.done)questBy[o.id].finish?.(o,belongings[o.id])
+ objects=[player,...friends,...Object.values(belongings)]
+ Object.assign(player,{room,x:room===areaOf(room).start?areaOf(room).x:220,y:floor,dir:1,mods:[],vx:0,vy:0,grounded:true,flight:null})
  cam=rainEnd=noteEnd=0;noteIndex=-1
  badges.clear();discovered.clear()
  for(const id of data.badges)if(knownBadge(id))badges.add(id)

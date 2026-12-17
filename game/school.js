@@ -1,5 +1,5 @@
 // Room 2 is the isolated meadow. Entrances hold paired positions in world space.
-const climbingZones=[{room:0,left:845,right:956,top:392,bottom:floor}]
+const climbingZones=[{room:0,left:845,right:956,top:392,bottom:floor},{room:9,left:800,right:880,top:250,bottom:floor}]
 const exits=[]
 function linkRooms(a,x,b,y,forward,back){
  exits.push({from:a,x,to:b,arrival:y,label:forward},{from:b,x:y,to:a,arrival:x,label:back})
@@ -9,9 +9,12 @@ linkRooms(1,1480,3,130,'MUSIC','CLASS')
 linkRooms(1,1870,4,130,'GARDEN','CLASS')
 const wing=['MUSIC','GARDEN','LAB','LUNCH','GYM','ART']
 for(let i=2;i<wing.length;i++)linkRooms(1,1480+i*390,i+3,130,wing[i],'CLASS')
+linkRooms(9,1010,11,130,'HOUSE','STREET')
+linkRooms(9,2230,10,130,'BAKERY','STREET')
+linkRooms(11,1170,12,130,'UPSTAIRS','DOWNSTAIRS')
 const schoolRoom=id=>exits.some(e=>e.from===id)
 const portalNear=(x,range)=>exits.find(e=>e.from===room&&Math.abs(x-e.x)<range)
-const portalNames={SCHOOL:'校舎',YARD:'校庭',MUSIC:'音楽室',GARDEN:'屋上',CLASS:'教室',LAB:'理科室',LUNCH:'食堂',GYM:'体育館',ART:'図工室'}
+const portalNames={SCHOOL:'校舎',YARD:'校庭',MUSIC:'音楽室',GARDEN:'屋上',CLASS:'教室',LAB:'理科室',LUNCH:'食堂',GYM:'体育館',ART:'図工室',HOUSE:'家',STREET:'通り',BAKERY:'パン屋',UPSTAIRS:'２階',DOWNSTAIRS:'１階'}
 let noteEnd=0,noteIndex=-1,rainEnd=0,audioBus
 const badges=new Set() // names, such as 'music'
 const activities={
@@ -57,6 +60,7 @@ function touchFixture(x,y){
  return false
 }
 function roomEffects(){
+ if(room===9)return laneEffects()
  if(room===0){
   for(let j=0;j<8;j++)part((clock*36+j*341)%2640,290+Math.sin(clock+j)*99,clock+j,()=>oval(0,0,7,3,'#ffb5ab',1))
  }
@@ -89,7 +93,7 @@ function schoolSigns(){
  }else if(room===1&&cam>680)plaque(640,52,560,48,'音楽室   ·   屋上   ·   理科室   ·   食堂   ·   体育館   ·   図工室   →',cream,19)
  if(room>=3){
   const local=friends.filter(here)
-  for(let i=0;i<local.length;i++)star(977+49*i,52,21,local[i].done?gold:'#927c80')
+  for(let i=0;i<local.length;i++)star(1027-49*(local.length-1-i),52,21,local[i].done?gold:'#927c80')
   const goal=focusNPC&&goalOf(focusNPC)
   if(goal?.count&&!focusNPC.done){
    const state=new Map(objects.filter(a=>here(a)&&!a.arriving).map(a=>[a,facts(a)]))

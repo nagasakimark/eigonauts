@@ -103,5 +103,24 @@
   const noun=(name==='balloon'?'heavy ':'')+name
   win(2,['cold '+noun]);win(3,['singing '+noun]);win(3,['dancing '+noun])
  }
- console.log('Passed',added,'new and',paths-added,'original star solutions, negative cases, legacy save and all noun/adjective pairs')
+ // Lantern Lane, by name.
+ const at=id=>friends.indexOf(friend[id])
+ const lane={hill:'car|elephant|wheelchair|helicopter|superhero|horse|bus|strong man|taxi|balloon|elevator',lights:'light|big light|fireworks|lamp|fire|moon|star|candle|lantern|flashlight|shiny rock|sun|car|firefly|smartphone',
+  laundry:'sun|fan|hair dryer|fire|stove|towel|hot rock|oven',photo:'kitten|puppy|cat|panda|rabbit|cute rock|teddy bear|penguin|cute monster',  'big-dog':'bone|meat|ball|bread|toy|fish',
+  ghost:'friend|cat|boy|ghost|robot|teacher',bath:'water|soap|towel|bath|pool|hose|rain|washing machine|brush',
+  'warm-up':'hot pack|hot pot|pillow|stove|sweater|coat|fire|tea|hot chocolate|kotatsu|scarf|sun|ramen|quilt',noise:'headphones',baby:'toy|teddy bear|milk|cat|music|singer|mother|balloon|ball'}
+ for(const [id,list] of Object.entries(lane))for(const w of list.split('|')){if(parse(w))win(at(id),[w]);else if(!/monster/.test(w))throw Error('missing word '+w)}
+ for(const pair of [['bread','toaster'],['potato','microwave'],['bread','oven'],['egg','fire'],['fish','fire'],['potato','hot rock'],['corn','stove'],['meat','oven']])win(at('bake'),pair)
+ for(const pair of [['cake','present'],['balloon','candle'],['ice cream','flower']])win(at('birthday'),pair)
+ for(const [id,w] of [['hill','cat'],['hill','apple'],['lights','apple'],['lights','broken lamp'],['laundry','water'],['laundry','apple'],['photo','rock'],['big-dog','desk'],['ghost','apple'],['bath','apple'],['bath','dirty dog'],['warm-up','ice'],['warm-up','fan'],['noise','apple'],['baby','rock'],['bake','bread'],['birthday','cake']])reject(at(id),[w])
+ reject(at('birthday'),['cake','cake'])
+ const props=belongings
+ for(const [id,w] of [['laundry','dry'],['laundry','hot'],['big-dog','friendly'],['big-dog',''],['big-dog','sleepy'],['big-dog','small'],['bath','clean'],['bath',''],['noise','quiet'],['noise','broken'],['noise','silent']])win(at(id),[],()=>enter(w,props[id]))
+ win(at('noise'),[],()=>{props.noise.off=true});win(at('noise'),[],()=>{props.noise.x=300});win(at('big-dog'),[],()=>{props['big-dog'].x=2600})
+ for(const [id,w] of [['hill','young'],['hill','strong'],['hill','flying'],['lights','shiny'],['photo','cute'],['big-dog','brave'],['warm-up','hot'],['warm-up',''],['baby','happy'],['baby','']])win(at(id),[],a=>enter(w,a))
+ // A finished request stays finished after leaving, with its belongings put right.
+ assert(restoreWorld({version:3,room:12,stars:['noise','laundry','big-dog'],badges:[],words:[]}))
+ assert.equal(room,12);assert.equal(count(),3);assert(props.noise.off&&!has(props.laundry,'wet')&&!has(props['big-dog'],'scary')&&has(props.bath,'dirty'))
+ assert(restoreWorld({version:3,room:3,stars:['noise','kite'],badges:[],words:[]}));assert.equal(count(),1)
+ console.log('Passed',added,'new and',paths-added,'original and Lantern Lane star solutions, negative cases, legacy save and all noun/adjective pairs')
 }

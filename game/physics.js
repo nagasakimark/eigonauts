@@ -27,7 +27,8 @@ function bounceOf(o,speed,ground,list){
 function physics(list,dt){
  for(const o of list){
   o.walk=false;o.bounced=false
-  if(equipped(o)||drag?.o===o&&drag.moved)continue
+  if(drag?.o===o&&drag.moved)o.hang=false
+  if(equipped(o)||o.hang||drag?.o===o&&drag.moved)continue
   if(airborne(o)){fly(o,dt);continue}
   const wasFlying=!!o.flight
   o.flight=null

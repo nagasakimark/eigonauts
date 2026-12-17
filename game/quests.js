@@ -20,7 +20,7 @@ const quests=[
   tries:['flower','rose','tulip'],goal:{near:['red','flower']},
   hint:'赤い花を知っているかな？花を作ってから、色を変えてもいいよ。'},
  {id:'bag',needs:'weight',towards:'strong',who:'doctor',x:1150,room:1,says:'My bag is too heavy!',jp:'かばんが重すぎる！',thanks:'Thank you so much!',
-  tries:['strong','car','elephant'],goal:{bag:true},
+  tries:['strong','car','elephant'],goal:{bag:true},prop:{name:'box',x:1000,mods:['heavy'],look:'case'},finish:(o,p)=>{if(has(p,'heavy'))p.mods=['light']},
   hint:'かばんを軽くしたり小さくしたりしよう。力の強い人や動物、車に運んでもらってもいいよ。'},
  {id:'duet',needs:'music',towards:'singing',who:'owl',x:456,room:3,says:'Sing with me!',jp:'いっしょに歌って！',thanks:'What a duet!',
   tries:['singer','singing'],goal:{near:['music'],test:a=>has(a,'singing')||facts(a).has('alive'),height:visible},
@@ -57,19 +57,74 @@ const quests=[
   hint:'ちがう色のものを３つ作ろう。色のことばをつけてもいいよ。'},
  {id:'sizes',needs:'sizes',who:'fox',x:980,room:8,says:'Big and small together!',jp:'大きいものと小さいものを並べて！',thanks:'What a pair!',
   tries:['big','small','box'],goal:{near:[],includeSelf:true,selfTest:a=>size(a)!==1,distinct:sizeWord,count:2},
-  hint:'大きい動物と小さい動物はどうかな？ big や small をつけてもいいよ。'}
+  hint:'大きい動物と小さい動物はどうかな？ big や small をつけてもいいよ。'},
+ // Lantern Lane. Rooms 9 to 12. prop is something or somebody that belongs to the request.
+ {id:'hill',needs:'stairs',who:'grandmother',x:700,room:9,says:'I can’t climb the stairs!',jp:'階段をのぼれないの！',thanks:'Thank you, dear!',
+  tries:['car','elephant','wheelchair'],goal:{selfAny:['young','strong','flying','active','fast'],near:[],radius:240,height:visible,
+   test:a=>(a!==player||has(a,'strong'))&&(canCarry(a,friend.hill)||facts(a).has('lift'))},
+  hint:'乗り物や大きい動物、力の強い人をよんでみよう。おばあさんに元気になることばをつけてもいいよ。'},
+ {id:'lights',needs:'lamp',who:'police officer',x:1230,room:9,says:'It’s too dark!',jp:'暗すぎる！',thanks:'It’s so bright!',
+  tries:['light','fire','moon'],goal:{near:[],any:['glow','flame','sunlight'],selfAny:['glow'],radius:300,height:visible},
+  hint:'光るものは何かな？ lamp（ランプ）や fire（火）、star（星）。shiny（ぴかぴか）もいいね。'},
+ {id:'laundry',needs:'wet',who:'woman',x:1850,room:9,says:'My shirt is wet!',jp:'シャツがぬれているの！',thanks:'It’s dry now!',towards:'heating wind drying',
+  prop:{name:'shirt',x:1990,y:432,hang:true,mods:['wet']},
+  tries:['sun','fan','hair dryer'],goal:{prop:p=>!has(p,'wet')},
+  finish:(o,p)=>{p.mods=['dry']},
+  hint:'シャツをかわかそう。あたたかいものや風が出るものを、シャツの下に置いてみよう。'},
+ {id:'photo',needs:'camera',who:'photographer',x:2580,room:9,says:'Show me something cute!',jp:'かわいいものを見せて！',thanks:'So cute! Click!',
+  tries:['cat','panda','cute'],goal:{near:[],any:['cute'],selfAny:['cute'],radius:260,height:visible},
+  hint:'かわいい動物はだれかな？ cute ということばをつけると、何でもかわいくなるよ。'},
+ {id:'big-dog',needs:'scared',who:'child',x:3080,room:9,says:'That dog is scary!',jp:'あの犬、こわいよ！',thanks:'Good dog!',
+  prop:{name:'dog',x:3260,mods:['big','scary']},
+  tries:['friendly','meat','ball'],goal:{selfAny:['brave','strong'],
+   prop:(p,o,state)=>!has(p,'scary')||['friendly','kind','gentle','sleepy','happy','cute','funny','frozen'].some(m=>has(p,m))||size(p)<1||Math.abs(p.x-o.x)>430||
+    [...state.keys()].some(a=>loose(a)&&!a.bag&&a!==drag?.o&&Math.abs(a.x-p.x)<150&&(accepts(p,a,'hungry')||facts(a).has('toy')))},
+  finish:(o,p)=>{p.mods=['big','happy'];p.joy=3},
+  hint:'犬をタップして scary をはずそう。食べものやおもちゃをあげてもいいし、子どもに brave をつけてもいいよ。'},
+ {id:'ghost',needs:'friend',who:'ghost',x:3690,room:9,says:'I want a friend!',jp:'友だちがほしいな！',thanks:'You are my friend!',
+  tries:['friend','cat','boy'],goal:{near:['alive'],test:a=>!a.afraid&&(a!==player||a.mods.length>0),radius:240,height:visible},
+  hint:'おばけは さびしいんだ。人や動物をよんであげよう。'},
+ {id:'bake',needs:'steam',who:'baker',x:450,room:10,says:'Let’s cook something!',jp:'何か料理しよう！',thanks:'It smells great!',towards:'edible heating',
+  tries:['bread','egg','oven'],goal:{near:[],test:a=>a.did?.cook,radius:330,height:visible},
+  hint:'bread（パン）や egg（たまご）を、fire（火）や oven（オーブン）のとなりに置くと…？'},
+ {id:'birthday',needs:'cake',who:'cousin',x:960,room:10,says:'It’s my birthday!',jp:'今日は ぼくの誕生日！',thanks:'Best birthday ever!',
+  tries:['cake','present','balloon','candle'],goal:{near:[],any:['party'],distinct:a=>a.name,count:2,radius:300,height:visible},
+  hint:'誕生日に うれしいものを２つ出してあげよう。'},
+ {id:'bath',needs:'soap',who:'mother',x:450,room:11,says:'My cat is so dirty!',jp:'ねこが どろだらけなの！',thanks:'Nice and clean!',
+  prop:{name:'cat',x:600,mods:['dirty']},
+  tries:['water','soap','bath'],goal:{prop:p=>!has(p,'dirty')},
+  finish:(o,p)=>{p.mods=['clean'];p.joy=3},
+  hint:'ねこを洗ってあげよう。きれいになるものを、ねこのとなりに置いてみよう。'},
+ {id:'warm-up',needs:'chill',who:'grandfather',x:930,room:11,mods:['cold'],says:'I’m so cold!',jp:'寒いなあ！',thanks:'Nice and warm!',
+  tries:['stove','sweater','tea'],goal:{without:'cold',self:'warmed'},
+  finish:o=>{o.mods=[]},
+  hint:'あたたかいものは何かな？ 服や、あたたかい飲みもの、火でもいいよ。'},
+ {id:'noise',needs:'noise',who:'brother',x:860,room:12,mods:['sleepy'],says:'It’s too noisy!',jp:'うるさくて ねむれない！',thanks:'Good night!',
+  prop:{name:'radio',x:1040,mods:['loud']},
+  tries:['quiet','headphones'],goal:{prop:(p,o)=>!facts(p).has('music')||Math.abs(p.x-o.x)>430,near:[],any:['muffle'],height:visible},
+  finish:(o,p)=>{p.off=true;p.mods=[];o.mods=['sleepy']},
+  hint:'ラジオをタップして、音を止めよう。遠くに動かしても、こわれていてもいいよ。'},
+ {id:'baby',needs:'sad',who:'baby',x:430,room:12,mods:['sad'],says:'Waaah! Waaah!',jp:'えーん！ えーん！',thanks:'Hee hee!',
+  tries:['toy','teddy bear','milk'],goal:{without:'sad',near:[],any:['toy','music','friendly','cute','restful','helper','dairy','party'],height:visible},
+  finish:o=>{o.mods=['happy']},
+  hint:'赤ちゃんが笑うものは何かな？ おもちゃ、音楽、かわいい動物、やさしい人…'}
 ]
 const questBy=Object.fromEntries(quests.map(q=>[q.id,q]))
 const goalOf=o=>questBy[o.id]?.goal
 const friends=quests.map(q=>Object.assign(add(q.who,q.x,floor,[...q.mods||[]]),{id:q.id,msg:q.says,jp:q.jp,thanks:q.thanks,room:q.room,dir:-1}))
 const friend=Object.fromEntries(friends.map(o=>[o.id,o]))
-const bag=Object.assign(add('box',1000,floor,['heavy']),{room:1,bag:true})
-const doors=[1910,135],widths=[2640,3560,W,W,W,W,W,W,W],platforms=[[[729,990,392],[1000,1220,484],[2120,2500,496]],[[335,590,480],[853,1095,480]],[],[],[],[],[],[],[]]
+// Things and animals that belong to a request. They stay in the room and cannot be removed or used up.
+const belongings=Object.fromEntries(quests.filter(q=>q.prop).map(q=>{
+ const {name,x,y=floor,hang,mods,look}=q.prop
+ return [q.id,Object.assign(add(name,x,y,[...mods]),{room:q.room,bag:true,hang,look})]
+}))
+const bag=belongings.bag
+const doors=[1910,135],widths=[2640,3560,W,W,W,W,W,W,W,3960,W,W,W],platforms=[[[729,990,392],[1000,1220,484],[2120,2500,496]],[[335,590,480],[853,1095,480]],[],[],[],[],[],[],[],[[812,1312,250],[2112,2560,342]],[],[],[]]
 function nearbySolutions(o,goal,state){
  const found=new Set()
  for(const [a,tags] of state){
   if((a===o&&!(goal.includeSelf&&goal.selfTest(o)))||a===player&&goal.selfTest&&!goal.selfTest(a)||a===drag?.o||Math.abs(a.x-o.x)>=(goal.radius||218)||Math.abs(a.y-o.y)>=(goal.height||175))continue
-  if(!goal.near.every(tag=>tags.has(tag))||goal.test&&!goal.test(a))continue
+  if(a.bag||!goal.near.every(tag=>tags.has(tag))||goal.any&&!goal.any.some(tag=>tags.has(tag))||goal.test&&!goal.test(a))continue
   const key=goal.distinct?goal.distinct(a):a
   if(key)found.add(key)
  }
@@ -78,8 +133,9 @@ function nearbySolutions(o,goal,state){
 function fulfilled(o,state,dt){
  const goal=goalOf(o),own=state.get(o)
  const matches=(a,tags)=>a!==drag?.o&&tags.every(tag=>state.get(a)?.has(tag))
- if(goal.without)return !own.has(goal.without)
- if(goal.self)return own.has(goal.self)
+ // Any one of these is enough. A goal can offer several ways.
+ if(goal.without&&!own.has(goal.without)||goal.self&&own.has(goal.self)||goal.selfAny?.some(t=>own.has(t)))return true
+ if(goal.prop&&belongings[o.id]!==drag?.o&&goal.prop(belongings[o.id],o,state))return true
  if(goal.bag)return bag!==drag?.o&&(matches(bag,['portable'])||!has(bag,'heavy')||has(o,'strong')||
   [...state.keys()].some(a=>a!==o&&a!==drag?.o&&Math.abs(a.x-o.x)<240&&canCarry(a,bag)))
  if(goal.near)return nearbySolutions(o,goal,state)>=(goal.count||1)
@@ -94,5 +150,5 @@ function fulfilled(o,state,dt){
   }else if(!own.has('airborne'))o.y=lift||own.has('tall')?o.y-dt*205:Math.min(floor,o.y+dt*205)
   return o.y-145*size(o)<252||[...state.keys()].some(a=>a!==o&&matches(a,['airborne'])&&!state.get(a).has('sky')&&Math.abs(a.x-588)<130&&a.y<350)
  }
- throw Error('Unknown goal '+o.id)
+ return false
 }

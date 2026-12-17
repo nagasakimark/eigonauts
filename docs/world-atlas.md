@@ -37,7 +37,7 @@ Prefer a specific verb to Use or Interact. Implement Pick up as Carry and Consum
 Each checkbox covers one destination. Begin with one exterior, one linked interior and three independent wishes. Expand the remaining rooms after testing. The system shown is the main dependency. Additional solution paths can rely on later systems.
 
 - [ ] 01 · Map 01 · Windmill School — Existing
-- [ ] 02 · Map 03 · Lantern Lane — Existing
+- [x] 02 · Map 03 · Lantern Lane — Existing
 - [ ] 03 · Map 02 · Pocket Park — Delivery
 - [ ] 04 · Map 04 · Saturday Arcade — Thermal
 - [ ] 05 · Map 05 · Terrace Farm — Water

@@ -40,3 +40,12 @@ Run `node tests/run.cjs` from the repository. The solution tests use notebook pa
 Run `node tests/creative.cjs` for the garden, music, repair and Settings walkthrough.
 
 Run `node tests/wing.cjs` with Playwright and Chrome for the hint book, doors, a three-color notebook solution and reload. The campus, journey, gestures and browser suites exercise the other game systems.
+
+## Lantern Lane
+
+Open it from the map, pin ③. Each star lights one of the twelve lanterns. The whole street brightens after the police officer is helped.
+
+* **Street** — Grandmother: `car`, `elephant`, or make her `young` or `strong`. Police officer: `light`, `fire`, `moon`. Wet shirt: `sun`, `fan`, `hair dryer`. Photographer: any cute animal, or `cute` on anything. Scary dog: remove `scary`, feed it, play with it or move it. Ghost: any person or animal.
+* **Bakery** — Baker: `bread` or `egg` beside `fire` or `oven`. Birthday: any two different treats, such as `cake` and `present`.
+* **House** — Dirty cat: `soap`, `water`, `towel`. Cold grandfather: `stove`, `sweater`, `tea`, `kotatsu`, or remove `cold`.
+* **Upstairs** — Noisy radio: turn it off, make it `quiet` or `broken`, move it away, or make `headphones`. Crying baby: a toy, music, milk, or anybody kind.

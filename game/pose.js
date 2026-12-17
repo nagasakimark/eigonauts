@@ -64,6 +64,8 @@ const wordSigns={
  salty(t,h,w){tasteBubble(-w*.25,-h-18,'#b9d3de',()=>{path([-5,-9,5,-9,7,9,-7,9],'#eef4f5',2);path([-6,-9,6,-9,4,-13,-4,-13],'#9fb2c0',1.6)})},
  delicious(t,h,w){tasteBubble(-w*.25,-h-18,'#ffc04d',()=>{line([-5,-9,-5,9],3);line([-9,-9,-9,-3,-1,-3,-1,-9],2);cut('M6 9L6 -9Q12 -4 6 1',null,2.6)})},
  high(t,h,w){for(const i of [0,1])path([-9,-h-8-i*11,0,-h-18-i*11,9,-h-8-i*11],null,4)},
+ quiet(t,h,w){part(w*.5,-h-16,-.1,()=>{cut('M-16 -12Q-18 -26 2 -26Q22 -26 20 -10Q18 2 6 2L-6 12 -4 2Q-15 0 -16 -12Z',cream,2.6);label('shh',2,-7,14)})},
+ loud(t,h,w){for(const i of [-1,1])for(const k of [0,1])cut(`M${i*(w+6+k*10)} ${-h*.75-k*5}Q${i*(w+15+k*12)} ${-h*.55} ${i*(w+6+k*10)} ${-h*.35+k*5}`,null,3.6+Math.sin(t*9+k))},
  low(t,h,w){for(const i of [0,1])path([-9,-h-24+i*11,0,-h-14+i*11,9,-h-24+i*11],null,4)},
  cool(t,h){part(0,-h-12,-.08+.04*Math.sin(t*3),()=>{path([-27,-8,27,-9,25,-3,-25,-2],ink,0);cut('M-25 -6L-3 -6Q-4 9 -14 9Q-24 8 -25 -6Z','#3a3f5c',2.4);cut('M3 -6L25 -7Q24 8 14 9Q4 9 3 -6Z','#3a3f5c',2.4);for(const x of [-19,9])path([x,-3,x+5,-3,x+1,4,x-1,3],'#ffffffaa',0)})},
  fun(t,h,w){for(let i=0;i<9;i++){const x=-w+((i*37)%(2*w)),y=-h-24+((t*26+i*17)%46);part(x,y,t*3+i,()=>path([-4,-2,4,-3,3,3,-3,3],[red,gold,mint,'#4fa8e8','#ff9ac4'][i%5],1.4))}

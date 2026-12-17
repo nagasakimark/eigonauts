@@ -43,6 +43,7 @@ const traits={
  flame:'sets fire to wood, paper, cloth and leaves',restful:'wakes sleepy and tired characters up fresh',
  wakes:'a drink that ends sleepiness',
  shade:'keeps the hot sun off',
+ glow:'gives light in the dark',cozy:'keeps people warm',party:'good at a birthday',muffle:'keeps noise out',drying:'takes water off',
  wind:'blows light things along',magnetic:'pulls metal things',
  predator:'frightens prey',prey:'runs from predators'
 }

@@ -8,7 +8,7 @@ function hud(){
  })
  if(scene==='school'){
  plaque(255,54,106,52,'地図',gold,22)
- star(145,53,34);label((count()-(reward&&reward.time<1?1:0))+'/'+friends.length,145,62,19)
+ star(145,53,34);label((count()-(reward&&reward.time<1?1:0))+'/'+friendsOf(areaOf(room)).length,145,62,19)
  }
  }
  if(!inLesson()||step===3)part(1210,59,.1,()=>{
@@ -24,15 +24,17 @@ function hud(){
  }else if(!reward&&(gear.ride||gear.hat)){
   box(100,650,210,47,cream,16,3);label('X  Get off / Drop',205,681,19)
  }
- if(stamp>0){box(460,24,360,64,cream,18);star(500,55,24);label(count()===friends.length?'Everyone helped!':'Thank you!',661,65,25)}
+ if(stamp>0){box(460,24,360,64,cream,18);star(500,55,24);label(count()===friendsOf(areaOf(room)).length?'Everyone helped!':'Thank you!',661,65,25)}
 }
 function localBalloon(){return objects.some(o=>here(o)&&o.name==='balloon'&&o.x===609&&!has(o,'heavy'))}
 function render(){
  c.clearRect(0,0,W,H)
  if(scene==='map')return atlas()
  if(scene!=='school')return fieldScene()
+ if(!maps[room])maps[room]=cache(widths[room],roomArt[room])
+ if(room===9&&!laneBack)laneBack=cache(2640,laneSky)
+ if(room===9){c.drawImage(laneBack,-cam*.48,0);c.save();c.translate(-cam*.48,0);laneTram();c.restore()}
  if(!room){c.globalAlpha=.75;c.fillStyle='#fff4d7';c.fillRect(0,0,W,H);c.globalAlpha=1;c.drawImage(skyline,-cam*.48,0);c.fillStyle='#fff4db77';c.fillRect(0,0,W,H)}
- if(!maps[room])maps[room]=cache(W,roomArt[room])
  c.drawImage(maps[room],-cam,0)
  c.save();c.translate(-cam,0);roomEffects()
  for(const e of exits)if(e.from===room)doorCue(e)
@@ -48,7 +50,7 @@ function render(){
  for(let o of friends.filter(here)){
  if(focusNPC===o)continue
  let y=marker(o)+5*Math.sin(clock*3+o.phase)
- if(o.done)star(o.x,y,19)
+ if(o.done)star(o.x-(moodNow(o)?42:0),y,19)
  else if(!o.mood)moodBubble(questBy[o.id].needs,o.x-4,y+34,.96)
  }
  if(focusNPC&&!reward&&!focusNPC.mood){
