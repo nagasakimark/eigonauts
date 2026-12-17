@@ -12,7 +12,7 @@ words('Tools','tool',{
    strip(-4,-90,9,57,f);strip(-12,-46,24,47,red);strip(-15,-46,30,9,gold)
   })
  }},
- hammer:{jp:'かなづち',made:'metal',kg:1,
+ hammer:{jp:'かなづち',aka:['mallet','sledgehammer','timpani mallet','war hammer'],made:'metal',kg:1,
   color:'#94b3c7',height:95,width:54,draw(o,t,f,dance){
   part(-17,-9,.45,()=>{
    strip(-8,-77,16,78,'#be773e');cut('M-34 -88L12 -90 35 -75 11 -79 5 -64 -31 -65Z',f)
@@ -28,7 +28,7 @@ words('Tools','tool',{
   path([-23,-4,-22,-51,-10,-65,10,-66,24,-52,22,-2],cream,3)
   path([-10,-63,-4,-89,3,-91,11,-62],red,3);strip(-24,-48,47,32,gold);label('A',0,-25,20)
  }},
- tape:{jp:'テープ',aka:['duct tape'],made:'plastic',is:['sticky'],kg:0.1,does:['rolls'],
+ tape:{jp:'テープ',aka:['tape dispenser','caution tape','duct tape'],made:'plastic',is:['sticky'],kg:0.1,does:['rolls'],
   color:'#94b3c7',height:95,width:54,draw(o,t,f,dance){
   oval(0,-31,43,30,'#ccaa70');oval(0,-42,43,22,'#ffdf9a')
   oval(0,-42,24,12,'#9c704b',3);path([17,-23,52,-32,50,-15,24,-1],cream,3)
@@ -40,12 +40,12 @@ words('Tools','tool',{
    oval(0,-47,9,9,gold,2)
   })
  }},
- battery:{jp:'電池',made:'metal',kg:0.3,
+ battery:{jp:'電池',aka:['car battery','power supply'],made:'metal',kg:0.3,
   color:'#94b3c7',height:95,width:54,draw(o,t,f,dance){
   strip(-12,-91,23,15,f);strip(-26,-79,52,77,'#465065');strip(-26,-79,52,25,'#e8994a')
   label('+',0,-59,21);label('−',0,-10,22,cream)
  }},
- gear:{jp:'歯車',made:'metal',is:['blue'],kg:2,does:['rolls'],
+ gear:{jp:'歯車',aka:['cog','cogwheel'],made:'metal',is:['blue'],kg:2,does:['rolls'],
   color:'#94b3c7',height:95,width:54,moves:true,draw(o,t,f,dance){
   part(0,-46,t*.5,()=>{for(let j=0;j<10;j++)part(0,0,j*.628,()=>strip(-8,-45,16,21,f))
   crest(0,0,35,f,12);crest(0,0,16,'#42647a')})

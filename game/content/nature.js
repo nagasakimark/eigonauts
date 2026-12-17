@@ -1,24 +1,24 @@
 // The outdoors, and buildings.
 words('Nature','thing',{
- fire:{jp:'火',aka:['flame','campfire','bonfire'],made:'star',is:['orange'],kg:30,does:['flame'],heat:60,
+ fire:{jp:'火',aka:['flare','flame','campfire','bonfire'],made:'star',is:['orange'],kg:30,does:['flame'],heat:60,
   color:'#ff7a35',height:108,width:46,moves:true,draw(o,t,f){
   part(0,-8,.2,()=>strip(-42,-7,84,14,'#8d5738'));part(0,-8,-.2,()=>strip(-42,-7,84,14,'#a9683f'))
   flame(-17,-12,.62+.05*Math.sin(t*8),t+2);flame(17,-12,.56+.05*Math.sin(t*7+1),t+4);flame(0,-10,.92+.05*Math.sin(t*9),t)
  }},
- snow:{jp:'雪',made:'ice',fits:['refreshing','lovely','hiding','crossing','alarm'],is:['white'],kg:3,heat:-18,
+ snow:{jp:'雪',aka:['slush','powder snow'],made:'ice',fits:['refreshing','lovely','hiding','crossing','alarm'],is:['white'],kg:3,heat:-18,
   color:'#fbfdff',height:76,width:56,draw(o,t,f){
   cut('M-54 -2Q-58 -18 -40 -22Q-38 -38 -20 -36Q-8 -54 10 -44Q26 -48 30 -30Q50 -28 54 -2Z',f);cut('M-50 -6Q-20 -14 -2 -8Q24 -20 48 -14L54 -2 -54 -2Z','#a9cfe6',0)
   cut('M-54 -2Q-58 -18 -40 -22Q-38 -38 -20 -36Q-8 -54 10 -44Q26 -48 30 -30Q50 -28 54 -2Z',null)
   for(const [x,y,k] of [[-30,-60,.8],[26,-64,1]])for(let j=0;j<3;j++)part(x,y,j*Math.PI/3+.2,()=>{line([0,-11*k,0,11*k],5.5);c.strokeStyle=tint(cream);c.lineWidth=2.2;c.stroke()})
  }},
- moon:{jp:'月',made:'stone',fits:['lovely','space'],is:['yellow'],kg:1000,does:['sky','glow'],
+ moon:{jp:'月',aka:['crescent moon'],made:'stone',fits:['lovely','space'],is:['yellow'],kg:1000,does:['sky','glow'],
   color:'#ffe27a',height:100,width:46,moves:true,draw(o,t,f){
   part(0,-48,-.22+.04*Math.sin(t),()=>{
    cut('M12 -46Q-40 -42 -42 2Q-38 46 14 45Q32 43 40 32Q4 34 -6 4Q-10 -28 12 -46Z',f);cut('M-38 12Q-26 44 14 45Q32 43 40 32Q0 38 -20 8Z',shade,0)
    oval(-25,-8,5,6,'#e8bd55',1.8);oval(-13,22,6,5,'#e8bd55',1.8);oval(-27,10,2.6,3,'#e8bd55',1.4)
   });star(29,-70+2*Math.sin(t*3),8,cream)
  }},
- house:{jp:'家',aka:['home'],made:'wood',fits:['warming','hiding'],is:['red'],kg:9000,does:['surface','restful','shade'],
+ house:{jp:'家',aka:['log cabin','bungalow','cottage','cabin','home'],made:'wood',fits:['warming','hiding'],is:['red'],kg:9000,does:['surface','restful','shade'],
   color:'#f3d5a0',height:212,width:112,draw(o,t,f){
   path([46,-168,48,-204,70,-205,70,-150],'#b5694a')
   path([-88,-112,84,-118,90,0,-84,0],f);path([50,-117,84,-118,90,0,56,0],shade,0)
@@ -28,7 +28,7 @@ words('Nature','thing',{
   path([6,-76,46,-78,48,0,8,0],'#4f8f8c');path([14,-66,38,-67,39,-42,15,-41],'#ffe9a8',2.6);oval(40,-34,3.6,4,gold,2)
   path([0,-2,54,-3,58,4,-4,4],'#c9b294',2.4);for(const [x,f2] of [[-62,red],[-50,gold],[-37,red]]){oval(x,-50,5,5,f2,2)}
  }},
- gate:{jp:'門',made:'metal',fits:['hiding'],is:['brown'],kg:80,does:['surface'],
+ gate:{jp:'門',aka:['turnstile'],made:'metal',fits:['hiding'],is:['brown'],kg:80,does:['surface'],
   color:'#5f7f96',height:124,width:74,draw(o,t,f){
   for(const x of [-70,52]){path([x,-104,x+17,-105,x+19,0,x-1,0],'#c98a5e');path([x-5,-116,x+22,-118,x+23,-103,x-5,-102],'#e0a878',3)}
   for(let i=0;i<7;i++){const x=-44+i*14.5,h=78+14*Math.sin((i+.5)/7*3.14);path([x-3,-h,x,-h-9,x+3,-h,x+3,-6,x-3,-6],f,2.4)}
@@ -46,7 +46,7 @@ words('Nature','thing',{
   arc(57,ink,55);[f,'#ff9a3c','#ffd94a','#63bf6b','#4f9fe0','#9a70d8'].forEach((q,i)=>arc(78-i*8.4,q,9.2))
   for(const i of [-1,1])part(i*66,0,0,()=>cut('M-32 0Q-40 -14 -24 -18Q-18 -32 0 -26Q18 -32 22 -18Q38 -14 32 0Z',cream,3.2))
  }},
- ash:{jp:'灰',aka:['ashes'],made:'soil',is:['gray'],kg:0.1,does:['cultivate'],
+ ash:{jp:'灰',aka:['cinder','sawdust','ashes'],made:'soil',is:['gray'],kg:0.1,does:['cultivate'],
   color:'#9a98a3',height:36,width:50,draw(o,t,f){
   cut('M-48 -2Q-38 -16 -24 -16Q-14 -32 2 -30Q18 -32 26 -17Q40 -16 49 -2Z',f);cut('M-46 -2Q0 -12 48 -4L49 -2L-48 -2Z',shade,0);for(const [x,y,r] of [[-16,-18,.4],[8,-23,-.3],[24,-9,.2]])part(x,y,r,()=>path([-7,-3,6,-4,8,3,-6,4],'#4a4650',2.2));for(const [x,y] of [[-30,-9],[-4,-12],[14,-14],[36,-6]])oval(x,y,2,1.6,'#ff9a4a',0)
  }},
@@ -68,9 +68,9 @@ words('Nature','thing',{
   color:'#7fcbed',height:26,width:76,moves:true,draw(o,t,f){cut('M-74 -8Q-72 -22 -40 -20Q-10 -28 22 -20Q62 -24 74 -10Q70 2 20 1Q-60 4 -74 -8Z',f);cut('M-50 -11Q-30 -16 -12 -14M20 -8Q38 -12 52 -10',null,3,'#ffffff');const u=(t*.7)%1;oval(6,-10,8+u*22,2+u*5,null,2)}},
  mud:{jp:'どろ',aka:['mud puddle'],made:'soil',is:['brown','dirty','wet'],kg:30,does:['cultivate'],fits:['fun'],
   color:'#8a5c40',height:48,width:75,draw(o,t,f){cut('M-72 -4Q-78 -18 -50 -20Q-42 -38 -18 -30Q4 -44 24 -28Q54 -32 60 -16Q80 -8 64 0Q0 6 -72 -4Z',f);cut('M-44 -18Q-30 -26 -18 -20M14 -22Q26 -26 40 -18',null,3.4,'#b98a62');for(const [x,y,r] of [[-30,-8,5],[4,-12,6],[34,-8,4]])oval(x,y,r*1.5,r*.7,'#6a4230',1.8);for(const [x,y] of [[-60,-34],[52,-42],[70,-28]])oval(x,y,4,5,f,2.2)}},
- icicle:{jp:'つらら',aka:['icicles'],made:'ice',is:['cold'],fits:['refreshing'],kg:2,heat:-14,
+ icicle:{jp:'つらら',aka:['ice spike','icicles'],made:'ice',is:['cold'],fits:['refreshing'],kg:2,heat:-14,
   color:'#b9e6fa',height:111,width:66,draw(o,t,f){cut('M-64 -96L64 -100 62 -84Q0 -74 -62 -82Z','#fbfdff');for(const [x,h,w] of [[-46,44,9],[-24,68,12],[2,86,14],[28,60,11],[48,36,8]]){path([x-w,-84,x+w,-85,x+2,-84+h],f,3);line([x-w*.4,-78,x-1,-84+h*.6],2.6);c.strokeStyle=tint('#ffffff');c.stroke()}cut('M-64 -96Q-40 -112 -18 -102Q6 -116 30 -104Q52 -112 64 -100L62 -84Q0 -74 -62 -82Z','#fbfdff')}},
- iceberg:{jp:'氷山',aka:['icebergs'],made:'ice',is:['cold','blue'],fits:['refreshing','crossing','hiding'],kg:5000,does:['surface'],heat:-30,becomes:{melt:'water'},
+ iceberg:{jp:'氷山',aka:['glacier','icebergs'],made:'ice',is:['cold','blue'],fits:['refreshing','crossing','hiding'],kg:5000,does:['surface'],heat:-30,becomes:{melt:'water'},
   color:'#cdeefb',height:126,width:97,draw(o,t,f){path([-88,-8,-72,-52,-44,-62,-26,-112,4,-124,22,-84,50,-72,64,-40,88,-8],f);path([-26,-112,4,-124,22,-84,2,-60,-14,-70],'#f7fdff',2.4);path([22,-84,50,-72,64,-40,88,-8,40,-8,30,-44],'#9fd4ee',2.4);line([-72,-52,-40,-36,-34,-8],2);ripples(96)}},
  wave:{jp:'波',aka:['waves'],made:'liquid',is:['blue'],fits:['refreshing','crossing','fun','speedy'],kg:60,does:['water'],
   color:'#4fa8e0',height:116,width:97,moves:true,draw(o,t,f){c.translate(4*Math.sin(t*2),0);cut('M-92 0Q-70 -84 -6 -100Q54 -106 60 -62Q58 -40 38 -42Q44 -62 22 -64Q0 -60 6 -30Q14 -6 92 0Z',f);cut('M-64 -10Q-48 -68 -6 -82M-38 -8Q-30 -46 -12 -58',null,3.4,'#a9defa');for(const [x,y,r] of [[-2,-102,11],[16,-104,12],[34,-100,12],[50,-88,11],[58,-72,10],[50,-56,9],[40,-46,7]])oval(x,y,r,r*.9,cream,2.8);cut('M60 -2Q44 -12 28 -10Q60 0 92 0Z','#a9defa',0)}},
@@ -82,7 +82,7 @@ words('Nature','thing',{
   color:'#7fc04f',height:191,width:60,draw(o,t,f){for(const [x,h,w] of [[-22,150,9],[20,168,10],[0,186,11]]){path([x-w,0,x-w+2,-h,x+w-2,-h,x+w,0],f,3.2);for(let y=-28;y>-h+12;y-=32)line([x-w-1,y,x+w+1,y],4);line([x-w*.4,-6,x-w*.4,-h+8],2.4);c.strokeStyle=tint(rim);c.stroke()}for(const [x,y,r] of [[12,-160,.6],[-10,-130,-.8],[-32,-108,-.5],[30,-118,.9],[30,-84,.6]])part(x,y,r,()=>{for(const a of [-.5,0,.5])part(0,0,a,()=>cut('M0 0Q-5 -14 0 -30Q6 -14 0 0Z','#4f9a4a',2.2))})}},
  moss:{jp:'コケ',made:'leaf',kind:'plant',is:['green','soft'],kg:1,does:['leaf'],
   color:'#8fbf4a',height:54,width:63,draw(o,t,f){cut('M-58 0Q-62 -30 -28 -36Q14 -46 46 -28Q64 -14 58 0Z','#a39a94');cut('M-60 -10Q-64 -34 -34 -42Q-22 -54 -2 -46Q18 -56 34 -40Q62 -34 62 -12Q52 -4 46 -14Q36 -4 26 -16Q14 -4 2 -16Q-10 -2 -22 -14Q-34 -2 -44 -14Q-54 -4 -60 -10Z',f);for(const [x,y] of [[-36,-30],[-16,-38],[6,-34],[28,-30],[-4,-24],[44,-22]]){line([x,y,x,y-10],2);oval(x,y-12,3,3,'#c9e07a',1.6)}}},
- ivy:{jp:'ツタ',kind:'plant',made:'leaf',is:['green'],fits:['reach','hiding'],kg:3,does:['leaf','climbable'],aka:['vine','vines'],
+ ivy:{jp:'ツタ',kind:'plant',made:'leaf',is:['green'],fits:['reach','hiding'],kg:3,does:['leaf','climbable'],aka:['poison ivy','ground ivy','vine','vines'],
   color:'#5fa84a',height:169,width:42,draw(o,t,f){cut('M-4 0Q-30 -30 0 -60Q30 -88 2 -118Q-14 -136 4 -150',null,6);cut('M-4 0Q-30 -30 0 -60Q30 -88 2 -118Q-14 -136 4 -150',null,2.6,'#8a6a40');for(const [x,y,r,k] of [[-22,-24,-.9,1],[6,-34,.8,.9],[-20,-58,-.7,.9],[26,-70,.9,1],[-2,-92,-.8,.9],[30,-102,.7,.8],[-18,-118,-.8,.9],[16,-134,.8,.8],[4,-154,0,.7]])vignette(x,y,k,r,()=>{cut('M0 12Q-18 12 -16 -2L-8 -2Q-10 -14 0 -20Q10 -14 8 -2L16 -2Q18 12 0 12Z',f,2.8);line([0,10,0,-12],1.8)})}},
  stump:{jp:'切りかぶ',aka:['stumps','tree stump','log','logs'],made:'wood',is:['brown'],fits:['crossing'],kg:60,does:['surface'],
   color:'#a9704a',height:60,width:69,draw(o,t,f){cut('M-60 0Q-38 -10 -38 -46L38 -46Q38 -10 62 0L34 -4 18 2 -4 -4 -26 2Z',f);for(const x of [-20,2,22])cut(`M${x} -34Q${x-3} -20 ${x+2} -8`,null,2.4);oval(0,-47,38,11,'#ecc890',3.4);oval(0,-47,24,7,null,2);oval(0,-47,11,3.2,null,2);path([32,-30,50,-42,54,-34,38,-18],f,3);leafPair(52,-40,.4)}},
@@ -94,15 +94,15 @@ words('Nature','thing',{
   color:'#f2f5fa',height:112,width:56,draw(o,t,f){const P=(r,i)=>[Math.cos(i*.785+.2)*r,-56+Math.sin(i*.785+.2)*r];for(const w of [5.4,2.4])for(let i=0;i<8;i++){const a=P(54,i);line([0,-56,...a],w);if(w<3){c.strokeStyle=tint(f);c.stroke()}}for(const w of [5,2.2])for(const r of [14,28,42])for(let i=0;i<8;i++){const a=P(r,i),b=P(r,i+1),m=P(r*.8,i+.5);cut(`M${a}Q${m} ${b}`,null,w,w<3?f:ink)}for(const [x,y] of [[-20,-38],[24,-74],[8,-30]])oval(x,y,3,3.6,'#8ed3ea',1.4)}},
  beehive:{jp:'ハチの巣',aka:['beehives','hive','honeycomb'],made:'wood',is:['yellow'],fits:['alarm'],kg:3,
   color:'#f2b63d',height:120,width:53,moves:true,draw(o,t,f){path([-50,-112,50,-118,52,-106,-48,-100],'#8a5c40',3);for(const [y,w] of [[-10,20],[-28,34],[-48,42],[-68,38],[-86,24]])cut(`M${-w} ${y}Q${-w-6} ${y-12} ${-w+4} ${y-20}L${w-4} ${y-20}Q${w+6} ${y-12} ${w} ${y}Q0 ${y+10} ${-w} ${y}Z`,f,3);oval(0,-36,12,12,'#6a4230',3);for(const [p,r] of [[0,52],[2.6,46]]){const x=Math.cos(t*2+p)*r,y=-50+Math.sin(t*3+p)*22;oval(x,y-5,4,5,'#ffffffcc',1.6);oval(x,y,6,4.4,gold,2);line([x,y-4,x,y+4],2)}}},
- anthill:{jp:'アリ塚・アリの巣',aka:['anthills','ant hill',"ant's nest"],made:'soil',is:['brown'],kg:40,does:['surface'],
+ anthill:{jp:'アリ塚・アリの巣',aka:['mole hill','molehill','anthills','ant hill',"ant's nest"],made:'soil',is:['brown'],kg:40,does:['surface'],
   color:'#b9804f',height:69,width:68,moves:true,draw(o,t,f){cut('M-66 0Q-44 -10 -30 -42Q-20 -66 0 -66Q20 -66 30 -42Q44 -10 66 0Z',f);oval(0,-62,11,5,'#5a3a2c',2.8);oval(-18,-22,8,7,'#5a3a2c',2.6);for(const [x,y] of [[-40,-8],[10,-46],[24,-24],[0,-12],[44,-6],[-4,-36]])oval(x,y,2.4,2,'#8a5a34',0);for(let i=0;i<3;i++){const u=(t*.12+i*.33)%1,x=14+u*56,y=-56+u*54;for(const k of [-4,0,4])oval(x+k,y-k*.5,2.8,2.6,ink,0)}}},
- fossil:{jp:'化石',aka:['fossils','dinosaur bone','ammonite'],made:'stone',is:['old','hard'],fits:['clever'],kg:10,
+ fossil:{jp:'化石',aka:['petroglyph','fossils','dinosaur bone','ammonite'],made:'stone',is:['old','hard'],fits:['clever'],kg:10,
   color:'#cdb894',height:70,width:64,draw(o,t,f){path([-54,0,-62,-30,-44,-60,-8,-68,36,-62,58,-36,54,-4],f);path([-54,0,-60,-20,0,-10,56,-18,54,-4],shade,0);part(0,-34,0,()=>{const d='M24 6Q22 -24 -4 -24Q-28 -20 -26 2Q-22 22 0 20Q16 16 14 0Q8 -14 -4 -11Q-14 -6 -10 4Q-4 10 2 5';cut(d,null,9);cut(d,null,5,'#f6e8cb');for(const [a,r] of [[-.4,24],[.2,24],[-1,24],[-1.6,24],[-2.2,25],[-2.8,26],[2.8,25],[2.1,22]])line([Math.cos(a)*(r-5)-1,Math.sin(a)*(r-5),Math.cos(a)*(r+3)-1,Math.sin(a)*(r+3)],1.8)})}},
  pearl:{jp:'しんじゅ',made:'stone',is:['white','shiny','round'],fits:['fancy','lovely'],kg:.01,does:['rolls'],
   color:'#fbf4f8',height:86,width:54,draw(o,t,f){cut('M-50 -30Q-56 -70 -28 -74Q-20 -86 0 -84Q20 -86 28 -74Q56 -70 50 -30Q0 -44 -50 -30Z','#c9a0c4');for(const x of [-26,-9,9,26])line([x*1.3,-72+Math.abs(x)*.2,x,-40],2.2);cut('M-52 -26Q0 -40 52 -26Q44 0 0 0Q-44 0 -52 -26Z','#e8b8d4');cut('M-40 -24Q0 -32 40 -24Q0 -12 -40 -24Z','#ffe4ee',2.4);oval(0,-32,13,13,f,3);oval(-4,-36,4,3,'#ffffff',0)}},
  gem:{jp:'宝石',aka:['gems','jewel','jewels','ruby','emerald','sapphire','crystal','crystals','gemstone'],made:'stone',is:['shiny','beautiful','colorful'],fits:['fancy','lovely'],kg:.05,does:['glow'],
   color:'#f2476a',height:78,width:58,moves:true,draw(o,t,f){for(const [x,y,k,q] of [[-32,0,.8,'#4fb8e8'],[34,0,.8,'#4fc98a'],[0,-4,1.2,f]])vignette(x,y,k,0,()=>{path([-24,-34,-13,-48,13,-48,24,-34,0,0],q,3);path([-24,-34,24,-34,13,-48,-13,-48],'#ffe4ea',0);path([-24,-34,-13,-48,13,-48,24,-34,0,0,-24,-34,24,-34],null,2.4);path([-9,-34,0,0,9,-34],null,2);});for(const [x,y] of [[-46,-52],[22,-70],[50,-44]])twinkle(x,y,6+2*Math.sin(t*5+x))}},
- coal:{jp:'石炭',aka:['charcoal'],made:'wood',is:['black','hard'],fits:['warming'],kg:5,becomes:{burn:'ash'},
+ coal:{jp:'石炭',aka:['ore','graphite','charcoal'],made:'wood',is:['black','hard'],fits:['warming'],kg:5,becomes:{burn:'ash'},
   color:'#4a4556',height:58,width:56,draw(o,t,f){for(const [x,y,r] of [[-26,0,0],[24,0,.5],[0,-22,.2]])vignette(x,y,1,0,()=>{path([-24,0,-28,-18,-12,-32,10,-34,26,-18,20,0],f,3.2);path([-12,-32,10,-34,4,-20,-14,-18],'#7a7590',2);path([4,-20,26,-18,20,0,2,0],shade,0)})}},
  dandelion:{jp:'タンポポ',aka:['dandelions'],kind:'plant',made:'leaf',is:['yellow'],fits:['lovely','companion'],kg:.05,does:['flower','leaf'],
   color:'#ffd23c',height:116,width:73,moves:true,draw(o,t,f){for(const i of [-1,1])cut(`M0 0Q${i*14} -14 ${i*34} -16L${i*28} -8 ${i*44} -4 ${i*28} 0Z`,'#5fa84a',2.8);line([-4,-2,-14,-62],5);line([-4,-2,-14,-62],2.2);c.strokeStyle=tint('#8fc46a');c.stroke();line([6,-2,24,-84],5);line([6,-2,24,-84],2.2);c.strokeStyle=tint('#8fc46a');c.stroke();for(let i=0;i<14;i++)part(-14,-66,i*.449,()=>cut('M-3 -4L-5 -20 0 -18 5 -20 3 -4Z',i%2?f:'#ffb82e',1.8));oval(-14,-66,7,7,'#ffb82e',1.8);for(let i=0;i<12;i++)part(24,-90,i*.524+.04*Math.sin(t*2),()=>{line([0,-4,0,-18],1.6);oval(0,-20,3.6,3.6,cream,1.4)});oval(24,-90,4,4,'#b9a58c',1.6);for(const [x,p] of [[52,0],[64,.5]]){const u=(t*.2+p)%1;part(x-10+u*20,-96-u*20,.3,()=>{line([0,0,0,12],1.6);oval(0,-2,4,3,cream,1.4)})}}},
@@ -146,7 +146,7 @@ words('Nature','thing',{
   color:'#fffaf4',height:101,width:44,draw(o,t,f){cut('M0 0Q-4 -30 0 -54M0 -20Q16 -24 24 -40',null,4.4,'#6a8a3c');leafPair(0,-14,.5);for(const [X,Y,k] of [[0,-70,1],[28,-48,.6]])part(X,Y,0,()=>{c.scale(k,k);for(const [x,y] of [[-13,-8],[13,-8],[-9,9],[9,9],[0,-16]])oval(x,y,14,13,f,3);oval(0,-2,13,13,f,0);for(const r of [-.8,0,.8])part(0,18,r,()=>path([-5,0,0,-16,5,0],'#8a6238',2.2))})}},
  dust:{jp:'ほこり',aka:['dust bunny','dust cloud','lint','pollen'],made:'cloud',is:['gray','dirty','light'],kg:.001,
   color:'#c4bba9',height:53,width:52,moves:true,draw(o,t,f){crest(0,-22,24,f,11);for(const [x,y,r] of [[-40,-8,7],[38,-10,9],[26,-46,6],[-30,-42,5],[48,-32,4]])crest(x,y+2*Math.sin(t*2+x),r,f,7);for(const x of [-8,8])oval(x,-25,2.4,3,ink,0);oval(0,-18,3,2,ink,0);for(const [x,y,r] of [[-12,-12,.6],[10,-36,-.4],[14,-10,1]])part(x,y,r,()=>line([-5,0,5,0],1.8,'#8a7f6c'))}},
- slime:{jp:'スライム',aka:['slimes','ooze','goo','gel','ectoplasm','gunk','jelly slime'],made:'liquid',is:['green','sticky','soft'],fits:['fun','lovely'],kg:1,does:['toy'],
+ slime:{jp:'スライム',aka:['putty','slimes','ooze','goo','gel','ectoplasm','gunk','jelly slime'],made:'liquid',is:['green','sticky','soft'],fits:['fun','lovely'],kg:1,does:['toy'],
   color:'#7fdc5a',height:62,width:59,moves:true,draw(o,t,f){const s=2*Math.sin(t*3);cut(`M-56 -4Q-60 -14 -42 -18Q-40 ${-54-s} 0 ${-58-s}Q40 ${-54-s} 42 -18Q60 -14 56 -4Q40 4 0 2Q-44 4 -56 -4Z`,f);for(const [x,y,r] of [[-22,-16,5],[26,-20,4],[14,-10,3]])oval(x,y,r,r,'#c4f7a4',1.8);cut(`M-28 ${-34-s}Q-22 ${-46-s} -8 ${-48-s}`,null,4,'#ffffff');for(const x of [-9,11])oval(x,-32-s,3.4,4.4,ink,0);cut(`M-6 ${-22-s}Q1 ${-16-s} 8 ${-22-s}`,null,2.6)}},
  amber:{jp:'こはく',aka:['amber stone','tree resin'],made:'glass',is:['orange','old','shiny'],fits:['fancy','clever'],kg:.1,
   color:'#f2a02c',height:61,width:37,draw(o,t,f){cut('M-30 -4Q-44 -34 -20 -54Q4 -66 26 -50Q44 -28 30 -6Q0 4 -30 -4Z',f);cut('M-24 -10Q-34 -32 -16 -46Q2 -56 20 -44Q32 -28 24 -12Q0 -6 -24 -10Z','#ffc45c',0);oval(2,-28,8,5,'#5c3a1c',0,.4);oval(10,-33,4,4,'#5c3a1c',0);for(const [a,b,x,y] of [[-2,-24,-12,-16],[2,-22,0,-12],[6,-24,12,-14],[0,-32,-10,-38]])line([a,b,x,y],1.8,'#5c3a1c');cut('M4 -32Q-6 -48 -10 -38Z','#ffffff88',1.2);cut('M-24 -38Q-18 -48 -6 -50',null,3.4,'#ffffff')}},
@@ -156,7 +156,7 @@ words('Nature','thing',{
   color:'#fffdf6',height:80,width:42,draw(o,t,f){part(6,0,.08,()=>path([-30,-2,-30,-74,30,-74,30,-2],'#e4e0d4',3));path([-32,0,-34,-76,16,-78,30,-64,32,-2],f);path([16,-78,16,-64,30,-64],'#dcd6c6',2.6);for(const y of [-54,-42,-30,-18])line([-22,y,20,y-1],2,'#9fc4e0')}},
  'dry ice':{jp:'ドライアイス',made:'ice',is:['cold'],fits:['refreshing','fun'],kg:2,
   color:'#e8f4fb',height:84,width:68,moves:true,draw(o,t,f){for(const [x,y,r] of [[-50,-8,14],[-28,-6,16],[30,-6,16],[52,-9,13]])oval(x+3*Math.sin(t*1.4+x),y,r,r*.6,'#f7fbff',2.4);path([-28,-4,-28,-40,16,-40,16,-4],f);path([16,-4,16,-40,32,-52,32,-16],'#b9d4e4',3.2);path([-28,-40,-12,-52,32,-52,16,-40],'#ffffff',3.2);for(const x of [-18,0,18])cut(`M${x} -56Q${x+6*Math.sin(t*2+x)} -68 ${x} -82`,null,3.4,'#ffffff');oval(-6,-4+0,34,6,'#f7fbff',2.4)}},
- firewood:{jp:'まき',aka:['fire log','kindling','lumber','timber','wood chip','driftwood'],made:'wood',is:['brown'],fits:['warming'],kg:5,does:['rolls'],
+ firewood:{jp:'まき',aka:['wood chips','fire log','kindling','lumber','timber','wood chip','driftwood'],made:'wood',is:['brown'],fits:['warming'],kg:5,does:['rolls'],
   color:'#a9683f',height:54,width:55,draw(o,t,f){for(const [x,y] of [[-22,-14],[22,-14],[0,-38]]){box(x-24,y-14,56,28,f,13,3.2);oval(x-18,y,13,13.6,'#f2d09a',3);hoop(x-18,y,7,7.4,2);oval(x-18,y,2,2,ink,0);line([x+2,y-5,x+22,y-5],2);line([x,y+5,x+16,y+5],2)}}},
  'stained glass':{jp:'ステンドグラス',made:'glass',is:['colorful','beautiful'],fits:['fancy','lovely'],kg:8,does:['glow'],
   color:'#4fa8e8',height:129,width:39,draw(o,t,f){const d='M-36 0L-36 -78Q-36 -118 0 -126Q36 -118 36 -78L36 0Z';cut(d,f,5);c.save();c.beginPath();c.clip(new Path2D(d));const q=[red,gold,mint,'#b283ec','#ff9ac4','#ff9a3c','#8ee8f2',cream];for(let i=0;i<12;i++)part(0,-70,i*.5236,()=>path([0,0,-22,-78,22,-78],q[i%8],3));oval(0,-70,18,18,gold,3.4);for(let i=0;i<6;i++)part(0,-70,i*1.047,()=>oval(0,-9,5,7,i%2?red:'#ff9ac4',1.8));c.restore();cut(d,null,5.4)}},
@@ -173,9 +173,9 @@ words('Nature','thing',{
  'mango tree':{jp:'マンゴーの木',aka:['mango trees'],kind:'plant',made:'wood',is:['green'],fits:['reach','hiding'],kg:400,does:['climbable','shade'],color:'#3f8a4c',height:205,width:89,draw(o,t,f){fruitTree(f,'mango')}},
  'olive tree':{jp:'オリーブの木',aka:['olive trees'],kind:'plant',made:'wood',is:['green'],fits:['reach','hiding'],kg:300,does:['climbable','shade'],color:'#8fa870',height:205,width:89,draw(o,t,f){fruitTree(f,'olive')}},
  'chestnut tree':{jp:'クリの木',aka:['chestnut trees'],kind:'plant',made:'wood',is:['green'],fits:['reach','hiding'],kg:400,does:['climbable','shade'],color:'#7a9a44',height:205,width:89,draw(o,t,f){fruitTree(f,'chestnut')}},
- 'palm tree':{jp:'ヤシの木',aka:['palm trees','coconut tree','date palm'],kind:'plant',made:'wood',is:['green','tall'],fits:['reach','refreshing'],kg:300,does:['climbable','shade'],
+ 'palm tree':{jp:'ヤシの木',aka:['banana tree','palm lily','ponytail palm','palm trees','coconut tree','date palm'],kind:'plant',made:'wood',is:['green','tall'],fits:['reach','refreshing'],kg:300,does:['climbable','shade'],
   color:'#5fb04a',height:191,width:93,moves:true,draw(o,t,f){cut('M-16 0Q-8 -70 14 -132L26 -128Q14 -70 12 0Z','#b5804a');for(const [x,y] of [[-12,-20],[-8,-42],[-2,-64],[5,-86],[12,-108]])cut(`M${x} ${y}Q${x+12} ${y+6} ${x+22} ${y-1}`,null,2.4);part(20,-132,.03*Math.sin(t*1.6),()=>{for(const [a,s] of [[-1.9,1],[-1.2,1],[-.5,.9],[.5,.9],[1.2,1],[1.9,1]])part(0,0,a,()=>cut(`M-4 0Q-18 -30 ${a*8} ${-74*s}Q18 -34 4 0Z`,Math.abs(a)>1.5?'#3f8a3a':f,3));for(const [x,y] of [[-8,8],[8,10],[0,2]])oval(x,y,8,8,'#8a5232',2.6)})}},
- 'pine tree':{jp:'マツ・もみの木',aka:['pine trees','fir tree','evergreen','conifer'],kind:'plant',made:'wood',is:['green','tall'],fits:['reach','hiding'],kg:500,does:['climbable','shade'],
+ 'pine tree':{jp:'マツ・もみの木',aka:['cypress','juniper','redwood','yew','pine trees','fir tree','evergreen','conifer'],kind:'plant',made:'wood',is:['green','tall'],fits:['reach','hiding'],kg:500,does:['climbable','shade'],
   color:'#3f8a5a',height:166,width:60,draw(o,t,f){path([-9,0,-8,-30,8,-30,9,0],'#8a5c40',3.4);for(const [y,w] of [[-24,58],[-64,46],[-102,34]]){let d=`M0 ${y-62}L${-w} ${y}`;for(let i=0;i<5;i++)d+=`L${-w+(i+.5)*w*.4} ${y-9}L${-w+(i+1)*w*.4} ${y}`;cut(d+'Z',f)}cut('M-20 -56Q-10 -76 -4 -84M-14 -100Q-8 -116 -2 -124',null,3,rim)}},
  willow:{jp:'ヤナギ',aka:['willow tree','willows','weeping willow'],kind:'plant',made:'wood',is:['green'],fits:['reach','hiding'],kg:400,does:['climbable','shade'],
   color:'#9fcb5a',height:158,width:76,moves:true,draw(o,t,f){cut('M-14 0Q-6 -40 -16 -86L14 -86Q6 -40 16 0Z','#8a5c40');cut('M-72 -70Q-84 -140 -22 -148Q0 -164 26 -148Q84 -140 72 -70Q0 -50 -72 -70Z',f);for(let i=0;i<9;i++){const x=-66+i*16.5,s=4*Math.sin(t*1.4+i);cut(`M${x-7} -86Q${x-9+s} -50 ${x+s*1.4} ${-18-(i%3)*10}Q${x+9+s} -50 ${x+7} -86Z`,i%2?f:'#84b548',2.8)}}},

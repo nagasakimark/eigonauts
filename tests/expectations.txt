@@ -463,3 +463,49 @@ slippery rock + dog -> dog moves away
 weak elephant + boy -> boy does not bounce
 grumpy monster + girl -> girl is afraid
 player cannot carry a metal piano
+
+# The rest of the Scribblenauts words
+player can ride a camel
+player can ride a yak
+player can ride a bull
+player can ride a brontosaurus
+player can ride a carriage
+player can ride a pirate ship
+player can ride a double-decker bus
+player can ride a hoverboard
+player can carry a chess
+player can carry a goblet
+player cannot carry a pyramid
+player cannot carry a brontosaurus
+player cannot carry a baobab
+player can wear a witch hat
+player can wear a toga
+player can wear a pirate hat
+player can wear a lab coat
+player can climb a tree house
+player can climb a palm tree
+player can climb a climbing wall
+ice sculpture + fire -> ice sculpture melts
+igloo + fire -> igloo melts
+fire + hay -> hay becomes ash
+fire + scarecrow -> scarecrow becomes ash
+fire + scroll -> scroll becomes ash
+fire + anvil -> anvil does not become ash
+fireball + firewood -> firewood becomes ash
+fire extinguisher + fire -> fire goes out
+jukebox + lion tamer -> lion tamer dances
+gong + capybara -> capybara dances
+hydra + boy -> boy is afraid
+cyclops + girl -> girl is afraid
+friendly minotaur + girl -> girl is not afraid
+wolverine + jackalope -> jackalope moves away
+barracuda + angelfish -> angelfish moves away
+hungry capybara + leaf -> leaf gets eaten
+hungry baker + muffin -> muffin gets eaten
+hungry fortune teller + macaron -> macaron gets eaten
+dachshund + tennis ball -> dachshund moves closer
+mechanic + broken typewriter -> broken typewriter gets fixed
+blacksmith + broken grandfather clock -> broken grandfather clock gets fixed
+first aid kit + sick boy -> sick boy feels better
+washing machine + dirty toga -> dirty toga gets clean
+hammock + sleepy astronomer -> sleepy astronomer feels better

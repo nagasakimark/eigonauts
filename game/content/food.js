@@ -73,12 +73,12 @@ words('Food','food',{
   for(const i of [-1,1])oval(i*6,-34,15,30,null,2)
   fruitTop()
  }},
- bread:{jp:'パン',made:'bread',fits:['fishing'],is:['brown'],kg:0.4,does:['snack'],becomes:{cook:'toast'},
+ bread:{jp:'パン',aka:['croutons','loaf','dough'],made:'bread',fits:['fishing'],is:['brown'],kg:0.4,does:['snack'],becomes:{cook:'toast'},
   color:'#e4a052',height:58,width:52,draw(o,t,f,dance){
   box(-42,-54,84,52,f,20);oval(20,-26,21,23,'#ffe2aa',3)
   for(const x of [-32,-18,-4])line([x,-49,x+6,-36],3)
  }},
- milk:{jp:'牛乳',aka:['bottle','baby bottle'],kind:'thing',made:'liquid',fits:['refreshing','heal'],is:['white'],kg:1,does:['drink','dairy'],
+ milk:{jp:'牛乳',aka:['milk jug','buttermilk','bottle','baby bottle'],kind:'thing',made:'liquid',fits:['refreshing','heal'],is:['white'],kg:1,does:['drink','dairy'],
   color:'#8acdf4',height:90,width:52,draw(o,t,f,dance){
   box(-23,-65,46,64,cream,2);path([-23,-65,-10,-84,10,-84,23,-65],f)
   box(-11,-89,22,7,cream,1,3);box(-21,-53,42,43,f,0,0)
@@ -95,7 +95,7 @@ words('Food','food',{
   for(let i=-1;i<=1;i++)oval(i*11,-78,7,17,mint,3,i*.6)
   path([-29,-59,-15,-70,15,-70,29,-59,3,0,-3,0],f);for(let i=0;i<3;i++)box(-11,-53+i*13,9,3,ink,1,0)
  }},
- fish:{jp:'魚',made:'skin',fits:['fishing','alarm'],is:['blue'],kg:0.5,does:['seafood'],becomes:{cook:'grilled fish'},
+ fish:{jp:'魚',aka:['tilapia','halibut','grouper','mahimahi','monkfish','sailfish','guppy','tetra','parrotfish','icefish','batfish','cobia','dragonet','dartfish','kelpfish','snailfish','unicornfish','gurnard','arapaima','cherubfish','lungfish','spiderfish'],made:'skin',fits:['fishing','alarm'],is:['blue'],kg:0.5,does:['seafood'],becomes:{cook:'grilled fish'},
   color:'#7cbcee',height:84,width:52,draw(o,t,f,dance){
   path([15,-30,46,-50,46,-9],f);oval(-5,-30,33,23,f);oval(-20,-34,4,4,ink,0)
  }},
@@ -103,7 +103,7 @@ words('Food','food',{
   color:gold,height:84,width:52,draw(o,t,f,dance){
   box(-37,-35,74,34,f,17);box(-41,-37,82,18,'#904829');box(-43,-44,86,12,mint);box(-38,-68,76,29,f,16)
  }},
- 'ice cream':{jp:'アイスクリーム',made:'cream',fits:['refreshing','lovely','fun'],kg:0.2,does:['snack','party'],heat:-8,
+ 'ice cream':{jp:'アイスクリーム',aka:['sherbet','gelato','ice cream cone'],made:'cream',fits:['refreshing','lovely','fun'],kg:0.2,does:['snack','party'],heat:-8,
   color:gold,height:84,width:52,draw(o,t,f,dance){
   path([-21,-46,21,-46,0,0],'#dfa067');oval(0,-53,27,25,f)
  }},
@@ -113,7 +113,7 @@ words('Food','food',{
   path([-34,-64,32,-66,24,-4,-25,-2],cream);path([-33,-46,30,-48,27,-22,-30,-20],f);path([14,-65,32,-66,24,-4,12,-3],shade,0)
   path([-38,-72,36,-74,35,-63,-37,-61],'#5c4033',3);cut('M-8 -34Q-4 -44 6 -41Q12 -32 3 -26Q-8 -24 -8 -34Z','#e8c79a',2);cut('M-5 -28Q0 -36 8 -38',null,2)
  }},
- tea:{jp:'お茶・紅茶',aka:['cup of tea'],kind:'thing',made:'liquid',fits:['lovely','heal','alarm'],is:['brown'],kg:0.3,does:['drink','wakes','cozy'],
+ tea:{jp:'お茶・紅茶',aka:['iced tea','tea set','cup of tea'],kind:'thing',made:'liquid',fits:['lovely','heal','alarm'],is:['brown'],kg:0.3,does:['drink','wakes','cozy'],
   color:'#4e93a8',height:78,width:60,moves:true,draw(o,t,f){
   for(const x of [-12,4])cut('M'+x+' -52Q'+(x-8-3*Math.sin(t*3))+' -59 '+x+' -64T'+(x+1)+' -74',null,3.2,'#b9a99a')
   cut('M-56 -6Q-30 -12 0 -12Q34 -12 56 -7Q40 2 0 2Q-40 2 -56 -6Z',f);cut('M26 -38Q54 -44 48 -26Q42 -14 18 -18',null,11);cut('M26 -38Q54 -44 48 -26Q42 -14 18 -18',null,5,f)
@@ -143,7 +143,7 @@ words('Food','food',{
   for(const x of [-24,0,24]){strip(x-4,-82,8,24,x?mint:cream,0,2);cut(`M${x} -100Q${x+9} -88 ${x} -84Q${x-8} -88 ${x} -100Z`,gold,2)}
   for(const x of [-34,-12,12,34])oval(x,-52,5,5,red,2)
  }},
- chocolate:{jp:'チョコレート',aka:['choco','chocolate bar'],made:'cream',is:['brown'],kg:0.1,does:['snack','party'],
+ chocolate:{jp:'チョコレート',aka:['chocolate chip','choco','chocolate bar'],made:'cream',is:['brown'],kg:0.1,does:['snack','party'],
   color:'#7c4a32',height:88,width:42,draw(o,t,f){
   part(0,-2,.12,()=>{
    path([-27,-82,13,-84,17,-76,25,-80,28,-4,-26,-2],f)
@@ -151,24 +151,24 @@ words('Food','food',{
    path([-30,-40,-18,-35,-6,-41,6,-35,18,-41,31,-36,32,2,-29,4],red,3);path([-30,-28,32,-28,32,-19,-30,-18],gold,2.2);path([18,-38,31,-36,32,2,20,3],shade,0)
   })
  }},
- pizza:{jp:'ピザ',aka:['pizza slice'],made:'bread',is:['cooked'],fits:['warming','fun'],kg:0.4,does:['snack','party'],
+ pizza:{jp:'ピザ',aka:['pizza box','pepperoni pizza','pizza slice'],made:'bread',is:['cooked'],fits:['warming','fun'],kg:0.4,does:['snack','party'],
   color:'#ffd257',height:86,width:50,draw(o,t,f){
   path([-36,-60,36,-64,3,0],f);path([12,-62,36,-64,3,0],shade,0);cut('M-46 -62Q-46 -82 -32 -80Q0 -88 34 -84Q48 -82 45 -66Q40 -54 24 -58Q0 -62 -24 -56Q-42 -52 -46 -62Z','#d98b4a')
   cut('M-32 -73Q0 -81 30 -78',null,3.4,rim);for(const [x,y,r] of [[-13,-45,8],[15,-48,8],[2,-25,7]]){oval(x,y,r,r*.85,'#cf4533',2.6)}
   part(1,-38,.5,()=>path([-5,0,0,-4,5,0,0,4],'#5aa04a',1.8));cut('M-18 -30Q-20 -18 -15 -17Q-11 -18 -12 -26Z',f,2.4)
  }},
- egg:{jp:'たまご',made:'bread',is:['white'],kg:0.06,does:['dairy','rolls'],becomes:{cook:'fried egg',hatch:'chick'},
+ egg:{jp:'たまご',aka:['egg carton'],made:'bread',is:['white'],kg:0.06,does:['dairy','rolls'],becomes:{cook:'fried egg',hatch:'chick'},
   color:'#fff1d6',height:74,width:34,draw(o,t,f){
   cut('M1 -71Q28 -62 31 -28Q30 -1 0 -1Q-31 -1 -31 -28Q-27 -62 1 -71Z',f);cut('M-27 -16Q4 -2 29 -38Q34 -2 0 -1Q-21 -1 -27 -16Z',shade,0);cut('M-18 -38Q-14 -54 -5 -59',null,4.5,'#ffffff')
  }},
- meat:{jp:'肉',made:'meat',fits:['alarm'],is:['red'],kg:0.5,does:['meat'],becomes:{cook:'steak'},
+ meat:{jp:'肉',aka:['ground beef','ground meat','mutton','venison'],made:'meat',fits:['alarm'],is:['red'],kg:0.5,does:['meat'],becomes:{cook:'steak'},
   color:'#c9503f',height:72,width:60,draw(o,t,f){
   part(0,-34,-.12,()=>{
    cut('M22 -8L40 -14Q44 -26 53 -19Q64 -14 55 -6Q62 4 52 9Q42 12 39 2L24 8Z',cream);cut('M-52 2Q-56 -32 -14 -34Q30 -34 32 -2Q30 30 -14 31Q-48 30 -52 2Z',f)
    cut('M-46 14Q-10 30 30 4Q26 30 -14 31Q-40 30 -46 14Z',shade,0);cut('M-40 -6Q-36 -24 -14 -25',null,4.4,'#f39a82');oval(-12,0,11,10,'#f2c5ae',2.6);oval(-12,0,4.5,4,cream,2)
   })
  }},
- salt:{jp:'塩',kind:'thing',made:'glass',kg:0.1,
+ salt:{jp:'塩',aka:['saltshaker','rock salt'],kind:'thing',made:'glass',kg:0.1,
   color:'#eef4f5',height:82,width:30,draw(o,t,f){
   path([-20,-56,19,-57,25,-3,-25,-1],f);path([-22,-32,22,-34,24,-4,-24,-2],'#fffdf4',2);path([9,-56,19,-57,25,-3,11,-2],shade,0)
   cut('M-21 -56Q-20 -78 -1 -79Q20 -78 20 -57Z','#9fb2c0');for(const [x,y] of [[-8,-69],[1,-72],[9,-68]])oval(x,y,1.9,1.9,ink,0);label('S',0,-12,22)
@@ -189,12 +189,12 @@ words('Food','food',{
   cut('M-4 -69Q8 -70 14 -58L37 -16Q40 -2 26 -2L-27 0Q-40 -1 -36 -15L-14 -58Q-10 -68 -4 -69Z',f);cut('M8 -66L37 -16Q40 -2 26 -2L14 -1Q26 -10 22 -22Z',shade,0)
   path([-15,-33,15,-34,17,-2,-16,0],'#37433f',3);path([-10,-28,-5,-28,-5,-8,-10,-8],'#ffffff33',0);for(const [x,y] of [[-6,-56],[4,-49],[-13,-43],[14,-42],[-24,-18],[27,-20],[-25,-8]])part(x,y,x*.07,()=>line([-2.5,0,2.5,0],1.8))
  }},
- candy:{jp:'キャンディー・あめ',aka:['lollipop','sweets'],kind:'food',made:'cream',fits:['lovely'],is:['pink','cooked'],kg:0.02,does:['snack','party'],
+ candy:{jp:'キャンディー・あめ',aka:['brittle','taffy','rock candy','lollipop','sweets'],kind:'food',made:'cream',fits:['lovely'],is:['pink','cooked'],kg:0.02,does:['snack','party'],
   color:'#ff7fa5',height:62,width:54,draw(o,t,f){
   part(0,-30,-.2,()=>{for(const i of [-1,1]){path([i*20,0,i*46,-20,i*42,-5,i*52,3,i*40,8,i*43,20],f,3.2);line([i*26,-1,i*38,-8],2);line([i*26,2,i*37,8],2)}
    oval(0,0,24,22,f);cut('M-16 -15Q0 -6 -4 21Q-12 20 -18 13Q-12 0 -22 -8Z',cream,0);cut('M2 -22Q18 -8 12 18Q18 14 23 4Q22 -14 12 -20Z',cream,0);oval(0,0,24,22,null);cut('M-14 -10Q-9 -16 -2 -17',null,3.4,'#ffffff')})
  }},
- beef:{jp:'牛肉',made:'meat',kg:0.4,does:['meat'],becomes:{cook:'steak'},
+ beef:{jp:'牛肉',aka:['roast beef','corned beef','brisket'],made:'meat',kg:0.4,does:['meat'],becomes:{cook:'steak'},
   color:'#d1495b',height:50,width:54,draw(o,t,f){
   path([-50,-12,48,-14,54,-2,-48,1],cream,3);cut('M-44 -18Q-50 -42 -22 -46Q4 -50 24 -44Q50 -38 45 -20Q38 -10 8 -10L-26 -8Q-42 -10 -44 -18Z','#fbe3d4')
   cut('M-36 -20Q-42 -37 -20 -39Q2 -44 20 -37Q40 -32 37 -21Q30 -15 6 -16L-24 -14Q-35 -15 -36 -20Z',f,2.6);cut('M-24 -32Q-14 -28 -8 -34M2 -22Q10 -32 20 -28M-14 -20Q-8 -24 0 -20M28 -24L22 -20',null,3,'#fbe3d4')
@@ -210,7 +210,7 @@ words('Food','food',{
   path([-46,-22,45,-24,34,-1,-34,0],'#a9b6c4');path([-34,-9,38,-11,34,-1,-34,0],shade,0);cut('M-52 -22Q-46 -44 -2 -45Q44 -45 52 -24Q0 -14 -52 -22Z',f);cut('M-30 -38L-8 -21M-8 -44L18 -22M14 -44L38 -27M-38 -29L-12 -42M-18 -22L18 -43M14 -22L40 -35',null,4.4,'#c97c34')
   for(let i=0;i<9;i++)oval(-48+i*12,-21+Math.sin(i/8*3.14)*2.6,7,5.4,f,2.4)
  }},
- jam:{jp:'ジャム',made:'glass',kg:0.4,does:['snack'],
+ jam:{jp:'ジャム',aka:['applesauce','marmalade','cranberry sauce'],made:'glass',kg:0.4,does:['snack'],
   color:'#d8425c',height:72,width:36,draw(o,t,f){
   cut('M-28 -50L28 -51Q33 -46 32 -36L31 -4Q0 2 -30 -2L-32 -38Q-32 -46 -28 -50Z',f);cut('M16 -50L28 -51Q33 -46 32 -36L31 -4L18 -1Z',shade,0);path([-24,-34,23,-35,23,-12,-23,-10],cream,2.4)
   cut('M0 -15Q-13 -22 -11 -28Q0 -33 11 -28Q12 -21 0 -15Z',red,2);path([-5,-30,0,-33,5,-30,0,-27],mint,1.4);cut('M-34 -50Q-34 -68 -20 -68L21 -70Q35 -69 34 -52L26 -56 17 -50 8 -56 0 -50 -9 -55 -18 -49 -26 -55Z','#8ac0e4',3);oval(-12,-61,2,2,cream,0);oval(8,-63,2,2,cream,0)
@@ -219,13 +219,13 @@ words('Food','food',{
   color:'#cf5748',height:60,width:56,draw(o,t,f){
   for(const [y,r] of [[-38,-.08],[-15,.05]])part(0,y,r,()=>{const d='M-50 -6Q-38 -18 -24 -8T4 -8T30 -9T50 -8L50 8Q38 18 26 8T0 9T-28 8T-50 9Z';cut(d,f);cut('M-49 -1Q-38 -12 -24 -2T4 -2T30 -3T49 -2L49 3Q38 10 26 2T0 3T-28 2T-49 4Z','#fbdcc4',0);cut('M-44 10Q-36 14 -28 10M0 10Q8 14 16 10',null,2.4,'#8e352f')})
  }},
- salad:{jp:'サラダ',made:'leaf',kg:0.3,does:['snack','leaf'],
+ salad:{jp:'サラダ',aka:['coleslaw','caesar salad'],made:'leaf',kg:0.3,does:['snack','leaf'],
   color:'#78b94a',height:72,width:54,draw(o,t,f){
   cut('M-44 -36Q-54 -52 -36 -56Q-32 -70 -16 -62Q-2 -74 12 -62Q28 -70 34 -54Q52 -52 44 -36Z',f);cut('M-30 -38Q-26 -50 -18 -54M4 -40Q4 -54 10 -58M30 -38Q30 -46 34 -48',null,2.2)
   oval(-15,-46,9,9,red,2.8);oval(20,-47,9,9,red,2.8);cut('M-18 -50L-12 -42M17 -51L23 -43',null,1.8,cream);oval(2,-43,10,6,'#d7edb0',2.4);oval(2,-43,5,2.6,'#a6cf74',0);path([-34,-52,-27,-56,-23,-49,-30,-45],gold,2)
   cut('M-50 -38L50 -40Q44 -12 22 -6L20 1 -19 2 -21 -5Q-44 -12 -50 -38Z','#e9b36a');cut('M18 -39L50 -40Q44 -12 22 -6L20 1 6 1Z',shade,0);cut('M-36 -26Q0 -18 36 -28',null,2)
  }},
- soup:{jp:'スープ',aka:['stew'],made:'bread',is:['cooked'],fits:['heal'],kg:0.4,does:['snack','cozy'],
+ soup:{jp:'スープ',aka:['clam chowder','goulash','chowder','stew'],made:'bread',is:['cooked'],fits:['heal'],kg:0.4,does:['snack','cozy'],
   color:'#f08a3c',height:76,width:56,moves:true,draw(o,t,f){
   for(const x of [-12,8])cut('M'+x+' -54Q'+(x-7-3*Math.sin(t*3))+' -61 '+x+' -66T'+(x+1)+' -75',null,3.2,'#b9a99a')
   cut('M-46 -42Q-64 -44 -58 -30Q-50 -24 -42 -30M46 -44Q64 -46 58 -32Q50 -26 42 -32',null,8);cut('M-46 -42Q-64 -44 -58 -30Q-50 -24 -42 -30M46 -44Q64 -46 58 -32Q50 -26 42 -32',null,3,'#4f9ccf')
@@ -236,7 +236,7 @@ words('Food','food',{
   cut('M-42 -38Q-40 -54 -22 -56Q0 -70 24 -58Q42 -54 42 -38Z','#fffdf4');cut('M-40 -42Q-34 -60 -18 -56Q-8 -70 8 -62Q26 -66 32 -54Q44 -50 38 -40Q20 -46 4 -42Q-18 -48 -40 -42Z','#a8623c');cut('M-28 -50Q-20 -56 -12 -48M-2 -56Q8 -60 14 -50M20 -56Q28 -54 30 -48',null,2.4);cut('M-20 -46Q-12 -54 -4 -46M12 -46Q18 -52 26 -46',null,3,'#f4e3c0')
   path([-3,-66,7,-68,8,-60,-1,-58],'#f0556c',1.8);cut('M-48 -40L48 -42Q44 -14 20 -7L20 0 -18 1 -19 -6Q-44 -14 -48 -40Z',f);cut('M16 -41L48 -42Q44 -14 20 -7L20 0 6 0Z',shade,0);cut('M-40 -30Q0 -22 40 -32',null,3,gold)
  }},
- sandwich:{jp:'サンドイッチ',made:'bread',is:['white','cooked'],kg:0.2,does:['snack'],
+ sandwich:{jp:'サンドイッチ',aka:['blt','grilled cheese','club sandwich','panini'],made:'bread',is:['white','cooked'],kg:0.2,does:['snack'],
   color:'#fff2d6',height:74,width:58,draw(o,t,f){
   path([-50,-12,-4,-66,10,-70,54,-18,44,-6],'#c98445');path([-52,-20,2,-70,52,-22],f);path([-54,-12,-44,-20,46,-22,55,-14,48,-6,-46,-3],'#78b94a',2.8);path([-48,-14,50,-16,50,-10,-47,-7],red,2);path([-46,-8,48,-10,47,-4,-45,-1],gold,2.2)
   path([-52,-4,52,-6,50,2,-50,3],f,3);cut('M-30 -27L2 -56L32 -29',null,2.4,'#e7cfa2');for(const [x,y] of [[-8,-36],[10,-40],[2,-28]])oval(x,y,1.8,1.4,'#e0c08c',0)
@@ -250,7 +250,7 @@ words('Food','food',{
   color:'#d3a163',height:60,width:48,draw(o,t,f){
   cut('M-38 -16Q-48 -42 -18 -52Q4 -62 26 -50Q48 -38 42 -16Q34 0 2 -1Q-28 2 -38 -16Z',f);cut('M-36 -14Q0 2 44 -26Q46 -2 2 -1Q-28 2 -36 -14Z',shade,0);cut('M-28 -34Q-20 -46 -6 -48',null,4,'#f0d09a');for(const [x,y] of [[-12,-30],[14,-38],[22,-20],[-4,-14],[-26,-20]])cut(`M${x-4} ${y}q4 4 8 -1`,null,2.4)
  }},
- 'green pepper':{jp:'ピーマン',aka:['bell pepper'],made:'fruit',becomes:{cook:'+cooked'},is:['green'],kg:0.1,does:['root','plant'],
+ 'green pepper':{jp:'ピーマン',aka:['paprika','chipotle','bell pepper'],made:'fruit',becomes:{cook:'+cooked'},is:['green'],kg:0.1,does:['root','plant'],
   color:'#4ea64a',height:78,width:40,draw(o,t,f){
   cut('M-2 -62Q-4 -76 8 -78L13 -72Q6 -70 7 -61Z','#7bb661',3);cut('M2 -60Q20 -70 32 -54Q40 -38 28 -14Q20 0 10 -2Q2 4 -8 -2Q-22 2 -28 -14Q-40 -42 -30 -56Q-16 -70 2 -60Z',f);cut('M18 -62Q40 -54 28 -14Q20 0 10 -2Q24 -26 18 -62Z',shade,0);cut('M-9 -60Q-16 -30 -8 -4M13 -60Q18 -30 10 -4',null,2.2);cut('M-25 -48Q-28 -34 -24 -22',null,4.4,rim)
  }},
@@ -258,15 +258,15 @@ words('Food','food',{
   color:'#93a83a',height:66,width:46,draw(o,t,f){
   line([-14,-38,0,-60,20,-40],3);leafPair(0,-52,.5);oval(-18,-21,19,20,f,3.5,-.2);oval(20,-19,18,19,f,3.5,.2);oval(-12,-12,6,5,red,2);cut('M-30 -28Q-26 -36 -18 -37M10 -28Q14 -34 22 -34',null,3.2,rim);cut('M4 -12Q18 4 36 -16Q34 0 20 0Q8 -1 4 -12Z',shade,0)
  }},
- cookie:{jp:'クッキー',aka:['biscuit'],made:'bread',fits:['lovely'],is:['brown','cooked'],kg:0.02,does:['snack','party'],
+ cookie:{jp:'クッキー',aka:['lemon bar','shortbread','biscuit'],made:'bread',fits:['lovely'],is:['brown','cooked'],kg:0.02,does:['snack','party'],
   color:'#dfa058',height:72,width:42,draw(o,t,f){
   cut('M-34 -24Q-42 -50 -20 -62Q-2 -74 14 -66L16 -56 26 -58 28 -48 37 -46Q42 -20 22 -6Q-2 6 -24 -8Q-32 -14 -34 -24Z',f);cut('M-30 -16Q4 4 38 -40Q40 -16 22 -6Q-2 6 -24 -8Z',shade,0);for(const [x,y,r] of [[-16,-46,5.5],[4,-52,5],[-4,-30,6],[18,-30,5.5],[-20,-22,4.5],[6,-13,5]])path([x-r,y,x-1,y-r,x+r,y-1,x+1,y+r],'#6e3f30',2)
  }},
- nut:{jp:'ナッツ・木の実',aka:['acorn','peanut','nuts'],made:'fruit',is:['brown'],kg:0.02,does:['root','rolls'],
+ nut:{jp:'ナッツ・木の実',aka:['cashew','pistachio','macadamia','pecan','hazelnut','nutshell','trail mix','acorn','peanut','nuts'],made:'fruit',is:['brown'],kg:0.02,does:['root','rolls'],
   color:'#c98445',height:68,width:40,draw(o,t,f){
   part(-2,-2,.12,()=>{cut('M-24 -38Q-26 -10 0 -1Q26 -10 24 -38Z',f);cut('M8 -38L24 -38Q26 -10 0 -1Q14 -16 8 -38Z',shade,0);cut('M-14 -32Q-14 -20 -8 -14',null,3.6,rim);cut('M-30 -36Q-30 -58 0 -58Q30 -58 30 -37Q0 -30 -30 -36Z','#8a5838');cut('M-20 -50L-12 -38M-8 -55L2 -36M6 -55L-6 -37M20 -50L10 -37M24 -44L20 -38',null,1.8);cut('M-2 -58Q-4 -64 4 -68',null,5)})
  }},
- soda:{jp:'ソーダ',aka:['soda pop'],kind:'thing',made:'liquid',fits:['refreshing'],kg:0.4,does:['drink'],
+ soda:{jp:'ソーダ',aka:['seltzer bottle','cider','ginger ale','sprite soda','soda pop'],kind:'thing',made:'liquid',fits:['refreshing'],kg:0.4,does:['drink'],
   color:'#58c3a5',height:100,width:36,draw(o,t,f){
   line([6,-64,14,-94,26,-99],7);line([6,-64,14,-94,26,-99],3);c.strokeStyle=tint(red);c.stroke();path([-28,-72,28,-74,21,-2,-20,0],'#e6f6f3');path([-26,-54,26,-56,21,-3,-20,-1],f,2.4);path([12,-56,26,-56,21,-3,10,-2],shade,0)
   for(const [x,y,r] of [[-13,-42,3.6],[2,-30,3],[-7,-18,3.4],[12,-44,2.8],[8,-12,2.6]])oval(x,y,r,r,'#d9fff2',1.4);path([-18,-62,-8,-66,-3,-57,-14,-52],'#ffffffcc',1.8);oval(11,-61,8,8,red,2.6)
@@ -275,7 +275,7 @@ words('Food','food',{
   color:'#f29aa2',height:62,width:52,draw(o,t,f){
   cut('M-40 -36Q-52 -48 -40 -54Q-30 -60 -26 -48Q-8 -62 20 -54Q50 -44 46 -20Q40 2 8 -1Q-20 4 -28 -16Q-30 -28 -40 -36Z','#fff0e2');cut('M-18 -42Q0 -52 18 -46Q40 -38 37 -21Q32 -7 8 -9Q-12 -6 -18 -20Q-22 -32 -18 -42Z',f,2.6);cut('M-14 -18Q8 -8 37 -26Q34 -7 8 -9Q-10 -8 -14 -18Z',shade,0);cut('M-8 -34Q4 -40 16 -35M2 -24Q12 -28 22 -24',null,3,'#fff0e2')
  }},
- 'mineral water':{jp:'ミネラルウォーター',kind:'thing',made:'liquid',fits:['refreshing','heal'],kg:0.5,does:['drink','water'],
+ 'mineral water':{jp:'ミネラルウォーター',aka:['bottled water','tonic'],kind:'thing',made:'liquid',fits:['refreshing','heal'],kg:0.5,does:['drink','water'],
   color:'#79c8ec',height:106,width:26,draw(o,t,f){
   path([-9,-105,9,-106,9,-93,-9,-92],'#3f78c9',3);cut('M-8 -92L8 -93Q10 -82 20 -76Q24 -62 19 -50Q23 -30 20 -2Q0 2 -20 0Q-23 -28 -19 -50Q-24 -64 -20 -76Q-10 -82 -8 -92Z','#e4f5fb');cut('M-21 -68Q0 -62 21 -70Q22 -60 19 -50Q23 -30 20 -2Q0 2 -20 0Q-23 -28 -19 -50Z',f,0);cut('M-8 -92L8 -93Q10 -82 20 -76Q24 -62 19 -50Q23 -30 20 -2Q0 2 -20 0Q-23 -28 -19 -50Q-24 -64 -20 -76Q-10 -82 -8 -92Z',null)
   path([-20,-48,19,-50,21,-22,-21,-20],cream,2.4);cut('M-12 -24L-3 -42L3 -32L8 -38L15 -25Z','#5b8fd0',1.8);cut('M-12 -74Q-16 -68 -14 -60',null,3,'#ffffff')
@@ -285,7 +285,7 @@ words('Food','food',{
   path([40,-28,68,-52,62,-28,70,-4],'#8497a8');cut('M-64 -26Q-44 -54 -4 -52Q32 -48 46 -28Q28 -4 -6 -3Q-46 -2 -64 -26Z','#8497a8');cut('M-60 -22Q-10 -14 46 -28Q28 -4 -6 -3Q-44 -2 -60 -22Z',f,0);cut('M-64 -26Q-44 -54 -4 -52Q32 -48 46 -28Q28 -4 -6 -3Q-46 -2 -64 -26Z',null)
   path([-12,-51,4,-62,12,-49],'#6d8092',2.8);cut('M-36 -42Q-26 -26 -36 -10',null,2.4);oval(-48,-30,3.4,3.6,ink,0);for(const [x,y] of [[-18,-40],[-4,-43],[10,-40],[0,-33],[24,-36]])oval(x,y,1.8,1.6,ink,0);path([-14,-20,4,-12,-12,-8],'#6d8092',2.2)
  }},
- bean:{jp:'豆',aka:['beans'],made:'fruit',becomes:{cook:'+cooked'},is:['green'],kg:0.01,does:['root','plant'],
+ bean:{jp:'豆',aka:['kidney bean','cowpea','coffee bean','soybean','beans'],made:'fruit',becomes:{cook:'+cooked'},is:['green'],kg:0.01,does:['root','plant'],
   color:'#79b84a',height:54,width:58,draw(o,t,f){
   part(0,-26,-.15,()=>{cut('M-50 -8Q-56 -18 -52 -22M-50 -6Q-20 -30 20 -24Q44 -20 52 -2Q30 20 -10 18Q-40 14 -50 -6Z',f);cut('M-40 -4Q-12 -18 18 -14Q34 -10 42 -2Q22 8 -10 8Q-30 6 -40 -4Z','#4f8d38',2.2);for(const [x,r] of [[-22,8],[-3,9.5],[17,9]])oval(x,-3,r,r,'#b7df6e',2.6);for(const x of [-25,-6,14])oval(x,-7,2.4,2,cream,0)})
  }},
@@ -295,7 +295,7 @@ words('Food','food',{
   cut('M-62 -14Q-40 -22 0 -22Q46 -22 62 -15Q56 2 0 2Q-54 2 -62 -14Z','#4c5266');cut('M-46 -20Q-46 -36 -22 -36Q4 -40 18 -32Q32 -26 26 -16Q8 -10 -18 -11Q-42 -11 -46 -20Z',f);cut('M-42 -16Q-10 -8 26 -18Q20 -10 -18 -11Q-38 -11 -42 -16Z',shade,0);cut('M-32 -30L-18 -16M-16 -34L0 -15M2 -34L16 -17',null,3.2,'#5e2f24')
   path([32,-22,42,-25,46,-12,35,-9],'#f08a3c',2.2);oval(50,-19,5.5,5,'#6db04e',2);path([-14,-32,-4,-34,-2,-27,-12,-25],gold,2)
  }},
- 'fried chicken':{jp:'からあげ・フライドチキン',aka:['karaage'],made:'bread',fits:['warming'],is:['brown','cooked'],kg:0.3,does:['snack','meat'],
+ 'fried chicken':{jp:'からあげ・フライドチキン',aka:['mutton chops','karaage'],made:'bread',fits:['warming'],is:['brown','cooked'],kg:0.3,does:['snack','meat'],
   color:'#d98b3e',height:74,width:56,draw(o,t,f){
   part(8,-30,.5,()=>{cut('M-8 -18L-10 -38Q-18 -48 -8 -51Q-2 -56 2 -50Q12 -52 11 -44Q12 -38 5 -36L8 -18Z',cream);cut('M-18 -14Q-12 -28 2 -24Q16 -26 20 -10Q28 0 22 12Q18 28 2 26Q-14 30 -20 16Q-28 4 -18 -14Z',f);cut('M8 -22Q28 -8 22 12Q18 28 2 26Q16 10 8 -22Z',shade,0);cut('M-10 -8q5 -5 9 0M2 6q5 -5 9 0M-8 14q4 -4 8 0',null,2.4)})
   cut('M-44 -6Q-52 -20 -38 -28Q-30 -40 -16 -32Q0 -32 -2 -18Q6 -6 -8 -2Q-28 4 -44 -6Z',f);cut('M-34 -20q5 -5 9 0M-20 -12q5 -5 9 0',null,2.4);cut('M-38 -24Q-32 -32 -24 -31',null,3,rim);path([24,-4,38,-12,50,-4,40,2],'#ffe14d',2.4)
@@ -328,12 +328,12 @@ words('Food','food',{
   cut('M0 -54Q14 -64 28 -54Q42 -40 34 -18Q24 0 0 -1Q-26 0 -35 -20Q-42 -42 -26 -55Q-12 -64 0 -54Z',f);cut('M-32 -14Q4 4 37 -30Q38 -2 0 -1Q-26 0 -32 -14Z',shade,0);cut('M-27 -40Q-22 -50 -13 -51',null,4.6,rim)
   cut('M0 -53L-9 -43 -10 -54 -24 -54 -12 -61 -15 -70 -3 -62 2 -73 6 -62 18 -67 12 -58 24 -51 9 -52 9 -42Z',mint,2.8)
  }},
- pumpkin:{jp:'かぼちゃ',made:'fruit',becomes:{cook:'+cooked'},is:['orange'],kg:3,does:['root','plant'],
+ pumpkin:{jp:'かぼちゃ',aka:['squash'],made:'fruit',becomes:{cook:'+cooked'},is:['orange'],kg:3,does:['root','plant'],
   color:'#f08a2e',height:84,width:52,draw(o,t,f){
   cut('M-4 -62Q-10 -76 -2 -82L9 -80Q3 -74 8 -62Z','#6f9a44',3.2);cut('M0 -60Q16 -70 32 -60Q54 -48 46 -20Q36 2 14 -2Q0 4 -14 -2Q-38 2 -47 -20Q-54 -48 -32 -61Q-16 -70 0 -60Z',f);cut('M28 -62Q54 -48 46 -20Q36 2 14 -2Q34 -28 28 -62Z',shade,0)
   cut('M-12 -60Q-28 -30 -12 -2M12 -60Q28 -30 13 -2M-30 -60Q-50 -32 -32 -4M31 -60Q50 -32 33 -5',null,2.4);cut('M-40 -44Q-44 -32 -40 -22',null,4.4,rim);cut('M8 -66Q24 -78 30 -66Q22 -62 8 -66Z','#84c545',2.4)
  }},
- sausage:{jp:'ソーセージ',aka:['frankfurter'],made:'meat',is:['brown','cooked'],kg:0.1,does:['meat'],
+ sausage:{jp:'ソーセージ',aka:['pepperoni','salami','liverwurst','frankfurter'],made:'meat',is:['brown','cooked'],kg:0.1,does:['meat'],
   color:'#d3623f',height:56,width:60,draw(o,t,f){
   for(const [x,y,r] of [[-6,-36,-.12],[6,-15,.06]])part(x,y,r,()=>{path([-44,-5,-54,-11,-50,0,-55,8,-44,5],'#a8462c',2.4);path([44,-5,53,-10,50,0,54,8,44,5],'#a8462c',2.4);cut('M-36 -13Q0 -22 36 -13Q50 -8 46 4Q42 13 30 12Q0 6 -30 13Q-46 14 -47 2Q-48 -8 -36 -13Z',f);cut('M-44 6Q0 0 46 5Q42 13 30 12Q0 6 -30 13Q-42 14 -44 6Z',shade,0);for(const k of [-20,0,20])line([k-5,-9,k+5,-2],2.8);cut('M-36 -6Q-32 -10 -26 -11',null,2.8,rim)})
  }},
@@ -342,7 +342,7 @@ words('Food','food',{
   for(const [x,h,r] of [[-24,80,-.16],[-13,92,-.06],[-2,84,.02],[10,94,.06],[22,82,.15],[-18,70,-.02],[15,74,.1],[2,72,-.06]])part(x,-20,r,()=>{path([-5,-h+20,5,-h+19,5,0,-5,0],'#ffd45e',2.6);path([2,-h+20,5,-h+19,5,0,2,0],'#e0a52f',0)})
   path([-37,-54,-20,-44,0,-41,20,-45,37,-56,27,-2,-25,0],f);path([16,-44,37,-56,27,-2,12,-1],shade,0);star(0,-21,12,gold)
  }},
- shrimp:{jp:'エビ',aka:['prawn'],made:'skin',becomes:{cook:'+cooked'},fits:['fishing'],is:['red'],kg:0.05,does:['seafood'],
+ shrimp:{jp:'エビ',aka:['krill','prawn'],made:'skin',becomes:{cook:'+cooked'},fits:['fishing'],is:['red'],kg:0.05,does:['seafood'],
   color:'#f58a6a',height:74,width:52,draw(o,t,f){
   cut('M34 -56Q52 -62 54 -74M34 -54Q50 -50 60 -56',null,2.4);path([-26,-8,-46,0,-40,-12,-50,-20,-24,-20],f,3);cut('M40 -52Q28 -70 2 -68Q-34 -62 -36 -32Q-36 -12 -20 -6L-12 -18Q-20 -24 -16 -36Q-8 -48 10 -44Q26 -40 40 -52Z',f)
   cut('M-12 -18Q-20 -24 -16 -36Q-8 -48 10 -44Q26 -40 40 -52Q30 -50 12 -54Q-14 -56 -26 -36Q-28 -18 -20 -6Z',shade,0);cut('M8 -67Q2 -56 4 -45M-12 -62Q-12 -52 -6 -44M-28 -50Q-22 -42 -15 -38M-36 -30Q-26 -28 -18 -30',null,2.4)
@@ -352,12 +352,12 @@ words('Food','food',{
   color:'#e8455f',height:66,width:52,moves:true,draw(o,t,f){
   plate();part(0,-14,0,()=>{c.scale(1+.025*Math.sin(t*5),1-.03*Math.sin(t*5));cut('M-34 0Q-32 -32 -20 -40Q0 -46 21 -41Q33 -32 36 -1Q18 5 10 0Q2 6 -8 1Q-18 6 -34 0Z',f);cut('M14 -42L21 -41Q33 -32 36 -1Q26 4 16 1Z',shade,0);cut('M-16 -38Q-22 -22 -20 -2M2 -42L2 1M18 -38Q22 -22 20 -2',null,2.2);path([-22,-28,-15,-34,-12,-24,-19,-18],'#ffffffaa',0);oval(0,-45,7,6.4,'#ff8fa0',2.4)})
  }},
- cereal:{jp:'シリアル',aka:['cornflakes'],made:'bread',kg:0.3,does:['snack'],
+ cereal:{jp:'シリアル',aka:['cereal box','granola','cornflakes'],made:'bread',kg:0.3,does:['snack'],
   color:'#58a6d8',height:74,width:52,draw(o,t,f){
   path([26,-48,44,-74,50,-70,36,-44],'#c9d3dc',3);oval(0,-44,48,9,cream,3);for(const [x,y,q] of [[-34,-46,'#e9a94a'],[-20,-51,gold],[-24,-42,'#d98b3e'],[-7,-46,'#e9a94a'],[6,-52,'#d98b3e'],[12,-43,gold],[25,-49,'#e9a94a'],[-6,-55,gold],[33,-43,'#d98b3e']])part(x,y,x,()=>{oval(0,0,7.4,5.4,q,2.2);oval(0,0,2.4,1.6,cream,1.2)})
   oval(18,-52,5,4.6,red,2);bowl(f,cream)
  }},
- cola:{jp:'コーラ',aka:['coke'],kind:'thing',made:'liquid',fits:['refreshing'],is:['brown'],kg:0.35,does:['drink'],
+ cola:{jp:'コーラ',aka:['root beer','coke'],kind:'thing',made:'liquid',fits:['refreshing'],is:['brown'],kg:0.35,does:['drink'],
   color:'#d9453c',height:86,width:30,draw(o,t,f){
   path([-20,-82,19,-83,25,-74,24,-8,18,0,-18,1,-24,-7,-25,-73],f);path([10,-83,19,-83,25,-74,24,-8,18,0,9,0],shade,0);path([-20,-84,19,-85,21,-76,-22,-75],'#c9d3dc',2.6);oval(-1,-82,6,2.4,'#8d99a8',1.6);path([-24,-9,24,-10,18,0,-18,1],'#c9d3dc',2.6)
   cut('M-24 -40Q-8 -56 4 -42T25 -46L25 -30Q12 -24 2 -32T-24 -24Z',cream,0);label('COLA',0,-31,13,'#b5322b');cut('M-18 -68L-17 -54',null,3.6,rim);for(const [x,y] of [[12,-62],[17,-54],[8,-18],[-12,-16]])oval(x,y,2.4,2.4,'#ffffffaa',0)
@@ -383,7 +383,7 @@ words('Food','food',{
   steam(t,-50,-20);plate();cut('M-44 -14Q-46 -34 -24 -36Q-6 -46 16 -38Q44 -36 45 -15Q10 -8 -44 -14Z',f);cut('M-38 -18Q-30 -32 -14 -22T8 -20T36 -20M-28 -30Q-14 -38 -4 -28T22 -32M-40 -24Q-34 -16 -22 -14M10 -14Q22 -24 34 -14M-12 -14Q-4 -24 6 -14',null,2)
   cut('M-22 -32Q-16 -50 4 -50Q24 -50 26 -33Q20 -26 12 -30Q4 -24 -4 -30Q-14 -24 -22 -32Z','#e0523a',3);for(const [x,y] of [[-8,-40],[6,-43],[14,-36]])oval(x,y,5,4.4,'#8f4a30',2);part(0,-50,.1,()=>leafPair(0,0,.24));path([34,-36,48,-62,53,-60,42,-32],'#c9d3dc',2.6)
  }},
- 'shaved ice':{jp:'かき氷',aka:['snow cone'],made:'ice',fits:['refreshing'],kg:0.3,does:['snack'],heat:-12,
+ 'shaved ice':{jp:'かき氷',aka:['slushy','snow cone'],made:'ice',fits:['refreshing'],kg:0.3,does:['snack'],heat:-12,
   color:'#ff6f86',height:100,width:42,draw(o,t,f){
   cut('M-34 -42Q-34 -60 -24 -64Q-20 -82 -2 -88Q16 -84 22 -66Q34 -60 35 -43Z','#eaf7fc');cut('M-22 -64Q-18 -82 -2 -88Q16 -84 22 -66Q26 -54 18 -54Q12 -48 8 -58Q2 -44 -4 -58Q-10 -50 -16 -56Q-26 -56 -22 -64Z',f,2.6);for(const [x,y] of [[-25,-50],[26,-52],[-6,-47],[14,-46]])path([x-2,y,x,y-3,x+3,y,x,y+3],'#a9d6ea',0)
   oval(8,-86,6,5.6,'#d8324c',2.4);path([22,-70,40,-96,46,-92,32,-64],gold,2.6);cut('M-38 -44L38 -46Q34 -22 10 -15L10 -8 24 0 -23 1 -9 -7 -9 -14Q-34 -22 -38 -44Z','#9fd9ec');cut('M14 -45L38 -46Q34 -22 10 -15L10 -8 24 0 8 0Z',shade,0);cut('M-28 -36Q-24 -26 -16 -22',null,3.4,'#ffffff')
@@ -393,7 +393,7 @@ words('Food','food',{
   path([52,-34,76,-66,72,-34,80,-4],f);path([-8,-58,8,-74,10,-54],f,3);cut('M-78 -32Q-54 -62 -8 -62Q36 -58 60 -33Q36 -8 -10 -6Q-56 -6 -78 -32Z',f);cut('M-76 -28Q-10 -24 60 -33Q36 -8 -10 -6Q-54 -6 -76 -28Z','#dfe8ee',0);cut('M-78 -32Q-54 -62 -8 -62Q36 -58 60 -33Q36 -8 -10 -6Q-56 -6 -78 -32Z',null)
   for(const x of [18,28,38])path([x-3,-53+(x-18)*.45,x+1,-60+(x-18)*.45,x+4,-51+(x-18)*.45],gold,1.6);for(const x of [16,26,36])path([x-3,-13-(x-16)*.4,x+1,-4-(x-16)*.5,x+4,-14-(x-16)*.4],gold,1.6);cut('M-48 -50Q-36 -32 -48 -12',null,2.4);path([-30,-30,-4,-22,-28,-16],'#3a587e',2.4);oval(-60,-37,4,4.4,ink,0);cut('M-76 -28Q-68 -26 -62 -28',null,2.4);cut('M-30 -54Q-6 -58 14 -52',null,3.4,rim)
  }},
- mushroom:{jp:'きのこ',aka:['toadstool'],made:'leaf',becomes:{cook:'+cooked'},is:['brown'],kg:0.05,does:['root','leaf','plant'],
+ mushroom:{jp:'きのこ',aka:['agaric','fungus','stinkhorn','spore','toadstool'],made:'leaf',becomes:{cook:'+cooked'},is:['brown'],kg:0.05,does:['root','leaf','plant'],
   color:'#c98a5a',height:76,width:46,draw(o,t,f){
   cut('M-12 -38Q-10 -16 -18 -4Q0 4 18 -5Q10 -18 13 -39Z','#f6e7cc');cut('M4 -38L13 -39Q10 -18 18 -5Q10 0 4 0Z',shade,0);cut('M-42 -34Q-40 -72 2 -74Q42 -72 44 -35Q0 -22 -42 -34Z',f);cut('M-42 -34Q0 -22 44 -35Q36 -28 2 -26Q-34 -28 -42 -34Z','#8a5838',2.4);for(const [x,y,r] of [[-20,-54,6.4],[4,-62,5.4],[22,-48,6],[-2,-44,4.4]])oval(x,y,r,r*.8,'#f6e7cc',0);cut('M-32 -48Q-26 -62 -12 -67',null,4,rim)
  }},
@@ -402,7 +402,7 @@ words('Food','food',{
   path([18,-48,38,-82,45,-78,28,-42],'#c9d3dc',2.8);cut('M-34 -46Q-28 -60 -12 -56Q2 -68 16 -58Q32 -58 34 -47Z','#fffef8',3);oval(-8,-58,8,7,'#4e63b5',2.4);oval(7,-62,7,6.4,'#4e63b5',2.4);path([14,-57,23,-64,28,-55,20,-50],red,2)
   path([-33,-46,33,-48,25,-1,-25,0],f);path([14,-47,33,-48,25,-1,12,-1],shade,0);path([-31,-34,31,-36,28,-14,-28,-12],'#6fb6e0',2.4);cut('M-12 -20Q-16 -32 -4 -32Q2 -28 2 -23Q6 -32 14 -28Q18 -18 0 -16Z',cream,1.8);path([-37,-50,37,-52,36,-44,-36,-42],cream,2.8)
  }},
- pudding:{jp:'プリン',aka:['flan','custard pudding'],made:'cream',fits:['lovely'],is:['yellow','bouncy'],kg:0.1,does:['snack','dairy','party'],
+ pudding:{jp:'プリン',aka:['custard','gelatin','flan','custard pudding'],made:'cream',fits:['lovely'],is:['yellow','bouncy'],kg:0.1,does:['snack','dairy','party'],
   color:'#ffd66b',height:62,width:60,moves:true,draw(o,t,f){
   plate();part(0,-14,0,()=>{c.scale(1+.02*Math.sin(t*5),1-.025*Math.sin(t*5));path([-25,-38,25,-39,36,0,-35,1],f);path([12,-38,25,-39,36,0,20,0],shade,0);cut('M-26 -40Q0 -46 26 -41L29 -28Q24 -22 20 -30Q14 -18 8 -29Q0 -22 -6 -29Q-12 -16 -18 -28Q-24 -24 -29 -28Z','#8a4526',3);cut('M-16 -38Q-4 -41 6 -40',null,2.6,'#c98a5a')})
  }},
@@ -416,7 +416,7 @@ words('Food','food',{
   cut('M-20 -4Q-46 -4 -46 -22Q-54 -34 -42 -42Q-44 -58 -28 -58Q-18 -72 -4 -64Q10 -74 22 -62Q40 -62 40 -46Q52 -38 46 -24Q46 -6 24 -3Q0 4 -20 -4Z',f);cut('M-38 -14Q0 4 47 -30Q48 -4 24 -3Q0 4 -20 -4Q-34 -4 -38 -14Z',shade,0)
   cut('M-22 -6Q-34 -24 -22 -36Q-28 -50 -10 -50Q4 -58 14 -46Q30 -44 24 -28Q32 -14 18 -6Q0 0 -22 -6Z','#c4e88a',2.8);cut('M0 -4Q-4 -26 4 -42M-2 -18L-14 -28M1 -26L12 -34M-32 -44Q-30 -34 -34 -26M34 -44Q30 -34 36 -26',null,2)
  }},
- cabbage:{jp:'キャベツ',made:'leaf',becomes:{cook:'+cooked'},is:['green'],kg:1,does:['leaf','plant'],
+ cabbage:{jp:'キャベツ',aka:['bok choi','cole'],made:'leaf',becomes:{cook:'+cooked'},is:['green'],kg:1,does:['leaf','plant'],
   color:'#a9d67c',height:70,width:48,draw(o,t,f){
   oval(0,-33,40,32,f,4);cut('M-36 -20Q0 -2 40 -36Q38 -2 0 -1Q-30 -2 -36 -20Z',shade,0);cut('M-40 -30Q-20 -30 -8 -62M-40 -30Q-30 -10 -8 -2M40 -38Q18 -40 -8 -62M38 -20Q14 -22 2 -2',null,2.8);cut('M-30 -38Q-22 -44 -18 -54M-28 -20Q-18 -16 -14 -8M20 -42Q22 -50 18 -58M4 -44Q-6 -26 -2 -14M-2 -30L10 -36M-3 -22L8 -22',null,1.8);cut('M-28 -46Q-24 -54 -16 -58',null,3.6,rim)
  }},
@@ -434,7 +434,7 @@ words('Food','food',{
   cut('M-12 -40L-26 -54 -18 -58 -4 -46 0 -58 8 -58 8 -46 22 -58 29 -52 14 -38 16 -2Q0 3 -13 -1Z','#b5db84');cut('M6 -44L14 -38 16 -2Q10 1 4 1Z',shade,0)
   cut('M-28 -42Q-46 -40 -44 -54Q-46 -68 -30 -68Q-24 -82 -8 -76Q4 -86 16 -76Q32 -80 34 -66Q48 -62 42 -50Q36 -40 24 -44Q12 -36 2 -44Q-12 -36 -28 -42Z',f);cut('M-20 -42Q12 -44 44 -58Q46 -42 24 -44Q12 -36 2 -44Q-8 -38 -20 -42Z',shade,0);for(const [x,y] of [[-30,-58],[-14,-66],[4,-72],[20,-66],[-4,-56],[12,-54],[30,-58]])cut(`M${x-4} ${y+2}q4 -6 8 0`,null,2.2)
  }},
- spinach:{jp:'ほうれん草',made:'leaf',becomes:{cook:'+cooked'},is:['green'],kg:0.1,does:['leaf','plant'],
+ spinach:{jp:'ほうれん草',aka:['chard','kale'],made:'leaf',becomes:{cook:'+cooked'},is:['green'],kg:0.1,does:['leaf','plant'],
   color:'#3f8f4f',height:96,width:46,draw(o,t,f){
   for(const [r,k] of [[-.5,.82],[.5,.82],[0,1]])part(0,-8,r,()=>{c.scale(k,k);line([0,0,0,-40],7);line([0,0,0,-40],3);c.strokeStyle=tint('#8cc46a');c.stroke();cut('M0 -32Q-20 -30 -16 -46Q-24 -60 -10 -74Q-4 -86 0 -88Q6 -84 12 -74Q24 -60 16 -46Q20 -30 0 -32Z',f);cut('M4 -32Q8 -60 2 -86L12 -74Q24 -60 16 -46Q20 -32 4 -32Z',shade,0);cut('M0 -34L0 -78M0 -50L-10 -58M0 -50L10 -58M0 -62L-7 -68M0 -62L7 -68',null,1.8,'#bfe38f')})
   path([-9,-14,9,-15,7,-3,-7,-2],'#e86f86',2.8);path([-14,-20,14,-21,14,-14,-14,-13],red,2.2)
@@ -530,7 +530,7 @@ words('Food','food',{
   steam(t,-32,-26,24);path([-64,-10,64,-12,60,-1,-60,1],'#4c5266');cut('M-54 -14Q-56 -32 0 -34Q56 -34 54 -16Q54 -8 0 -7Q-54 -7 -54 -14Z','#e8bd72');cut('M-50 -20Q-48 -33 0 -34Q50 -34 50 -21Q36 -14 26 -20Q16 -12 4 -19Q-8 -12 -18 -19Q-34 -12 -50 -20Z',f,2.6)
   cut('M-36 -22L-22 -31 -10 -21 4 -32 16 -22 30 -31 40 -23',null,2.6,cream);for(const [x,y] of [[-30,-28],[-14,-26],[8,-26],[22,-27],[-2,-30]])path([x-3,y,x,y-3,x+3,y,x,y+3],'#5aa04a',0);for(const [x,r] of [[-10,.3],[0,-.3],[10,.2]])cut(`M${x-7} -34Q${x-4+3*Math.sin(t*4+x)} -44 ${x+4} -40Q${x+5} -35 ${x-1} -32Z`,'#f2cfa0',1.8)
  }},
- shellfish:{jp:'貝',aka:['shell','clam','scallop'],kind:'thing',made:'stone',fits:['fishing'],kg:0.1,does:['seafood'],
+ shellfish:{jp:'貝',aka:['abalone','mollusk','mussel','barnacle','geoduck','shell','clam','scallop'],kind:'thing',made:'stone',fits:['fishing'],kg:0.1,does:['seafood'],
   color:'#f3b79a',height:64,width:46,draw(o,t,f){
   path([-14,-10,14,-11,18,0,-18,1],'#d98e72',3);cut('M-8 -6Q-46 -22 -42 -42Q-32 -44 -30 -54Q-18 -52 -12 -62Q0 -56 12 -62Q18 -52 30 -54Q32 -44 42 -42Q46 -22 8 -6Z',f);cut('M10 -8Q18 -40 14 -60L30 -54Q32 -44 42 -42Q46 -22 10 -8Z',shade,0);cut('M-4 -8L-28 -48M-2 -8L-11 -56M2 -8L11 -56M4 -8L28 -48',null,2.4);cut('M-34 -36Q-28 -26 -18 -20',null,3,cream)
  }},
@@ -538,7 +538,7 @@ words('Food','food',{
   color:'#f7dc8a',height:72,width:52,draw(o,t,f){
   bowl('#4f8fc4');cut('M-40 -42Q-36 -60 -14 -56Q-4 -68 12 -57Q34 -62 40 -42Z',f,3);for(const x of [-26,-10,6,22])cut(`M${x-8} -44Q${x-4} -56 ${x+4} -50Q${x+10} -46 ${x+8} -42`,null,2);line([14,-48,46,-70],4.4);line([8,-48,38,-72],4.4)
  }},
- 'lunch box':{jp:'お弁当',aka:['lunch','bento','lunchbox','packed lunch'],made:'bread',is:['colorful','cooked'],kg:0.6,does:['snack'],
+ 'lunch box':{jp:'お弁当',aka:['bento box','lunch','bento','lunchbox','packed lunch'],made:'bread',is:['colorful','cooked'],kg:0.6,does:['snack'],
   color:'#d9523f',height:48,width:66,draw(o,t,f){
   path([-62,-34,62,-36,58,-2,-58,0],f);path([-58,-42,58,-44,62,-34,-62,-32],'#3a3038',3);cut('M-54 -38Q-54 -48 -30 -47Q-6 -47 -6 -38Z',cream,2.4);oval(-30,-43,4.4,3.4,red,0);cut('M0 -38Q0 -47 14 -47Q26 -46 26 -38Z',gold,2.4);line([13,-46,13,-39],1.6);cut('M28 -38Q28 -47 36 -46Q46 -48 52 -38Z','#75b55a',2.4);oval(40,-42,5,4.4,red,1.8);path([-58,-22,58,-24,58,-18,-58,-16],gold,0)
  }},
@@ -551,7 +551,7 @@ words('Food','food',{
   color:'#ffe66b',height:92,width:36,draw(o,t,f){
   line([8,-60,22,-92,32,-90],5);line([8,-60,22,-92,32,-90],2);path([-28,-74,28,-75,20,-2,-20,-1],'#e3f5fa');path([-25,-58,25,-59,19,-4,-19,-3],f,2);path([-12,-46,2,-48,4,-34,-10,-32],'#f7fbf4',2);oval(-28,-72,15,15,'#ffd63c',3);oval(-28,-72,9,9,'#fff3a8',1.6);line([-37,-72,-19,-72],1.6);line([-28,-81,-28,-63],1.6);line([17,-64,12,-16],3)
  }},
- blueberry:{jp:'ブルーベリー',aka:['blueberries'],made:'fruit',is:['blue'],kg:0.05,does:['fruit','rolls','plant'],
+ blueberry:{jp:'ブルーベリー',aka:['berry','berries','blueberries'],made:'fruit',is:['blue'],kg:0.05,does:['fruit','rolls','plant'],
   color:'#5566c4',height:60,width:50,draw(o,t,f){
   oval(-22,-18,20,18,f);oval(22,-18,20,18,f);oval(1,-38,21,20,f);for(const [x,y] of [[-22,-24],[22,-24],[1,-45]]){path([x-8,y-3,x-3,y,x,y-6,x+4,y,x+9,y-3,x+5,y+5,x-5,y+5],'#39447e',1.8)}cut('M-38 -22Q-36 -30 -30 -32',null,2.6,rim);cut('M15 -52Q30 -62 38 -50Q26 -46 15 -52Z','#75b55a',2.4)
  }},
@@ -599,9 +599,9 @@ words('Food','food',{
   color:'#f5c65a',height:69,width:54,draw(o,t,f){cut('M-46 -8Q-40 -62 8 -62Q48 -56 52 -10Z','#d99a3a');for(let i=0;i<9;i++)crest(-36+i*9.6,-38-20*Math.sin(.35+i*.3),10,i%3?'#7fc45a':'#e8554a',7);for(const [x,y] of [[-18,-50],[6,-60],[28,-52]])path([x-6,y,x+5,y-4,x+6,y+3,x-4,y+6],'#fff0a0',1.8);cut('M-52 -2Q-50 -50 -4 -50Q40 -48 46 -2Z',f);for(const [x,y] of [[-30,-20],[-10,-34],[12,-24],[28,-14],[-12,-12]])oval(x,y,3.4,2.6,'#c98a2e',0)}},
  burrito:{jp:'ブリトー',aka:['burritos','wrap'],made:'bread',is:['spicy'],fits:['warming'],kg:.3,does:['snack'],
   color:'#f2dcae',height:52,width:58,draw(o,t,f){part(0,-24,-.3,()=>{cut('M-50 -16Q-60 0 -50 16L22 20 22 -20Z',f);path([-54,-18,-10,-20,-10,20,-54,18],'#c9d3dc',3);for(const x of [-42,-28])line([x,-17,x-4,17],1.8);for(const [x,y,q] of [[22,-12,'#7fc45a'],[26,-2,'#e8554a'],[22,9,gold],[30,-9,'#8a5a3c'],[31,6,'#7fc45a']])crest(x,y,9,q,7);cut('M10 -21Q22 -22 22 -20L22 20Q14 22 8 20Q14 0 10 -21Z',f,2.6);for(const [x,y] of [[0,-8],[4,8]])oval(x,y,3,2,'#d9a264',0)})}},
- kebab:{jp:'ケバブ・くし焼き',aka:['kebabs','skewer','yakitori'],made:'meat',is:['brown'],fits:['warming'],kg:.2,does:['meat'],
+ kebab:{jp:'ケバブ・くし焼き',aka:['kebob','shish kebab','kebabs','skewer','yakitori'],made:'meat',is:['brown'],fits:['warming'],kg:.2,does:['meat'],
   color:'#a5562f',height:112,width:52,draw(o,t,f){part(0,-6,.4,()=>{line([0,4,0,-112],5);line([0,4,0,-112],2.2);c.strokeStyle=tint('#e2c08d');c.stroke();for(const [y,q] of [[-24,f],[-42,'#7fc45a'],[-58,f],[-74,red],[-90,f]])q===f?path([-15,y+8,-16,y-8,14,y-9,16,y+7],q,3):oval(0,y,14,7,q,2.8);for(const y of [-24,-58,-90])line([-10,y-4,10,y+3],2)})}},
- lasagna:{jp:'ラザニア',aka:['lasagne'],made:'bread',is:['warm'],fits:['warming'],kg:.4,does:['snack','dairy'],heat:4,
+ lasagna:{jp:'ラザニア',aka:['casserole','lasagne'],made:'bread',is:['warm'],fits:['warming'],kg:.4,does:['snack','dairy'],heat:4,
   color:'#ffd66b',height:72,width:58,draw(o,t,f){foodPlate(56);for(let i=0;i<3;i++){path([-40,-12-i*14,38,-12-i*14,38,-19-i*14,-40,-19-i*14],'#d9442e',2.4);path([-42,-18-i*14,40,-18-i*14,40,-25-i*14,-42,-25-i*14],f,2.6)}cut('M-44 -52L42 -52L50 -60 -32 -62Z','#ffe9a0',3);cut('M-44 -52L42 -52Q42 -40 34 -42Q28 -34 22 -46Q10 -34 2 -46Q-8 -32 -16 -46Q-30 -32 -44 -52Z','#ffe9a0',2.6);leafPair(4,-58,.34)}},
  cheesecake:{jp:'チーズケーキ',aka:['cheese cake'],made:'cream',is:['yellow','sweet'],kg:.2,does:['snack','party','dairy'],
   color:'#ffe49a',height:66,width:50,draw(o,t,f){path([-48,-12,42,-12,42,-42,-48,-34],f);path([-48,-12,42,-12,42,-2,-48,-2],'#c98a4a',3);path([-48,-34,42,-42,50,-56,24,-60],'#fff2c4',3);cut('M-20 -40Q10 -56 40 -50L42 -42Q36 -32 28 -42Q20 -30 10 -40Q-4 -30 -20 -40Z','#e0446a',2.4);oval(26,-58,8,7,'#e0446a',2.6)}},
@@ -611,7 +611,7 @@ words('Food','food',{
   color:'#ff8fb5',height:64,width:36,draw(o,t,f){for(const [x,r] of [[-16,-.24],[0,0],[16,.24]])part(x*.6,-8,r,()=>{path([-8,0,-8,-54,8,-54,8,0],x?'#c9d3dc':cream,2.8);path([-8,-38,8,-38,8,-20,-8,-20],f,0)});path([-34,0,-32,-30,32,-30,34,0],f);label('GUM',0,-8,18,cream);path([-32,-30,32,-30,31,-24,-31,-24],rim,0)}},
  marshmallow:{jp:'マシュマロ',aka:['marshmallows'],made:'cream',is:['white','sweet','soft'],fits:['lovely'],kg:.02,does:['snack','party'],
   color:'#fffaf6',height:61,width:45,draw(o,t,f){for(const [x,y,q] of [[-24,0,f],[22,0,'#ffd0e0'],[0,-28,f]]){cut(`M${x-19} ${y-4}L${x-18} ${y-26}Q${x} ${y-36} ${x+18} ${y-26}L${x+19} ${y-4}Q${x} ${y+4} ${x-19} ${y-4}Z`,q,3.2);cut(`M${x-18} ${y-26}Q${x} ${y-16} ${x+18} ${y-26}`,null,2.4)}}},
- caramel:{jp:'キャラメル',aka:['caramels','toffee'],made:'cream',is:['brown','sweet'],kg:.02,does:['snack','party'],
+ caramel:{jp:'キャラメル',aka:['nougat','butterscotch','caramels','toffee'],made:'cream',is:['brown','sweet'],kg:.02,does:['snack','party'],
   color:'#c9803c',height:44,width:51,draw(o,t,f){part(0,-18,-.1,()=>{path([-24,-14,-48,-20,-42,0,-48,18,-24,12],'#f2d9a0',3);path([24,-14,48,-20,42,0,48,18,24,12],'#f2d9a0',3);path([-26,-18,26,-18,26,16,-26,16],f);path([-26,-18,26,-18,24,-10,-24,-10],rim,0);line([-10,-18,-10,16],2);line([10,-18,10,16],2)})}},
  honey:{jp:'はちみつ',aka:['honey jar'],made:'liquid',is:['yellow','sweet','sticky'],fits:['heal'],kg:.5,does:['snack'],
   color:'#ffb82e',height:107,width:40,draw(o,t,f){cut('M-32 -54Q-44 -28 -32 -4Q0 4 32 -4Q44 -28 32 -54Z',f);path([-34,-64,34,-64,32,-52,-32,-52],cream,3);path([-24,-38,24,-38,24,-16,-24,-16],cream,2.6);oval(0,-27,10,7,gold,2);line([-3,-33,-3,-21],2);line([4,-33,4,-21],2);line([8,-64,24,-104],5);line([8,-64,24,-104],2.2);c.strokeStyle=tint('#c98f55');c.stroke();cut('M24 -54Q30 -40 24 -34Q18 -40 22 -54Z','#ffd063',2.2);cut('M-28 -44Q-32 -28 -27 -14',null,3.4,rim)}},
@@ -621,13 +621,13 @@ words('Food','food',{
   color:'#e83c30',height:86,width:30,draw(o,t,f){path([-5,-84,5,-84,8,-70,-8,-70],cream,2.8);path([-16,-72,16,-72,18,-60,-18,-60],cream,3);cut('M-18 -60Q-30 -50 -28 -30L-26 -2 26 -2 28 -30Q30 -50 18 -60Z',f);path([-20,-42,20,-42,20,-16,-20,-16],cream,2.6);oval(0,-27,9,8,f,2);leafPair(0,-34,.2);cut('M-22 -48Q-24 -30 -22 -12',null,3,rim)}},
  mustard:{jp:'マスタード・からし',made:'plastic',is:['yellow','spicy'],kg:.4,fits:['warming'],
   color:'#ffcf2e',height:94,width:28,draw(o,t,f){path([-4,-92,4,-92,9,-68,-9,-68],f,2.8);path([-17,-70,17,-70,19,-58,-19,-58],'#e08a2c',3);cut('M-19 -58L-26 -44 -26 -2 26 -2 26 -44 19 -58Z',f);path([-26,-36,26,-36,26,-16,-26,-16],red,2.6);star(0,-26,8,cream);line([-19,-48,-19,-40],3);c.strokeStyle=tint(rim);c.stroke()}},
- mayonnaise:{jp:'マヨネーズ',aka:['mayo'],made:'plastic',is:['white'],kg:.4,does:['dairy'],
+ mayonnaise:{jp:'マヨネーズ',aka:['salad dressing','tartar sauce','mayo'],made:'plastic',is:['white'],kg:.4,does:['dairy'],
   color:'#fff6d8',height:90,width:36,draw(o,t,f){path([-9,-88,9,-88,11,-74,-11,-74],red,3);cut('M-11 -74L-13 -62Q-34 -50 -32 -22Q-30 0 0 -1Q30 0 32 -22Q34 -50 13 -62L11 -74Z',f);for(let i=0;i<5;i++)line([-24+i*12,-40,-12+i*12,-18],2);for(let i=0;i<5;i++)line([-12+i*12,-40,-24+i*12,-18],2);for(let i=0;i<10;i++){if(i%1===0){line([-26+i*6,-42,-26+i*6,-42],0)}}line([-29,-42,29,-42],2.4);line([-30,-16,30,-16],2.4);c.strokeStyle=tint(red);c.stroke()}},
  'soy sauce':{jp:'しょうゆ',made:'glass',is:['black','salty'],kg:.4,does:['root'],
   color:'#5a3226',height:86,width:32,draw(o,t,f){path([-9,-84,9,-84,14,-72,-14,-72],red,3);path([12,-82,24,-78,14,-74],red,2.6);path([-8,-72,8,-72,10,-60,-10,-60],'#c9e4ea',2.6);cut('M-10 -60Q-32 -44 -30 -2L30 -2Q32 -44 10 -60Z','#c9e4ea');cut('M-25 -34Q0 -40 25 -34L27 -5 -27 -5Z',f,0);path([-16,-30,16,-30,16,-10,-16,-10],cream,2.2);label('醤',0,-14,17);cut('M-22 -38Q-26 -22 -24 -10',null,3,'#ffffff')}},
  pepper:{jp:'こしょう',made:'glass',is:['black','spicy'],fits:['alarm','warming'],kg:.1,does:['root'],
   color:'#4a4558',height:68,width:39,draw(o,t,f){path([-18,0,-15,-44,15,-44,18,0],'#dfeef2');path([-16,-4,-14,-30,14,-30,16,-4],'#5a4a4c',0);cut('M-17 -44Q-18 -66 0 -66Q18 -66 17 -44Z',f);for(const [x,y] of [[-7,-57],[0,-60],[7,-57],[-3,-51],[4,-51]])oval(x,y,1.8,1.8,cream,0);label('P',0,-12,18,cream);for(const [x,y] of [[28,-58],[34,-48],[38,-62],[30,-40]])oval(x,y,1.8,1.8,ink,0)}},
- flour:{jp:'小麦粉',aka:['wheat flour'],made:'paper',is:['white'],kg:1,
+ flour:{jp:'小麦粉',aka:['pancake mix','cake mix','cornmeal','baking powder','starch','wheat flour'],made:'paper',is:['white'],kg:1,
   color:'#f6ead2',height:88,width:53,draw(o,t,f){path([-30,0,-34,-66,-24,-74,26,-74,34,-66,30,0],f);path([-26,-74,-20,-86,22,-86,26,-74],f,3);path([-24,-54,24,-54,22,-18,-22,-18],'#7fa9cf',2.6);cut('M0 -22L0 -50M0 -44Q-12 -46 -10 -54M0 -44Q12 -46 10 -54M0 -34Q-12 -36 -11 -44M0 -34Q12 -36 11 -44',null,2.8,gold);cut('M26 -2Q36 -16 48 -6Q56 0 50 2L20 2Z','#ffffff',2.6)}},
  wasabi:{jp:'わさび',aka:['horseradish'],made:'fruit',is:['green','spicy'],fits:['alarm'],kg:.1,does:['root'],
   color:'#9ccf5a',height:79,width:44,draw(o,t,f){path([-40,-2,-34,-12,38,-12,44,-2],'#4a3f4e',3);cut('M-28 -12Q-30 -30 -14 -34Q-10 -50 4 -46Q10 -54 14 -42Q30 -38 28 -12Z',f);cut('M-12 -32Q0 -24 12 -38M-20 -18Q0 -14 18 -22',null,2.4);for(const x of [-30,0,30])cut(`M${x-3} -54Q${x-9} -66 ${x} -78Q${x+9} -66 ${x+3} -54Z`,'#ff8a3c',2)}},
@@ -679,7 +679,7 @@ words('Food','food',{
   color:'#d9ac7a',height:120,width:32,draw(o,t,f){line([4,-74,16,-116],8);line([4,-74,16,-116],4.4);c.strokeStyle=tint('#e8467c');c.stroke();path([-27,-70,-20,0,20,0,27,-70],f);path([-30,-78,30,-78,30,-68,-30,-68],cream,3);for(const [x,y] of [[-12,-6],[-3,-5],[6,-6],[14,-9],[-8,-14],[2,-15],[11,-18],[-14,-20]])oval(x,y,4,4,'#3f2a24',0);cut('M-20 -62L-16 -26',null,4,rim)}},
  'energy drink':{jp:'エナジードリンク',aka:['energy drinks','sports drink'],made:'metal',is:['blue'],fits:['alarm','speedy','sport','refreshing'],kg:.3,does:['drink','wakes'],
   color:'#3f78e0',height:84,width:22,draw(o,t,f){path([-19,-74,-14,-82,14,-82,19,-74],'#c9d3dc',2.8);path([-20,-74,20,-74,20,-8,14,0,-14,0,-20,-8],f);path([-20,-62,20,-62,20,-20,-20,-20],'#2c4f9a',0);path([4,-62,-11,-38,0,-38,-5,-20,13,-44,2,-44,9,-62],gold,2.4);line([-15,-68,-15,-12],3);c.strokeStyle=tint(rim);c.stroke()}},
- nuggets:{jp:'チキンナゲット',aka:['chicken nuggets','nugget','chicken nugget'],made:'meat',is:['brown'],fits:['warming'],kg:.2,does:['meat','snack'],
+ nuggets:{jp:'チキンナゲット',aka:['chicken finger','fish stick','chicken breast','chicken nuggets','nugget','chicken nugget'],made:'meat',is:['brown'],fits:['warming'],kg:.2,does:['meat','snack'],
   color:'#e8ac4f',height:76,width:54,draw(o,t,f){path([-46,0,-52,-34,48,-34,42,0],red);path([-46,-34,44,-34,42,-24,-44,-24],shade,0);for(const [x,y,r] of [[-28,-40,.2],[-4,-46,-.3],[22,-41,.3],[-14,-58,.1],[12,-60,-.2]])part(x,y,r,()=>{cut('M-17 2Q-18 -12 -4 -12Q4 -16 12 -10Q20 -4 14 6Q4 14 -8 10Q-16 10 -17 2Z',f,3);for(const [a,b] of [[-6,-3],[4,-5],[2,4]])oval(a,b,1.8,1.4,'#b5782c',0)});path([-46,0,-50,-26,46,-26,42,0],red);star(-2,-13,9)}},
  muffin:{jp:'マフィン',aka:['muffins','cupcakes'],made:'bread',is:['sweet'],fits:['lovely'],kg:.1,does:['snack'],
   color:'#b5733c',height:72,width:37,draw(o,t,f){path([-24,-30,24,-30,18,0,-18,0],'#ffcf7a',3.4);for(const x of [-14,-5,5,14])line([x,-28,x*.76,-2],2);cut('M-30 -28Q-42 -42 -26 -52Q-20 -70 0 -70Q22 -70 27 -52Q42 -42 30 -28Q0 -20 -30 -28Z',f);for(const [x,y] of [[-16,-44],[-2,-56],[14,-46],[4,-38],[20,-36]])oval(x,y,4,3.4,'#5c3a50',1.6);cut('M-22 -50Q-16 -62 -4 -64',null,3,rim)}},
@@ -687,9 +687,9 @@ words('Food','food',{
   color:'#c98a3c',height:68,width:32,draw(o,t,f){path([-28,0,-30,-50,30,-50,28,0],f);path([-28,-10,-29,-36,29,-36,28,-10],cream,2.8);for(const x of [-10,10])part(x,-23,x*.05,()=>cut('M0 -9Q-8 -9 -6 -1Q-9 9 0 9Q9 9 6 -1Q8 -9 0 -9Z','#e8b46a',2.2));path([-30,-50,-30,-66,30,-66,30,-50],red,3.2);for(const x of [-18,-6,6,18])line([x,-63,x,-53],2)}},
  baguette:{jp:'フランスパン・バゲット',aka:['baguettes','french bread','breadstick'],made:'bread',kg:.3,does:['snack'],
   color:'#e0a052',height:66,width:71,draw(o,t,f){part(0,-30,-.35,()=>{cut('M-72 4Q-76 -12 -58 -14L58 -14Q76 -12 72 4Q66 14 50 13L-50 13Q-66 14 -72 4Z',f);for(const x of [-42,-18,6,30])cut(`M${x} 6Q${x+6} -6 ${x+18} -10Q${x+14} 2 ${x} 6Z`,'#ffe6b4',2.2);cut('M-60 -6Q-40 -10 -20 -10',null,3,rim)})}},
- meatball:{jp:'ミートボール',aka:['meatballs'],made:'meat',kg:.2,does:['meat','rolls'],is:['round'],
+ meatball:{jp:'ミートボール',aka:['falafel','meatballs'],made:'meat',kg:.2,does:['meat','rolls'],is:['round'],
   color:'#9a5c3a',height:71,width:50,draw(o,t,f){foodPlate(48);for(const [x,y] of [[-20,-22],[18,-22],[0,-44]]){oval(x,y,18,17,f,3.2);cut(`M${x-15} ${y-6}Q${x} ${y-22} ${x+15} ${y-6}Q${x+12} ${y+4} ${x+6} ${y-3}Q${x} ${y+6} ${x-6} ${y-3}Q${x-12} ${y+4} ${x-15} ${y-6}Z`,'#d9402c',2.2);oval(x-5,y-10,3,2,'#ff9a7a',0)}leafPair(0,-60,.28)}},
- fudge:{jp:'ファッジ（チョコ菓子）',aka:['brownies','brownie cake'],made:'cream',is:['sweet','brown'],fits:['lovely'],kg:.1,does:['snack'],
+ fudge:{jp:'ファッジ（チョコ菓子）',aka:['brownie','brownies','brownie cake'],made:'cream',is:['sweet','brown'],fits:['lovely'],kg:.1,does:['snack'],
   color:'#7a4630',height:62,width:45,draw(o,t,f){for(const [x,y] of [[-20,0],[22,0],[2,-28]]){path([x-20,y-4,x-20,y-24,x+14,y-24,x+14,y-4],f,3.2);path([x-20,y-24,x-12,y-32,x+22,y-32,x+14,y-24],'#9a5f42',3);path([x+14,y-24,x+22,y-32,x+22,y-12,x+14,y-4],'#5c3222',3);for(const k of [-8,4])oval(x+k,y-28,3,2,'#e8c48a',1.2)}}},
  churros:{jp:'チュロス',aka:['churro'],made:'bread',is:['sweet','long'],fits:['warming'],kg:.1,does:['snack'],
   color:'#d9903c',height:108,width:36,draw(o,t,f){for(const [x,r] of [[-13,-.2],[0,.02],[13,.24]])part(x,-34,r,()=>{path([-6,0,-7,-66,0,-72,7,-66,6,0],f,3);line([-2,-4,-2,-66],1.8);for(let y=-60;y<-6;y+=11)oval(3,y,1.4,1.4,cream,0)});path([-24,-40,24,-40,17,0,-17,0],cream);for(const x of [-14,0,14])path([x-4,-38,x+4,-38,x*.7+3,-2,x*.7-3,-2],red,0);path([-24,-40,24,-40,17,0,-17,0],null)}},

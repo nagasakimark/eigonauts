@@ -4,11 +4,11 @@ words('Instruments','instrument',{
   color:gold,height:84,width:52,draw(o,t,f,dance){
   box(-48,-63,96,61,f);for(let j=-4;j<4;j++)box(j*11,-39,11,29,cream,1,2);for(let j of [-3,-2,0,1,2])box(j*11-3,-39,7,15,ink,0,0)
  }},
- drum:{jp:'たいこ',aka:['taiko','bass drum','snare drum'],made:'wood',fits:['alarm'],is:['yellow'],kg:5,sound:'drum',
+ drum:{jp:'たいこ',aka:['djembe','kick drum','taiko','bass drum','snare drum'],made:'wood',fits:['alarm'],is:['yellow'],kg:5,sound:'drum',
   color:gold,height:84,width:52,draw(o,t,f,dance){
   box(-34,-52,68,50,f);path([-33,-45,-17,-6,0,-45,17,-6,33,-45],null,3);oval(0,-49,34,10,cream)
  }},
- 'acoustic guitar':{jp:'アコースティックギター',write:'guitar',aka:['classic guitar','classical guitar','instrument','musical instrument','guitar'],made:'wood',is:['orange'],kg:2,sound:'pluck',
+ 'acoustic guitar':{jp:'アコースティックギター',write:'guitar',aka:['ukulele bass','classic guitar','classical guitar','instrument','musical instrument','guitar'],made:'wood',is:['orange'],kg:2,sound:'pluck',
   color:'#ef9c42',height:126,width:52,draw(o,t,f,dance){
   part(-13,-32,.43,()=>{
    oval(0,-14,24,23,f);oval(0,5,30,26,f)
@@ -26,9 +26,9 @@ words('Instruments','instrument',{
   color:'#ba6532',height:144,width:53,draw:(...a)=>stringRig(...a)},
  'double bass':{jp:'コントラバス',made:'wood',is:['brown'],kg:12,sound:'pluck',
   color:'#ba6532',height:144,width:53,draw:(...a)=>stringRig(...a)},
- ukulele:{jp:'ウクレレ',made:'wood',is:['yellow'],kg:0.6,sound:'pluck',
+ ukulele:{jp:'ウクレレ',aka:['ukelele'],made:'wood',is:['yellow'],kg:0.6,sound:'pluck',
   color:'#ba6532',height:144,width:53,draw:(...a)=>stringRig(...a)},
- 'electric guitar':{jp:'エレキギター',made:'metal',kg:4,sound:'pluck',
+ 'electric guitar':{jp:'エレキギター',aka:['double-neck guitjo'],made:'metal',kg:4,sound:'pluck',
   color:'#ba6532',height:144,width:53,draw:(...a)=>stringRig(...a)},
  'bass guitar':{jp:'ベース',aka:['bass'],made:'metal',is:['blue'],kg:4,sound:'pluck',
   color:'#ba6532',height:144,width:53,draw:(...a)=>stringRig(...a)},
@@ -56,7 +56,7 @@ words('Instruments','instrument',{
   color:gold,height:102,width:67,draw:(...a)=>brassRig(...a)},
  tuba:{jp:'チューバ',made:'metal',is:['yellow'],kg:9,sound:'wind',
   color:gold,height:102,width:67,draw:(...a)=>brassRig(...a)},
- horn:{jp:'ホルン',aka:['french horn'],made:'metal',is:['yellow'],kg:3,sound:'wind',
+ horn:{jp:'ホルン',aka:['alphorn','shofar','french horn'],made:'metal',is:['yellow'],kg:3,sound:'wind',
   color:gold,height:102,width:67,draw:(...a)=>brassRig(...a)},
  harmonica:{jp:'ハーモニカ',made:'metal',is:['blue'],kg:0.2,
   color:'#4177ad',height:48,width:66,draw:(...a)=>keyRig(...a)},
@@ -66,7 +66,7 @@ words('Instruments','instrument',{
   color:'#4177ad',height:95,width:66,draw:(...a)=>keyRig(...a)},
  accordion:{jp:'アコーディオン',made:'plastic',kg:9,
   color:'#4177ad',height:95,width:66,draw:(...a)=>keyRig(...a)},
- organ:{jp:'オルガン',made:'wood',kg:200,does:['surface'],
+ organ:{jp:'オルガン',aka:['harmonium','pipe organ','calliope'],made:'wood',kg:200,does:['surface'],
   color:'#4177ad',height:95,width:66,draw:(...a)=>keyRig(...a)},
  xylophone:{jp:'木琴',aka:['glockenspiel','marimba'],made:'wood',kg:4,
   color:gold,height:93,width:61,draw(o,t,f,dance){
@@ -91,11 +91,11 @@ words('Instruments','instrument',{
    path([-17,-67,-7,-60,4,-66,17,-60,16,-52,-5,-54,-16,-57],gold,2)
   })
  }},
- cymbals:{jp:'シンバル',aka:['cymbal'],made:'metal',fits:['alarm'],is:['yellow'],kg:3,
+ cymbals:{jp:'シンバル',aka:['finger cymbals','crotales','zills','cymbal'],made:'metal',fits:['alarm'],is:['yellow'],kg:3,
   color:gold,height:93,width:61,draw(o,t,f,dance){
   shellPair(gold,'#ed9939')
  }},
- bell:{jp:'ベル',made:'metal',fits:['alarm'],is:['yellow'],kg:2,
+ bell:{jp:'ベル',aka:['church bell','handbell'],made:'metal',fits:['alarm'],is:['yellow'],kg:2,
   color:gold,height:93,width:61,draw(o,t,f,dance){
   strip(-8,-91,16,49,'#9a4e32');oval(0,-10,10,9,ink,2)
   cut('M-37 -15Q-26 -21 -25 -48Q-2 -80 23 -52Q26 -20 40 -14Z',gold)
@@ -110,7 +110,7 @@ words('Instruments','instrument',{
   bongoPair()
   oval(0,-30,32,30,cream,4);star(0,-30,14,red);line([46,-4,44,-79]);oval(42,-79,22,6,gold,2,-.14)
  }},
- bongos:{jp:'ボンゴ',aka:['bongo'],made:'wood',is:['red'],kg:5,sound:'drum',
+ bongos:{jp:'ボンゴ',aka:['conga','bongo'],made:'wood',is:['red'],kg:5,sound:'drum',
   color:gold,height:93,width:61,draw(o,t,f,dance){
   bongoPair()
  }},

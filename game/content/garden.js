@@ -1,14 +1,14 @@
 // Everything the game knows about each word. See docs/adding-words.md.
 words('Garden','thing',{
- plant:{jp:'植物',aka:['potted plant','flower pot','pot plant'],kind:'plant',made:'leaf',is:['green'],kg:3,
+ plant:{jp:'植物',aka:['strawberry plant','tomato plant','pepper plant','houseplant','potted plant','flower pot','pot plant'],kind:'plant',made:'leaf',is:['green'],kg:3,
   color:'#81bd4a',height:130,width:48,moves:true,draw:(...a)=>plantRig(...a)},
- seed:{jp:'種',aka:['flower seed','tree seed'],kind:'plant',made:'leaf',is:['brown'],kg:0.01,becomes:{grow:'sprout'},
+ seed:{jp:'種',aka:['sunflower seed','pumpkin seed','flower seed','tree seed'],kind:'plant',made:'leaf',is:['brown'],kg:0.01,becomes:{grow:'sprout'},
   color:'#81bd4a',height:44,width:48,moves:true,draw:(...a)=>plantRig(...a)},
  sprout:{jp:'芽',aka:['seedling'],kind:'plant',made:'leaf',is:['green'],kg:0.05,does:['leaf'],becomes:{grow:'sapling'},
   color:'#81bd4a',height:112,width:48,moves:true,draw:(...a)=>plantRig(...a)},
  sapling:{jp:'若木',kind:'plant',made:'leaf',is:['green'],kg:3,becomes:{grow:'tree'},
   color:'#81bd4a',height:112,width:48,moves:true,draw:(...a)=>plantRig(...a)},
- tree:{jp:'木',aka:['maple tree'],kind:'plant',made:'wood',fits:['reach','hiding'],is:['green'],kg:400,does:['climbable','shade'],
+ tree:{jp:'木',aka:['acacia tree','almond tree','apricot tree','avocado tree','birch','cashew tree','dogwood tree','durian tree','elderberry tree','fig tree','grapefruit tree','guava tree','hackberry tree','hazel tree','hickory tree','jackfruit tree','jujube tree','lime tree','lychee tree','mangrove','mulberry tree','pecan tree','pistachio tree','plum tree','walnut tree','oak tree','maple tree'],kind:'plant',made:'wood',fits:['reach','hiding'],is:['green'],kg:400,does:['climbable','shade'],
   color:gold,height:232,width:80,draw(o,t,f,dance){
   tree(0,0,.66)
  }},
@@ -22,11 +22,11 @@ words('Garden','thing',{
   color:'#81bd4a',height:112,width:48,moves:true,draw:(...a)=>plantRig(...a)},
  tulip:{jp:'チューリップ',kind:'plant',made:'leaf',fits:['fancy'],is:['red'],kg:0.05,does:['flower','wearable'],
   color:'#81bd4a',height:112,width:48,moves:true,draw:(...a)=>plantRig(...a)},
- cactus:{jp:'サボテン',kind:'plant',made:'leaf',is:['green'],kg:3,
+ cactus:{jp:'サボテン',aka:['prickly pear','cacti'],kind:'plant',made:'leaf',is:['green'],kg:3,
   color:'#81bd4a',height:119,width:48,draw:(...a)=>plantRig(...a)},
  grass:{jp:'草',kind:'plant',made:'leaf',fits:['hiding'],is:['green'],kg:0.1,does:['leaf'],
   color:'#81bd4a',height:76,width:48,draw:(...a)=>plantRig(...a)},
- bush:{jp:'低木',kind:'plant',made:'leaf',fits:['hiding'],is:['green'],kg:15,
+ bush:{jp:'低木',aka:['raspberry bush','shrub'],kind:'plant',made:'leaf',fits:['hiding'],is:['green'],kg:15,
   color:'#81bd4a',height:74,width:48,draw:(...a)=>plantRig(...a)},
  water:{jp:'水',aka:['bottle of water','glass of water'],made:'liquid',fits:['refreshing','heal','alarm'],is:['blue'],kg:1,does:['drink','water'],becomes:{freeze:'ice'},
   color:'#5ebfee',height:85,width:41,draw(o,t,f,dance){
@@ -43,7 +43,7 @@ words('Garden','thing',{
    crest(0,0,35,f,12);oval(-15,-16,10,4,cream,0,-.7)
   })
  }},
- cloud:{jp:'雲',made:'cloud',fits:['hiding','crossing'],is:['white'],kg:200,does:['sky','rain'],
+ cloud:{jp:'雲',aka:['storm cloud'],made:'cloud',fits:['hiding','crossing'],is:['white'],kg:200,does:['sky','rain'],
   color:'#a3c6da',height:128,width:65,moves:true,draw:(...a)=>cloudRig(...a)},
  'watering can':{jp:'じょうろ',aka:['water can'],made:'metal',fits:['alarm'],is:['blue'],kg:1.5,does:['irrigate'],
   color:'#56b4ab',height:84,width:66,draw(o,t,f,dance){
@@ -60,7 +60,7 @@ words('Garden','thing',{
   part(0,-43,.2*Math.sin(t*5),()=>strip(-30,-7,60,14,red))
   if(!has(o,'broken'))for(const i of [-1,1])for(let j=0;j<3;j++)cutRainDrop(i*(27+j*14),-52-Math.sin(j+1)*21)
  }},
- hose:{jp:'ホース',aka:['garden hose'],made:'plastic',fits:['alarm'],is:['blue'],kg:4,does:['irrigate'],
+ hose:{jp:'ホース',aka:['fire hose','garden hose'],made:'plastic',fits:['alarm'],is:['blue'],kg:4,does:['irrigate'],
   color:'#56b4ab',height:84,width:66,draw(o,t,f,dance){
   for(let i=0;i<3;i++)part(-5,-22-i*11,0,()=>{
    const coil='M42 0C42 26 -42 24 -42 0S42 -25 42 0Z'
@@ -68,7 +68,7 @@ words('Garden','thing',{
   })
   cut('M21 -25Q55 -27 35 -67',null,12);cut('M21 -25Q55 -27 35 -67',null,7,f);strip(22,-77,23,20,gold)
  }},
- fertilizer:{jp:'肥料',aka:['fertiliser'],made:'paper',kg:10,does:['cultivate'],
+ fertilizer:{jp:'肥料',aka:['compost','fertiliser'],made:'paper',kg:10,does:['cultivate'],
   color:'#bf8445',height:72,width:51,draw(o,t,f,dance){
   cut('M-38 -5L-31 -43 -19 -57 -30 -72 28 -70 16 -54 33 -43 37 -1Z','#e9c697')
   strip(-21,-59,42,9,red);leafPair(0,-12,.6)

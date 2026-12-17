@@ -3,7 +3,7 @@ const fs=require('node:fs'),vm=require('node:vm')
 const {createCanvas,Path2D}=require('@napi-rs/canvas')
 const canvas=createCanvas(1440,730)
 const document={querySelector:s=>s==='canvas'?canvas:{},createElement:()=>createCanvas(1280,720)}
-const ctx=vm.createContext({document,Path2D,window:{},localStorage:{},requestAnimationFrame(){}})
+const ctx=vm.createContext({document,Path2D,window:{},matchMedia:()=>({matches:false}),addEventListener(){},localStorage:{},requestAnimationFrame(){}})
 for(const [,file] of fs.readFileSync('index.html','utf8').matchAll(/<script src="([^"]+)"/g)){
  vm.runInContext(fs.readFileSync(file,'utf8'),ctx,{filename:file})
 }
