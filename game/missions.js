@@ -83,7 +83,7 @@ function stepMissions(list,dt){
  for(const o of friends){
   if(!here(o)||o.done)continue
   if(o.run&&!reward){o.run.left-=dt;if(o.run.left<=0)endGame(o)}
-  nowOf(o).tick?.(o,castOf(o),dt,list)
+  for(const s of new Set([questBy[o.id],nowOf(o)]))s?.tick?.(o,castOf(o),dt,list)
   // Something the step needs is gone. Somebody brings another one.
   for(const key of nowOf(o).keep||[]){
    const a=castOf(o)[key],gone=!objects.includes(a)||a.name!==initialThings[keyOf(a)].name||has(a,'broken')&&!initialThings[keyOf(a)].mods.includes('broken')

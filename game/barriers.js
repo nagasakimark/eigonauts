@@ -17,7 +17,7 @@ const spans=(a,b)=>a!==b&&loose(a)&&here(a)&&!equipped(a)&&a.grounded&&a!==drag?
 const bridged=b=>objects.some(a=>spans(a,b))
 const watery=b=>b.is==='water'||b.blocks==='water'
 // Who gets across without any help?
-const crosses=(o,b)=>airborne(o)||!!o.mount||!!o.escort||!!o.ko||watery(b)&&(facts(o).has('crossing')||o===player&&[gear.ride,gear.hat,gear.hand].some(a=>a&&facts(a).has('crossing')&&!facts(a).has('climbable')))||
+const crosses=(o,b)=>!!b.lets?.(o)||airborne(o)||!!o.mount||!!o.escort||!!o.ko||watery(b)&&(facts(o).has('crossing')||o===player&&[gear.ride,gear.hat,gear.hand].some(a=>a&&facts(a).has('crossing')&&!facts(a).has('climbable')))||
  o.y<(b.left!=null||watery(b)?groundAt(middle(b))-12:topOf(b)+14)||!watery(b)&&size(o)*rigHeight(o)>(b.left!=null?1e9:rigHeight(b)*size(b)*1.8)
 function inTheWay(o,from,to){
  let best=null,near=1e9

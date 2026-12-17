@@ -2,7 +2,7 @@
 //   o.leader   the one it walks behind             o.follows  a character from a mission that may follow
 //   o.shy      runs away until it trusts somebody   o.trust    it does
 const unafraid=o=>!o.afraid&&!(o.spooked>clock)&&(!o.shy||o.trust)
-const calm=o=>steady(o)&&!['scary','fierce','villain','angry'].some(t=>facts(o).has(t))
+const calm=o=>steady(o)&&!['scary','fierce','villain','angry'].some(t=>facts(o).has(t)&&!(o.follows&&t==='fierce'))
 const welcome=o=>calm(o)&&!has(o,'sleepy')
 // Small enough to hold, and happy to be held.
 const cuddly=o=>facts(o).has('alive')&&kindOf(o)!=='person'&&mass(o)<=12&&calm(o)&&!airborne(o)&&!o.escort&&!o.drop&&unafraid(o)&&!(o.wild===true&&!tamed(o))

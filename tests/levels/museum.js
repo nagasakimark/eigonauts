@@ -1,0 +1,21 @@
+{const {ways,wrong,put,hold,use,word,give,go,until}=L
+ ways('lost-dinosaur',{'walk with a flashlight':(o,{dino})=>{hold('flashlight');go(2640)},'light beside it':(o,{dino})=>{go(2560);put('campfire',2700)},'glowing me':(o,{dino})=>{player.mods=['glowing'];go(2640)}},0);wrong('lost-dinosaur',{'in the dark':()=>go(2300)},0)
+ ways('lost-dinosaur',{grass:(o,{dino})=>put('grass',dino.x-100),cake:(o,{dino})=>put('cake',dino.x-100),tree:(o,{dino})=>put('tree',dino.x-110),happy:(o,{dino})=>word(dino,'happy')},1);wrong('lost-dinosaur',{rock:(o,{dino})=>put('rock',dino.x-100)},1)
+ const lead=act=>(o,c)=>{c.dino.x=1000;c.dino.y=groundAt(1000);go(900);act(o,c);tick(.3);assert(invite(c.dino),'the dinosaur comes along');dest=200;tick(6);dest=150}
+ ways('lost-dinosaur',{small:lead((o,{dino})=>word(dino,'small')),hammer:lead((o,{wall})=>use('hammer',wall)),tiny:lead((o,{dino})=>word(dino,'tiny')),'open the wall':lead((o,{wall})=>word(wall,'small'))},2);wrong('lost-dinosaur',{'as it is':lead(()=>{})},2)
+ ways('lost-dinosaur',{pillow:(o,{dino})=>put('pillow',dino.x+90),sleepy:(o,{dino})=>word(dino,'sleepy'),flute:(o,{dino})=>{go(dino.x+80);did('Play music',player,null,put('flute',dino.x+90))},bed:(o,{dino})=>put('bed',dino.x+90)},3);wrong('lost-dinosaur',{rock:(o,{dino})=>put('rock',dino.x+90)},3)
+ ways('pink-statue',{'magnifying glass':()=>put('magnifying glass'),dog:()=>put('dog'),camera:()=>put('camera'),'up the ladder':()=>{go(2400);player.y=320}},0);wrong('pink-statue',{apple:()=>put('apple')},0)
+ const gift=w=>(o,{monkey})=>put(w,monkey.x-60,320)
+ ways('pink-statue',{banana:gift('banana'),ball:gift('ball'),hat:gift('hat'),happy:(o,{monkey})=>word(monkey,'happy')},1);wrong('pink-statue',{rock:gift('rock')},1)
+ ways('pink-statue',{sponge:(o,{statue})=>use('sponge',statue),clean:(o,{statue})=>word(statue,'clean'),blue:(o,{statue})=>word(statue,'blue'),water:(o,{statue})=>put('water',statue.x+20)},2);wrong('pink-statue',{apple:(o,{statue})=>put('apple',statue.x+60)},2)
+ ways('pink-statue',{easel:()=>put('easel'),whiteboard:()=>put('whiteboard'),paper:()=>put('paper')},3);wrong('pink-statue',{rock:()=>put('rock')},3)
+ ways('bored-knight',{dragon:()=>put('dragon'),lion:()=>put('lion'),monster:()=>put('monster')});wrong('bored-knight',{rabbit:()=>put('rabbit')})
+ ways('cold-mummy',{'toilet paper':()=>put('toilet paper'),bandage:()=>put('bandage'),scarf:o=>give('scarf',o),warm:o=>word(o,'warm')});wrong('cold-mummy',{'ice cream':()=>put('ice cream')})
+ ways('dig-fossil',{dog:()=>put('dog',1180),shovel:()=>{go(1190);put('mole',1200)},excavator:()=>put('excavator',1150)},0);wrong('dig-fossil',{cat:()=>put('cat',1180)},0)
+ ways('dig-fossil',{brush:(o,{fossil})=>put('brush',fossil.x+50),clean:(o,{fossil})=>word(fossil,'clean'),broom:(o,{fossil})=>put('broom',fossil.x+50)},1);wrong('dig-fossil',{rock:(o,{fossil})=>put('rock',fossil.x+50)},1)
+ ways('same-weight',{pig:()=>put('pig',1840),'two people':()=>{put('tennis player',1820);put('tennis player',1870)},doghouse:()=>put('doghouse',1840)});wrong('same-weight',{'it flies':()=>put('superhero',1840),elephant:()=>put('elephant',1840),cat:()=>put('cat',1840)})
+ ways('something-long',{snake:()=>put('snake'),'long cat':()=>put('long cat'),giraffe:()=>put('giraffe')});wrong('something-long',{cat:()=>put('cat')})
+ ways('new-things',{'cell phone':()=>put('cell phone'),car:()=>put('car'),'new hat':()=>put('new hat'),television:()=>put('television')});wrong('new-things',{rock:()=>put('rock'),drum:()=>put('drum')})
+ ways('something-tiny',{'tiny elephant':()=>put('tiny elephant'),ant:()=>put('ant'),'tiny car':()=>put('tiny car')});wrong('something-tiny',{elephant:()=>put('elephant')})
+ ways('my-portrait',{camera:()=>put('camera'),paint:()=>put('paint'),artist:()=>put('artist'),mirror:()=>put('mirror')});wrong('my-portrait',{apple:()=>put('apple')})
+ L.finish('museum')}
