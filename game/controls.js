@@ -28,7 +28,7 @@ function hitAt(x,y,exclude=null){
 // ---------- mouse, pen and finger share one set of handlers
 let fingers=matchMedia('(pointer:coarse)').matches,climbing=null
 // Things that belong to a mission stay where the mission put them, unless the student has them in the hand.
-const pinned=o=>!!(o.path||o.wild||o.target||o.escort||o.drop||o.part&&o!==gear.hand&&(o.perch||o.bag&&keyOf(o)!==o.part))
+const pinned=o=>!!(o.path||o.wild||o.target||o.escort||o.drop||o.part&&o!==gear.hand&&(o.perch||o.bag&&keyOf(o)!==o.part||mass(o)>40))
 // How far a press may wobble and still be a tap. A finger is measured in real screen pixels, so phones are as easy as big screens.
 const slop=px=>px*W/canvas.getBoundingClientRect().width
 const wobble=()=>fingers?slop(13):7

@@ -22,7 +22,7 @@ const L={}
  const run=(id,list,step,ok,s)=>{
   for(const [name,act] of Object.entries(list)){
    L.id=id;const [o,cast]=L.open(id,step??0,act.notes);tick(.3);if(reward||(o.step||0)!==(step??0))console.log('DBG',name,JSON.stringify(Object.fromEntries(Object.entries(cast).map(([k,a])=>[k,{...a,perch:0,inside:a.inside?.length}]))),deeds.map(d=>d.do+d.b?.name)+'');assert(!reward&&(o.step||0)===(step??0),id+' answers itself at step '+step+' ('+name+')')
-   act(o,cast);const before=o.step||0,done=L.until(()=>reward?.source===o||o.done||(o.step||0)>before,s)
+   const before=o.step||0;act(o,cast);const done=L.until(()=>reward?.source===o||o.done||(o.step||0)>before,s)
    assert.equal(done,ok,id+(step!=null?' step '+(step+1):'')+': '+name+(ok?' should work':' should not work'))
    render()
   }

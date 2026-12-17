@@ -34,7 +34,7 @@ function inTheWay(o,from,to){
 // A step in the ground. The player and those who follow hop up when it is low enough. The others turn back.
 function bump(o,step){
  o.walk=false
- const keen=o===player?dest!=null||!!errand:!!o.leader||!!o.intent||!!o.wild,can=o===player?205*Math.max(1,size(o)):kindOf(o)==='person'?150:Math.min(190,60+rigHeight(o)*size(o))
+ const keen=o===player?dest!=null||!!errand:!!o.leader||!!o.intent||!!o.wild||!!o.trailing,can=o===player?205*Math.max(1,size(o)):kindOf(o)==='person'?150:Math.min(190,60+rigHeight(o)*size(o))
  if(keen&&step<can&&o.grounded&&o.id==null){o.vy=-Math.sqrt(2*1610*(step+34));o.grounded=false;o.snap=false}
  else if(o===player&&o.grounded&&dest!=null&&step>=can&&!errand)dest=route=null
  return false

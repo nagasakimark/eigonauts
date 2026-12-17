@@ -9,7 +9,7 @@ function tally(o,state){
  const goal=goalOf(o);if(!goal)return null
  const need=goal.count||1
  if(need<2)return null
- return [Math.min(need,goal.deed?nowOf(o).within&&!o.run?0:deedsFor(o,goal.deed):nearbySolutions(o,goal,state||new Map(objects.filter(a=>here(a)&&!a.arriving).map(a=>[a,facts(a)])))),need]
+ return [Math.min(need,goal.score?goal.score(castOf(o),o,state):goal.deed?nowOf(o).within&&!o.run?0:deedsFor(o,goal.deed):nearbySolutions(o,goal,state||new Map(objects.filter(a=>here(a)&&!a.arriving).map(a=>[a,facts(a)])))),need]
 }
 // enter runs when a step begins, and again when the student comes back to it later. Then live is false.
 function begin(o,live=true){

@@ -226,7 +226,8 @@ function fulfilled(o,state,dt){
  if(goal.without&&!own.has(goal.without)&&!goal.still?.some(t=>own.has(t))||goal.self&&own.has(goal.self)||goal.selfAny?.some(given))return true
  if(goal.prop&&belongings[o.id]!==drag?.o&&goal.prop(belongings[o.id],o,state))return true
  if(goal.when&&goal.when(castOf(o),o,state))return true
- if(goal.deed)return deedsFor(o,goal.deed)>=(goal.count||1)
+ if(goal.score&&goal.score(castOf(o),o,state)>=(goal.count||1))return true
+ if(goal.deed&&deedsFor(o,goal.deed)>=(goal.count||1))return true
  if(goal.bag)return bag!==drag?.o&&(matches(bag,['portable'])||!has(bag,'heavy')||has(o,'strong')||
   [...state.keys()].some(a=>a!==o&&a!==drag?.o&&Math.abs(a.x-o.x)<240&&canCarry(a,bag)))
  if((goal.near||goal.any)&&nearbySolutions(o,goal,state)>=(goal.count||1))return true

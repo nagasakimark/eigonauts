@@ -56,7 +56,7 @@ level('arcade',{name:'Saturday Arcade',jp:'土曜アーケード',start:17,x:150
   {id:'blank-sign',who:'designer',x:1500,room:17,says:'My flag is so boring!',jp:'お店の はたが 真っ白で つまらないの！',thanks:'It’s beautiful!',needs:'palette',hint:'色や 絵で 楽しくするには、何を 使おうかな？',towards:'paints',
    cast:{board:{name:'flag',x:1390,mods:['big','white']}},
    goal:{when:({board})=>board.mods.some(m=>colors[m]&&m!=='white')||['colorful','beautiful','shiny','cute','cool','glowing','fun','gold','silver'].some(m=>has(board,m)),deed:{do:['Paint','Take a photo'],to:'board'}},finish:(o,p,{board})=>{if(has(board,'white'))board.mods=['big','colorful']}},
-  {id:'ate-coin',who:'office worker',x:3230,room:17,says:'The machine ate my coin!',jp:'じはんきが コインを 食べちゃった！',thanks:'My coin! And a drink!',needs:'angry',hint:'強く たたく？ 中を 開ける？ だれかに 直してもらう？',towards:'smashes unlocks repair strong',
+  {id:'ate-coin',who:'office worker',x:3230,room:17,says:'The machine ate my coin!',jp:'じはんきが コインを 食べちゃった！',thanks:'My coin! And a drink!',needs:'angry',hint:'機械の 中に コインが あるよ。どうしたら 出てくるかな？',towards:'smashes unlocks repair strong',
    cast:{machine:{name:'vending machine',x:3090,free:true,locked:true,holds:['coin','juice']}},
    goal:{when:({machine})=>!objects.includes(machine)||machine.opened||machine.unlocked||['broken','open','fixed','new','kind','living'].some(m=>has(machine,m)),deed:{do:['Throw','Break','Charge','Unlock'],to:'machine'}},
    finish:(o,p,{machine})=>{machine.locked=false;if(!machine.opened&&objects.includes(machine)&&reward==null&&here(machine))spill(machine);machine.mods=[]}},

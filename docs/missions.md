@@ -42,9 +42,10 @@ Add the lasting change for the star in `game/scenery.js`, as always.
 
 ## Goals
 
-Everything a normal request can ask for still works: `near`, `any`, `selfAny`, `count`, `distinct`, `test`. Two are new.
+Everything a normal request can ask for still works: `near`, `any`, `selfAny`, `count`, `distinct`, `test`. Three are new.
 
 - **`when:(cast, o, state) => true`** looks at the world. Helpers: `onGround(a)`, `beside(a, b)`, `has(a, word)`, `facts(a).has(ability)`, `hidden(a)`.
+- **`score:(cast, o, state) => number`** with `count` is the same for things that are counted, such as sheep. The stars in the hint fill up.
 - **`deed:{do, with, to, by}`** asks for something that was done since the step began. Add `count` to ask for it several times.
 
 ```js
@@ -71,7 +72,7 @@ Every one has a `name`, and may have `x`, `y` and `mods`. Students cannot erase,
 | `blocks:'water'` or `'rock'` | Nobody walks past. Water can be bridged, frozen, dried, shrunk, flown over or ridden across. A rock can be broken or moved. The student can walk through a puddle |
 | `target:true` | Falls over when something hits it, then gets up |
 | `path:{kind,range,speed}` | Moves by itself: `slide`, `bob` or `float`. A throw at it can miss |
-| `wild:true` | Too quick to pick up. A net, glue on the floor, or a word like slow or sleepy helps. `home:[left,right]` keeps it in one part of the room |
+| `wild:true` | Too quick to pick up. A net, glue on the floor, or a word like slow or sleepy helps. `wild:'easy'` can be caught by hand. `home:[left,right]` keeps it in one part of the room |
 | `locked:true` `holds:[…]` | What is inside, and whether a key, a hammer or a locksmith is needed |
 | `offstage:true` | Not here yet. `show(a, x)` and `hide(a)` bring it on and take it off |
 

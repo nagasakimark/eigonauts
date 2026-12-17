@@ -1,0 +1,23 @@
+{const {ways,wrong,put,hold,use,word,give,go,until}=L
+ ways('dry-rice',{pickaxe:(o,{rock})=>{for(let i=0;i<4&&objects.includes(rock)&&size(rock)>1;i++)use('pickaxe',rock)},small:(o,{rock})=>word(rock,'small'),flying:(o,{rock})=>word(rock,'flying'),hammer:(o,{rock})=>{for(let i=0;i<4&&objects.includes(rock)&&size(rock)>1;i++)use('hammer',rock)}},0)
+ wrong('dry-rice',{flower:()=>put('flower',1650),big:(o,{rock})=>word(rock,'big')},0)
+ ways('dry-rice',{wrench:(o,{wheel})=>use('wrench',wheel),mechanic:(o,{wheel})=>put('mechanic',wheel.x+60),fixed:(o,{wheel})=>word(wheel,'fixed'),new:(o,{wheel})=>word(wheel,'new')},1)
+ ways('dry-rice',{'seed and rain':()=>{put('seed',900);put('rain',920)},'flower and sun':()=>{put('flower',900);put('sun',960)},'growing tree':()=>put('growing tree',900),'watering can':()=>{const t=put('sunflower',900);use('watering can',t);tick(2);pour(gear.hand,t)}},2,24)
+ ways('dry-rice',{mirror:(o,c)=>{put('mirror',800)},dog:()=>{put('loud dog',800)},scarecrow:()=>put('scarecrow',800),'corn far away':()=>put('corn',1300),friendly:(o,{a,b})=>{word(a,'friendly');word(b,'friendly')}},3)
+ wrong('dry-rice',{apple:()=>put('rock',800)},3)
+ const herd=(o,c,lead)=>{for(const s of [c.s1,c.s2,c.s3]){go(s.x+(s.x<o.x?70:-70));lead(s);tick(.4);for(let i=0;i<150&&!s.home&&!(o.step>0);i++){const to=o.x+(s.x<o.x?60:-60);if(Math.abs(player.x-s.x)<230)dest=player.x+Math.sign(to-player.x)*Math.min(130,Math.abs(to-player.x));tick(.4)}if(gear.hand&&facts(gear.hand).has('alive'))detach('hand')}}
+ ways('three-sheep',{'come with me':(o,c)=>herd(o,c,s=>invite(s)),grass:(o,c)=>herd(o,c,()=>hold('grass')),tiny:(o,c)=>herd(o,c,s=>{word(s,'tiny');s.carry=true;invite(s)})},0,30)
+ ways('three-sheep',{hammer:(o,{gate})=>use('wrench',gate),wall:()=>put('wall',2840),bush:()=>put('gate',2850),builder:()=>put('mechanic',2780),fixed:(o,{gate})=>word(gate,'fixed')},1)
+ wrong('three-sheep',{apple:()=>put('apple',2840)},1)
+ ways('three-sheep',{knight:()=>put('knight',2900),fire:()=>put('fire',2960),friendly:(o,{wolf})=>word(wolf,'friendly'),meat:(o,{wolf})=>{go(wolf.x-120);give('meat',wolf)},sword:(o,{wolf})=>{go(wolf.x-100);hold('sword');for(let i=0;i<6;i++)if(!wolf.ko)swing(gear.hand,wolf,player)}},2,16)
+ wrong('three-sheep',{desk:()=>put('desk',3000)},2)
+ ways('sad-cow',{happy:(o,{cow})=>word(cow,'happy'),pet:(o,{cow})=>{go(cow.x-80);things(cow,(e,j,f)=>e==='Say hello'&&f());did('Pet',player,null,cow)},hay:(o,{cow})=>give('grass',cow),brush:(o,{cow})=>use('hairbrush',cow)},0)
+ ways('sad-cow',{bucket:(o,{cow})=>use('bucket',cow),cup:(o,{cow})=>use('cup',cow),milk:()=>put('milk',760)},1);wrong('sad-cow',{rock:()=>put('rock',760)},1)
+ ways('three-apples',{typed:()=>[0,1,2].forEach(i=>put('apple',4200+i*40)),tree:()=>{const s=places.find(p=>p.en==='tree'&&p.room===19);for(let i=0;i<3;i++)giveOut(s)},shake:()=>{const t=put('apple tree',4120);for(let i=0;i<4;i++)yieldFrom(null,t)}});wrong('three-apples',{'two apples':()=>[0,1].forEach(i=>put('apple',4200+i*40))})
+ ways('stuck-tractor',{elephant:()=>put('elephant',3900),flying:(o,{tractor})=>word(tractor,'flying'),'dry mud':(o,{mud})=>word(mud,'dry'),'strong man':()=>put('strong man',4080),broom:(o,{mud})=>use('broom',mud)});wrong('stuck-tractor',{cat:()=>put('cat',4080)})
+ ways('catch-chickens',{hands:o=>{startGame(o);for(let i=0;i<60&&!reward;i++){const k=Object.values(castOf(o)).find(k=>!k.offstage);if(k){go(k.x-40);attach(k,'hand')}tick(.5)}},net:o=>{startGame(o);for(let i=0;i<60&&!reward;i++){const k=Object.values(castOf(o)).find(k=>!k.offstage);if(k){go(k.x-40);attach(k,'hand')}tick(.4)}},slow:(o,c)=>{Object.values(c).forEach(k=>word(k,'slow'));startGame(o);for(let i=0;i<60&&!reward;i++){const k=Object.values(c).find(k=>!k.offstage);if(k){go(k.x-40);attach(k,'hand')}tick(.5)}}},null,3)
+ ways('want-sun',{sun:()=>put('sun'),'sunny':o=>word(o,'sunny'),fire:()=>put('fire'),'sunny cloud':()=>put('sunny cloud')});wrong('want-sun',{rain:()=>put('rain'),ice:()=>put('ice')})
+ ways('hungry-horse',{apple:()=>put('apple',1200),carrot:()=>put('carrot',1200),grass:()=>put('grass',1200)});wrong('hungry-horse',{meat:()=>put('meat',1200)})
+ ways('big-veggie',{'big carrot':()=>put('big carrot'),'giant potato':()=>put('giant potato'),'huge cabbage':()=>put('huge cabbage')});wrong('big-veggie',{carrot:()=>put('carrot'),'big dog':()=>put('big dog')})
+ ways('two-flowers',{'red and blue':()=>{put('red flower');put('blue flower',1300)},'rose and sunflower':()=>{put('rose');put('sunflower',1300)},tulips:()=>{put('yellow tulip');put('pink tulip',1300)}});wrong('two-flowers',{'two red':()=>{put('red flower');put('red flower',1300)}})
+ L.finish('farm')}

@@ -5,7 +5,7 @@ const unafraid=o=>!o.afraid&&!(o.spooked>clock)&&(!o.shy||o.trust)
 const calm=o=>steady(o)&&!['scary','fierce','villain','angry'].some(t=>facts(o).has(t))
 const welcome=o=>calm(o)&&!has(o,'sleepy')
 // Small enough to hold, and happy to be held.
-const cuddly=o=>facts(o).has('alive')&&kindOf(o)!=='person'&&mass(o)<=12&&calm(o)&&!airborne(o)&&!o.escort&&!o.drop&&unafraid(o)&&!(o.wild&&!tamed(o))
+const cuddly=o=>facts(o).has('alive')&&kindOf(o)!=='person'&&mass(o)<=12&&calm(o)&&!airborne(o)&&!o.escort&&!o.drop&&unafraid(o)&&!(o.wild===true&&!tamed(o))
 const canFollow=o=>o!==player&&facts(o).has('alive')&&(movable(o)||o.follows)&&!o.perch&&!o.mount&&!o.rider&&!equipped(o)&&!o.ko&&!o.bout&&!o.wild&&rootedAsker(o)
 const rootedAsker=o=>o.id==null||!!o.follows
 function invite(o){
@@ -15,7 +15,7 @@ function invite(o){
 }
 const comrades=()=>objects.filter(o=>o.leader===player&&here(o)&&Math.abs(o.x-player.x)<700)
 // Food or a favourite toy in the hand is enough for most animals.
-const tempted=o=>!!gear.hand&&kindOf(o)==='animal'&&(movable(o)||o.follows||o.shy)&&o.id==null&&!o.leader&&!has(o,'sleepy')&&!o.perch&&!o.afraid&&Math.abs(o.x-player.x)<430&&Math.abs(o.y-player.y)<240&&
+const tempted=o=>!!gear.hand&&kindOf(o)==='animal'&&(movable(o)||o.follows||o.shy)&&o.id==null&&!o.leader&&!has(o,'sleepy')&&!o.perch&&!o.afraid&&Math.abs(o.x-player.x)<520&&Math.abs(o.y-player.y)<260&&
  (accepts(o,gear.hand,'hungry')||!!catalog[o.name].fond?.some(k=>isA(gear.hand,k))||!!catalog[o.name].likes?.some(k=>k!=='prey'&&facts(gear.hand).has(k)))&&!facts(gear.hand).has('alive')
 // Walks behind the player. Returns true when there was something to do.
 function follow(o,dt){
@@ -27,7 +27,7 @@ function follow(o,dt){
  if(airborne(o)&&o.flight)o.flight.y=clamp(player.y-110,ceiling(o),groundAt(o.x))
  // Nobody walks toward what frightens them.
  if(o.afraid&&o.threat&&Math.sign(o.threat.x-o.x)===Math.sign(to-o.x)&&Math.abs(o.threat.x-o.x)<260){o.dir=Math.sign(o.threat.x-o.x)||1;return true}
- if(gap>14&&(gap>44||o.trailing)){o.trailing=true;walkTo(o,to,dt,o.leader?gap>260?2.2:gap>120?1.8:1.2:.8)}
+ if(gap>14&&(gap>44||o.trailing)){o.trailing=true;walkTo(o,to,dt,o.leader?gap>260?2.2:gap>120?1.8:1.2:1.35)}
  else{o.trailing=false;o.dir=Math.sign(player.x-o.x)||1}
  return true
 }
