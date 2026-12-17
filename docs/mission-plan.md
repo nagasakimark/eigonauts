@@ -2,7 +2,9 @@
 
 This replaces the one-wish-per-place list in [The Postcard Atlas](world-atlas.md) as the plan for content. The map and the place names stay. What people ask for there changes.
 
-**12 levels, 24 missions, 36 new jobs, and 19 of the 45 old requests rebuilt.** **All 12 levels and all 24 missions are in the game** (142 requests in total). The 19 old requests are still as they were.
+**12 levels, 24 missions, 36 new jobs, and 19 of the 45 old requests rebuilt.** **All 12 levels and all 24 missions are in the game** . The 19 old requests are still as they were.
+
+Five more levels were added so that every island on the world map can be opened: **Buttonworks** (Tinker Island), **Glowcap Caverns** (Under the Map), **Sandglass Canyon** (Sunwheel Desert), **Fern Valley** (Wild Yesterday) and **Cloud Port** (The Paper Sky). Each has two missions and eight requests. With them the game has 192 requests and 34 missions.
 
 The six missions of the first three levels got new places of their own, so those levels have hills too: the school roof, the alley behind the bakery, and the woods behind the pond. In those missions some people changed, because nobody can ask for two things: the librarian asks about the bell, the conductor leads the play, the dressmaker lost the noodles, and the forest ranger looks after the bear.
 
