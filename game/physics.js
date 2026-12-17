@@ -46,7 +46,7 @@ function physics(list,dt){
    if(o.x===55||o.x===widths[room]-55)o.vx*=-.4
   }
   const prev=o.y
-  o.vy+=dt*1610;o.y+=o.vy*dt;o.grounded=false
+  o.vy+=dt*1610*(pull[room]||1);o.y+=o.vy*dt;o.grounded=false
   let ground=floorAt(o,prev,list)
   // Walking down a slope: the feet stay on it.
   if(o.snap&&hills[room]&&o.vy>=0&&o.vy<60&&ground>o.y&&ground-o.y<34){o.y=ground;o.vy=0}

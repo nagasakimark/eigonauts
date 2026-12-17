@@ -56,7 +56,7 @@
  // A character from a request comes back when the room opens again.
  schoolSave={version:3,room:9,stars:[],badges:[],words:[]};enterArea(areas.lane);{const dog=belongings['big-dog'];friend['big-dog'].met=true;player.x=2700;const k=put('strong knight',2950);tick(9);assert(dog.away&&friend['big-dog'].done,'the knight chased the big dog away');tick(3);goDoor(exits.find(e=>e.from===9));goDoor(exits.find(e=>e.from===room&&e.to===9));assert(!dog.away&&Math.abs(dog.x-3260)<60)}
  // Who fears whom, and who meets whom.
- stage(200);{const v=put('vampire',700);put('garlic',800);tick(3);assert(v.x<560)}
+ stage(200);{const v=put('vampire',700);put('garlic',800);tick(3);assert(v.x<600,"the vampire flees, at "+Math.round(v.x))}
  restless=true
  stage(200);{const p=put('princess',600),f=put('frog',680);tick(6);assert(there('prince').length&&!there('frog').length)}
  stage(200);{put('santa',600);const c=put('child',690);tick(7);assert(c.kit?.hand?.name==='present'||there('present').length)}

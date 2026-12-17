@@ -22,7 +22,7 @@ function hotelLobby(){
  // the bathroom with tiles
  part(2060,272,0,()=>{path([-30,0,-30,-230,350,-234,350,0],'#bfe3e6',4);for(let r=0;r<6;r++)for(let i=0;i<10;i++)if((i+r)%2)path([-28+i*38,-228+r*38,8+i*38,-228+r*38,8+i*38,-192+r*38,-28+i*38,-192+r*38],'#a9d3d8',0);line([-28,-74,348,-76],4);strip(150,-212,116,40,cream,-1,3);label('BATH おふろ',208,-186,16);line([304,-232,304,-176],7);cut('M280 -176Q304 -200 330 -176Z','#9aa5b5',3)})
  for(const x of [230,820,1180,1860,2460,2860])wallLamp(x,y(x)-(x===820?180:190))
- for(const [x,b] of [[860,110],[1330,20],[2000,-70],[2960,110]]){line([x,-up+26,x,2],3);hangingLamp(x,b,inn.carpet)}
+ for(const [x,b] of [[860,110],[1330,20],[2000,10],[2960,110]]){line([x,-up+26,x,2],3);hangingLamp(x,b,inn.carpet)}
  door(3180,groundAt(3180,id)-38,'ROOF')
  earth(id,{built:true,grass:inn.wood,back:inn.wood2,light:'#d99a5c',dark:'#8f5540',path:inn.carpet,path2:inn.carpet2,path3:'#c9585c',soil:'#6d4a5c',deep:'#563a4c',way:'none',tufts:false,rock:[inn.wood,inn.wood2],edge:'#d99a5c'})
  for(let r=0;r<14;r++)for(let i=0;i<w/86;i++){const x=i*86+(r%2)*40,b=groundAt(x+26,id)+104+r*36;if(b<H+30&&(i*5+r*3)%7<3)path([x,b,x+56,b-1,x+56,b+20,x,b+21],'#7d566a',1.6)}
