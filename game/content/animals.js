@@ -29,7 +29,20 @@ words('Animals','animal',{
   color:'#ab6944',height:132,width:93,
   rig:{accent:'#623527',scale:1.16,back:1.08,leg:0.94,head:1.06,ear:'round',tail:'bob',broad:true,bulky:true}},
  penguin:{jp:'ペンギン',aka:['emperor penguin'],made:'skin',fits:['fishing','crossing'],is:['black','white','cute'],kg:25,eats:['seafood'],
-  color:ink,height:146,width:52,moves:true,draw:(...a)=>birdRig(...a)},
+  color:'#33384f',height:128,width:50,moves:true,draw(o,t,f,dance){
+  // Upright, a white front, one beak, flippers that flap when it waddles.
+  const walk=o.walk?Math.sin(t*12):0,flap=o.walk?.35+.3*walk:dance?.6+.5*Math.sin(t*9):.12+.04*Math.sin(t*2)
+  c.rotate(.07*walk)
+  for(const x of [-12,10])part(x,-4,0,()=>cut('M-12 6Q-12 -4 0 -6Q14 -4 18 6Z','#f39a3c',2.6))
+  part(-30,-74,flap,()=>cut('M2 -6Q-12 10 -14 44Q-4 40 6 22Q10 8 2 -6Z',f,3))
+  cut('M-36 -20Q-44 -76 -26 -106Q-12 -126 6 -126Q30 -124 36 -96Q46 -60 38 -22Q30 0 0 0Q-30 0 -36 -20Z',f)
+  cut('M-20 -16Q-30 -54 -18 -82Q-6 -96 10 -94Q22 -86 26 -72Q34 -46 26 -18Q16 -6 2 -6Q-14 -6 -20 -16Z','#fbf7ea',0)
+  cut('M2 -104Q-6 -94 0 -84Q8 -90 10 -100Z','#ffd04a',2)
+  cut('M-4 -116Q8 -122 20 -118',null,3,rim)
+  path([30,-104,50,-98,30,-92],'#f39a3c',2.6);line([30,-98,44,-98],1.6)
+  animalEye(o,t,20,-106,true)
+  part(34,-74,-flap,()=>cut('M-2 -6Q12 10 14 44Q4 40 -6 22Q-10 8 -2 -6Z',f,3))
+ }},
  pig:{jp:'ぶた',aka:['piglet','hog'],made:'skin',is:['pink','cute'],kg:90,
   color:'#ff9cab',height:91,width:78,
   rig:{accent:'#df627a',scale:0.95,back:1.05,leg:0.73,head:1,ear:'fold',tail:'spring',hoof:true,bulky:true,neck:10,farLegs:'#c95978'}},
@@ -42,7 +55,17 @@ words('Animals','animal',{
   rig:{accent:'#662f2a',scale:0.92,back:1.04,leg:1,head:1,ear:'point',tail:'brush',legs:'#663e34',
    marks(){cut('M14 -21 L28 -32 43 -23 43 -2 36 9 30 2 27 9Z',cream,0)}}},
  bird:{jp:'鳥',aka:['blackbird','nightjar','puffbird','umbrellabird','hoatzin','asian barbet','songbird'],made:'skin',fits:['song','crossing'],is:['yellow','cute'],kg:0.2,does:['prey','wings'],
-  color:gold,height:146,width:52,moves:true,draw:(...a)=>birdRig(...a)},
+  color:gold,height:74,width:52,moves:true,draw(o,t,f,dance){
+  // A little songbird. In the air it leans forward, tucks its feet and beats its wings right over its back.
+  const fly=airborne(o)&&!perched(o),beat=fly?Math.sin(t*13):0
+  if(fly)c.rotate(-.12+.03*beat);else birdLegs(o,t,dance,[-6,8],15,'#f08a3c')
+  cut('M-26 -36Q-50 -40 -60 -30Q-52 -24 -58 -18Q-42 -18 -24 -24Z','#c98a2a',3)
+  cut('M-34 -34Q-34 -60 -6 -64Q2 -84 22 -84Q42 -82 40 -60Q44 -40 30 -24Q14 -10 -6 -12Q-30 -14 -34 -34Z',f)
+  cut('M-6 -20Q14 -18 30 -30Q36 -42 30 -50Q14 -38 -6 -38Q-24 -36 -28 -28Q-20 -18 -6 -20Z','#fff3c4',0)
+  cut('M2 -74Q12 -82 24 -80',null,3,rim)
+  part(-4,-46,fly?-.35-1.15*beat:.06*Math.sin(t*3),()=>{cut('M10 -4Q6 -18 -12 -14Q-36 -8 -48 8Q-30 14 -12 10Q8 6 10 -4Z','#e0a52a',3);line([-30,2,-18,6],2.2);line([-20,-6,-8,0],2.2)})
+  path([36,-66,54,-60,36,-54],'#f08a3c',2.6);animalEye(o,t,24,-66)
+ }},
  horse:{jp:'馬',aka:['foal','charger','clydesdale','war horse','appaloosa','stallion','pony'],made:'skin',fits:['lovely','speedy'],is:['brown','strong'],kg:450,eats:['fruit','root','leaf'],likes:['root'],seat:98,
   color:'#b5713f',height:178,width:104,
   rig:{accent:'#4e3029',scale:1.16,back:1.12,leg:1.42,head:1,tail:'hair',hoof:true,neck:52,farLegs:'#7a4a30'},

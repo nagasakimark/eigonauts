@@ -72,17 +72,6 @@ function cache(w,fn,up=0){
  return a
 }
 const skyline=cache(2200,city),maps=[cache(widths[0],outside),cache(widths[1],inside)]
-function birdRig(o,t,f){
- const step=Math.sin(t*14)*(o.walk?.65:.06)
- for(const i of [-1,1])part(17*i,-26,i*step,()=>path([-8,0,8,0,10,12,20,19,16,26,-9,26],gold,3))
- box(-36,-78,68,60,f,22,3);oval(8,-44,21,22,cream,0)
- part(5,-60,.07*Math.sin(t*4),()=>{
-  path([-39,-15,-35,-46,-14,-59,23,-54,39,-36,40,-7,22,5,-22,5],f,3)
-  oval(5,-21,30,23,cream,0);face(o,-27,o.done)
-  path([1,-19,18,-15,5,-9],gold,2)
- })
- part(-27,-60,step,()=>box(-8,0,16,34,f,8,3))
-}
 function draw(o,layer='full'){
  const previous=pigment
  pigment=pigmentFor(o);insideThing++

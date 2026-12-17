@@ -72,12 +72,14 @@ const mapArt={
   part(-96,0,0,()=>{path([-4,2,-3,-64,3,-64,4,2],'#8c4a3c',2.4);path([-12,-64,12,-64,8,-84,-8,-84],'#fff0a8',2.6)})
  },
  school(){
-  yard(112,84,'#f1dc9c',20)
+  c.translate(-24,0);yard(112,108,'#f1dc9c',20)
+  // the low wing first: it stands against the right end, its front wall in line with the main front wall
+  part(...at(0,58,0),0,()=>{block([0,0,0],[38,48,38],['#ffe9b4','#eabf76']);ridge([0,0,38],[38,48,20],['#f2914f','#f3cd80','#c96a3a']);paneR(0,18,0,14,24,'#8a5238')})
   block([0,0,0],[104,56,66],['#ffe39c','#e6b86c']);for(let i=0;i<4;i++)for(const z of [10,38])paneL(8+i*25,0,z,16,17);for(let i=0;i<2;i++)for(const z of [10,38])paneR(0,8+i*25,z,15,17)
   ridge([0,0,66],[104,56,30],[roofRed,'#f3cd80',roofRed2])
-  part(...at(34,-12,0),0,()=>{block([0,0,0],[38,34,112],['#ffd06a','#dba14f']);paneL(10,0,0,18,28,'#8a5238');peak([0,0,112],[38,34,34],[roofRed,roofRed2],7);const [x,y]=at(19,0,88);oval(x,y,13,14,cream,3);line([x,y,x,y-9],2.4);line([x,y,x+6,y+3],2.4);const [u,v]=at(19,17,146);line([u,v,u,v-30],3.4);path([u,v-30,u+26,v-24,u,v-14],red,2.6)})
-  part(64,8,0,()=>{block([0,0,0],[34,50,38],['#ffe9b4','#eabf76']);ridge([0,0,38],[34,50,20],['#f2914f','#f3cd80','#c96a3a']);paneR(0,18,0,14,24,'#8a5238')})
-  for(const x of [-118,118])treetop(x,4+Math.abs(x)*.03,.2,'#86bf58')
+  // the clock tower is the front corner of the school, its walls in line with both walls
+  part(...at(0,0,0),0,()=>{block([0,0,0],[38,34,112],['#ffd06a','#dba14f']);paneL(10,0,0,18,28,'#8a5238');peak([0,0,112],[38,34,34],[roofRed,roofRed2],7);const [x,y]=at(19,0,88);oval(x,y,13,14,cream,3);line([x,y,x,y-9],2.4);line([x,y,x+6,y+3],2.4);const [u,v]=at(19,17,146);line([u,v,u,v-30],3.4);path([u,v-30,u+26,v-24,u,v-14],red,2.6)})
+  for(const x of [-100,140])treetop(x,4+Math.abs(x)*.03,.2,'#86bf58')
  },
  park(){
   oval(0,-10,78,26,'#8fd8ea',3);oval(-10,-13,48,13,'#b9ecf4',0)
@@ -94,7 +96,7 @@ const mapArt={
   cut('M-130 18L-10 -38L122 24',null,17,'#8f8360');for(let i=0;i<9;i++)line([-124+i*14,11-i*6.2,-112+i*14,19-i*6.2],4,'#8c5b3e');for(let i=0;i<9;i++)line([2+i*14,-36+i*6.6,-8+i*14,-27+i*6.6],4,'#8c5b3e')
   for(const d of ['M-130 13L-10 -43L122 19','M-130 22L-10 -33L122 29'])cut(d,null,4,'#6d7488')
   part(-18,-30,0,()=>{block([0,0,0],[64,50,50],['#d98a64','#b8664a']);for(let i=0;i<3;i++)paneL(8+i*20,0,12,12,20);ridge([0,0,50],[64,50,24],['#4f8fb5','#d98a64','#39708f'])
-   part(...at(-4,10,0),0,()=>{block([0,0,0],[34,32,104],['#f0d2a4','#cfa273']);peak([0,0,104],[34,32,42],['#4f8fb5','#39708f'],7);for(const [x,y] of [at(17,0,84),at(0,16,84)]){oval(x,y,11,12,cream,3);line([x,y,x,y-8],2.2);line([x,y,x+6,y+1],2.2)}paneR(0,9,0,14,24,'#7d4a38')})})
+   part(...at(-34,9,0),0,()=>{block([0,0,0],[34,32,104],['#f0d2a4','#cfa273']);peak([0,0,104],[34,32,42],['#4f8fb5','#39708f'],7);for(const [x,y] of [at(17,0,84),at(0,16,84)]){oval(x,y,11,12,cream,3);line([x,y,x,y-8],2.2);line([x,y,x+6,y+1],2.2)}paneR(0,9,0,14,24,'#7d4a38')})})
   part(78,22,.44,()=>{path([-34,-6,-34,-32,30,-32,36,-18,36,-6],red,3);for(let i=0;i<3;i++)path([-28+i*19,-15,-28+i*19,-26,-15+i*19,-26,-15+i*19,-15],'#bfe9f2',2);for(const x of [-22,-4,20])oval(x,-5,6,6,'#3f4a5c',2.4)})
  },
  museum(){
@@ -142,7 +144,7 @@ const mapArt={
  },
  hotel(){
   yard(80,66,'#7d74b0',18);block([0,0,0],[80,66,86],['#c493c0','#9a6a9c']);for(let i=0;i<3;i++)for(let r=0;r<2;r++)paneL(8+i*25,0,12+r*36,15,22,(i+r)%3?'#ffd98a':'#6d6aa8');for(let i=0;i<2;i++)paneR(0,10+i*28,48,16,22,i?'#6d6aa8':'#ffd98a');paneR(0,24,0,20,32,'#5f3f52')
-  peak([0,0,86],[80,66,48],['#5a5ea0','#3f4278'],9);part(...at(60,-6,0),0,()=>{block([0,0,0],[28,26,112],['#b583b4','#8a5c8e']);paneL(8,0,84,12,18,'#ffd98a');peak([0,0,112],[28,26,46],['#5a5ea0','#3f4278'],7)})
+  peak([0,0,86],[80,66,48],['#5a5ea0','#3f4278'],9);part(...at(52,-26,0),0,()=>{block([0,0,0],[28,26,112],['#b583b4','#8a5c8e']);paneL(8,0,84,12,18,'#ffd98a');peak([0,0,112],[28,26,46],['#5a5ea0','#3f4278'],7)})
   strip(8,-58,58,22,cream,3,2.6);label('HOTEL',37,-42,14)
   for(const [x,y,k] of [[-98,8,.26],[104,0,.24]]){path([x-5,y+4,x-3,y-30,x+3,y-30,x+5,y+4],'#4a3f6b',2.4);treetop(x,y-44,k,'#6c7fb5')}
  },
