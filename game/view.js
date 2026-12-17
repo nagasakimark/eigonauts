@@ -49,9 +49,9 @@ function render(){
  if(focusNPC===o)continue
  let y=marker(o)+5*Math.sin(clock*3+o.phase)
  if(o.done)star(o.x,y,19)
- else{oval(o.x,y,22,24,cream,3);label('!',o.x,y+12,34,red)}
+ else if(!o.mood)moodBubble(questBy[o.id].needs,o.x-4,y+34,.96)
  }
- if(focusNPC&&!reward){
+ if(focusNPC&&!reward&&!focusNPC.mood){
  let o=focusNPC,x=clamp(o.x,cam+195,cam+1085),y=Math.max(145,marker(o)-31)
  box(x-184,y-42,368,82,cream,20,3)
  path([x-12,y+38,x,y+55,x+14,y+38],cream,0);line([x-12,y+40,x,y+55,x+14,y+40])

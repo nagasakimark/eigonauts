@@ -1,7 +1,7 @@
 # What should happen when things meet. One line each, in the game's own English.
 #   things + things -> who does what
 # Add a line whenever a student finds something odd, then run: node tests/run.cjs
-# Outcomes: becomes X, dries, thaws, melts, freezes, gets wet, gets clean, grows, gets fixed, feels better, dances, is afraid,
+# Outcomes: becomes X, dries, thaws, bounces, melts, freezes, gets wet, gets clean, grows, gets fixed, feels better, dances, is afraid,
 #   gets eaten, moves closer, moves away, cools down, warms up, floats, rolls
 # Player: carry, ride, wear, climb, stand on. Put "does not" or "cannot" in front for the opposite.
 
@@ -354,3 +354,18 @@ gardener + sapling -> sapling becomes tree
 ash + flower -> flower grows
 sun + wet box -> wet box dries
 fire + potato + ice -> potato becomes french fries
+
+# Balls and animals that hop, without the word bouncy
+ball -> ball bounces
+basketball -> basketball bounces
+frog -> frog bounces
+rock -> rock does not bounce
+rock + trampoline -> rock does not bounce
+pool + dirty dog -> dirty dog gets clean
+stove + ice -> ice becomes water
+air conditioner + water -> water becomes ice
+hair dryer + wet cat -> wet cat dries
+candle + book -> book becomes ash
+player can ride skateboard
+player can ride motorcycle
+player can climb stairs

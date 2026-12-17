@@ -34,7 +34,7 @@ const materials={
 const traits={
  alive:'thinks, moves, dances and feels',plant:'grows with water, sun or care',edible:'food for most characters',
  fruit:'food',root:'food',leaf:'food for grazing animals',seafood:'food',snack:'food',meat:'food',dairy:'food mice and cats love',drink:'ends thirst',
- music:'makes living things dance',instrument:'can be played',switchable:'has an on and off switch',
+ rhythm:'others dance along with it',music:'makes living things dance',instrument:'can be played',switchable:'has an on and off switch',
  repair:'mends broken things',mendable:'can be mended with tools',helper:'cares for sick, sad and hurt characters',
  cultivate:'helps plants',irrigate:'waters, washes and soaks',water:'waters, washes and soaks',rain:'rains on the room below',sunlight:'grows plants across the room',
  sky:'floats high up',wings:'flies by itself while awake',lift:'floats and can pull a friend up',
@@ -42,6 +42,7 @@ const traits={
  wearable:'can be worn',toy:'dogs and owls fetch it',flower:'a flower',
  flame:'sets fire to wood, paper, cloth and leaves',restful:'wakes sleepy and tired characters up fresh',
  wakes:'a drink that ends sleepiness',
+ shade:'keeps the hot sun off',
  wind:'blows light things along',magnetic:'pulls metal things',
  predator:'frightens prey',prey:'runs from predators'
 }

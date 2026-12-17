@@ -24,6 +24,7 @@ Add it to the matching file in `game/content/`. Nothing else needs editing.
 | made | Material, from the list in `game/registry.js`. Decides magnets, soaking, melting and freezing. |
 | kg | Real weight. The player can carry 20 kg. Animals of 75 kg or more can be ridden. |
 | does | Abilities, from `traits` in `game/registry.js`. Leave out the ones its kind already has. |
+| is | What it is like without being told: its natural colour, `bouncy`, `strong`. A rose is `['red']`. These count for quests but never show as adjectives, and a student's own colour replaces them. Big and small come from the weight. |
 | eats, likes | For characters. Traits again, such as `['fruit','leaf']`. |
 | becomes | What it turns into. See Changes below. Most words need nothing here. |
 | heat | Degrees it adds to or takes from things nearby. Sun 25, fan -6, ice -18, refrigerator -30. Room is 20. Water freezes at 0, ice melts at 28. |
@@ -50,13 +51,33 @@ Animals share the four-legged body. Give a new one a `rig` line like the others 
 Rig options: scale, back, leg, head, neck, tail (flag, curl, brush, spring, puff, tassel, whip, hair), hoof, broad, bulky,
 legs and farLegs colours, and `marks(f,accent){}` for patches, stripes or wool.
 
-People use `looks`: shirt, trousers, skirt, hair, skin, longHair, glasses, size, `chest(){}` for clothes detail and `hat(){}`
-for anything on the head or face. `suit(tie,coat)` and `moustache(colour)` are ready-made.
+## People
+
+Everyone shares one body, dressed like a paper doll from `game/wardrobe.js`. A new job needs no drawing, only pieces and colours:
+
+```js
+ doctor:{jp:'医者',made:'skin',kg:65,does:['helper'],color:gold,height:184,width:54,
+  looks:{hair:['swept','#5b4336'],top:cream,legs:'#5f7f9a',wear:[['coat',cream,'#8fc4e8'],'stethoscope'],hat:['mirror'],holds:['clipboard']}},
+```
+
+- hair: `[style, colour]`. messy short side bob fringe curly spiky swept balding none long straight bun topBun ponytail pigtails wild.
+- top, sleeve, legs, skirt, shoes, skin: colours. size: 0.6 for a baby, 1.07 for a tall man.
+- wear: round vneck collar tie bow scarf neckerchief beads medal coat jacket apron overalls vest hivis buttoned cape armour spacesuit
+  hood neckwrap stripes stripesDown band reflect belt sash pocket badge wingsPin epaulettes flower heart starred text paint sparkle fur
+  pawprint tooth cross stethoscope measure strap randoseru backpack airpack skates shorts socks.
+- hat: cap officer hardhat fire straw sun chef pleated beret nurse mirror headband hachimaki hairband ribbon clip flower garland crown tiara
+  beanie press pillbox headphones helmet goggles pencil mask hood.
+- face: glasses roundGlasses moustache beard longBeard freckles blush earrings surgical brows.
+- holds: flask cane medicine paints blocks pickaxe briefcase suitcase gamepad laptop lens clipboard mic bouquet feed loaf pointer ladle book
+  mirror ball club, or any word in the game with a size, such as `['violin',.6]`.
+
+A hat or uniform should show the job at a glance. Add a piece to the wardrobe only when nothing there fits, and give it a colour so other jobs can use it.
 
 ## Adjectives
 
 Add the word to a group in `game/words.js`. Words in one group replace each other. Give it a small sign in `wordSigns`
-(`game/pose.js`), and if it should do something, list its traits under `effects` in `game/rules.js`.
+(`game/pose.js`), a bubble in `moods` (`game/moods.js`) if it is a feeling,
+a line in `shadeTone` (`game/shading.js`) if it should change the whole surface like cold or sick, and if it should do something, list its traits under `effects` in `game/rules.js`.
 Never add an alias that starts with an adjective. "big brother" would stop "big" from working.
 
 ## Behaviour
@@ -98,4 +119,5 @@ while a student is typing. It has no word lists to browse, so students think of 
 ## Adding a quest
 
 Add one entry to `game/quests.js` with a new `id`. Stars are saved by id, so quests can be added or moved freely.
-Never rename an id.
+Never rename an id. `needs` names the picture in the asker's bubble. `towards` lists facts that are a good start, so the asker looks
+interested and not confused. Each request needs its own character.

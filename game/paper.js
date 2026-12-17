@@ -30,17 +30,19 @@ function campusClock(x,y,k){
   line([-19,-14,0,0,10,-28],5);oval(0,0,4,4,red,2)
  })
 }
-function pennants(x,y,w,d,n){
+// rise lowers the far end, so a string can run from a tree down to a roof.
+function pennants(x,y,w,d,n,rise=0){
  const pts=[]
  for(let i=0;i<=n;i++){
-  const u=i/n,a=x+w*u,b=y+d*4*u*(1-u)+Math.sin(i*7)*2
+  const u=i/n,a=x+w*u,b=y+rise*u+d*4*u*(1-u)+Math.sin(i*7)*2
   pts.push(a,b)
   if(i===n)break
-  const end=a+w/n-6,drop=b+d*4*(1-2*u-1/n)/n
+  const end=a+w/n-6,drop=b+rise/n+d*4*(1-2*u-1/n)/n
   path([a+3,b,end,drop,(a+end)/2+Math.sin(i*2)*8,b+33+Math.cos(i)*8],[red,'#52b9b6',gold,cream,'#86b74b'][i%5],2.5)
   path([a+5,b+2,end-4,drop+1,a+9,b+8],rim,0)
  }
  line(pts,3)
+ for(const i of [0,pts.length-2])oval(pts[i],pts[i+1],5,5,gold,2.4)
 }
 function paperSky(w){
  box(0,0,w,H,'#95d8ec',0,0)
@@ -137,7 +139,7 @@ function door(x,y,sign=x===135?'YARD':'SCHOOL'){
   strip(-33,-61,68,38,'#448d91',-1,2)
   oval(40,-81,9,10,gold,3);oval(37,-84,3,3,cream,0)
   timber(-88,-6,170,9,'#995633')
-  strip(-81,-265,163,41,cream,-4)
-  label(portalNames[sign],0,-237,21)
+  strip(-85,-291,171,66,cream,-4)
+  label(sign,0,-263,23);label(portalNames[sign],0,-239,17,'#74503c')
  })
 }

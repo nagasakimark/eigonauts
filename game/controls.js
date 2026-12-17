@@ -99,6 +99,7 @@ canvas.onpointerup=e=>{
   if(airborne(o)){hover(o,o.x,o.y);o.intent=null}
   const target=hitAt(x+cam,y,o)
   if(target)menu(o,target)
+  if(scene==='school')attempt(o)
  }
  drag=null
 }

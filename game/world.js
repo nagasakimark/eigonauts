@@ -51,6 +51,7 @@ function update(dt){
  simulate(state,dt)
  if(scene==='school')checkActivity(state)
  for(const o of state.keys())if(!objects.includes(o))state.delete(o)
+ if(scene==='school')answerAttempts(state)
  for(const [o,tags] of state)o.dance=tags.has("dancing")||o.done&&goalOf(o)?.self==="dancing"
  if(inLesson())lessonUpdate()
  for(let o of friends.filter(here)){

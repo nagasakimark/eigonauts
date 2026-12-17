@@ -1,6 +1,6 @@
 // Everything the game knows about each word. See docs/adding-words.md.
 words('Tools','tool',{
- wrench:{jp:'レンチ',aka:['spanner'],made:'metal',kg:1,
+ wrench:{jp:'レンチ',aka:['spanner'],made:'metal',is:['blue'],kg:1,
   color:'#94b3c7',height:95,width:54,draw(o,t,f,dance){
   part(-17,-9,.45,()=>{
    cut('M-7 -2L-6 -54Q-32 -68 -11 -91L-8 -71 6 -69 11 -90Q33 -72 8 -54L9 -2Q0 9 -7 -2Z',f)
@@ -45,7 +45,7 @@ words('Tools','tool',{
   strip(-12,-91,23,15,f);strip(-26,-79,52,77,'#465065');strip(-26,-79,52,25,'#e8994a')
   label('+',0,-59,21);label('−',0,-10,22,cream)
  }},
- gear:{jp:'歯車',made:'metal',kg:2,does:['rolls'],
+ gear:{jp:'歯車',made:'metal',is:['blue'],kg:2,does:['rolls'],
   color:'#94b3c7',height:95,width:54,moves:true,draw(o,t,f,dance){
   part(0,-46,t*.5,()=>{for(let j=0;j<10;j++)part(0,0,j*.628,()=>strip(-8,-45,16,21,f))
   crest(0,0,35,f,12);crest(0,0,16,'#42647a')})

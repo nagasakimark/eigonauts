@@ -5,6 +5,17 @@ const effects={singing:['music'],dancing:['rhythm'],living:['alive'],flying:['ai
  kind:['friendly'],gentle:['friendly'],funny:['friendly'],smart:['repair'],angry:['scary'],round:['rolls'],
  delicious:['edible','snack'],high:['airborne'],fun:['friendly'],sunny:['sunlight'],rainy:['rain'],windy:['wind']}
 const breaks=['instrument','music','repair','irrigate','cultivate','rain','sunlight','lift','climbable','rhythm']
+// What a thing is like without being told, such as a red apple or a tiny ant.
+// These count for quests and reactions but never show as its adjectives.
+// A student's own word of the same kind wins, so a blue rose is not red.
+const sizeByWeight=w=>w.kg>=150?['big']:w.kg<=5?['small']:[]
+const natural=new Map(Object.entries(catalog).map(([name,w])=>[name,[...w.is||[],...w.kind==='person'?[]:sizeByWeight(w)]]))
+function inborn(o){
+ const taken=new Set(o.mods.map(m=>axes.get(m)))
+ return natural.get(o.name).filter(w=>!taken.has(axes.get(w)))
+}
+const colorOf=o=>o.mods.find(m=>Object.hasOwn(colors,m))||inborn(o).find(m=>Object.hasOwn(colors,m))
+const sizeWord=o=>size(o)>1?'big':size(o)<1?'small':inborn(o).find(m=>m==='big'||m==='small')
 const materialTraits=['soaks','metal','burns']
 const baseFacts=new Map(Object.entries(catalog).map(([name,w])=>
  [name,Object.freeze([...kinds[w.kind].does,...w.does||[],...materialTraits.filter(t=>materials[w.made][t])])]))
@@ -28,6 +39,7 @@ function compiled(o){
  if(old&&old.off===o.off&&old.name===o.name&&old.mods.length===o.mods.length&&old.mods.every((m,i)=>m===o.mods[i]))return old
  const tags=new Set(baseFacts.get(o.name))
  if(o.off)tags.delete('music')
+ for(const w of inborn(o))tags.add(w)
  for(const m of o.mods){
   tags.add(m)
   for(const effect of effects[m]||[])tags.add(effect)
@@ -47,7 +59,7 @@ function compiled(o){
  if(tags.has('burning')&&!tags.has('alive'))tags.add('flame')
  const heat=heatOf(o,tags)
  if(heat<0)tags.add('cooling')
- if(tags.has('cold'))tags.add('cooled')
+ if(tags.has('cold')||tags.has('cool'))tags.add('cooled')
  if(tags.has('heavy'))tags.delete('lift')
  // Story characters wait at their posts. Anything heavy or bouncy comes down to the ground.
  if((tags.has('lift')||tags.has('sky')||tags.has('wings')&&!tags.has('sleepy')&&!tags.has('broken'))&&
@@ -70,6 +82,9 @@ function capacity(o){
  const base=w.carries??(w.kind==='animal'?w.kg:facts(o).has('surface')?Math.max(60,w.kg):20)
  return base*size(o)**3*(has(o,'strong')?25:1)
 }
+// Could it carry this for somebody? Vehicles, big animals and anyone strong.
+const canCarry=(a,item)=>!has(a,'broken')&&!has(a,'sleepy')&&(rideable(a)||facts(a).has('strong')&&facts(a).has('alive'))&&
+ capacity(a)*(has(a,'strong')||!facts(a).has('strong')?1:25)>=mass(item)
 function rideable(o){
  return facts(o).has('surface')?has(o,'flying'):!!catalog[o.name].carries||kindOf(o)==='animal'&&catalog[o.name].kg*size(o)**3>=75
 }

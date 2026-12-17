@@ -6,6 +6,8 @@ const touching='touching'
 const reactionTable=[
  {does:'dancing',on:'alive',not:'sleepy',near:'rhythm music',within:236,feels:true},
  {does:'cooled',on:'alive',near:'cooling',within:218,feels:true},
+ {does:'cooled',on:'alive',near:'shade',within:130,feels:true},
+ {does:'cooled',on:'alive wet',feels:true},
 
  {does:'grow',on:'plant growing',not:'broken'},
  {does:'grow',on:'plant',not:'broken',near:'sunlight rain',within:'room'},
@@ -74,14 +76,14 @@ const find=(r,o,sources)=>sources.find(a=>a!==o&&causes(r,facts(a))&&reaches(a,o
 
 // Feelings last one frame and are never sources, so two listeners cannot keep each other dancing.
 function perceive(list,held){
- const sources=list.filter(o=>o!==held&&feelings.some(r=>causes(r,facts(o))))
+ const sources=list.filter(o=>o!==held&&feelings.some(r=>r.near.length&&causes(r,facts(o))))
  if(room===3&&noteEnd>clock)sources.push({name:'piano',x:462+76*noteIndex,y:470,mods:[]})
  const state=new Map()
  for(const o of list){
   const base=facts(o)
   let result=base
   for(const r of feelings){
-   if(!applies(r,base)||!find(r,o,sources))continue
+   if(!applies(r,base)||r.near.length&&!find(r,o,sources))continue
    if(result===base)result=new Set(base)
    result.add(r.does)
   }

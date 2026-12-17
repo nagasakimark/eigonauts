@@ -84,7 +84,7 @@ $('form').onsubmit=e=>{
  if(selected){
   if(selected.id!=null)selected.met=true
   if(has(selected,'broken')&&!p.mods.includes('broken'))repairObject(selected)
-  selected.mods=p.mods;selected.intent=null;syncGear()
+  selected.mods=p.mods;selected.intent=null;syncGear();attempt(selected)
  }
  else{
  if(objects.filter(a=>loose(a)&&!a.bag).length>=40){$('p').textContent='Remove something first!';return}
@@ -94,7 +94,7 @@ $('form').onsubmit=e=>{
  const spots=[80,-80,160,-160].map(dx=>clamp(focusNPC.x+side*dx,58,widths[room]-58))
  x=spots.find(pos=>!objects.some(a=>here(a)&&Math.abs(a.x-pos)<65))??spots[0]
  }
- let o=add(p.name,x,Math.max(210,player.y-220),p.mods);o.arriving=true;o.room=room;o.dir=-player.dir;burst(o.x,o.y)}
+ let o=add(p.name,x,Math.max(210,player.y-220),p.mods);o.arriving=true;o.room=room;o.dir=-player.dir;burst(o.x,o.y);attempt(o)}
  recordWords(p);dialog.close()
 }
 function starBook(){

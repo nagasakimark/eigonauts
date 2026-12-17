@@ -1,7 +1,7 @@
 // Rejects incomplete or misspelled words, rules and quests before they can reach a student. Loaded by run.cjs.
 {
  const faults=[],say=(who,what)=>faults.push(' ✗ '+who+': '+what)
- const fields=new Set('group kind jp aka made kg does eats likes heat carries seat sound color height width moves draw rig face looks write speed inside top worn becomes'.split(' '))
+ const fields=new Set('group kind jp aka made kg does eats likes heat carries seat sound color height width moves draw rig face looks write speed inside top worn becomes is'.split(' '))
  const meanings={}
  for(const [name,w] of Object.entries(catalog)){
   const bad=what=>say(name,what)
@@ -69,6 +69,24 @@
   if(cold&&materials[catalog[cold].made].melts==null)say(name,'freezes into '+cold+', which cannot melt again')
   if(catalog[name].becomes?.grow&&!baseFacts.get(name).includes('plant'))say(name,'only plants grow')
  }
+ // Inborn words are adjectives, and people are only built from pieces that exist.
+ for(const [name,w] of Object.entries(catalog)){
+  for(const a of w.is||[])if(!axes.has(a))say(name,'is "'+a+'", which is not an adjective')
+  const k=w.looks
+  if(!k)continue
+  for(const key of Object.keys(k))if(!'size skin hair top sleeve legs shoes skirt wear hat face holds'.split(' ').includes(key))say(name,'unknown looks field "'+key+'"')
+  const [style,colour]=k.hair||[]
+  if(!hairStyles[style]&&!styles[style]||!colour)say(name,'needs hair:[style, colour]')
+  const known=(p,sets,what)=>{const n=pieceOf(p)[0];if(!sets.some(s=>s[n]))say(name,'unknown '+what+' "'+n+'"')}
+  for(const p of k.wear||[])known(p,[clothes,backs],'clothes')
+  for(const p of k.face||[])known(p,[faces],'face piece')
+  if(k.hat)known(k.hat,[hats],'hat')
+  if(k.holds)known(k.holds,[props,catalog],'thing to hold')
+ }
+ for(const q of quests){
+  if(!moods[q.needs])say('quest '+q.id,'needs is not a picture in game/moods.js')
+ }
+ if(new Set(quests.map(q=>q.who)).size<quests.length)say('quests','two requests come from the same character')
  const ids=new Set()
  for(const q of quests){
   if(ids.has(q.id))say('quest '+q.id,'id is used twice')

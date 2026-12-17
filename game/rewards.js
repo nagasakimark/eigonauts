@@ -34,10 +34,7 @@ function doorCue(exit){
   const tasks=friends.filter(o=>o.room===exit.to)
   tasks.forEach((o,i)=>star(x-21+42*i,202,17,o.done?gold:'#a28479'))
  }
- const y=250+Math.sin(clock*4)*4
  if(near)part(x,563,0,()=>cut('M-59 0L-61 -208 60 -212 57 0Z','#ffe97740',4,'#ffec79'))
- part(x,y,-.027,()=>{
- strip(-68,-30,136,42,near?gold:cream,2,3)
- label(exit.label,0,-2,19)
- path([-22,18,22,18,0,40],gold,3)})
+ // Each door has one sign, in both languages. The arrow says it can be used.
+ part(x,235+Math.sin(clock*4)*4,-.027,()=>path(near?[-26,0,26,0,0,25]:[-19,3,19,3,0,22],gold,3))
 }

@@ -50,7 +50,6 @@ function outside(){
  for(const x of [44,279,1122,2130])treetop(x,542,.45)
  // A climbing fort with a folded zinc roof and a rope walk.
  cut('M-6 355L41 328 123 355 156 315 228 327 278 294 340 318 360 381 325 417 93 392 0 415Z','#7bb74c',0)
- pennants(-62,154,520,91,10)
  for(const x of [751,962,1185]){
   const h=x>1000?465:282
   path([x-7,h,x+12,h,x+24,584,x-10,584],'#347587',3)
@@ -68,6 +67,7 @@ function outside(){
  timber(686,309,338,17,'#fdbb55',-5)
  line([827,196,822,114],5)
  cut('M823 117L915 136 887 146 903 171 824 159Z','#42b5aa',3)
+ pennants(151,196,546,52,11,118)
  for(let i=0;i<=5;i++)line([1006+40*i,391+Math.sin(i*.6)*27,1006+40*i,481],3)
  cut('M999 386Q1110 451 1209 390',null,6,'#6a493e')
  for(const [a,b,y] of platforms[0])timber(a,y,b-a,20,'#ebb04e')
@@ -157,8 +157,6 @@ function inside(){
  star(901,206,20,gold)
  timber(593,335,372,14,'#e9a555',-4)
  strip(842,319,47,12,'#5f7888',-2,2)
- campusClock(795,93,.84)
- for(let j=0;j<2;j++)kidPrint(645+273*j,92,.64,j?.12:-.12,j+1)
  timber(243,420,1040,135,'#b78052')
  for(let x=253;x<1260;x+=102){
   strip(x,429,98,119,'#d39961',2,2)
@@ -170,6 +168,7 @@ function inside(){
   path([a,565,a+85,565,a-51,H,a-151,H],'#fffada35',0)
  }
  door(135,564)
+ kidPrint(628,486,.5,-.1,1);kidPrint(800,487,.5,.09,2)
  for(const [a,b,y] of platforms[1])schoolDesk((a+b)/2,y+127)
  schoolBooks(369,411,.74);schoolBooks(1060,411,.88)
  part(533,353,.19,()=>{
@@ -188,6 +187,7 @@ function inside(){
   line([-20,-17,18,-16],2)
  })
  corridor()
+ campusClock(1334,232,.72)
 }
 function corridor(){
  box(1280,0,2280,H,'#edc985',0,0)
@@ -200,16 +200,16 @@ function corridor(){
   door(x,565,wing[i])
   if(i===5){plantPot(x+122,552,.94);continue}
   part(x+192,0,0,()=>{
-   pane(-94,163,185,209,i%2?.021:-.034)
+   pane(-96,163,116,209,i%2?.018:-.024)
    for(let j=0;j<3;j++)part(-89+j*59,391,.019*Math.sin(j+i),()=>{
     strip(0,0,59,157,['#479aa1','#6db6aa','#538790'][(i+j)%3],-2,3)
     for(let l=0;l<3;l++)line([12,13+l*7,45,12+l*7],2.5)
     strip(42,67,10,24,cream,0,1.7)
     if(!j)star(23,65,11,gold)
    })
-   if(i%2)schoolBooks(33,388,.7)
-   else plantPot(-42,388,.59)
-   kidPrint(30,246,.6,.1*(i-2),i%3)
+   if(i%2)schoolBooks(-44,364,.62)
+   else plantPot(-44,366,.52)
+   kidPrint(64,232,.62,.06*(i-2),i%3)
   })
  }
 }

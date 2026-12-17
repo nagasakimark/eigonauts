@@ -1,6 +1,6 @@
 # Simulation guide
 
-This is the current implementation record. The original CSV files are the planning baseline. There are **439 nouns and 104 adjectives**, plus aliases. The expanded school includes 18 star requests and two activity badges. See [School solutions](school-solutions.md) for the room guide, vocabulary rules and test coverage.
+This is the current implementation record. The original CSV files are the planning baseline. There are **484 nouns and 104 adjectives**, plus aliases. The expanded school includes 18 star requests and two activity badges. See [School solutions](school-solutions.md) for the room guide, vocabulary rules and test coverage.
 
 ## Try it in the notebook
 
@@ -40,6 +40,9 @@ Words and progress stay on the device. Use the gear icon for Settings. Reset sta
 - **behaviour** chooses targets about ten times per second. Stable creation order breaks ties. Eating and drinking use exclusive claims. Movement runs each frame and rechecks targets before commit. The rabbit quest reads the completed meal. Created actors can roam. Story characters stay at their posts except for authored quest movement.
 - **reactions** is one table. Each row says which traits change, what must be near and how close. All results are decided before any is applied, so creation order does not matter. Temperature is in degrees: every source adds or takes away heat, and things drift toward it. Things in the air reach the ground below. Searches are bounded by the active room and the 40-created-object cap.
 - **changes** turns one thing into another. Words and materials say the result in becomes, and one function applies it. Wet, dry, frozen, melted and burning are ordinary adjectives that students can also type. Story characters and the quest bag can gain an adjective but never turn into another word.
+- **moods** draws every feeling, need and reaction in one bubble shape. After a student makes or moves something, the person being helped answers in 1.5 seconds: confused, no thank you, or interested when it is a good start.
+- **shading** recolours fills for cold, hot, sick, dirty and similar words, and paints marks only inside the outline.
+- **wardrobe** holds the hair, clothes, hats and props that people are built from.
 - **pose and art** layer the existing articulated rigs with riding, carrying, eating, shivering, visibility and status effects. Use the same ground anchors for graphics and hit tests.
 - **save** keeps stars and badges by name, word history and the last school room. Versions 1 and 2 and the oldest flag list are upgraded on load. Progress this edition does not recognise is kept and written back. Never edit the firstQuests list or rename a quest id.
 

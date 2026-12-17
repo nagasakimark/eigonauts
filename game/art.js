@@ -3,21 +3,14 @@ function oval(x,y,a,b,f,w=4,r=0){c.beginPath();c.ellipse(x,y,a,b,r,0,7);paint(f,
 function box(x,y,a,b,f,r=6,w=4){c.beginPath();c.roundRect(x,y,a,b,r);paint(f,w)}
 function path(points,f,w=4){c.beginPath();for(let i=0;i<points.length;i+=2)c.lineTo(points[i],points[i+1]);if(f)c.closePath();paint(f,w)}
 function label(t,x,y,s=24,f=ink){c.font='900 '+s+'px Trebuchet MS,sans-serif';c.textAlign='center';c.fillStyle=tint(f);c.fillText(t,x,y)}
-function face(o,y,smile){
+function face(o,y){
  for(let i of [-1,1]){
- let x=17*i
- if(has(o,'sleepy'))path([x-4,y,x,y+3,x+4,y],null,3)
- else oval(x,y,3.8,6,ink,0)
- oval(x*1.47,y+9,5,2.8,'#f58982',0)}
- let f=smile||has(o,'happy')?6:has(o,'sad')?-5:3
- path([-5,y+7,0,y+7+f,5,y+7],null,3)
+  moodEye(o,17*i,y,i,3.8)
+  oval(25*i,y+9,5,2.8,'#f58982',0)
+ }
+ if(expression(o)==='calm')path([-5,y+7,0,y+10,5,y+7],null,3)
+ else moodMouth(o,0,y+9,7)
 }
-// Clothes that several people share.
-function suit(tie,coat){
- path([-13,-89,2,-58,15,-89],cream,2);path([-2,-79,6,-79,8,-58,3,-51,-3,-58],tie,2)
- if(coat){path([-19,-90,-13,-90,1,-56,0,-40,-23,-42],coat,2.4);path([17,-89,14,-90,4,-56,5,-40,18,-39,25,-45],coat,2.4)}
-}
-function moustache(f){cut('M3 -18Q-9 -24 -13 -12Q-4 -13 5 -13Q16 -10 24 -14Q19 -24 8 -19Z',f,2)}
 function part(x,y,r,draw){c.save();c.translate(x,y);c.rotate(r);draw();c.restore()}
 const line=(pts,w=3)=>path(pts,null,w)
 function star(x,y,r,f=gold){
@@ -44,16 +37,19 @@ function cache(w,fn){
 const skyline=cache(2200,city),maps=[cache(widths[0],outside),cache(widths[1],inside)]
 // Shared cut-paper rig. Joint coordinates are local to the parent part.
 function human(o,t,dance,layer){
- let me=o===player,looks=me?{}:catalog[o.name].looks||{},skin=me?'#ffd69a':looks.skin||'#ffe0aa',hair=me?ink:looks.hair||ink
- let shirt=me?'#109fa9':looks.shirt||cream
+ let me=o===player,looks=me?{}:catalog[o.name].looks||{},skin=me?'#ffd69a':looks.skin||skinTone,[style,hair]=me?['',ink]:looks.hair
+ let shirt=me?'#109fa9':looks.top||cream
+ const sleeve=looks.sleeve||shirt,wear=me?[]:looks.wear||[]
+ wearer=o;bodySkin=skin
  let stride=o.walk?Math.sin(t*15):dance?Math.sin(t*10):0,air=me&&o.y<floor&&!o.grounded
  function leg(i){part(i*12,-44,me&&gear.ride?-.83+i*stride*.15:air?i*.75:i*stride*.69,()=>{
- box(-9,-4,18,35,looks.trousers||'#3d536b',3,3)
- part(0,23,me&&gear.ride?.92:Math.max(0,stride*i)*.55,()=>{path([-10,0,9,0,10,7,20,11,19,20,-11,20],me?red:'#53403b',3);box(-10,15,30,5,cream,1,2)})})}
+ box(-9,-4,18,35,looks.legs||'#3d536b',3,3)
+ part(0,23,me&&gear.ride?.92:Math.max(0,stride*i)*.55,()=>{path([-10,0,9,0,10,7,20,11,19,20,-11,20],me?red:looks.shoes||'#53403b',3);box(-10,15,30,5,cream,1,2)})})}
  function arm(i){part(i*23,-78,me&&reward?i*armSpin():me&&(gear.hand||gear.ride)?-1.3+i*.15:o.chew>0?-2.3:air?i*1.7:dance?i*(2+stride*.7):-i*stride*.92+i*-.16,()=>{
- box(-9,-4,18,29,shirt,6,3);part(0,21,-.24-Math.abs(stride)*.38,()=>{box(-8,0,16,23,skin,7,3);box(-9,-1,18,7,cream,2,2)})})}
+ box(-9,-4,18,29,sleeve,6,3);part(0,21,-.24-Math.abs(stride)*.38,()=>{box(-8,0,16,23,skin,7,3);box(-9,-1,18,7,cream,2,2)})})}
  if(layer!=='near')leg(1)
  if(layer==='far')return
+ for(const p of wear)if(backs[pieceOf(p)[0]])backs[pieceOf(p)[0]](pieceOf(p)[1],t)
  leg(-1);arm(1)
  if(me)box(-42,-84,32,47,'#dd8734',9,3)
  path([-19,-91,17,-89,26,-45,16,-37,-24,-41],shirt,3)
@@ -61,11 +57,11 @@ function human(o,t,dance,layer){
  if(me)path([-21,-91,-65,-99,-56,-86,-68,-81,-18,-79,13,-70,24,-89],gold,3)
  else{
   if(looks.skirt)path([-21,-52,22,-50,36,-19,-34,-17],looks.skirt,3)
-  if(looks.chest)looks.chest(o,t)
-  else path([-12,-88,2,-73,14,-88],cream,2)
+  for(const p of wear)putOn(clothes,p)
  }
- part(0,-88,.04*Math.sin(t*3)+stride*.09,()=>{
- if(looks.longHair)path([-44,3,-46,-54,-28,-82,19,-79,41,-52,47,5],hair,3)
+ part(0,-88,.04*Math.sin(t*3)+stride*.09+(expression(o)==='confused'?.17:0),()=>{
+ const [front,behind]=styles[style]||[style]
+ hairBacks[behind]?.(hair,t)
  box(-35,-66,74,67,skin,23,3)
  path([-32,-39,-22,-14,-8,-4,22,-2,-19,-1,-34,-12],'#b3542d44',0)
  oval(-32,-23,8,10,skin,2)
@@ -76,14 +72,14 @@ function human(o,t,dance,layer){
  oval(-36,-29,14,17,'#337789',3);oval(-36,-29,7,9,cream,2)
  star(-9,-76,11)
  }else{
- path([-35,-19,-45,-36,-41,-61,-49,-67,-25,-71,-12,-83,7,-78,27,-82,34,-68,46,-61,41,-40,23,-44,13,-53,9,-45,-17,-39,-26,-15],hair,3)
- if(looks.glasses){for(let x of [-8,26])box(x-12,-36,24,20,'#ffffff33',6,3);line([4,-27,14,-27])}
- looks.hat?.(o,t)
+ hairStyles[front]?.(hair)
+ putOn(hats,looks.hat)
+ for(const p of looks.face||[])putOn(faces,p)
  }
- for(let x of [-7,26])oval(x,-26,3,has(o,'sleepy')||Math.sin(t*2.1)>.993?1:5,ink,0)
- let smile=o.done||o.joy>0||dance||has(o,'happy')
- line([5,-12,13,-12+(smile?4:has(o,'sad')?-4:1),20,-13],2.7)
+ moodEye(o,-7,-26,-1,3,t);moodEye(o,26,-26,1,3,t)
+ dance&&expression(o)==='calm'?line([5,-12,13,-8,20,-13],2.7):moodMouth(o,13,-12,8)
  })
+ if(looks.holds)heldThing(looks)
  arm(-1)
 }
 function birdRig(o,t,f){
@@ -111,8 +107,9 @@ function drawEntity(o,layer){
  actionPose(o,t)
  c.translate(0,-bob-flightBob(o)/s);c.rotate(dance?Math.sin(t*8)*.18:0)
  if(layer==='far'){human(o,t,dance,layer);c.restore();return}
- if(has(o,'flying'))for(let i of [-1,1])part(i*28,-64,i*Math.sin(t*12)*.62,()=>path([0,0,58*i,-40,53*i,-6,39*i,7,37*i,17,6*i,21],cream,3))
  const [wide,high]=stretch(o)
+ shaded(o,t,word.width*wide,rigHeight(o),()=>{
+ if(has(o,'flying'))for(let i of [-1,1])part(i*28,-64,i*Math.sin(t*12)*.62,()=>path([0,0,58*i,-40,53*i,-6,39*i,7,37*i,17,6*i,21],cream,3))
  c.save();c.scale(wide,high)
  if(has(o,'melted')&&!live){
   oval(0,-6,48,8,f,2);oval(10,-8,15,2,cream,0)
@@ -132,6 +129,7 @@ function drawEntity(o,layer){
   if(body)face(o,-32,true)
  }
  c.restore()
+ })
  pigment=null
  conditionArt(o,t)
  if(o.dir===-1)c.scale(-1,1)
@@ -139,11 +137,11 @@ function drawEntity(o,layer){
  let y=-rigHeight(o)-8
  if(has(o,'warm'))for(let i=-1;i<=1;i++)line([i*10,y,i*10+3,y-6,i*10,y-12],2)
  if(has(o,'fast')||has(o,'slow'))label(has(o,'fast')?'»':'›',30,y-15,25)
- if(has(o,'sleepy'))label('Zz',36,y,22)
- if(has(o,'hot')||has(o,'cold'))label(has(o,'hot')?'♨':'❄',-39,y,31,has(o,'hot')?'#d53626':'#085aab')
- if(music(o))label('♫',39,y+8*Math.sin(t*6),35)
+ if(!live&&(has(o,'hot')||has(o,'cold')))label(has(o,'hot')?'♨':'❄',-39,y,31,has(o,'hot')?'#d53626':'#085aab')
+ if(music(o)&&!o.plain)label('♫',39,y+8*Math.sin(t*6),35)
  if(has(o,'heavy')||has(o,'light'))label(has(o,'heavy')?'↓':'↑',0,y,23)
  c.restore()
+ moodArt(o)
 }
 // The new word appears for a moment when something turns into something else.
 function turnedSign(o,s){
@@ -162,7 +160,7 @@ const stills=new Map(),world2d=c
 function stillPicture(o,f){
  const word=catalog[o.name]
  if(word.moves||c!==world2d)return false
- const k=Math.min(3,Math.max(1,Math.ceil(size(o)*2)/2)),tone=o.mods.find(m=>Object.hasOwn(colors,m))||''
+ const k=Math.min(3,Math.max(1,Math.ceil(size(o)*2)/2)),tone=pigment?.key||''
  const key=o.name+'|'+tone+'|'+k
  let still=stills.get(key)
  if(!still){

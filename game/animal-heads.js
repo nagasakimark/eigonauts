@@ -83,11 +83,6 @@ function animalHead(o,t,f,a,ear){
 }
 // Shared eye, so every animal blinks, sleeps, worries and glares the same way.
 function animalEye(o,t,x,y,patch){
- if(has(o,'sleepy')||Math.sin(t*1.55)>.995)line([x-4,y,x,y+3,x+4,y],2.4)
- else{
-  if(patch)oval(x,y,5.6,6.5,cream,0)
-  oval(x,y,3.4,4,ink,0)
- }
- if(has(o,'sad')||o.afraid)line([x-5,y-7,x+3,y-11],2.5)
- if(has(o,'scary'))line([x-6,y-12,x+4,y-6],3)
+ if(patch)oval(x,y,5.6,6.5,cream,0)
+ moodEye(o,x,y,1,2.9,t)
 }

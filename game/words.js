@@ -69,7 +69,7 @@ function combine(list,word,toggle=false){
  return out
 }
 const adjectiveNames={repaired:'fixed',working:'fixed',repair:'fixed',fix:'fixed',grown:'growing',grow:'growing',sprouting:'growing',little:'small',large:'big',enormous:'giant',quick:'fast',grey:'gray',golden:'gold',colourful:'colorful',pretty:'beautiful',tasty:'delicious',yummy:'delicious',
- scared:'nervous',mad:'angry',clever:'smart',naughty:'bad',mischievous:'bad',elderly:'old',icy:'frozen',soaked:'wet'}
+ scared:'nervous',mad:'angry',clever:'smart',naughty:'bad',mischievous:'bad',elderly:'old',icy:'frozen',soaked:'wet',sing:'singing',dance:'dancing',fly:'flying',jump:'bouncy',jumping:'bouncy',bounce:'bouncy',bouncing:'bouncy',run:'fast',running:'fast',melting:'melted',melt:'melted',freeze:'frozen',burn:'burning',smile:'happy',cry:'sad',crying:'sad',mini:'tiny',muscle:'strong',colour:'colorful',color:'colorful',rainbow:'colorful'}
 function parse(text){
  const s=normalize(text).trim(),form=selected&&axes.has(s.split(' ').at(-1))?null:nounForm(s)
  const name=form?(aliases[form]||form):selected?.name
@@ -91,6 +91,7 @@ function complete(text,editing){
   const prefix=words.join(' ')
   if(!editing)for(const form of nearest)if(form.startsWith(prefix)&&(catalog[form]||prefix.length>2))found.add(aliases[form]||form)
   for(const a of adjectives)if(spell(a).startsWith(prefix))found.add(a)
+  if(prefix.length>2)for(const [form,a] of Object.entries(adjectiveNames))if(form.startsWith(prefix))found.add(a)
   if(words.length===1||!axes.has(words[0]))break
   words.shift()
  }
@@ -114,7 +115,7 @@ function corrections(raw,editing){
   return row[b.length]
  }
  function consider(bad,candidates,before,after){
-  const limit=bad.length<4?1:2
+  const limit=bad.length<5?1:2
   for(const w of candidates){
    if(Math.abs(w.length-bad.length)>limit)continue
    const score=distance(bad,w)

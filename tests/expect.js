@@ -18,7 +18,7 @@
   [/melts?$/,o=>!!o.did?.melt],[/freezes?$/,o=>!!o.did?.freeze],
   [/gets? wet$/,o=>has(o,'wet')],[/dries$/,o=>!has(o,'wet')],[/thaws$/,o=>!has(o,'frozen')],[/gets? clean$/,o=>!has(o,'dirty')],[/grows?$/,o=>o.growth>0||!!o.did?.grow],
   [/gets? fixed$/,o=>!has(o,'broken')],[/feels? better$/,o=>!has(o,'sick')],
-  [/dances?$/,o=>!!o.dance],[/(?:is|be) (?:not )?afraid$/,o=>!!o.afraid],[/gets? eaten$/,o=>!objects.includes(o)],
+  [/dances?$/,o=>!!o.dance],[/bounces?$/,o=>!!o.bounced],[/(?:is|be) (?:not )?afraid$/,o=>!!o.afraid],[/gets? eaten$/,o=>!objects.includes(o)],
   [/moves? closer$/,(o,s)=>Math.abs(o.x-s.other.x)<s.gap-25],[/moves? away$/,(o,s)=>Math.abs(o.x-s.from)>s.gap+45],
   [/cools? down$/,o=>!has(o,'hot')&&!has(o,'warm')],[/warms? up$/,o=>!has(o,'cold')],
   [/catch(?:es)? fire$/,o=>has(o,'burning')],[/burns? up$/,o=>!objects.includes(o)||!!o.did?.burn],[/goes out$|go out$/,o=>!objects.includes(o)||!facts(o).has('flame')],
@@ -46,6 +46,7 @@
   const gap=/moves? closer/.test(right)?170:80
   const cast=left.split('+').map((s,i)=>put(s.trim(),500+i*gap))
   const o=cast.find(a=>a.label===who)
+  if(/bounces?$/.test(right))for(const a of cast)Object.assign(a,{y:floor-250,grounded:false}) // dropped
   if(!o)throw Error('"'+who+'" is not on the left side')
   const into=right.match(/becomes? (.+)$/)
   const scene={into:into&&name(into[1]),other:cast.find(a=>a!==o)||player,gap,time:0}

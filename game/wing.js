@@ -184,7 +184,7 @@ function lunchRoom(){
   })
  }
  strip(465,75,766,22,'#a24935',-4)
- part(817,111,-.04,()=>{
+ part(690,111,-.04,()=>{
   cut('M-161 35L-146 -31 -66 -34 -38 -50 48 -47 74 -37 154 -32 166 35Z','#ffbf49',4)
   label('LUNCH',0,18,43)
  })
@@ -269,7 +269,7 @@ function studioRoom(){
  pane(247,73,260,331,.025)
  pane(865,72,341,313,-.02)
  cut('M171 31Q700 215 1280 55',null,4)
- for(let i=0;i<7;i++){
+ for(let i=1;i<6;i++){
   const x=303+142*i,y=110+54*Math.sin((i+1)*.4)
   kidPrint(x,y,.72+.12*Math.sin(i),.15*Math.cos(i*4),i%3)
   strip(x-6,y-62,13,32,'#e29843',1,2)

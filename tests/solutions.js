@@ -60,7 +60,8 @@
  }
  reject(15,['bike'])
  reject(16,['red ball','red box','blue dog'])
- reject(17,['small dog','tiny bear'])
+ reject(17,['small dog','tiny bear']);win(17,['elephant','mouse']);win(17,['whale','ant']);reject(17,['elephant'])
+ win(16,['apple','banana','grapes']);reject(16,['red banana','apple','cherry'])
  for(const a of ['tiny','small'])for(const b of ['big','huge','giant'])win(17,[a+' box',b+' box'])
  for(const col of Object.keys(colors)){
   const others=Object.keys(colors).filter(x=>x!==col)
@@ -77,7 +78,8 @@
    assert.equal(trial.name,name);assert(facts(trial).has(mod),mod+' '+name)
   }
  }
- reject(14,['ball'])
+ for(const b of ['ball','basketball','soccer ball','frog','kangaroo','trampoline'])win(14,[b])
+ reject(14,['rock'])
  win(16,['red box','blue box'],actor=>enter('pink',actor))
  win(17,['tiny star'],actor=>enter('huge',actor))
  const added=paths
@@ -87,11 +89,14 @@
  for(const word of food.filter(w=>accepts({name:'rabbit',mods:[]},{name:w,mods:[]},'hungry')))win(1,[word])
  reject(1,['fish']);reject(1,['hot carrot'])
  for(const word of ['ice','cold pack','ice cream','fridge','fan'])win(2,[word])
+ for(const w of ['water','pool','umbrella','snowman','air conditioner'])win(2,[w]);win(2,[],a=>enter('cool',a));reject(2,['rock'])
  reject(2,['hot fan']);win(2,[],a=>enter('cold',a))
  for(const word of ['singer','piano','guitar','drum'])win(3,[word])
  win(3,[],a=>enter('dancing',a))
  for(const n of ['rose','flower','tulip','sunflower'])win(4,['red '+n]);reject(4,['red tree'])
+ win(4,['rose']);win(4,['tulip']);reject(4,['sunflower']);reject(4,['blue rose'])
  win(5,[],a=>enter('strong',a));win(5,[],()=>enter('',bag))
+ for(const w of ['strong man','elephant','car','superhero','cart'])win(5,[w]);reject(5,['cat']);reject(5,['man'])
  for(const mod of ['tiny','small','flying','light'])win(5,[],()=>enter(mod,bag))
  for(const name of nouns){
   // Floating balloons need to be brought into the same vertical range.

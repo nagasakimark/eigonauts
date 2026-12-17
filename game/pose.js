@@ -25,48 +25,28 @@ function conditionArt(o,t){
  }
  if(facts(o).has('flame')&&has(o,'burning'))for(const x of [-18,2,20])flame(x,-4,.5+.06*Math.sin(t*9+x),t+x)
  if(has(o,'wet')||has(o,'melted'))for(const x of [-15,18])oval(x,-8+5*Math.sin(t*4+x),3,6,'#57bbeb',1)
- if(has(o,'dirty'))for(const x of [-19,-10,15])oval(x,y+x*.42,7,5,'#885335',1)
  if(has(o,'broken'))line([-7,y-17,5,y-8,-2,y,8,y+13],4)
- if(o.joy>0||has(o,'friendly')){
-  part(28,-h-8+Math.sin(5*t)*4,0,()=>path([0,8,-10,-2,-9,-8,-3,-9,0,-5,5,-10,11,-6,10,0],red,2))
- }
  if(o.chew>0)for(let j=1;j<4;j++)oval(10+j*8,-h*.59+8*Math.cos(t*20+j),3,3,gold,1)
  if(has(o,'magnetic'))for(const i of [-1,1])line([i*37,y-11,i*(43+4*Math.sin(t*6)),y,i*37,y+11],2)
  if(has(o,'strong'))label('+',-29,-h*.44,25,cream)
  if(has(o,'brave'))star(-20,-h*.56,9)
  if(has(o,'waterproof'))oval(0,y,43,h*.53,'#85eafa26',1)
  if(has(o,'clean')||has(o,'fixed'))star(22,y-12+Math.sin(t*4)*4,7,cream)
- if(has(o,'sick')){box(-24,-h*.8,22,14,cream,2,2);label('+',-13,-h*.8+13,16,red)}
  wordArt(o,t,h)
- if(o.afraid||has(o,'scary'))label(o.afraid?'!':'!!',-23,-h-10,24,red)
- if(has(o,'hungry')||has(o,'thirsty')){
-  part(0,-h-28+3*Math.sin(t*4),0,()=>{
-   oval(0,0,21,17,cream,2)
-   if(has(o,'hungry')){oval(0,2,9,8,red,2);oval(4,-8,5,3,mint,1)}
-   else path([0,-11,-8,2,-5,9,5,9,8,2],'#66cafb',2)
-  })
- }
 }
 // One small sign per describing word. Sides and heights differ so several can show together.
-const bubble=(x,y,draw)=>part(x,y,0,()=>{oval(0,0,17,15,cream,2);draw()})
+const tasteBubble=(x,y,f,draw)=>part(x,y+26,.03,()=>{c.scale(.74,.74);c.translate(8,-49);cut('M-32 -6Q-34 -34 -3 -35Q33 -36 34 -5Q34 24 8 28L-8 47L-9 28Q-32 24 -32 -6Z',f,4);cut('M-25 -5Q-25 -27 -1 -27Q25 -27 26 -5Q26 20 0 21Q-25 20 -25 -5Z',cream,2.4);c.translate(0,-3);c.scale(1.5,1.5);draw()})
 const twinkle=(x,y,r,f=cream)=>path([x,y-r,x+r*.28,y-r*.28,x+r,y,x+r*.28,y+r*.28,x,y+r,x-r*.28,y+r*.28,x-r,y,x-r*.28,y-r*.28],f,2)
 const wordSigns={
  new(t,h,w){part(w*.8,-h*.9,.25,()=>{crest(0,0,17,gold,12);label('NEW',0,4,11)});twinkle(-w*.8,-h*.85,7+Math.sin(t*4)*2)},
  old(t,h,w){line([-w*.9,-h*.98,-w*.35,-h*.98],1.6);line([-w*.9,-h*.98,-w*.85,-h*.7],1.6);line([-w*.9,-h*.98,-w*.45,-h*.72],1.6);cut(`M${-w*.6} ${-h*.98}Q${-w*.68} ${-h*.86} ${-w*.87} ${-h*.82}`,null,1.6)
   for(const [x,y] of [[w*.3,-h*.2],[w*.5,-h*.45]])line([x-6,y-4,x,y+2,x+3,y-2,x+8,y+5],2)},
  young(t,h,w){part(w*.1,-h-4,.08*Math.sin(t*3),()=>{line([0,0,0,-13],3);leafPair(0,-11,.34)})},
- angry(t,h,w){part(w*.6,-h*.95,.1*Math.sin(t*9),()=>{for(let i=0;i<4;i++)part(0,0,i*Math.PI/2,()=>cut('M4 -13Q4 -4 13 -4',null,4,red))})},
- tired(t,h,w){const y=(t*18)%22;path([w*.62,-h*.95+y,w*.62-6,-h*.82+y,w*.62,-h*.77+y,w*.62+6,-h*.82+y],'#74c4ea',2)},
- nervous(t,h,w){for(const i of [-1,1])path([i*w*.6,-h*.98,i*w*.6-5,-h*.9,i*w*.6,-h*.86,i*w*.6+5,-h*.9],'#74c4ea',1.8)},
- excited(t,h,w){for(const i of [-1,0,1])part(i*w*.5,-h-6,i*.5,()=>line([0,-4,0,-15-4*Math.sin(t*9)],4))},
- surprised(t,h){bubble(0,-h-20+2*Math.sin(t*5),()=>label('!?',0,7,19,red))},
- full(t,h,w){bubble(w*.4,-h-18,()=>{oval(0,1,11,8,'#dfe6ea',2);line([-4,1,4,1],2)})},
  kind(t,h,w){part(-w*.6,-h-4,-.2,()=>path([0,9,-10,-2,-9,-8,-3,-9,0,-5,5,-10,11,-6,10,0],'#ff9ac4',2))},
  gentle(t,h,w){for(const i of [0,1])part(-w*.5+i*15,-h-5-i*8+2*Math.sin(t*2+i),.5,()=>cut('M0 7Q-8 0 0 -9Q8 0 0 7Z','#bfe3a0',1.8))},
  funny(t,h,w){part(w*.4,-h-12,.12*Math.sin(t*7),()=>label('Ha ha!',0,0,17,'#c75a2c'))},
  smart(t,h){part(0,-h-22,0,()=>{cut('M-5 8Q-13 -1 -10 -9Q0 -20 10 -9Q13 -1 5 8Z',gold,2.2);path([-5,8,5,8,4,15,-4,15],'#9fb2c0',2);for(const a of [-1,0,1])part(0,-4,a*.8,()=>line([0,-17,0,-22],2.2))})},
  active(t,h,w){for(const y of [.3,.5,.7])line([-w-6,-h*y,-w-20-5*Math.sin(t*9+y*9),-h*y],3)},
- shy(t,h,w){bubble(-w*.4,-h-18,()=>{for(const x of [-6,6]){line([x-3,-3,x+3,-3],2.2);oval(x*1.5,3,4,2.6,'#ff8f95',0)}line([-2,5,2,5],2)})},
  bad(t,h,w){part(0,-h+14,.06*Math.sin(t*6),()=>{for(const i of [-1,1])cut(i<0?'M-21 2Q-31 -12 -21 -23Q-18 -11 -8 -2Z':'M21 2Q31 -12 21 -23Q18 -11 8 -2Z','#a24ac0',2.6)})},
  cute(t,h,w){for(const [x,y,k] of [[-.7,-.95,.8],[.75,-1.02,1]])part(w*x,h*y+2*Math.sin(t*3+x),x*.3,()=>{c.scale(k,k);path([0,8,-9,-1,-8,-7,-3,-8,0,-4,4,-8,9,-5,9,0],'#ff8fb5',2)})},
  beautiful(t,h,w){part(-w*.55,-h-2,.2*Math.sin(t*2),()=>{for(let j=0;j<5;j++)part(0,0,j*1.257,()=>oval(0,-7,4.5,6,'#ffb3c8',1.6));oval(0,0,4,4,gold,1.4)});twinkle(w*.7,-h*.8,8+2*Math.sin(t*4));twinkle(-w*.8,-h*.4,6-2*Math.sin(t*4))},
@@ -77,12 +57,12 @@ const wordSigns={
  shiny(t,h,w){twinkle(w*.45,-h*.8,11+3*Math.sin(t*5));twinkle(-w*.5,-h*.35,8-3*Math.sin(t*5));twinkle(w*.2,-h*.2,6+2*Math.sin(t*5+2))},
  hard(t,h,w){part(w*.55,-h*.75,.3,()=>{for(let i=0;i<3;i++)part(0,0,-.7+i*.7,()=>line([0,-8,0,-17],3.4))})},
  soft(t,h,w){for(const i of [-1,1])cut(`M${i*w*.9} ${-h*.2}Q${i*w*1.15} ${-h*.35} ${i*w*.95} ${-h*.5}`,null,2.6)},
- sweet(t,h,w){bubble(-w*.4,-h-18,()=>{path([-13,-6,-6,0,-13,6],red,1.6);path([13,-6,6,0,13,6],red,1.6);oval(0,0,7,7,'#ff9ac4',1.8)})},
- sour(t,h,w){bubble(-w*.4,-h-18,()=>{oval(0,0,11,8,'#ffe14d',2);path([5,-6,12,-10,10,-3],mint,1.4)})},
- bitter(t,h,w){bubble(-w*.4,-h-18,()=>{oval(0,0,8,10,'#7c4a32',2,.5);cut('M-3 -8Q4 0 2 8',null,1.8,cream)})},
- spicy(t,h,w){bubble(-w*.4,-h-18,()=>{cut('M-8 -7Q-2 -10 2 -5Q6 4 11 8Q-4 9 -9 -2Z',red,2);line([-7,-7,-10,-12],3)})},
- salty(t,h,w){bubble(-w*.4,-h-18,()=>{path([-5,-9,5,-9,7,9,-7,9],'#eef4f5',2);path([-6,-9,6,-9,4,-13,-4,-13],'#9fb2c0',1.6)})},
- delicious(t,h,w){bubble(-w*.4,-h-18,()=>{line([-5,-9,-5,9],3);line([-9,-9,-9,-3,-1,-3,-1,-9],2);cut('M6 9L6 -9Q12 -4 6 1',null,2.6)})},
+ sweet(t,h,w){tasteBubble(-w*.25,-h-18,'#ffb3d1',()=>{path([-13,-6,-6,0,-13,6],red,1.6);path([13,-6,6,0,13,6],red,1.6);oval(0,0,7,7,'#ff9ac4',1.8)})},
+ sour(t,h,w){tasteBubble(-w*.25,-h-18,'#f4e14a',()=>{oval(0,0,11,8,'#ffe14d',2);path([5,-6,12,-10,10,-3],mint,1.4)})},
+ bitter(t,h,w){tasteBubble(-w*.25,-h-18,'#b98a6a',()=>{oval(0,0,8,10,'#7c4a32',2,.5);cut('M-3 -8Q4 0 2 8',null,1.8,cream)})},
+ spicy(t,h,w){tasteBubble(-w*.25,-h-18,'#ff7a5c',()=>{cut('M-8 -7Q-2 -10 2 -5Q6 4 11 8Q-4 9 -9 -2Z',red,2);line([-7,-7,-10,-12],3)})},
+ salty(t,h,w){tasteBubble(-w*.25,-h-18,'#b9d3de',()=>{path([-5,-9,5,-9,7,9,-7,9],'#eef4f5',2);path([-6,-9,6,-9,4,-13,-4,-13],'#9fb2c0',1.6)})},
+ delicious(t,h,w){tasteBubble(-w*.25,-h-18,'#ffc04d',()=>{line([-5,-9,-5,9],3);line([-9,-9,-9,-3,-1,-3,-1,-9],2);cut('M6 9L6 -9Q12 -4 6 1',null,2.6)})},
  high(t,h,w){for(const i of [0,1])path([-9,-h-8-i*11,0,-h-18-i*11,9,-h-8-i*11],null,4)},
  low(t,h,w){for(const i of [0,1])path([-9,-h-24+i*11,0,-h-14+i*11,9,-h-24+i*11],null,4)},
  cool(t,h){part(0,-h-12,-.08+.04*Math.sin(t*3),()=>{path([-27,-8,27,-9,25,-3,-25,-2],ink,0);cut('M-25 -6L-3 -6Q-4 9 -14 9Q-24 8 -25 -6Z','#3a3f5c',2.4);cut('M3 -6L25 -7Q24 8 14 9Q4 9 3 -6Z','#3a3f5c',2.4);for(const x of [-19,9])path([x,-3,x+5,-3,x+1,4,x-1,3],'#ffffffaa',0)})},

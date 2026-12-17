@@ -15,6 +15,15 @@ function floorAt(o,previous,list){
  }
  return ground
 }
+// How fast something leaves the ground again. The adjective "bouncy" never stops.
+// A ball or a frog bounces lower each time. A trampoline throws up whatever lands on it.
+function bounceOf(o,speed,ground,list){
+ if(has(o,'bouncy'))return 755
+ const spring=ground<floor&&list.find(a=>a!==o&&a.grounded&&!equipped(a)&&facts(a).has('bouncy')&&facts(a).has('surface')&&
+  Math.abs(standOn(a)-ground)<3&&Math.abs(o.x-a.x)<Math.max(50,catalog[a.name].width)*size(a))
+ if(spring&&speed>90)return Math.max(690,Math.min(900,speed))
+ return facts(o).has('bouncy')&&speed>190?speed*.68:0
+}
 function physics(list,dt){
  for(const o of list){
   o.walk=false;o.bounced=false
@@ -35,8 +44,9 @@ function physics(list,dt){
   const ground=floorAt(o,prev,list)
   if(o.y>=ground){
    // Round things keep rolling after a throw and slow down.
-   o.vx=facts(o).has('rolls')&&Math.abs(o.vx||0)>25?o.vx*Math.exp(-3.5*dt):0
-   o.arriving=false;o.y=ground;o.bounced=has(o,'bouncy');o.vy=o.bounced?-755:0;o.grounded=!o.vy
+   const hop=bounceOf(o,o.vy,ground,list)
+   o.vx=Math.abs(o.vx||0)>25?hop?o.vx*.6:facts(o).has('rolls')?o.vx*Math.exp(-3.5*dt):0:0
+   o.arriving=false;o.y=ground;o.bounced=hop>0;o.vy=-hop;o.grounded=!hop
   }
  }
  separate(list,dt)
