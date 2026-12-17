@@ -9,7 +9,7 @@ const lines={
  'I’ll save you!':'助けに来たよ！','Run away!':'にげろ！','Grrr!':'ガオー！','Kiss!':'チュッ！','Boo!':'ばあ！','Abracadabra!':'アブラカダブラ！','Merry Christmas!':'メリークリスマス！','Ta-da!':'ジャーン！','How are you?':'元気？','I’m fine!':'元気だよ！','I love you!':'大好きよ！','Hello, baby!':'こんにちは、赤ちゃん！',
  'Let’s dance!':'おどりましょう！','Yes, let’s!':'うん、そうしよう！','Take me to your leader!':'リーダーのところへ つれていって！','Wow!':'わあ！','Uuurgh…':'うぅ〜…','Wow! A dragon!':'わあ！ドラゴンだ！','Let’s play!':'遊ぼう！','So cute!':'かわいい！','How cute!':'かわいいなあ！','Cool robot!':'かっこいいロボット！',
  'Again? Try a new word!':'また？ 新しいことばを ためしてみて！','Great! Thank you!':'すごい！ありがとう！','Ready? Go!':'よーい、ドン！','Time’s up! Try again!':'時間切れ！もう一回やってみよう！','Here is another one.':'はい、もう１つどうぞ。',
- 'It’s too high!':'高すぎて とどかないよ！','Here I go!':'行くよ！','OK! Let’s go!':'うん！行こう！','Splash!':'バシャーン！','Too far!':'遠すぎる！','Oh no! It melted!':'ああ！ とけちゃった！','Now go back!':'さあ、もどろう！','The next train is here!':'次の電車が 来たよ！','One!':'１！','Two!':'２！','Three!':'３！','Four!':'４！',
+ 'It’s too high!':'高すぎて とどかないよ！','Here I go!':'行くよ！','OK! Let’s go!':'うん！行こう！','Splash!':'バシャーン！','How can I cross?':'どうやって わたろう？','Too far!':'遠すぎる！','Oh no! It melted!':'ああ！ とけちゃった！','Now go back!':'さあ、もどろう！','The next train is here!':'次の電車が 来たよ！','One!':'１！','Two!':'２！','Three!':'３！','Four!':'４！',
  'Hello, human!':'こんにちは、人間さん！','Hello!':'こんにちは！','Hi!':'やあ！','I need a coin!':'コインがいるよ！','Nice shot!':'ナイスシュート！','Goal!':'ゴール！','I caught a fish!':'つれた！','What is this?':'これは何だろう？','Let’s read!':'読もう！','I can’t hold it!':'持てないよ！','Nothing here!':'何もないよ！'
 }
 function say(o,text,time=2.2){if(text&&o)o.speech={text,time,full:time}}

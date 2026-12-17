@@ -17,7 +17,7 @@ const spans=(a,b)=>a!==b&&loose(a)&&here(a)&&!equipped(a)&&a.grounded&&a!==drag?
 const bridged=b=>objects.some(a=>spans(a,b))
 const watery=b=>b.is==='water'||b.blocks==='water'
 // Who gets across without any help?
-const crosses=(o,b)=>airborne(o)||!!o.mount||!!o.escort||!!o.ko||watery(b)&&(facts(o).has('crossing')||o===player&&gear.ride&&facts(gear.ride).has('crossing'))||
+const crosses=(o,b)=>airborne(o)||!!o.mount||!!o.escort||!!o.ko||watery(b)&&(facts(o).has('crossing')||o===player&&[gear.ride,gear.hat,gear.hand].some(a=>a&&facts(a).has('crossing')&&!facts(a).has('climbable')))||
  o.y<(b.left!=null||watery(b)?groundAt(middle(b))-12:topOf(b)+14)||!watery(b)&&size(o)*rigHeight(o)>(b.left!=null?1e9:rigHeight(b)*size(b)*1.8)
 function inTheWay(o,from,to){
  let best=null,near=1e9
@@ -49,14 +49,13 @@ function stepTo(o,x){
   o.stopped={b:wall.b,at:clock}
   if(o!==player&&(o.leader||o.follows||o.part))react(o,watery(wall.b)?'wet':'no',2)
  }
- if(o===player){if(!errand)dest=null;route=null}
+ if(o===player){if(!errand)dest=null;route=null;if(wall.b.left!=null&&!(player.asked>clock)){player.asked=clock+6;say(player,'How can I cross?',2)}}
  return false
 }
 // A jump that was too short ends with a splash, back where it began.
 function stepGaps(){
  for(const b of gaps){
-  if(b.room!==room||player.y<groundAt(player.x)-2||player.x<=b.left+8||player.x>=b.right-8||!shut(b)||crosses(player,b)&&piloting())continue
-  if(gear.ride&&facts(gear.ride).has('crossing'))continue
+  if(b.room!==room||player.y<groundAt(player.x)-2||player.x<=b.left+8||player.x>=b.right-8||!shut(b)||crosses(player,b))continue
   if(watery(b))for(let i=0;i<9;i++)drops.push({x:player.x+(i-4)*9,y:groundAt(player.x)-8,vx:(i-4)*30,vy:-260,life:.8})
   player.x=player.side==='right'?b.right+26:b.left-26;player.vy=0;dest=route=errand=null;say(player,watery(b)?'Splash!':'Too far!',1.4)
  }

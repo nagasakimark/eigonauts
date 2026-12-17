@@ -86,7 +86,7 @@
  // Every star leaves something behind in its room.
  for(const q of quests){
   if(!scenery[q.id]?.length)say('quest '+q.id,'needs a lasting change in game/scenery.js')
-  for(const [n,x,y,k,mods=[]] of scenery[q.id]||[])if(!catalog[n]||!(x>0&&x<widths[q.room])||!(y>100&&y<=604)||!(k>0)||mods.some(m=>!axes.has(m)))say('scenery '+q.id,'is wrong at '+n)
+  for(const [n,x,y,k,mods=[]] of scenery[q.id]||[])if(!catalog[n]||!(x>0&&x<widths[q.room])||!(y>100-(rise[q.room]||0)&&y<=604)||!(k>0)||mods.some(m=>!axes.has(m)))say('scenery '+q.id,'is wrong at '+n)
  }
  for(const id of Object.keys(scenery))if(!questBy[id])say('scenery '+id,'has no request')
  // Everything that changes must change into something real, and never round in a circle.
