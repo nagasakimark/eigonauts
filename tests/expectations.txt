@@ -331,7 +331,7 @@ frozen milk -> frozen milk thaws
 frozen cat -> frozen cat thaws
 hot rock + egg -> egg becomes fried egg
 fire + egg -> egg becomes fried egg
-sun + egg -> egg becomes chicken
+sun + egg -> egg becomes chick
 egg -> egg does not become chicken
 fire + bread -> bread becomes toast
 fire + meat -> meat becomes steak
@@ -392,3 +392,10 @@ janitor + dirty cat -> dirty cat gets clean
 sun + dragon egg -> dragon egg becomes dragon
 player can ride magic carpet
 player can ride pegasus
+
+# Wild animals
+hyena + gazelle -> gazelle is afraid
+cheetah + donkey -> donkey is not afraid
+friendly leopard + meerkat -> meerkat is not afraid
+player can ride rhino
+player can ride mammoth

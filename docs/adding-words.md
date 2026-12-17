@@ -90,7 +90,7 @@ If a word needs something new, add a trait and one row, and every future word ca
 Melting, freezing, cooking, burning, hatching and growing all go through `become()` in `game/changes.js`. A word only says the result:
 
 ```js
- egg:{jp:'たまご', ... becomes:{cook:'fried egg',hatch:'chicken'}}
+ egg:{jp:'たまご', ... becomes:{cook:'fried egg',hatch:'chick'}}
 ```
 
 - A plain word turns it into that word. Its other adjectives stay, so a big egg becomes a big fried egg.
@@ -101,7 +101,7 @@ Melting, freezing, cooking, burning, hatching and growing all go through `become
 - Nothing alive is ever cooked or burnt.
 
 The checker rejects results that are not in the game, changes that go round in a circle, and ice that could not freeze again.
-Test a change with a line such as `sun + egg -> egg becomes chicken`.
+Test a change with a line such as `sun + egg -> egg becomes chick`.
 
 ## Check it
 

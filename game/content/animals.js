@@ -158,7 +158,7 @@ words('Animals','animal',{
   part(-12,-38,step*.4+.05*Math.sin(t*3),()=>{cut('M-20 -7Q4 -16 20 -2Q10 18 -14 10Z',f,3);line([-10,2,2,3],2.4)})
   cut('M34 -80Q50 -80 59 -70Q54 -62 34 -66Z',orange,3);line([36,-72,54,-71],2);animalEye(o,t,25,-78)
  }},
- snake:{jp:'ヘビ',made:'skin',is:['green'],kg:3,does:['predator'],eats:['meat','prey'],
+ snake:{jp:'ヘビ',aka:['cobra','python'],made:'skin',is:['green'],kg:3,does:['predator'],eats:['meat','prey'],
   color:'#7fb843',height:86,width:62,moves:true,draw(o,t,f,dance){
   const sway=Math.sin(t*(dance?8:2.5))*(dance?9:3)
   const body='M-58 -12Q-34 6 -10 -10T44 -14Q56 -34 24 -34T-18 -32Q-30 -50 4 -54',up='M4 -54Q'+(24+sway)+' -56 '+(20+sway)+' -70'
@@ -225,7 +225,7 @@ words('Animals','animal',{
   for(const i of [-1,1])part(0,-42,0,()=>{c.scale(i*k,1);cut('M3 -4Q12 -42 42 -40Q58 -34 48 -10Q34 4 3 2Z',f);cut('M3 2Q34 0 38 16Q38 36 22 36Q8 30 3 6Z',f);cut('M14 -10Q20 -28 36 -28Q44 -24 38 -12Q28 -4 14 -10Z',gold,2);oval(24,20,7,8,'#5aa4d6',2);oval(43,-31,3,3,cream,0);oval(47,-22,2.4,2.4,cream,0)})
   cut('M-5 -54Q0 -60 5 -54L4 -24Q0 -14 -4 -24Z','#4a3a44',2.6);oval(0,-59,7,7,'#4a3a44',2.6);cut('M-3 -65Q-8 -78 -16 -80M3 -65Q8 -78 16 -80',null,2.6);for(const x of [-2.6,2.6])oval(x,-60,1.5,1.8,cream,0)
  }},
- frog:{jp:'カエル',made:'skin',fits:['song','lovely'],is:['green','bouncy'],kg:0.3,does:['prey'],eats:['leaf','snack'],
+ frog:{jp:'カエル',aka:['toad'],made:'skin',fits:['song','lovely'],is:['green','bouncy'],kg:0.3,does:['prey'],eats:['leaf','snack'],
   color:'#6dbb4f',height:76,width:52,moves:true,draw(o,t,f,dance){
   const hop=o.walk||dance?Math.abs(Math.sin(t*8))*16:0;c.translate(0,-hop)
   for(const i of [-1,1]){cut(i<0?'M-20 -10Q-52 -32 -50 -8Q-50 -2 -40 -2L-54 2 -20 2Z':'M22 -10Q52 -32 50 -8Q50 -2 42 -2L54 2 20 2Z',f,3.4)}
@@ -485,7 +485,7 @@ words('Animals','animal',{
   color:'#e8909a',height:54,width:68,moves:true,draw(o,t,f,dance){
   const s=4*Math.sin(t*(o.walk||dance?9:2.5)),d=`M-58 -9Q-40 ${-34-s} -20 -12T18 -12Q34 ${-12+s*.4} 36 -36`;cut(d,null,21);cut(d,null,14,f);cut('M27 -32Q24 -52 40 -53Q54 -50 50 -36Q46 -26 36 -26Z',f);path([-6,-20,6,-19,5,-2,-6,-3],'#f5b9b4',2);for(const [x,y] of [[-46,-19],[-32,-18],[16,-13]])cut(`M${x-3} ${y-6}Q${x+4} ${y} ${x} ${y+7}`,null,1.8);animalEye(o,t,37,-42);animalEye(o,t,47,-42);cut('M36 -34Q41 -30 47 -34',null,2)
  }},
- bee:{jp:'ハチ',aka:['honeybee','honey bee'],made:'skin',is:['yellow','cute'],kg:0.001,does:['wings','prey'],likes:['flower'],
+ bee:{jp:'ハチ',aka:['wasp','hornet','bumblebee','honeybee','honey bee'],made:'skin',is:['yellow','cute'],kg:0.001,does:['wings','prey'],likes:['flower'],
   color:gold,height:76,width:50,moves:true,draw(o,t,f){
   const b=airborne(o)?Math.sin(t*30)*.35:0;for(const r of [-.2,.35])part(-4,-44,r+b,()=>cut('M0 0Q-26 -16 -16 -32Q4 -34 0 0Z','#e2f3f8',3));path([-40,-26,-54,-24,-40,-20],ink,2);cut('M-42 -24Q-38 -46 -8 -46Q20 -46 20 -24Q18 -4 -8 -4Q-38 -4 -42 -24Z',f);path([-28,-42,-18,-45,-18,-5,-28,-8],ink,0);path([-8,-46,2,-46,2,-4,-8,-4],ink,0);oval(24,-28,17,17,f);cut('M22 -44Q22 -58 14 -60M30 -44Q34 -58 42 -58',null,2.6);oval(14,-60,3,3,ink,0);oval(42,-58,3,3,ink,0);oval(17,-22,3.4,2.4,'#ff8f95',0);animalEye(o,t,29,-30);line([26,-19,31,-17,35,-20],2.2)
  }},

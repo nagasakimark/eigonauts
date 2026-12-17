@@ -157,7 +157,7 @@ words('Food','food',{
   cut('M-32 -73Q0 -81 30 -78',null,3.4,rim);for(const [x,y,r] of [[-13,-45,8],[15,-48,8],[2,-25,7]]){oval(x,y,r,r*.85,'#cf4533',2.6)}
   part(1,-38,.5,()=>path([-5,0,0,-4,5,0,0,4],'#5aa04a',1.8));cut('M-18 -30Q-20 -18 -15 -17Q-11 -18 -12 -26Z',f,2.4)
  }},
- egg:{jp:'たまご',made:'bread',is:['white'],kg:0.06,does:['dairy','rolls'],becomes:{cook:'fried egg',hatch:'chicken'},
+ egg:{jp:'たまご',made:'bread',is:['white'],kg:0.06,does:['dairy','rolls'],becomes:{cook:'fried egg',hatch:'chick'},
   color:'#fff1d6',height:74,width:34,draw(o,t,f){
   cut('M1 -71Q28 -62 31 -28Q30 -1 0 -1Q-31 -1 -31 -28Q-27 -62 1 -71Z',f);cut('M-27 -16Q4 -2 29 -38Q34 -2 0 -1Q-21 -1 -27 -16Z',shade,0);cut('M-18 -38Q-14 -54 -5 -59',null,4.5,'#ffffff')
  }},
