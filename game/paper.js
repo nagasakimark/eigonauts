@@ -148,3 +148,7 @@ function roadWheel(o,x,r,f='#c9d3dc'){oval(x,-r,r,r,ink,3);part(x,-r,o.walk?o.x/
 // Crawler tracks for diggers.
 function tracks(x,w,r=15){box(x,-r*2,w,r*2,'#3f3d4a',r,3.4);for(let i=0;i<4;i++)oval(x+r+i*(w-r*2)/3,-r,r*.6,r*.6,'#9fb2c0',2.2)}
 const siren=(x,y,t,a=red,b='#4fa8e8')=>{const on=Math.sin(t*9)>0;path([x-13,y,x-10,y-13,x,y-14,x,y],on?a:'#f2b6b0',2.4);path([x,y,x,y-14,x+10,y-13,x+13,y],on?'#c9dff0':b,2.4)}
+// A simple bowl or plate for food. The rim is at y and the base at 0.
+function foodBowl(w,y,f='#e8604f',inner='#fff0d0'){cut(`M${-w} ${y}Q${-w+4} -4 ${-w*.45} -3L${w*.45} -3Q${w-4} -4 ${w} ${y}Z`,f);path([-w*.4,-4,w*.4,-4,w*.36,0,-w*.36,0],f,3);oval(0,y,w,w*.2,inner,3.4)}
+function foodPlate(w=52,f=cream){oval(0,-5,w,9,f,3.4);oval(0,-7,w*.7,5,shade,0)}
+const hotSteam=(x,y,t)=>{for(const i of [-1,0,1])cut(`M${x+i*14} ${y}Q${x+i*14+5*Math.sin(t*3+i)} ${y-10} ${x+i*14} ${y-20}`,null,2.6,'#ffffff')}

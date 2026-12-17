@@ -414,3 +414,30 @@ tractor + seed -> seed grows
 hovercraft + balloon -> balloon blows away
 bowling ball + trampoline -> bowling ball does not bounce
 medicine + sick dog -> sick dog feels better
+
+# Food and nature
+tornado + balloon -> balloon blows away
+lava + book -> book becomes ash
+rain + lava -> lava goes out
+iceberg + water -> water becomes ice
+sun + icicle -> icicle becomes water
+typhoon + dog -> dog gets wet
+honey + hungry bear -> honey gets eaten
+energy drink + thirsty sleepy boy -> thirsty sleepy boy wakes up
+fire + marshmallow -> marshmallow becomes melted marshmallow
+mud + seed -> seed grows
+player can climb ivy
+
+# Home and tools
+shower + dirty dog -> dirty dog gets clean
+vacuum cleaner + balloon -> balloon blows away
+matches + candle -> matches does not bounce
+fireplace + ice -> ice becomes water
+bunk bed + sleepy girl -> sleepy girl wakes up
+mop + wet cat -> wet cat dries
+compass + coin -> coin moves closer
+player can climb bookshelf
+player can wear goggles
+player can stand on stool
+player cannot carry fireplace
+wrench + broken printer -> broken printer gets fixed
