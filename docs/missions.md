@@ -93,6 +93,9 @@ A level is two files in `game/levels`: the plan (`arcade.js`) and the pictures (
 - `hills:[[x,y],…]` is the shape of the ground. Two points less than 30 apart make a cliff. Students hop up cliffs under 205, animals and friends under about 130.
 - `ledges:[[left,right,y],…]` are roofs, shelves and bridges. `ladders:[[x,top,bottom],…]` lead up to them. `rise` is how far the view may follow the student up.
 - `earth(id, colours)` in `kit.js` paints grass, path, soil and cliff faces along that line, so the picture and the ground can never disagree. `building`, `awning`, `stall`, `shopSign` and `farView` do the rest.
+- `gravity` on a room changes how strongly the ground pulls. The moon has 0.45.
+- `earth` with `built:true` is a house below the ground: no soil and no stones.
+- `into:'park'` instead of `pin` and `region` adds rooms to a place that is already there. The woods behind the pond are made like this.
 - `region` is the island on the world map (0 is Windmill Town), `pin` is the place on it.
 
 ## Tests

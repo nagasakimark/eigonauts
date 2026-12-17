@@ -15,12 +15,12 @@ try{
  await grab();await m.move(700,400,{steps:3});await m.move(await p.evaluate(()=>him.x-cam),530,{steps:4})
  await p.waitForFunction(()=>preview?.options?.[0]?.en==='Put on');await m.up();assert(await p.evaluate(()=>him.kit.hat?.name==='hat'&&!placing&&!dialog.open))
  // Into the bin.
- await type('desk');await grab();await m.move(900,200,{steps:3});await m.move(1210,60,{steps:3});await p.waitForFunction(()=>preview?.bin);await m.up();assert(await p.evaluate(()=>!objects.some(o=>o.name==='desk')))
+ await type('desk');await grab();await m.move(900,200,{steps:3});await m.move(1210,60,{steps:3});await p.waitForFunction(()=>preview?.bin);await m.up();assert(await p.evaluate(()=>!objects.some(o=>o.name==='desk'&&!o.part)))
  // A tap puts it down there.
- await type('tree');await m.click(1060,420);await p.waitForFunction(()=>objects.some(o=>o.name==='tree'&&o.grounded&&Math.abs(o.x-cam-1060)<60))
+ await type('tree');await m.click(1060,420);await p.waitForFunction(()=>objects.some(o=>!o.part&&o.name==='tree'&&o.grounded&&Math.abs(o.x-cam-1060)<60))
  // Carry the axe to the tree.
- await p.evaluate(()=>{gear.hand=mk('axe',player.x);syncGear()});await m.click(await p.evaluate(()=>objects.find(o=>o.name==='tree').x-cam),470)
- await p.locator('.Chop').click();await p.waitForFunction(()=>objects.some(o=>o.name==='stump')&&!objects.some(o=>o.name==='tree'))
+ await p.evaluate(()=>{gear.hand=mk('axe',player.x);syncGear()});await m.click(await p.evaluate(()=>objects.find(o=>!o.part&&o.name==='tree').x-cam),470)
+ await p.locator('.Chop').click();await p.waitForFunction(()=>objects.some(o=>o.name==='stump')&&!objects.some(o=>!o.part&&o.name==='tree'))
  // The menu stays on the screen and its notebook part unfolds.
  await p.evaluate(()=>menu(him));const r=await p.locator('dialog').boundingBox();assert(r.x>=0&&r.y>=0&&r.x+r.width<=1281&&r.y+r.height<=721)
  assert(!await p.locator('.Add').isVisible());await p.locator('.Use').click();assert(await p.locator('.Add').isVisible());await p.locator('#dismiss').click()

@@ -1,6 +1,6 @@
 # Eigonauts • Vocabulary and simulation plan
 
-**What to build next** — The [Mission plan](mission-plan.md): 12 levels with 24 missions and 36 jobs, and the engine pieces they need.
+**What to build next** — The [Mission plan](mission-plan.md): 12 levels with 24 missions and 36 jobs. All are built. The 19 old requests that the plan wants to rebuild are the part that is left.
 
 **How to build one** — [How to write a mission](missions.md): steps, deeds, high places, followers, barriers, the dark and games.
 
