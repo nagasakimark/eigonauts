@@ -28,7 +28,7 @@ words('Garden','thing',{
   color:'#81bd4a',height:76,width:48,draw:(...a)=>plantRig(...a)},
  bush:{jp:'低木',kind:'plant',made:'leaf',fits:['hiding'],is:['green'],kg:15,
   color:'#81bd4a',height:74,width:48,draw:(...a)=>plantRig(...a)},
- water:{jp:'水',aka:['bottle of water','water bottle','glass of water'],made:'liquid',fits:['refreshing','heal','alarm'],is:['blue'],kg:1,does:['drink','water'],becomes:{freeze:'ice'},
+ water:{jp:'水',aka:['bottle of water','glass of water'],made:'liquid',fits:['refreshing','heal','alarm'],is:['blue'],kg:1,does:['drink','water'],becomes:{freeze:'ice'},
   color:'#5ebfee',height:85,width:41,draw(o,t,f,dance){
   cut('M1 -84Q19 -55 31 -41Q48 -4 2 -1Q-41 -3 -31 -39Z',f)
   cut('M-26 -27Q-25 -50 -4 -62L-15 -31Z',cream,0)
