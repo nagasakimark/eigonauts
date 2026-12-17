@@ -1,5 +1,7 @@
 # Puzzle review
 
+What we decided to do about this is in the [Mission plan](mission-plan.md).
+
 How do our requests compare with Scribblenauts Unlimited? December 2026.
 
 ## How this was done

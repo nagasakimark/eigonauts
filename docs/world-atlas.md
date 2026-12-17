@@ -1,5 +1,7 @@
 # Eigonauts • The Postcard Atlas
 
+**What people ask for is now in the [Mission plan](mission-plan.md).** Use this page for the map, the place names and ideas for the pictures. The single wish listed for each place, and the build queue, are out of date.
+
 **12 regions · 48 destinations · 144 outdoor landmarks.** This is a design proposal. Only the playground and the school interior at stop 01 are playable today. The vocabulary freeze remains in effect. Objects and actions mentioned in later briefs are future possibilities.
 
 A student finds a stack of blank postcards at Windmill School. Each region fills one page with stamps drawn from moments the player actually caused. A dancing desk at school and a flying desk in the sky can earn different pictures. The final card returns to the school festival. Keep everything local to the device.
