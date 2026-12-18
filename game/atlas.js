@@ -10,7 +10,7 @@ const mapPlaces=[
  {id:'farm',needs:14,land:0,part:0,x:330,y:250,up:112},{id:'lane',needs:6,land:0,part:-1,x:576,y:246,up:124},{id:'school',needs:0,land:0,part:-1,x:560,y:526,up:158},{id:'park',needs:3,land:0,part:-1,x:772,y:330,up:128},{id:'arcade',needs:10,land:0,part:-1,x:812,y:570,up:118},
  {id:'junction',needs:19,land:0,part:2,x:986,y:262,up:150},{id:'museum',needs:24,land:0,part:2,x:1204,y:262,up:124},{id:'market',needs:30,land:0,part:2,x:1000,y:478,up:124},{id:'buttonworks',needs:36,land:0,part:2,x:1222,y:540,up:138},{id:'beach',needs:42,land:0,part:3,x:1452,y:470,up:168,badge:52},
  {id:'ferns',needs:49,land:1,part:-1,x:1842,y:520,up:150},{id:'spring',needs:60,land:1,part:0,x:1830,y:210,up:150},{id:'slopes',needs:56,land:1,part:0,x:2010,y:282,up:160},{id:'caverns',needs:63,land:1,part:2,x:2110,y:540,up:118},{id:'hotel',needs:77,land:1,part:1,x:2452,y:284,up:176},{id:'canyon',needs:70,land:1,part:3,x:2432,y:540,up:142},
- {id:'skyport',needs:85,x:2872,y:270,up:150},{id:'orbit',needs:93,land:2,part:-1,x:3130,y:560,up:186,badge:88},{id:'littlemoon',needs:99,x:3268,y:290,up:160},{id:'mirror',needs:104,land:3,part:-1,x:2812,y:500,up:140},{id:'bazaar',needs:109,land:5,part:-1,x:1510,y:206,up:150}
+ {id:'skyport',needs:85,x:2872,y:270,up:150},{id:'orbit',needs:93,land:2,part:-1,x:3130,y:560,up:186,badge:88},{id:'littlemoon',needs:99,x:3268,y:290,up:160},{id:'mirror',needs:104,land:3,part:-1,x:2812,y:500,up:140},{id:'bazaar',needs:109,land:5,part:-1,x:1510,y:206,up:150},{id:'reef',needs:114,x:2690,y:650,up:34,badge:150}
 ]
 for(const p of mapPlaces)if(areas[p.id]){p.name=areas[p.id].name;p.jp=areas[p.id].jp}
 // ---------- Solid shapes. a runs up to the left, b runs up to the right and z is height, all from the corner that is nearest to us.
@@ -199,6 +199,14 @@ const mapArt={
   part(-34,-16,0,()=>{path([-18,4,-13,-70,13,-70,18,4],cream,3.4);path([-26,-72,-20,-100,20,-100,26,-72],'#8fd8ea',3.2);line([-7,-72,-5,-100],2.4);line([8,-72,6,-100],2.4);path([-30,-100,0,-118,30,-100],red,3.2);line([0,-118,0,-134],3)})
   part(40,-18,0,()=>c.scale(.42,.42)||jetPlane(0,0,1));for(const [x,y,k] of [[-40,24,.62],[44,26,.66],[100,20,.42],[-100,20,.42]])puffCloud(x,y,k)
  },
+ reef(){
+  // coral under the water, a little wooden pier and a diving flag
+  for(const [x,y,r,f] of [[-60,6,30,'#ff8a9a'],[-10,14,24,'#ffb14a'],[44,8,28,'#c79fff']]){c.globalAlpha=.55;oval(x,y,r,r*.45,f,0);c.globalAlpha=1;for(let i=0;i<3;i++)line([x-10+i*10,y,x-14+i*12,y-12-i*3],3,f)}
+  for(const x of [-30,0,30])path([x-3,10,x-3,-8,x+3,-8,x+3,10],'#a56d3e',2)
+  path([-50,-8,56,-14,58,-4,-48,2],'#c98f55',3)
+  part(46,-14,0,()=>{line([0,0,0,-40],2.6);path([1,-40,24,-34,24,-24,1,-22],'#e5594a',2.4);line([3,-38,22,-26],2.4,cream)})
+  for(let i=0;i<4;i++)cut(`M${-80+i*46} ${26}q10 -6 20 0`,null,2.4,'#ffffffaa')
+ },
  bazaar(){
   // clay houses, a dome and a coloured sail between them
   block([0,-60,0],[40,40,46],['#d9ad7a','#c2895e','#e9c79a']);block([-58,6,0],[36,36,34],['#e2bd8c','#c99a6a','#f0d2a8'])
@@ -323,7 +331,7 @@ function mapMoving(){
  if(awake('spring'))for(let i=0;i<3;i++){const u=(clock*.2+i/3)%1;c.globalAlpha=.7*(1-u);oval(1756+8*Math.sin(u*6+i),210-u*40,6+u*10,5+u*8,'#ffffff',0);c.globalAlpha=1}
  if(awake('ferns'))for(let i=0;i<3;i++){const u=(clock*.16+i/3)%1;c.globalAlpha=.55*(1-u);oval(1836+12*Math.sin(u*5+i),392-u*46,7+u*12,6+u*10,'#8a7a78',0);c.globalAlpha=1}
  part(1640,250+3*Math.sin(clock*1.4),.04*Math.sin(clock*1.1),()=>{path([-34,0,34,-2,22,18,-24,18],'#c9744a',3);line([0,0,0,-50],4);path([4,-48,4,-8,34,-12],cream,3);path([-4,-44,-4,-10,-26,-12],red,3)})
- part(2740,620+3*Math.sin(clock*1.2+1),0,()=>{cut('M-40 8Q-34 -22 4 -22Q40 -20 46 8Z','#4f86b5',3);oval(22,-8,3,4,ink,0);const s=8+3*Math.sin(clock*3);cut(`M0 -22Q-10 ${-32-s} -18 ${-26-s}M0 -22Q10 ${-32-s} 18 ${-26-s}`,null,3.4,'#e4fbff')})
+ part(2880,698+3*Math.sin(clock*1.2+1),0,()=>{cut('M-40 8Q-34 -22 4 -22Q40 -20 46 8Z','#4f86b5',3);oval(22,-8,3,4,ink,0);const s=8+3*Math.sin(clock*3);cut(`M0 -22Q-10 ${-32-s} -18 ${-26-s}M0 -22Q10 ${-32-s} 18 ${-26-s}`,null,3.4,'#e4fbff')})
  part(2700,150+7*Math.sin(clock*.8),.03*Math.sin(clock),()=>{oval(0,-34,25,28,red,3);cut('M-9 -60Q-16 -34 -8 -8M9 -60Q16 -34 8 -8',null,2.4);line([-14,-10,-8,10],2);line([14,-10,8,10],2);path([-10,10,10,10,8,22,-8,22],'#d9a264',2.6)})
  for(let i=0;i<3;i++){const x=(i*1300+clock*14)%(mapWide+300)-150,y=70+i*190;c.globalAlpha=.1;oval(x+20,y+70,110,26,'#2b1a35',0);c.globalAlpha=1}
 }

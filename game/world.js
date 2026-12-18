@@ -44,7 +44,9 @@ function walkTo(o,x,dt,hurry=1){
  const to=o.x+o.dir*Math.min(dt*(o===player?355*pace(o)*(gear.ride?(catalog[gear.ride.name].speed||1.35)*pace(gear.ride):1):180*gait(o)*hurry),Math.abs(x-o.x))
  stepTo(o,to)
 }
-function jump(){if(player.grounded){player.vy=-875;player.grounded=false}}
+function jump(){if(player.grounded){player.vy=-875;player.grounded=false}
+ // Under water every jump is a swimming stroke, also far from the ground.
+ else if(underwater[room]&&player.vy>-120&&player.y>surfaceOf(room)+150){player.vy=-520;burst(player.x,player.y-20)}}
 function goDoor(exit=exits.find(e=>e.from===room)){
  if(!exit||exit.from!==room)return
  if(Math.abs(player.y-groundAt(exit.x)+(exit.up||0))>120&&!piloting()){say(player,'It’s too high!');dest=route=null;return}

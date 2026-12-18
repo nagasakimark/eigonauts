@@ -1,0 +1,21 @@
+{const {ways,wrong,put,hold,use,word,give,go,say,toss}=L
+ const all=w=>(o,{table,chair,cake})=>{for(const a of [table,chair,cake])word(a,w)}
+ ways('sea-wedding',{'heavy':all('heavy'),'metal':(o,{table,chair,cake})=>{word(table,'metal');word(chair,'metal');word(cake,'heavy')},'mixed':(o,{table,chair,cake})=>{word(table,'metal');word(chair,'heavy');word(cake,'heavy')}},0,18)
+ wrong('sea-wedding',{'only one':(o,{table})=>word(table,'heavy'),'light':all('light')},0,6)
+ const band=list=>(o,{octopus})=>list.forEach((w,i)=>put('heavy '+w,octopus.x-120+i*90))
+ ways('sea-wedding',{'drum, trumpet, violin':band(['drum','trumpet','violin']),'piano, flute, drum':band(['piano','flute','drum']),'bell, trumpet, harp':band(['bell','trumpet','harp'])},1)
+ wrong('sea-wedding',{'three drums':band(['drum','drum','drum']),'rocks':band(['rock','spoon','cup'])},1)
+ ways('sea-wedding',{...say('heavy lamp, jellyfish, heavy lantern, anglerfish'),'glowing rock':o=>put('glowing rock',o.x+90)},2);wrong('sea-wedding',say('rock, heavy cup'),2)
+ ways('ghost-ship',{...say('heavy house, heavy box, cup',(c)=>c.fish.x+60)},0);wrong('ghost-ship',say('heavy spoon, cake',(c)=>c.fish.x+60),0)
+ ways('ghost-ship',{'light ship':(o,{ship})=>word(ship,'light'),'flying ship':(o,{ship})=>word(ship,'flying'),...say('balloon',(c)=>c.ship.x+80),'a whale':(o,{ship})=>put('whale',ship.x+120)},1,18)
+ wrong('ghost-ship',{'heavier':(o,{ship})=>word(ship,'big')},1,6)
+ ways('ghost-ship',{...say('pirate, diver, robot, king',(c)=>c.ship.x+100)},2);wrong('ghost-ship',say('rock, cake',(c)=>c.ship.x+100),2)
+ ways('itchy-whale',say('heavy brush, heavy toothbrush, heavy sponge'));wrong('itchy-whale',say('rock, cake'))
+ ways('land-animal',say('dog, cat, horse, elephant'));wrong('land-animal',say('shark, fish, rock'))
+ ways('lamp-out',{...say('heavy lamp, heavy flashlight, jellyfish'),'glowing fish':o=>word(o,'glowing')});wrong('lamp-out',say('rock, heavy cup'))
+ ways('turtle-bag',{'take it away':(o,{bag})=>{bag.x=1200},'tiny bag':(o,{bag})=>word(bag,'tiny'),'in the bin':(o,{bag})=>{discard(bag)}});wrong('turtle-bag',{'leave it':(o,{bag})=>{bag.x=bag.x+40}})
+ ways('dirty-coral',{'clean coral':(o,{coral})=>word(coral,'clean'),...say('heavy sponge, heavy toothbrush, soap',(c)=>c.coral.x+70)});wrong('dirty-coral',say('mud, rock',(c)=>c.coral.x+70))
+ ways('squid-hide',say('heavy box, heavy house, heavy cup, heavy tent'));wrong('squid-hide',say('heavy spoon, cake'))
+ ways('soft-food',say('banana, cake, seaweed, soup'));wrong('soft-food',say('rock, carrot'))
+ ways('cold-water',{...say('towel, fire, swimsuit'),'warm swimmer':o=>word(o,'warm')});wrong('cold-water',say('ice, rock'))
+ L.finish('reef')}
