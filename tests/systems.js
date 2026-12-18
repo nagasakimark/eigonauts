@@ -106,3 +106,13 @@
  assert.equal(objects.length,41+friends.length+Object.keys(belongings).length);assert(restoreWorld(snapshotWorld()));assert.equal(objects.length,fixed)
  console.log('Passed modifier matrix, reservations, care, materials, equipment, reload, room isolation and 40 created objects')
 }
+// Wearing something that lifts lets the student fly; a hat does not, and taking it off brings them down.
+{
+ const before=snapshotWorld(),at=[room,player.x,player.y]
+ for(const [w,flies] of [['wings',true],['jetpack',true],['hat',false],['heavy wings',false]]){
+  const p=parse(w),o=Object.assign(add(p.name,player.x,player.y,p.mods),{room});if(gear.hat)detach('hat');gear.hat=o;syncGear()
+  assert.equal(piloting(),flies,w+(flies?' should':' should not')+' let the student fly')
+ }
+ detach('hat');assert(!piloting());restoreWorld(before);[room,player.x,player.y]=at;player.room=room
+ console.log('Passed flying with wings and a jetpack')
+}
