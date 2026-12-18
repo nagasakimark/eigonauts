@@ -38,6 +38,13 @@ player can stand on a desk
 player can stand on a refrigerator
 player can stand on a piano
 player cannot stand on an apple
+player can stand on a book
+player can stand on a cake
+player can stand on a pillow
+player can stand on a car
+player can stand on a drum
+player cannot stand on a ball
+player cannot stand on a cat
 player can wear a flower
 player cannot wear a piano
 

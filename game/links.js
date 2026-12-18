@@ -32,7 +32,10 @@ function heft(o){
  if(airborne(o))return mass(o)*.05
  return (mass(o)+(o===player&&gear.ride?mass(gear.ride):0))*(facts(o).has('rolls')||has(o,'slippery')||o===player&&gear.ride&&facts(gear.ride).has('rolls')?.15:.5)
 }
-const canLift=(a,b)=>drag?.o===a||!rooted(b)&&capacity(a===player&&gear.ride||a)>=mass(b)
+// Balloons and other things that lift add up: every one tied to it helps carry it.
+const lifter=o=>!!o&&o!==player&&facts(o).has('lift')&&!facts(o).has('alive')&&airborne(o)
+const liftOn=b=>linksOn(b).map(l=>l.a===b?(l.b||l.item):l.a).filter(lifter).reduce((n,a)=>n+capacity(a),0)
+const canLift=(a,b)=>drag?.o===a||!rooted(b)&&(lifter(a)?liftOn(b):capacity(a===player&&gear.ride||a))>=mass(b)
 function shift(o,x,y){
  o.x=clamp(o.x+x,50,widths[room]-50)
  if(y){o.y=Math.min(groundAt(o.x),o.y+y);o.vy=0}
@@ -68,7 +71,8 @@ function pullLinks(dt){
   const pa=powerOf(a),pb=powerOf(b),first=pa!==pb?pa>pb:rooted(a)||!rooted(b)&&mass(a)>=mass(b)
   const lead=first?a:b,tail=first?b:a,spare=Math.max(pa,pb)-Math.min(pa,pb),load=heft(tail)
   const raised=l.kind==='glue'&&airborne(lead)&&!airborne(tail)
-  let moved=(pa||pb?spare>=load:load<Infinity)&&(!raised||canLift(lead,tail))
+  const lifted=lifter(lead)&&!airborne(tail)&&lead.y<tail.y
+  let moved=lifted?canLift(lead,tail):(pa||pb?spare>=load:load<Infinity)&&(!raised||canLift(lead,tail))
   if(moved){
    if(l.kind==='glue'){
     shift(tail,first?ex:-ex,first?ey:-ey)

@@ -116,3 +116,15 @@
  detach('hat');assert(!piloting());restoreWorld(before);[room,player.x,player.y]=at;player.room=room
  console.log('Passed flying with wings and a jetpack')
 }
+// Balloons lift what they are tied to, and they add up: one carries a box, a heavy bag needs three.
+{
+ const before=snapshotWorld(),at=[room,player.x,player.y]
+ const lift=(what,n)=>{objects=objects.filter(a=>!loose(a)||a.bag);links=[]
+  const p=parse(what),o=Object.assign(add(p.name,1400,groundAt(1400),p.mods),{room}),y0=o.y
+  for(let i=0;i<n;i++){const b=Object.assign(add('balloon',1400+i*20,groundAt(1400)-80,[]),{room}),r=Object.assign(add('rope',1400,groundAt(1400),[]),{room});tie(r,b);tie(r,o)}
+  for(let i=0;i<240;i++)update(1/60);return y0-o.y}
+ assert(lift('box',1)>150,'one balloon lifts a box');assert(lift('cat',1)>150,'one balloon lifts a cat')
+ assert(lift('heavy bag',1)<5,'one balloon cannot lift a heavy bag');assert(lift('heavy bag',3)>150,'three balloons lift a heavy bag')
+ links=[];restoreWorld(before);[room,player.x,player.y]=at;player.room=room
+ console.log('Passed balloons lifting what they are tied to')
+}

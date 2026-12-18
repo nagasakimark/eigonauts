@@ -15,7 +15,8 @@ function hover(o,x,y,stay=false){
 function fly(o,dt){
  if(!o.flight){
   const launch=o.y>=groundAt(o.x)-5
-  hover(o,o.x,facts(o).has('sky')||has(o,'high')?ceiling(o)+90:launch?o.y-260:o.y)
+  // A balloon on a string keeps going up until the string holds it: that is how it lifts what it is tied to.
+  hover(o,o.x,facts(o).has('sky')||has(o,'high')||lifter(o)&&linksOn(o).length?ceiling(o)+90:launch?o.y-260:o.y)
   o.flight.roam=roamer(o);o.flight.back=null
  }
  const aim=o.flight

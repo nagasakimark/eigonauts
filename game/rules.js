@@ -83,6 +83,9 @@ function compiled(o){
  // Story characters wait at their posts. Anything heavy or bouncy comes down to the ground.
  if((tags.has('lift')||tags.has('sky')||tags.has('wings')&&!tags.has('sleepy')&&!tags.has('broken'))&&
   !tags.has('heavy')&&!tags.has('bouncy')&&!tags.has('low')&&o.id==null)tags.add('airborne')
+ // Things can be stacked: almost anything solid can have something put on top of it. Not living things, small
+ // things that roll (balls, fruit), drinks and water, fire, spiky or dangerous things, or things that float in the air.
+ if(tags.has('surface')||!['alive','drink','water','flame','hazard','pokes','airborne','sky'].some(t=>tags.has(t))&&!(tags.has('rolls')&&(catalog[o.name]?.kg??1)*size(o)**3<8)&&!['melted','burning'].some(m=>o.mods.includes(m)))tags.add('stackable')
  const made={off:o.off,locked:o.locked,water,name:o.name,mods:o.mods.slice(),tags,heat}
  cacheFacts.set(o,made)
  return made

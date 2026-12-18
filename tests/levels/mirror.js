@@ -12,7 +12,7 @@
  ways('mirror-monster',{'ball, cat toy, pot':()=>['ball','pot','big hat'].forEach(w=>through(w)),'fruit':()=>['apple','banana','cake'].forEach(w=>through(w)),'mixed':()=>['ice cream','pillow','book'].forEach(w=>through(w))},2)
  wrong('mirror-monster',{'only two':()=>['ball','pillow'].forEach(w=>through(w))},2)
  ways('fast-snail',{...say('skateboard, car, bicycle'),'fast snail':o=>word(o,'fast')});wrong('fast-snail',say('rock, pillow'))
- ways('heavy-bag',{'light bag':(o,{bag})=>word(bag,'light'),'tiny bag':(o,{bag})=>word(bag,'tiny'),...say('wheelbarrow, cart',(c)=>c.bag.x+80),'strong dwarf':o=>word(o,'strong')});wrong('heavy-bag',say('rock',(c)=>c.bag.x+80))
+ ways('heavy-bag',{'three balloons':(o,{bag})=>{for(let i=0;i<3;i++){const b=put('balloon',bag.x+i*20-20);const r=put('rope',bag.x);tie(r,b);tie(r,bag)}},'light bag':(o,{bag})=>word(bag,'light'),'tiny bag':(o,{bag})=>word(bag,'tiny'),...say('wheelbarrow, cart',(c)=>c.bag.x+80),'strong dwarf':o=>word(o,'strong')});wrong('heavy-bag',say('rock',(c)=>c.bag.x+80))
  ways('wet-book',{'dry book':(o,{book})=>word(book,'dry'),...say('towel, hair dryer, sun',(c)=>c.book.x+80)});wrong('wet-book',say('water, fish',(c)=>c.book.x+80))
  ways('dark-paints',say('rainbow, sun, yellow crayon, pink paint, lamp'));wrong('dark-paints',say('rock, black cat'))
  ways('old-hat',{'new hat':(o,{hat})=>word(hat,'new'),'clean hat':(o,{hat})=>word(hat,'clean'),...say('soap, sponge',(c)=>c.hat.x+70)});wrong('old-hat',say('mud, rock',(c)=>c.hat.x+70))
