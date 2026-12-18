@@ -10,6 +10,8 @@ function airportView(){
  // the terminal
  part(0,0,0,()=>{path([-10,570,-10,300,470,288,478,570],air.white,4);path([-20,304,-20,262,490,250,490,292],air.red,4);for(let i=0;i<5;i++)path([248+i*44,520,248+i*44,350,284+i*44,349,284+i*44,520],air.blue,3);line([250,436,462,432],3);strip(50,196,250,62,cream,-1,4);label('Cloud Port',175,226,26);label('雲の空港',175,246,15,'#4a5c94')})
  part(130,566,0,()=>{path([-70,0,-70,-196,74,-198,74,0],air.grey2,4);path([-58,0,-58,-184,0,-185,0,0],air.blue,3.4);path([4,0,4,-185,62,-186,62,0],air.blue,3.4);line([-40,-150,-18,-176],3,'#ffffff');line([24,-150,46,-176],3,'#ffffff')})
+ // the lost red bag rests on a little cloud up in the sky
+ puffCloud(2310,258,.95)
  // the belt for the bags
  band(id,600,1180,-60,-38,air.grey2,3);for(let x=616;x<1170;x+=46)oval(x,y(x)-10,11,11,air.white,2.6)
  // the control tower, with a deck to climb

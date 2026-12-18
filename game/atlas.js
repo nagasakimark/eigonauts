@@ -9,7 +9,7 @@ const mapPlaces=[
  {id:'lesson',needs:0,land:0,part:1,name:'First Meadow',jp:'はじめの草原',x:236,y:500,up:150},
  {id:'farm',needs:14,land:0,part:0,x:330,y:250,up:112},{id:'lane',needs:6,land:0,part:-1,x:576,y:246,up:124},{id:'school',needs:0,land:0,part:-1,x:560,y:526,up:158},{id:'park',needs:3,land:0,part:-1,x:772,y:330,up:128},{id:'arcade',needs:10,land:0,part:-1,x:812,y:570,up:118},
  {id:'junction',needs:19,land:0,part:2,x:986,y:262,up:150},{id:'museum',needs:24,land:0,part:2,x:1204,y:262,up:124},{id:'market',needs:30,land:0,part:2,x:1000,y:478,up:124},{id:'buttonworks',needs:36,land:0,part:2,x:1222,y:540,up:138},{id:'beach',needs:42,land:0,part:3,x:1452,y:470,up:168,badge:52},
- {id:'ferns',needs:49,land:1,part:-1,x:1842,y:520,up:150},{id:'slopes',needs:56,land:1,part:0,x:2010,y:282,up:160},{id:'caverns',needs:63,land:1,part:2,x:2110,y:540,up:118},{id:'hotel',needs:77,land:1,part:1,x:2452,y:284,up:176},{id:'canyon',needs:70,land:1,part:3,x:2432,y:540,up:142},
+ {id:'ferns',needs:49,land:1,part:-1,x:1842,y:520,up:150},{id:'spring',needs:60,land:1,part:0,x:1830,y:210,up:150},{id:'slopes',needs:56,land:1,part:0,x:2010,y:282,up:160},{id:'caverns',needs:63,land:1,part:2,x:2110,y:540,up:118},{id:'hotel',needs:77,land:1,part:1,x:2452,y:284,up:176},{id:'canyon',needs:70,land:1,part:3,x:2432,y:540,up:142},
  {id:'skyport',needs:85,x:2872,y:270,up:150},{id:'orbit',needs:93,land:2,part:-1,x:3130,y:560,up:186,badge:88}
 ]
 for(const p of mapPlaces)if(areas[p.id]){p.name=areas[p.id].name;p.jp=areas[p.id].jp}
@@ -163,6 +163,12 @@ const mapArt={
   part(52,4,0,()=>{block([0,0,0],[38,32,24],['#c98a5c','#a56a44']);ridge([0,0,24],[38,32,22],['#ffffff','#c98a5c','#d5e6f1']);paneL(12,0,0,12,16,'#6f4436')})
   for(const [x,y,k] of [[-104,10,.34],[-66,14,.26],[112,4,.34]])pine(x,y,k)
  },
+ spring(){
+  // an inn on the mountain: a deep roof with snow on it, and a pool that steams
+  oval(-74,4,40,13,'#8fd8ea',3.4);oval(-80,1,24,6,'#b9ecf4',0)
+  part(6,-4,0,()=>{block([0,0,0],[54,46,34],['#fbf1d8','#e4d4b0']);for(let i=0;i<3;i++)paneL(8+i*16,0,8,10,16,'#ffd98a');paneR(0,14,0,16,22,'#87513a')
+   ridge([0,0,34],[54,46,22],['#59607a','#fbf1d8','#454b62'],9);for(const b of [-9,23])flat4('#f7fbfd',2.4,[-9,b,34+22*(b+9)/32],[63,b,34+22*(b+9)/32],[63,b+8,34+22*(b+17)/32],[-9,b+8,34+22*(b+17)/32])})
+ },
  caverns(){
   path([-98,4,-104,-40,-74,-84,-26,-104,30,-98,78,-74,100,-34,92,6,20,14,-50,12],'#8d82b8',3.6);path([-74,-84,-26,-104,30,-98,78,-74,30,-70,-20,-78],'#a99fd2',0);line([-74,-84,-46,-52],2.6);line([78,-74,58,-44],2.6)
   cut('M-50 12Q-58 -58 0 -64Q58 -58 50 12Z','#2d2750',3.4);c.globalAlpha=.35;oval(0,-10,34,30,'#57d0d0',0);c.globalAlpha=1
@@ -290,6 +296,7 @@ function mapMoving(){
  windmill(236,500,.76,clock*.5)
  const awake=id=>shownOpen(mapPlaces.find(p=>p.id===id))
  if(awake('buttonworks'))for(const [x,y] of [[1168,400],[1192,418]])for(let i=0;i<3;i++){const u=(clock*.2+i/3)%1;c.globalAlpha=.7*(1-u);oval(x+10*Math.sin(u*5+i),y-u*44,5+u*9,4+u*8,'#ffffff',0);c.globalAlpha=1}
+ if(awake('spring'))for(let i=0;i<3;i++){const u=(clock*.2+i/3)%1;c.globalAlpha=.7*(1-u);oval(1756+8*Math.sin(u*6+i),210-u*40,6+u*10,5+u*8,'#ffffff',0);c.globalAlpha=1}
  if(awake('ferns'))for(let i=0;i<3;i++){const u=(clock*.16+i/3)%1;c.globalAlpha=.55*(1-u);oval(1836+12*Math.sin(u*5+i),392-u*46,7+u*12,6+u*10,'#8a7a78',0);c.globalAlpha=1}
  part(1640,250+3*Math.sin(clock*1.4),.04*Math.sin(clock*1.1),()=>{path([-34,0,34,-2,22,18,-24,18],'#c9744a',3);line([0,0,0,-50],4);path([4,-48,4,-8,34,-12],cream,3);path([-4,-44,-4,-10,-26,-12],red,3)})
  part(2740,620+3*Math.sin(clock*1.2+1),0,()=>{cut('M-40 8Q-34 -22 4 -22Q40 -20 46 8Z','#4f86b5',3);oval(22,-8,3,4,ink,0);const s=8+3*Math.sin(clock*3);cut(`M0 -22Q-10 ${-32-s} -18 ${-26-s}M0 -22Q10 ${-32-s} 18 ${-26-s}`,null,3.4,'#e4fbff')})

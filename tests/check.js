@@ -126,7 +126,8 @@
   if(k.hat)known(k.hat,[hats],'hat')
   if(k.holds)known(k.holds,[props,catalog],'thing to hold')
  }
- if(new Set(quests.map(q=>q.who)).size<quests.length)say('quests','two requests come from the same character')
+ // The same kind of person may ask in two places, never twice in one place.
+ {const seen=new Set();for(const q of quests){const k=q.who+'@'+Object.keys(areas).find(id=>areas[id]===areaOf(q.room));if(seen.has(k))say('quest '+q.id,'a second request from '+q.who+' in the same place');seen.add(k)}}
  const ids=new Set()
  for(const q of quests){
   if(ids.has(q.id))say('quest '+q.id,'id is used twice')
