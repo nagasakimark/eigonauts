@@ -24,6 +24,7 @@ function stepWrath(dt){
   ;[262,392,523,659,784].forEach((hz,i)=>playTone(hz,i*.16,'triangle'))
   const robe=add('robe',o.x,o.y,['black']);robe.room=o.room;own(o,robe,'hat')
   for(let i=0;i<3;i++)burst(o.x,topOf(o)+i*50);say(o,'Abracadabra!',1.4)
+  if(readAloud)pronounce('Abracadabra!',null,o)
  }
  if(w.t>2.45&&!w.zapped){
   playTone(190,0,'triangle',true);playTone(98,.06,'triangle');playTone(988,.22)

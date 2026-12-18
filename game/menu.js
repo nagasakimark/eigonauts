@@ -189,4 +189,5 @@ dialog.onclick=e=>{
 function sayHello(o){
  const [en,jp]=catalog[o.name].hello
  o.dir=Math.sign(player.x-o.x)||1;o.joy=2;lines[en]??=jp;say(o,en,2.8)
+ if(readAloud)pronounce(en,null,o)
 }

@@ -199,10 +199,10 @@ function render(){
  path([x-12,y+38,x,y+55,x+14,y+38],cream,0);line([x-12,y+40,x,y+55,x+14,y+40])
  const phrase=o.done?o.thanks:o.msg
  const request=o.id+'|'+phrase
- if(readAloud&&lastRequest!==request&&!wrath){lastRequest=request;pronounce(phrase)}
+ if(readAloud&&lastRequest!==request&&!wrath){lastRequest=request;pronounce(phrase,null,o)}
  if(!cover&&!frozen()&&!wrath){
   const bx=x+half-34,by=y+58
-  voiceSpot={x:(bx-cam)*lens(),y:(by-camY)*lens(),phrase}
+  voiceSpot={x:(bx-cam)*lens(),y:(by-camY)*lens(),phrase,speaker:o}
   box(bx-39,by-20,78,40,'#fff0a2',12,3);label('▶ 聞く',bx,by+6,17)
  }
  label(phrase,x,y-4,23);label(o.done?'★':o.jp,x,y+23,18,'#74503c');c.restore()

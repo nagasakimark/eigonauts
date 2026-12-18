@@ -6,6 +6,7 @@ let scene='school',taught=false,schoolSave,step=0,pupil,puppy,meadowLayer,treeLa
 try{taught=teacherMode||localStorage[tutorialKey]==='yes'}catch{}
 const inLesson=()=>scene==='lesson'
 function resetInput(){
+ if(speechTicket)stopReading()
  keys={};selected=dest=route=drag=focusNPC=null;particles=[];hint=stamp=0
 }
 function newField(){

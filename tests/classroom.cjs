@@ -4,17 +4,17 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
  p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(5000)
  await p.addInitScript(()=>{
   localStorage['eigonauts.avatar.1']='ren';window.spoken=[]
-  Object.defineProperty(window,'speechSynthesis',{value:{getVoices:()=>[],speak:u=>spoken.push(u.text),cancel(){}}})
+
  })
  await p.goto(process.argv[2]||require('url').pathToFileURL(require('path').resolve('index.html')).href)
- await p.evaluate(()=>{taught=true;enterSchool();settings()})
+ await p.evaluate(()=>{pronounce=(text,button,o)=>spoken.push([text,readerFor(o)]);taught=true;enterSchool();settings()})
  await p.getByText('Read aloud',{exact:false}).click();await p.click('#close')
  await p.evaluate(()=>{usedWords.snack=['elephant'];usedWords.dance=['elephant'];notebook()})
  await p.fill('form input','flying purple elephant')
 
  assert.match(await p.locator('#book p').first().textContent(),/2\/2/)
  await p.click('#ok')
- assert((await p.evaluate(()=>spoken)).includes('flying purple elephant'))
+ assert((await p.evaluate(()=>spoken)).some(([text,voice])=>text==='flying purple elephant'&&voice==='alba'))
  await p.keyboard.press('Enter')
  await p.evaluate(()=>help('join'))
  for(const id of ['join','combine']){

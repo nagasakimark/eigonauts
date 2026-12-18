@@ -3,19 +3,6 @@ let asking=false
 const voiceKey='eigonauts.readAloud'
 let readAloud=false
 try{readAloud=localStorage[voiceKey]==='yes'}catch{}
-function pronounce(text,button){
- if(!text)return
- const unavailable=()=>{if(button&&button.isConnected)button.textContent='音声なし'}
- try{
-  const synth=window.speechSynthesis,utter=new SpeechSynthesisUtterance(text)
-  const voices=synth.getVoices().filter(v=>/^en[-_]/i.test(v.lang))
-  const voice=voices.find(v=>v.localService&&v.lang==='en-US')||voices.find(v=>v.localService)||voices[0]
-  if(voice)utter.voice=voice
-  utter.lang=voice?.lang||'en-US';utter.rate=.82
-  utter.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))unavailable()}
-  synth.cancel();synth.speak(utter)
- }catch{unavailable()}
-}
 function listenButton(get){
  const b=node('button','listen','▶ 聞く')
  b.type='button';b.onclick=()=>pronounce(get(),b);return b
@@ -146,11 +133,15 @@ function settings(){
  function home(){
   list.replaceChildren()
   note.textContent='地図にもどると作ったものは消えます。星とバッジは残ります。'
+  const credits=node('small','','　音声　Pocket TTS © Kyutai · ')
+  const link=node('a','','CC BY 4.0')
+  link.href='https://creativecommons.org/licenses/by/4.0/';link.target='_blank';link.rel='noopener noreferrer'
+  credits.append(link);note.append(credits)
   option('How to play  遊び方',()=>{dialog.close();help()})
   option('Read aloud  英語を 読み上げる　'+(readAloud?'ON':'OFF'),()=>{
    readAloud=!readAloud
    try{localStorage[voiceKey]=readAloud?'yes':'no'}catch{}
-   if(readAloud)pronounce('Hello!');else window.speechSynthesis?.cancel()
+   if(readAloud)pronounce('Hello!');else stopReading()
    home()
   })
   option('Words we don’t have  ゲームにない ことば',()=>missedPage(list,note,option,home))
@@ -164,7 +155,7 @@ function settings(){
   option('Confirm reset  リセットする',()=>{
    resetting=true
    try{
-    if(all){localStorage.removeItem(tutorialKey);localStorage.removeItem(saveKey);localStorage.removeItem(favouriteKey);localStorage.removeItem(avatarKey);localStorage.removeItem(missedKey)}
+    if(all){localStorage.removeItem(voiceKey);localStorage.removeItem(tutorialKey);localStorage.removeItem(saveKey);localStorage.removeItem(favouriteKey);localStorage.removeItem(avatarKey);localStorage.removeItem(missedKey)}
     else localStorage[saveKey]=JSON.stringify({version:3,room:0,stars:[],badges:[],words:[...discovered]})
     localStorage.removeItem('eigoSchool');localStorage.removeItem(toldKey)
    }catch{resetting=false;note.textContent='保存できませんでした。';return}
