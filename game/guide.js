@@ -16,6 +16,31 @@ function paper(text,x=450,y=62,w=430,t=9){
 }
 const puff=(x,y,u)=>{if(u>0&&u<1)for(let i=0;i<10;i++){const a=i*.628;star(x+Math.cos(a)*(26+u*92),y+Math.sin(a)*(20+u*70),14*(1-u)+2,i%2?gold:cream)}}
 function tile(text,jp,x,y,f=gold){c.font='900 27px Trebuchet MS,sans-serif';const w=Math.max(c.measureText(text).width+34,96);part(x,y,0,()=>{box(-w/2,-29,w,64,'#2b1a3526',13,0);box(-w/2,-33,w,64,f,13,4);label(text,0,0,27);label(jp,0,22,14,'#5b4330')});return w}
+// Local actors keep the demonstration independent of the player's current equipment.
+function rideDemo(t){
+ c.globalAlpha=during(t,0,.28)*(1-during(t,8.62,9))
+ const floor=sheetSize.floor,k=.67
+ const x=246+430*during(t,2.2,6.65)
+ const altitude=61*(during(t,3.15,4.35)-during(t,5.2,6.32))
+ const mount=during(t,1.42,2.16),leave=during(t,7.45,8.16)
+ const seated=mount-leave,arc=4*seated*(1-seated)
+ const horse={name:'horse',mods:['flying'],phase:0,dir:1,x:0,y:0,vy:0,walk:t>2.2&&t<6.65&&!altitude,grounded:!altitude}
+ const rider={name:player.name,self:true,avatar:player.avatar,mods:[],dir:1,phase:0,plain:true,grounded:!seated,
+  mount:seated>.55?horse:null,x:-193*(1-seated)-18*seated,y:-(seatHeight(horse)+altitude/k)*seated-81*arc,vy:0}
+ oval(x,floor+3,75-altitude*.27,7,'#28243730',0)
+ if(seated<1)oval(x+rider.x*k,floor+2,30*(1-seated),5,'#28243730',0)
+ part(x,floor,0,()=>{
+  c.scale(k,k);horse.y=-altitude/k
+  if(rider.mount)draw(rider,'far')
+  draw(horse)
+  draw(rider,rider.mount?'near':'full')
+ })
+ if(t>.28&&t<.72)finger(x+48,floor-68,t>.35)
+ else if(t>=.72&&t<1.45){cap('Ride',410,144,118,t>1.12);finger(448,151,t>1.12)}
+ else if(t>2.55&&t<4.05)finger(638,65,t>3&&t<3.54)
+ else if(t>4.72&&t<5.98)finger(802,265,t>5.1&&t<5.55)
+ else if(t>6.65&&t<7.55){cap('Get off',116,268,138,t>7.2);finger(168,273,t>7.2)}
+}
 const guidePages=[
  {id:'walk',en:'Walk & jump',jp:'歩く・ジャンプ',loop:6.4,steps:[['行きたいところを タップ。そこまで 歩くよ。','Tap a place to go there.',['←','→']],['おしたままにすると 走りつづける。はなすと 止まるよ。','Hold to keep running. Let go to stop.'],['右下の ↑ で ジャンプ！','Jump with the arrow button.',['Space']]],
   draw(t){const x=190+430*during(t,.7,2.5),j=t>3.9&&t<4.7?Math.sin((t-3.9)/.8*Math.PI)*105:0;if(t<2.5&&t>.5)oval(620,sheetSize.floor+2,24,7,gold,3);actor(x,sheetSize.floor-j,{walk:t>.7&&t<2.5,grounded:!j,vy:t<4.3?-500:400});part(812,246,0,()=>{const k=t>3.8&&t<4.1?.86:1;c.scale(k,k);oval(0,0,40,40,'#fffbea',4.4);path([-24,2,-1,-27,25,1,10,3,11,23,-9,24,-9,3],'#79bb34',4.4)});if(t<1.4)finger(620,sheetSize.floor,t>.4&&t<.8);else if(t>3.2&&t<4.6)finger(812,246,t>3.8&&t<4.1)}},
@@ -51,8 +76,11 @@ const guidePages=[
   draw(t){const g=during(t,2.2,3.4),lean=t>1.4&&t<3.2?.5:0;actor(330);part(404,sheetSize.floor-70,lean,()=>prop('watering can',[],0,20,.8));if(t>1.6&&t<3.1)for(let i=0;i<9;i++){const u=(t*1.6+i/9)%1;oval(462+u*58+i%3*8,sheetSize.floor-74+u*62,3.4,5.4,'#57bbeb',0)}prop('flower',[],545,sheetSize.floor,.45+.95*g);puff(545,170,(t-3.3)/.8);if(t<1.5)finger(545,sheetSize.floor-34,t>.8&&t<1.3)}},
  {id:'join',en:'Tie & stick',jp:'つなぐ・くっつける',loop:5.6,steps:[['rope を 1つ目に のせて、はしを 2つ目へ ドラッグ。','Put a rope on one thing, then drag the end.'],['glue を ぬると、くっつくよ。','Glue sticks things together.'],['何と 何を つなごう？','What will you join?']],
   draw(t){const a=during(t,.6,1.8),up=during(t,2.4,4.4)*86,ex=310+230*a,ey=sheetSize.floor-36+(sheetSize.floor-82-(sheetSize.floor-36))*a;prop('box',[],300,sheetSize.floor-up*.9);prop('balloon',['giant'],560-200*during(t,2.4,3.6),sheetSize.floor-72-up*.5,.62);const bx=560-200*during(t,2.4,3.6),by=sheetSize.floor-72-up*.5;line([300,sheetSize.floor-52-up*.9,t>1.8?bx:ex,t>1.8?by:ey],7,'#5b3b25');line([300,sheetSize.floor-52-up*.9,t>1.8?bx:ex,t>1.8?by:ey],3.6,'#e0a75c');if(t<2.2)finger(ex,ey,t>.5&&t<1.8)}},
- {id:'ride',en:'Ride & fly',jp:'乗る・飛ぶ',loop:6,steps:[['乗れるものを タップ → Ride。','Tap something you can ride.'],['飛んでいる ときは、空を タップ。','In the air, tap the sky.',['↑','↓']],['はしごは ↑ を おしたまま。X で おりる。','Hold ↑ on a ladder. X to get off.',['X']]],
-  draw(t){const x=180+540*during(t,.5,5),up=during(t,2,3)*78-during(t,4.2,5)*78,mods=t>1.9&&t<5?['flying']:[];c.translate(170,sheetSize.floor*.28);c.scale(.72,.72);oval(x,sheetSize.floor+2,74,7,'#28243730',0);prop('horse',mods,x,sheetSize.floor-up,1,{walk:t>.5&&t<5});actor(x-4,sheetSize.floor-up-seatHeight({name:'horse',mods:[]}),{walk:false,grounded:false});if(t>1.6&&t<3.2)finger(x+170,130,t>1.9&&t<2.6)}},
+ {id:'ride',en:'Ride & fly',jp:'乗る・飛ぶ',loop:9,steps:[
+  ['馬を タップして Ride（乗る）を えらぼう。','Tap the horse and choose Ride.'],
+  ['飛べる馬なら、空を タップして 高さを かえよう。','On a flying horse, tap the sky to steer.',['↑','↓']],
+  ['地面に おりたら、左下の Get off で おりよう。','Land, then tap Get off.',['X']]],
+  draw:rideDemo},
  {id:'places',en:'Doors & map',jp:'ドア・地図',loop:5.6,steps:[['ドアを タップすると 入れるよ。','Tap a door to go in.',['E']],['地球を タップすると 地図へ。作ったものは 消えるよ。','Tap the globe for the map.',['M']],['★を あつめると、はい色の 場所が ひらく！','Stars open new places.']],
   draw(t){const u=during(t,1.6,2.6),open=t>1.7;part(130,180,0,()=>{c.scale(2,2);hudArt.map()});const pic=()=>part(540,252,0,()=>{c.scale(1.45,1.45);mapArt.park()});cut('M330 262Q420 226 560 232Q720 226 800 264Q700 302 560 298Q400 302 330 262Z',open?'#9fd66b':'#a9adb0',4);if(!open){pigment=noColour;try{pic()}finally{pigment=null}part(540,150,0,()=>{box(-62,-28,124,54,'#ffffff',26,4);star(-38,-2,31);label('3',26,11,32)})}else{pic();puff(540,170,(t-1.7)/.9);part(690,86,-.05,()=>{box(-50,-21,100,42,red,11,4);label('NEW!',0,11,28,cream)})}for(let i=0;i<3;i++){const a=during(t,.3+i*.3,.9+i*.3);if(a<1)star(250+250*a,60+90*a,17)}}},
  {id:'me',en:'My character',jp:'キャラクター',loop:7.2,steps:[['左上の 顔を タップ。','Tap your face at the top.'],['すきな キャラクターを えらぼう。','Choose who you want to be.'],['いつでも かえられるよ。','Change it any time.']],

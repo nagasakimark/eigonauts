@@ -11,6 +11,24 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
  const r=await p.locator('#demo').boundingBox()
  await p.mouse.move(r.x+r.width*.37,r.y+r.height*.75);await p.mouse.down();await p.mouse.move(r.x+r.width*.76,r.y+r.height*.8,{steps:6});await p.mouse.up()
  assert(await p.evaluate(()=>drill.ok))
+ // Sample one full ride without waiting for the animation loop. The horse must
+ // separate the rider's legs, and the preview must leave actual gear untouched.
+ await p.click('[data-page=ride]')
+ const frames=await p.evaluate(()=>{
+  const original=draw,before=gear.ride,frames=[]
+  try{
+   draw=(actor,layer)=>{
+    if(actor.self||actor.name==='horse')frames.at(-1).push(actor.self?layer||'full':'horse')
+    original(actor,layer)
+   }
+   for(const t of [.5,2.7,4.5,8.4]){
+    frames.push([]);guideFrom=1;guideFrame((1+t)*1000)
+   }
+  }finally{draw=original}
+  return gear.ride===before?frames:null
+ })
+ const riding=['far','horse','near'],standing=['horse','full']
+ assert.deepEqual(frames,[standing,riding,riding,standing])
  await p.evaluate(()=>{dialog.close();enterArea(areas.lane);player.x=1520})
  await p.waitForTimeout(1050);assert(await p.evaluate(()=>lens()===.84&&viewWidth()>1500))
  await p.evaluate(()=>{visit(friend['noodle-thief']);advance(friend['noodle-thief']);player.x=1870;player.y=groundAt(1870);saveWorld()})
