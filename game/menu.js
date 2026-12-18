@@ -152,6 +152,7 @@ function things(o,add){
  if(o.id!=null&&o.done)add('Try again','もう一度やってみる',()=>tryAgain(o))
  if(o.id!=null&&askGame(o))add('Start','スタート',()=>{approach(o);startGame(o)})
  if(o.id!=null&&!o.ko)add('Talk','話す',()=>approach(o))
+ else if(catalog[o.name]?.hello&&!o.ko)add('Talk','話す',()=>go(o,reachTo(o),()=>sayHello(o)))
  contextual(o,add)
  // Somebody's belongings can be petted and switched, but not erased.
  if(!loose(o))return
@@ -166,7 +167,7 @@ function things(o,add){
  if(kindOf(o)==='animal')add('Pet','なでる',near(()=>{
   o.joy=3;lose(o,'sad');o.dir=player.x<o.x?-1:1;did('Pet',player,null,o);warmTo(o)
  }))
- if(facts(o).has('human')&&!o.ko)add('Say hello','あいさつする',near(()=>{did('Say hello',player,null,o);say(player,'Hello!',1.6);later(1,()=>{if(objects.includes(o)){o.dir=Math.sign(player.x-o.x)||1;o.joy=2;if(facts(o).has('human'))say(o,'Hi!')}})}))
+ if(facts(o).has('human')&&!o.ko)add('Say hello','あいさつする',near(()=>{did('Say hello',player,null,o);say(player,'Hello!',1.6);later(1,()=>{if(objects.includes(o)){o.dir=Math.sign(player.x-o.x)||1;o.joy=2;if(facts(o).has('human'))catalog[o.name].hello?sayHello(o):say(o,'Hi!')}})}))
  if(facts(o).has('instrument'))add('Play music','演奏する',near(()=>{did('Play music',player,null,o);playInstrument(o)}))
  if(facts(o).has('switchable')&&!has(o,'broken'))add(o.off?'Turn on':'Turn off',o.off?'つける':'とめる',near(()=>{o.off=!o.off}))
 }
@@ -181,4 +182,10 @@ dialog.onclick=e=>{
  if(e.target!==dialog)return
  const r=dialog.getBoundingClientRect()
  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()
+}
+
+// Somebody with words of their own says them, in English with Japanese under it.
+function sayHello(o){
+ const [en,jp]=catalog[o.name].hello
+ o.dir=Math.sign(player.x-o.x)||1;o.joy=2;lines[en]??=jp;say(o,en,2.8)
 }

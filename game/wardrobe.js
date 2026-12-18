@@ -38,6 +38,8 @@ const clothes={
  vest(f='#4d8f86'){path([-22,-92,-11,-91,2,-66,1,-40,-25,-41],f,2.4);path([19,-90,14,-91,4,-66,5,-40,26,-44],f,2.4)},
  hivis(f='#ff9036'){clothes.vest(f);path([-23,-66,0,-66,1,-58,-24,-57],'#f7f2a0',0);path([5,-66,23,-67,24,-58,5,-58],'#f7f2a0',0);path([-18,-91,-12,-91,-12,-42,-18,-42],'#f7f2a0',0);path([14,-90,19,-90,20,-43,14,-42],'#f7f2a0',0);clothes.edges()},
  edges(){line([-22,-92,-11,-91,2,-66,1,-40,-25,-41,-22,-92],2.4);line([19,-90,14,-91,4,-66,5,-40,26,-44,19,-90],2.4)},
+ // a polo shirt: a short opening at the neck with two buttons
+ polo(f='#5b5e66'){line([2,-84,2,-60],2.4,f);for(const y of [-76,-66])oval(6,y,2.4,2.4,f,1.3)},
  buttoned(f=gold){for(const y of [-70,-60,-50])for(const x of [-6,9])oval(x,y,2.4,2.4,f,1.3)},
  cape(f=red){}, // drawn behind the body, see backs
  armour(f='#9fb2c0'){path([-18,-88,21,-88,24,-60,3,-46,-22,-59],f,2.8);line([2,-87,3,-48],2);oval(-19,-86,9,7,f,2.6);oval(22,-85,9,7,f,2.6)},
@@ -214,6 +216,8 @@ const hats={
 }
 const faces={
  santaBeard(f='#f7f4ee'){for(const [x,y] of [[-20,-14],[33,-14]])oval(x,y,5,3.6,'#f58982',0);cut('M-33 -24Q-36 10 -14 18Q4 28 22 18Q42 8 40 -22Q32 -10 20 -11Q4 -6 -8 -10Q-24 -10 -33 -24Z',f,2.8);cut('M4 -14Q-10 -20 -15 -7Q-4 -3 5 -8Q16 -3 25 -8Q20 -20 4 -14Z',f,2.4);cut('M0 2Q6 6 12 1',null,2.2)},
+ // square glasses with thick dark frames
+ specs(f='#22305a'){for(const x of [-9,25]){box(x-13,-37,26,19,'#ffffff40',4,0);box(x-13,-37,26,19,null,4,6.4);box(x-13,-37,26,19,null,4,3.4);c.strokeStyle=f;c.stroke()}line([4,-29,12,-29],4,f);line([-22,-31,-34,-33],4,f);line([38,-31,44,-33],4,f)},
  glasses(f){for(const x of [-8,26])box(x-12,-36,24,20,'#ffffff33',6,3);line([4,-27,14,-27])},
  roundGlasses(){for(const x of [-7,26])oval(x,-26,12,12,'#ffffff33',2.8);line([5,-27,14,-27],2.4)},
  moustache(f='#3b3342'){cut('M3 -18Q-9 -24 -13 -12Q-4 -13 5 -13Q16 -10 24 -14Q19 -24 8 -19Z',f,2)},

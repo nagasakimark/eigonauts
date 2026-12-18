@@ -170,8 +170,8 @@ canvas.onpointerup=e=>{
  }else if(drag.fresh&&!drag.moved){drag=null;settle();return}
  else if(!drag.moved){const o=drag.o;if(o.target&&gear.hand&&playing()){drag=null;go(o,620,()=>{if(gear.hand)throwAt(gear.hand,o,player)},false,'throw');return}menu(o)}
  else{
-  const [x,y]=pos(e)
-  dropAt(drag.o,x+cam,y+camY);return
+  const [x,y]=pos(e),{o,fresh}=drag
+  dropAt(o,x+cam,y+camY);if(fresh)arrived(o);return
  }
  drag=null
 }

@@ -18,12 +18,24 @@ function beginPlacing(o){
  placing={o,time:0};drag=dest=route=errand=null;keys={}
 }
 function endPlacing(){const o=placing?.o;placing=null;return o}
+// When something made has landed. Mark-sensei hands over a present with something in it, never the same twice running.
+let lastGift=null
+function arrived(o){
+ if(!catalog[o.name]?.gift)return
+ later(.8,()=>{
+  if(!objects.includes(o)||o.ko)return
+  sayHello(o)
+  const inside=['ball','teddy bear','cake','balloon','guitar','robot','kite','yo-yo','ice cream','crown','puppy','kitten','skateboard','rainbow','star','robot dog','drum','cookie','candy','watermelon'].filter(n=>catalog[n]&&n!==lastGift)
+  const pick=inside[Math.floor(Math.random()*inside.length)];lastGift=pick
+  const box=add('present',o.x+(o.dir||1)*70,o.y);box.room=room;box.holds=[pick];box.grounded=true;burst(box.x,box.y-40)
+ })
+}
 // Let go of it without choosing a place.
 function settle(){
  const o=endPlacing();if(!o)return
  const [x,y]=usualSpot()
  o.x=x;o.y=y;o.vy=0;burst(x,y);if(airborne(o))o.flight=null
- attempt(o)
+ attempt(o);arrived(o)
 }
 // What letting go here would do. null: it simply lands. An empty list over somebody: not possible.
 function resultAt(item,x,y){
