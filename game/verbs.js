@@ -363,11 +363,11 @@ function impact(item,o,by,way){
 // ---------- Small timers, effects and the sky
 let goingUp=null,timers=[],flash=0,pops=[],drops=[],rockets=[],bonks=[]
 const later=(seconds,run)=>timers.push({at:clock+seconds,run})
-function clearActions(){timers=[];deeds=[];pops=[];drops=[];rockets=[];bonks=[];flash=0;errand=null;goingUp=null;bouts=[];dug=[]}
+function clearActions(){wrath=null;timers=[];deeds=[];pops=[];drops=[];rockets=[];bonks=[];flash=0;errand=null;goingUp=null;bouts=[];dug=[]}
 function stepVerbs(list,dt){
  const due=timers.filter(t=>t.at<=clock)
  if(due.length){timers=timers.filter(t=>t.at>clock);for(const t of due)t.run()}
- flash=Math.max(0,flash-dt)
+ flash=Math.max(0,flash-dt);stepWrath(dt)
  for(const o of list){
   if(o.jolt)o.jolt=Math.max(0,o.jolt-dt)
   if(o.fall)o.fall.time+=dt
@@ -394,4 +394,5 @@ function drawEffects(){
  for(const p of pops)part(p.x,p.y,0,()=>{c.scale(1.6-p.time,1.6-p.time);c.globalAlpha=Math.min(1,p.time*4);crest(0,0,48,gold,12);label('Pop!',0,9,27)})
  for(const p of bonks)part(p.x,p.y-30*(.6-p.time),-.1,()=>{c.globalAlpha=Math.min(1,p.time*4);crest(0,0,p.wide?62:46,'#ffe27a',11);label(p.word,0,8,23)})
  for(const d of drops)oval(d.x,d.y,4,6,'#57bbeb',1.8)
+ drawWrath()
 }
