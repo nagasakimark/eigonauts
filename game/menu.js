@@ -64,6 +64,7 @@ Object.assign(icons,{
  Grow:'<path fill="#8bda4f" d="M18 18Q4 18 4 5q14 0 14 13ZM18 22Q32 22 32 9q-14 0-14 13Z"/><path d="M18 34V17" stroke-width="3.4"/>',
  Shoot:'<circle cx="18" cy="10" r="8" fill="#ff9f43"/><path d="M6 22h24l-5 12H11zm5 0 4 12m10-12-4 12" fill="none"/>',
  Draw:'<path fill="#3f7a5c" d="M3 5h30v22H3z"/><path d="M9 20q5-12 9-3t9-5" stroke="#fff" fill="none"/><path d="M8 27v6m20-6v6"/>',
+ 'Through the mirror':'<path fill="#c79a4f" d="M8 33Q4 16 9 7q9-7 18 0 5 9 1 26z"/><path fill="#6f90bd" d="M11 30Q8 17 12 10q6-5 12 0 4 7 1 20z"/><path d="M14 24l4-8m1 9 4-7" stroke="#fff" fill="none"/>',
  Cook:'<path fill="#69758c" d="M4 18h22q-1 11-11 11T4 18ZM26 20h8"/><path d="M10 13q-3-4 0-8m7 8q-3-4 0-8" fill="none"/>',
  Buy:'<circle cx="18" cy="18" r="14" fill="#ffe368"/><path d="m12 9 6 8 6-8M18 17v11M12 19h12m-12 4h12" fill="none"/>',
  Wish:'<path fill="#ffe368" d="m18 3 4 10 11 1-8 7 3 11-10-6-10 6 3-11-8-7 11-1z"/>',

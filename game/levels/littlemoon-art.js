@@ -34,7 +34,7 @@ Object.assign(roomArt,{50:littleTown,51:darkSide})
 // Night falls on the little moon while the aliens wait for light, and the far side is always dim.
 function moonNight(id,strength){
  c.save();c.fillStyle=`rgba(11,14,44,${strength})`;c.fillRect(-60,-400,widths[id]+120,H+600);c.restore()
- for(const a of objects)if(here(a)&&a!==player&&(lightThing(a,facts(a))||has(a,'glowing')||has(a,'bright'))){const r=150+40*Math.sin(clock*2+a.x);c.save();c.globalCompositeOperation='lighter';oval(a.x,a.y-rigHeight(a)*size(a)*.5,r,r*.8,'#fff3b02a',0);oval(a.x,a.y-rigHeight(a)*size(a)*.5,r*.55,r*.45,'#fff3b036',0);c.restore()}
+ for(const a of objects)if(here(a)&&a!==player&&(lightThing(a,facts(a))||has(a,'glowing')||has(a,'bright'))){const r=170+30*Math.sin(clock*2+a.x),y=a.y-rigHeight(a)*size(a)*.5,g=c.createRadialGradient?.(a.x,y,0,a.x,y,r);if(!g)continue;g.addColorStop(0,'rgba(255,240,180,.38)');g.addColorStop(.45,'rgba(255,236,170,.14)');g.addColorStop(1,'rgba(255,236,170,0)');c.save();c.globalCompositeOperation='lighter';c.fillStyle=g;c.fillRect(a.x-r,y-r,r*2,r*2);c.restore()}
 }
 const moonSky=(top,mid,low)=>farView({up:170,sky:[top,mid,low],clouds:0,high:w=>{starField(w,560,240,-170);earthBall(w*.36,90,96)},ridges:[[440,'#7b84aa',1,46],[500,'#959dc0',2.4,32]]})
 roomLooks[50]={back:moonSky('#0f1238','#1f2460','#3a3f86'),
