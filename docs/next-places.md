@@ -276,3 +276,24 @@ One commit for each place, as before.
 ## One rule to relax
 
 Until now, no two people in the whole game could look the same. The game is nearly out of people who have not been used. From here, the same kind of person may ask for something in two *different* places, but never twice in one place.
+
+# Built (December 2026)
+
+All nine places are in the game, each with two missions, eight small requests, a map place and tests in `tests/levels/`.
+The new pieces, each usable by any later level:
+
+| Piece | Where | How a level uses it |
+|---|---|---|
+| Orders | level files | `goal:{count, score}` judged by what things are |
+| Keeping what was made | `game/save.js` | a room with `keeps:N` remembers the last N things students made there |
+| The mirror | `game/mirror.js` | a place `{is:'mirror'}`; "Through the mirror" makes the opposite |
+| Trading | `game/trading.js` | `goal:trades(who,test)`, `finish:handOver(goods,who)`, goods `offstage` in the cast |
+| Steps in another room | `game/quests.js` | a step with `at:'castKey'` is checked where that cast member is |
+| Under water | `game/water.js` | a room with `underwater:true`; things sink or rise by what they are |
+| Wind | `game/wind.js` | a room with `wind:1` or `-1`; `breeze[room]` can be turned |
+| Trains | `game/trains.js` | a room with `train:{y,len,stops,speed}`; a moving deck that carries things |
+| Then and now | `game/time.js` | a room with `past:<room>`; the past room `keeps`; things come back aged |
+| A hero | `game/levels/library.js` | whatever is put on the stand comes alive and follows |
+
+Left out on purpose, to keep the levels simple: naming the moon, the round-the-moon throw, the "have a go" games
+(Bubble race, Glide, Market day, Word chain, Opposite!, Full train), the ticket for yesterday and the snake that dances.
