@@ -39,6 +39,7 @@ function level(id,l){
   if(r.gravity)pull[n]=r.gravity
   if(r.keeps)keeps[n]=r.keeps
   if(r.underwater)underwater[n]=true
+  if(r.wind)breeze[n]=r.wind
   if(r.ladders)for(const [x,top,bottom] of r.ladders)(roomLooks.ladders??=[]).push({room:+n,left:x-40,right:x+40,top,bottom,x})
  }
 }

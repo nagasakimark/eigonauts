@@ -10,7 +10,7 @@ const mapPlaces=[
  {id:'farm',needs:14,land:0,part:0,x:330,y:250,up:112},{id:'lane',needs:6,land:0,part:-1,x:576,y:246,up:124},{id:'school',needs:0,land:0,part:-1,x:560,y:526,up:158},{id:'park',needs:3,land:0,part:-1,x:772,y:330,up:128},{id:'arcade',needs:10,land:0,part:-1,x:812,y:570,up:118},
  {id:'junction',needs:19,land:0,part:2,x:986,y:262,up:150},{id:'museum',needs:24,land:0,part:2,x:1204,y:262,up:124},{id:'market',needs:30,land:0,part:2,x:1000,y:478,up:124},{id:'buttonworks',needs:36,land:0,part:2,x:1222,y:540,up:138},{id:'beach',needs:42,land:0,part:3,x:1452,y:470,up:168,badge:52},
  {id:'ferns',needs:49,land:1,part:-1,x:1842,y:520,up:150},{id:'spring',needs:60,land:1,part:0,x:1830,y:210,up:150},{id:'slopes',needs:56,land:1,part:0,x:2010,y:282,up:160},{id:'caverns',needs:63,land:1,part:2,x:2110,y:540,up:118},{id:'hotel',needs:77,land:1,part:1,x:2452,y:284,up:176},{id:'canyon',needs:70,land:1,part:3,x:2432,y:540,up:142},
- {id:'skyport',needs:85,x:2872,y:270,up:150},{id:'orbit',needs:93,land:2,part:-1,x:3130,y:560,up:186,badge:88},{id:'littlemoon',needs:99,x:3268,y:290,up:160},{id:'mirror',needs:104,land:3,part:-1,x:2812,y:500,up:140},{id:'bazaar',needs:109,land:5,part:-1,x:1510,y:206,up:150},{id:'reef',needs:114,x:2690,y:650,up:34,badge:150}
+ {id:'skyport',needs:85,x:2872,y:270,up:150},{id:'orbit',needs:93,land:2,part:-1,x:3130,y:560,up:186,badge:88},{id:'littlemoon',needs:99,x:3268,y:290,up:160},{id:'mirror',needs:104,land:3,part:-1,x:2812,y:500,up:140},{id:'bazaar',needs:109,land:5,part:-1,x:1510,y:206,up:150},{id:'reef',needs:114,x:2690,y:650,up:34,badge:150},{id:'orchestra',needs:118,x:3060,y:186,up:96,badge:126}
 ]
 for(const p of mapPlaces)if(areas[p.id]){p.name=areas[p.id].name;p.jp=areas[p.id].jp}
 // ---------- Solid shapes. a runs up to the left, b runs up to the right and z is height, all from the corner that is nearest to us.
@@ -198,6 +198,13 @@ const mapArt={
   for(const [x,y,k] of [[-66,10,.8],[70,14,.86],[0,10,1.1]])puffCloud(x,y,k)
   part(-34,-16,0,()=>{path([-18,4,-13,-70,13,-70,18,4],cream,3.4);path([-26,-72,-20,-100,20,-100,26,-72],'#8fd8ea',3.2);line([-7,-72,-5,-100],2.4);line([8,-72,6,-100],2.4);path([-30,-100,0,-118,30,-100],red,3.2);line([0,-118,0,-134],3)})
   part(40,-18,0,()=>c.scale(.42,.42)||jetPlane(0,0,1));for(const [x,y,k] of [[-40,24,.62],[44,26,.66],[100,20,.42],[-100,20,.42]])puffCloud(x,y,k)
+ },
+ orchestra(){
+  // two small cloud islands with singing pipes and a weathercock
+  for(const [x,y,k] of [[-44,0,.62],[48,-24,.5]])puffCloud(x,y,k)
+  for(const [x,h] of [[-62,44],[-46,58],[-30,40]])part(x,-8,0,()=>{path([-6,0,-5,-h,5,-h,6,0],'#e8b84a',2.6);oval(0,-h,6,3,'#c28f2c',2)})
+  part(52,-34,0,()=>{line([0,0,0,-40],2.6,'#8a6a9a');cut('M-12 -40Q-4 -50 6 -48L10 -54L12 -46Q18 -42 14 -38Q0 -36 -12 -40Z','#e5594a',2.2)})
+  for(let i=0;i<3;i++)line([-100+i*12,-60-i*14,-70+i*12,-64-i*14],2.4,'#ffffffcc')
  },
  reef(){
   // coral under the water, a little wooden pier and a diving flag

@@ -46,6 +46,7 @@ function physics(list,dt){
    if(o.x===55||o.x===widths[room]-55)o.vx*=-.4
   }
   const prev=o.y
+  if(breeze[room])blow(o,dt)
   if(underwater[room]&&o!==player)swim(o,dt)
   else{o.vy+=dt*1610*(pull[room]||1);o.y+=o.vy*dt;o.grounded=false}
   let ground=floorAt(o,prev,list)
