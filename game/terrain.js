@@ -41,6 +41,7 @@ function level(id,l){
   if(r.underwater)underwater[n]=true
   if(r.wind)breeze[n]=r.wind
   if(r.train)makeTrain(n,r.train)
+  if(r.past!=null)pastOf[n]=r.past
   if(r.ladders)for(const [x,top,bottom] of r.ladders)(roomLooks.ladders??=[]).push({room:+n,left:x-40,right:x+40,top,bottom,x})
  }
 }

@@ -53,7 +53,7 @@ function goDoor(exit=exits.find(e=>e.from===room)){
  cancelPointer()
  detach('ride')
  const party=[...new Set([...followers(),...comrades()])]
- room=exit.to;player.room=room;returnAway(room);errand=null;goingUp=null;timers=[];bouts=[]
+ room=exit.to;player.room=room;returnAway(room);agePast();errand=null;goingUp=null;timers=[];bouts=[]
  player.x=exit.arrival+(exit.arrival<widths[room]/2?90:-95)
  const way=exits.find(e=>e.from===exit.to&&e.x===exit.arrival&&e.to===exit.from)
  player.y=groundAt(player.x)-(way?.up||0);player.vy=0;player.flight=null;camY=aimCamY()
