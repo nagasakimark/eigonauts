@@ -29,7 +29,7 @@ function cliff(o,to){
 let camY=0
 const aimCamY=()=>clamp(player.y-455,-(rise[room]||0),0)
 // ---------- Levels. One file each in game/levels: the rooms, the doors, who is there and what they need. The pictures are in a second file.
-const levels=[],roomLooks={},pull={} // pull: how strong the ground pulls, 1 unless a room says gravity
+const levels=[],roomLooks={},pull={},keeps={} // pull: how strong the ground pulls, 1 unless a room says gravity. keeps: how many made things a room remembers
 function level(id,l){
  levels.push({id,...l})
  for(const [n,r] of Object.entries(l.rooms)){
@@ -37,6 +37,7 @@ function level(id,l){
   if(r.ledges)ledges[n]=r.ledges
   if(r.rise)rise[n]=r.rise
   if(r.gravity)pull[n]=r.gravity
+  if(r.keeps)keeps[n]=r.keeps
   if(r.ladders)for(const [x,top,bottom] of r.ladders)(roomLooks.ladders??=[]).push({room:+n,left:x-40,right:x+40,top,bottom,x})
  }
 }

@@ -10,7 +10,7 @@ const mapPlaces=[
  {id:'farm',needs:14,land:0,part:0,x:330,y:250,up:112},{id:'lane',needs:6,land:0,part:-1,x:576,y:246,up:124},{id:'school',needs:0,land:0,part:-1,x:560,y:526,up:158},{id:'park',needs:3,land:0,part:-1,x:772,y:330,up:128},{id:'arcade',needs:10,land:0,part:-1,x:812,y:570,up:118},
  {id:'junction',needs:19,land:0,part:2,x:986,y:262,up:150},{id:'museum',needs:24,land:0,part:2,x:1204,y:262,up:124},{id:'market',needs:30,land:0,part:2,x:1000,y:478,up:124},{id:'buttonworks',needs:36,land:0,part:2,x:1222,y:540,up:138},{id:'beach',needs:42,land:0,part:3,x:1452,y:470,up:168,badge:52},
  {id:'ferns',needs:49,land:1,part:-1,x:1842,y:520,up:150},{id:'spring',needs:60,land:1,part:0,x:1830,y:210,up:150},{id:'slopes',needs:56,land:1,part:0,x:2010,y:282,up:160},{id:'caverns',needs:63,land:1,part:2,x:2110,y:540,up:118},{id:'hotel',needs:77,land:1,part:1,x:2452,y:284,up:176},{id:'canyon',needs:70,land:1,part:3,x:2432,y:540,up:142},
- {id:'skyport',needs:85,x:2872,y:270,up:150},{id:'orbit',needs:93,land:2,part:-1,x:3130,y:560,up:186,badge:88}
+ {id:'skyport',needs:85,x:2872,y:270,up:150},{id:'orbit',needs:93,land:2,part:-1,x:3130,y:560,up:186,badge:88},{id:'littlemoon',needs:99,x:3268,y:290,up:160}
 ]
 for(const p of mapPlaces)if(areas[p.id]){p.name=areas[p.id].name;p.jp=areas[p.id].jp}
 // ---------- Solid shapes. a runs up to the left, b runs up to the right and z is height, all from the corner that is nearest to us.
@@ -199,6 +199,13 @@ const mapArt={
   part(-34,-16,0,()=>{path([-18,4,-13,-70,13,-70,18,4],cream,3.4);path([-26,-72,-20,-100,20,-100,26,-72],'#8fd8ea',3.2);line([-7,-72,-5,-100],2.4);line([8,-72,6,-100],2.4);path([-30,-100,0,-118,30,-100],red,3.2);line([0,-118,0,-134],3)})
   part(40,-18,0,()=>c.scale(.42,.42)||jetPlane(0,0,1));for(const [x,y,k] of [[-40,24,.62],[44,26,.66],[100,20,.42],[-100,20,.42]])puffCloud(x,y,k)
  },
+ littlemoon(){
+  // a small grey moon floating in space, with the aliens' rocket and a little flag
+  oval(0,-46,64,64,'#2a2f5a22',0);oval(0,-50,58,58,'#c9cede',3.6)
+  c.save();c.beginPath();c.arc(0,-50,56,0,7);c.clip();oval(22,-28,58,58,'#aab1c8',0);for(const [x,y,r] of [[-24,-70,11],[16,-78,7],[-6,-36,14],[28,-46,8],[-34,-30,6]]){oval(x,y,r,r*.8,'#8b93ae',2.2);oval(x+1,y+1.5,r*.7,r*.5,'#7a82a0',0)}c.restore()
+  part(-8,-104,0,()=>{path([-12,2,-8,-12,-4,2],'#7fd07a',2.4);path([12,2,8,-12,4,2],'#7fd07a',2.4);cut('M-8 0Q-12 -34 0 -52Q12 -34 8 0Z','#f3efe4',3);oval(0,-24,4,4,'#8fd0ea',2)})
+  part(26,-100,.1,()=>{line([0,4,0,-34],2.6);path([1,-34,20,-30,1,-22],'#c79fff',2.2)})
+ },
  orbit(){
   yard(70,70,'#b9c2d8',26);cut('M-92 -22Q-92 -78 -46 -80Q0 -78 0 -22Q-46 0 -92 -22Z','#bfe6f2',3.4);line([-46,-80,-46,-12],2.4);cut('M-90 -44Q-46 -28 -2 -44',null,2.4);path([-94,-22,-92,-12,-46,6,0,-12,2,-22,-46,-4],'#8fa0c0',3)
   part(48,-14,0,()=>{path([-40,10,-22,-34,-18,8],red,3.2);path([40,10,22,-34,18,8],red,3.2);cut('M-24 4Q-38 -84 0 -146Q38 -84 24 4Z',cream,3.6);cut('M-19 -104Q-12 -128 0 -146Q12 -128 19 -104Z',red,3);oval(0,-74,13,13,'#8fd0ea',3.4);path([-26,-28,26,-28,26,-18,-26,-18],red,2.6);path([-12,4,12,4,8,14,-8,14],'#5a4a52',2.6)})
@@ -249,7 +256,7 @@ function paintMap(open){
  land([[2960,560],[3010,500],[3120,476],[3240,494],[3310,560],[3270,620],[3140,644],[3010,622]],'#c3d98a',[],['#8f86a0','#746b88']);road('M3052 590Q3140 618 3236 586','#e8ecf4','#8f9ab4')
  land([[2752,470],[2800,444],[2860,458],[2872,492],[2820,512],[2764,502]],'#a9d66e',[],undefined,20);tree(2796,486,.16);tree(2828,490,.2)
  land([[52,140],[84,124],[120,136],[118,160],[78,168]],'#a9d66e',[],undefined,16);land([[1440,160],[1500,132],[1566,150],[1572,188],[1506,204],[1450,192]],'#a9d66e',[],undefined,20);tree(1490,180,.18);tree(1530,182,.22)
- land([[3210,200],[3262,178],[3322,196],[3318,232],[3250,240]],'#f3dc98',[],undefined,18);palm(3262,226,.34,1);palm(3290,230,.28,-1)
+ // the far corner of the sea belongs to the Little Moon
  trail('M2690 500Q2760 560 2960 570','#ffffff');trail('M2650 250Q2720 190 2780 220','#ffffff')
  // What grows between the places
  tufts(210,200,220,320,10,'#a3b04a');tufts(470,160,400,440,24,'#6fab48');tufts(920,130,380,470,18,'#86a878');tufts(1700,400,260,220,12,'#5f9a48')

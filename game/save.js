@@ -6,7 +6,7 @@ let resetting=false
 const firstQuests=['kite','snack','cool','dance','red-flower','bag','duet','band','grow','flyer','fix','melt','fruit','drink','bounce','ride','colours','sizes']
 const firstBadges={3:'music',4:'garden'}
 // Progress this version does not recognise. It is kept and written back untouched.
-let unknown={stars:[],badges:[],words:[],missions:{},used:{}}
+let unknown={stars:[],badges:[],words:[],missions:{},used:{},kept:{}}
 const knownWord=w=>!!catalog[w]||axes.has(w)
 const knownBadge=id=>Object.values(activities).some(a=>a.id===id)
 function snapshotWorld(){
@@ -14,14 +14,37 @@ function snapshotWorld(){
   stars:[...friends.filter(o=>o.star).map(o=>o.id),...unknown.stars],
   badges:[...badges,...unknown.badges],words:[...discovered,...unknown.words],
   // How far each mission is, and the words that earned each star.
-  missions:{...unknown.missions,...missionsNow()},used:{...unknown.used,...usedWords}}
+  missions:{...unknown.missions,...missionsNow()},used:{...unknown.used,...usedWords},
+  // What students made in a room that keeps things (a room's keeps), newest last.
+  kept:{...unknown.kept,...keptNow()}}
 }
+function keptNow(){
+ const out={}
+ for(const [n,most] of Object.entries(keeps)){
+  const list=objects.filter(o=>o.byStudent&&o.room===+n&&!o.away&&!o.gone&&catalog[o.name]).sort((a,b)=>(a.madeAt||0)-(b.madeAt||0))
+  if(list.length)out[n]=list.slice(-most).map(o=>({name:o.name,mods:[...o.mods],x:Math.round(o.x),y:Math.round(o.y),dir:o.dir||1}))
+  else if(schoolSave?.kept?.[n]&&!areaOf(+n).rooms[room])out[n]=schoolSave.kept[n]
+ }
+ return out
+}
+// Put back what a room kept. Each thing is made again where it was left.
+function restoreKept(kept){
+ for(const [n,list] of Object.entries(kept||{})){
+  if(!keeps[n]||!Array.isArray(list))continue
+  list.slice(-keeps[n]).forEach((e,i)=>{
+   if(!e||!catalog[e.name]||!Number.isFinite(e.x)||!Number.isFinite(e.y))return
+   const mods=names(Array.isArray(e.mods)?e.mods:[])
+   const o=add(e.name,clamp(e.x,40,(widths[n]||W)-40),e.y,mods);Object.assign(o,{room:+n,byStudent:true,madeAt:-1000+i,written:[...mods],dir:e.dir===-1?-1:1,grounded:false})
+  })
+ }
+}
+
 // Turn any older save into the current shape. Returns null if it is not a save.
 function upgradeSave(data){
  if(!data||typeof data!=='object')return null
  const table=(t,ok)=>Object.fromEntries(Object.entries(t&&typeof t==='object'&&!Array.isArray(t)?t:{}).filter(([,v])=>ok(v)))
  const names=list=>Array.isArray(list)?list.filter(s=>typeof s==='string'):[]
- if(data.version>=3)return Array.isArray(data.stars)?{room:data.room,stars:names(data.stars),badges:names(data.badges),words:names(data.words),missions:table(data.missions,m=>m&&Number.isInteger(m.step)&&m.step>=0),used:table(data.used,Array.isArray)}:null
+ if(data.version>=3)return Array.isArray(data.stars)?{room:data.room,stars:names(data.stars),badges:names(data.badges),words:names(data.words),missions:table(data.missions,m=>m&&Number.isInteger(m.step)&&m.step>=0),used:table(data.used,Array.isArray),kept:table(data.kept,Array.isArray)}:null
  const flags=data.version===1?data.friends?.map?.(r=>r?.done===true):data.version===2?data.stars:null
  if(!Array.isArray(flags)||!flags.length||flags.length>firstQuests.length||flags.some(b=>typeof b!=='boolean'))return null
  return {room:data.room,stars:firstQuests.filter((id,i)=>flags[i]),
@@ -45,6 +68,7 @@ function restoreWorld(saved){
  for(const [id,o] of Object.entries(belongings))reset(o,initialThings[id])
  objects=[player,...friends,...Object.values(belongings)]
  clearActions()
+ restoreKept(data.kept)
  for(const o of friends)restoreMission(o,data.missions?.[o.id])
  Object.assign(player,{room,x:room===areaOf(room).start?areaOf(room).x:220,y:floor,dir:1,mods:[],vx:0,vy:0,grounded:true,flight:null})
  freshSpots();placing=null
@@ -56,7 +80,7 @@ function restoreWorld(saved){
  for(const k in usedWords)delete usedWords[k]
  for(const [id,list] of Object.entries(data.used||{}))if(questBy[id])usedWords[id]=names(list)
  usedVersion++
- unknown={missions:others(data.missions),used:others(data.used),stars:data.stars.filter(id=>!questBy[id]),badges:data.badges.filter(id=>!knownBadge(id)),words:data.words.filter(w=>!knownWord(w))}
+ unknown={missions:others(data.missions),used:others(data.used),stars:data.stars.filter(id=>!questBy[id]),badges:data.badges.filter(id=>!knownBadge(id)),kept:Object.fromEntries(Object.entries(data.kept||{}).filter(([n])=>!keeps[n])),words:data.words.filter(w=>!knownWord(w))}
  return true
 }
 const names=list=>list.filter(s=>typeof s==='string')
@@ -74,7 +98,7 @@ try{
  const main=upgradeSave(data),early=upgradeSave(flags)
  if(main||early){
   restoreWorld({version:3,room:main?.room,missions:main?.missions,used:main?.used,badges:main?.badges||[],words:main?.words||[],
-   stars:[...new Set([...main?.stars||[],...early?.stars||[]])]})
+   kept:main?.kept,stars:[...new Set([...main?.stars||[],...early?.stars||[]])]})
   localStorage[saveKey]=JSON.stringify(snapshotWorld())
   localStorage.removeItem('eigoSchool')
  }
