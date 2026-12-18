@@ -79,6 +79,7 @@ function update(dt){
  stepVerbs(local,dt)
  local=objects.filter(here)
  stepHeights(local,dt)
+ stepTrains(dt)
  physics(local,dt)
  for(const o of local)if(o.ko)stepKnocked(o,dt)
  stepBouts(dt)

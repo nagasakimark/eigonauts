@@ -10,7 +10,7 @@ const mapPlaces=[
  {id:'farm',needs:14,land:0,part:0,x:330,y:250,up:112},{id:'lane',needs:6,land:0,part:-1,x:576,y:246,up:124},{id:'school',needs:0,land:0,part:-1,x:560,y:526,up:158},{id:'park',needs:3,land:0,part:-1,x:772,y:330,up:128},{id:'arcade',needs:10,land:0,part:-1,x:812,y:570,up:118},
  {id:'junction',needs:19,land:0,part:2,x:986,y:262,up:150},{id:'museum',needs:24,land:0,part:2,x:1204,y:262,up:124},{id:'market',needs:30,land:0,part:2,x:1000,y:478,up:124},{id:'buttonworks',needs:36,land:0,part:2,x:1222,y:540,up:138},{id:'beach',needs:42,land:0,part:3,x:1452,y:470,up:168,badge:52},
  {id:'ferns',needs:49,land:1,part:-1,x:1842,y:520,up:150},{id:'spring',needs:60,land:1,part:0,x:1830,y:210,up:150},{id:'slopes',needs:56,land:1,part:0,x:2010,y:282,up:160},{id:'caverns',needs:63,land:1,part:2,x:2110,y:540,up:118},{id:'hotel',needs:77,land:1,part:1,x:2452,y:284,up:176},{id:'canyon',needs:70,land:1,part:3,x:2432,y:540,up:142},
- {id:'skyport',needs:85,x:2872,y:270,up:150},{id:'orbit',needs:93,land:2,part:-1,x:3130,y:560,up:186,badge:88},{id:'littlemoon',needs:99,x:3268,y:290,up:160},{id:'mirror',needs:104,land:3,part:-1,x:2812,y:500,up:140},{id:'bazaar',needs:109,land:5,part:-1,x:1510,y:206,up:150},{id:'reef',needs:114,x:2690,y:650,up:34,badge:150},{id:'orchestra',needs:118,x:3060,y:186,up:96,badge:126}
+ {id:'skyport',needs:85,x:2872,y:270,up:150},{id:'orbit',needs:93,land:2,part:-1,x:3130,y:560,up:186,badge:88},{id:'littlemoon',needs:99,x:3268,y:290,up:160},{id:'mirror',needs:104,land:3,part:-1,x:2812,y:500,up:140},{id:'bazaar',needs:109,land:5,part:-1,x:1510,y:206,up:150},{id:'reef',needs:114,x:2690,y:650,up:34,badge:150},{id:'orchestra',needs:118,x:3060,y:186,up:96,badge:126},{id:'railway',needs:122,land:4,part:-1,x:88,y:178,up:84,badge:96}
 ]
 for(const p of mapPlaces)if(areas[p.id]){p.name=areas[p.id].name;p.jp=areas[p.id].jp}
 // ---------- Solid shapes. a runs up to the left, b runs up to the right and z is height, all from the corner that is nearest to us.
@@ -199,6 +199,12 @@ const mapArt={
   part(-34,-16,0,()=>{path([-18,4,-13,-70,13,-70,18,4],cream,3.4);path([-26,-72,-20,-100,20,-100,26,-72],'#8fd8ea',3.2);line([-7,-72,-5,-100],2.4);line([8,-72,6,-100],2.4);path([-30,-100,0,-118,30,-100],red,3.2);line([0,-118,0,-134],3)})
   part(40,-18,0,()=>c.scale(.42,.42)||jetPlane(0,0,1));for(const [x,y,k] of [[-40,24,.62],[44,26,.66],[100,20,.42],[-100,20,.42]])puffCloud(x,y,k)
  },
+ railway(){
+  // a little green island with rails, a station and a red engine
+  flat4('#c9a77a',2.4,[-6,-60,0],[6,-60,0],[6,60,0],[-6,60,0]);for(let b=-54;b<60;b+=14)line([...at(-8,b,1),...at(8,b,1)],2,'#8f5a3c')
+  block([18,-40,0],[26,22,22],['#fff3dc','#e9dcc2',null]);ridge([18,-40,22],[26,22,12],['#57b7dd','#fff3dc'])
+  part(...at(0,22,0),0,()=>{path([-14,0,-14,-14,8,-16,10,-26,20,-26,20,0],'#e5594a',2.6);oval(-8,2,4,4,'#3a3046',2);oval(12,2,4,4,'#3a3046',2);oval(14,-34,5,4,'#ffffffaa',0)})
+ },
  orchestra(){
   // two small cloud islands with singing pipes and a weathercock
   for(const [x,y,k] of [[-44,0,.62],[48,-24,.5]])puffCloud(x,y,k)
@@ -285,7 +291,7 @@ function paintMap(open){
  land([[2960,560],[3010,500],[3120,476],[3240,494],[3310,560],[3270,620],[3140,644],[3010,622]],'#c3d98a',[],['#8f86a0','#746b88']);road('M3052 590Q3140 618 3236 586','#e8ecf4','#8f9ab4')
  // Mirror Cave's own little rock in the sea (lands[3])
  land([[2730,472],[2794,436],[2872,450],[2892,494],[2834,524],[2750,512]],'#a9b6cc',[],['#7b88a6','#636f8e'],22)
- land([[52,140],[84,124],[120,136],[118,160],[78,168]],'#a9d66e',[],undefined,16);
+ land([[14,156],[78,112],[156,126],[162,174],[94,198],[24,188]],'#a9d66e',[],undefined,18); // Picnic Railway (lands[4])
  // the Bazaar's sandy island (lands[5])
  land([[1424,168],[1494,128],[1580,146],[1596,196],[1512,218],[1436,204]],'#f2d79e',[],['#c99a6a','#a97a52'],22)
  // the far corner of the sea belongs to the Little Moon

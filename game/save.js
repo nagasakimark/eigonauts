@@ -68,7 +68,7 @@ function restoreWorld(saved){
  for(const [id,o] of Object.entries(belongings))reset(o,initialThings[id])
  objects=[player,...friends,...Object.values(belongings)]
  clearActions()
- restoreKept(data.kept)
+ restoreKept(data.kept);resetTrains()
  for(const o of friends)restoreMission(o,data.missions?.[o.id])
  Object.assign(player,{room,x:room===areaOf(room).start?areaOf(room).x:220,y:floor,dir:1,mods:[],vx:0,vy:0,grounded:true,flight:null})
  freshSpots();placing=null
