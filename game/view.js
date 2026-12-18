@@ -73,7 +73,7 @@ let saveAt=0,previewAt=0
 function frame(now){
  const dt=Math.min(.035,(now-last)/1000)
  if(!asked&&scene==='title'&&!dialog.open){asked=true;chooseAvatar()}
- if(!dialog.open){update(dt);render()}
+ if(!dialog.open){update(dt);render();speedFrame((now-last)/1000)}
  // The world waits behind the menu, but everybody in it keeps breathing.
  else if(dialog.className==='picking'){clock+=dt;render();if(now>previewAt){previewAt=now+50;portrait(selected)}}
  else if(dialog.className==='avatars'||dialog.className==='stars'){clock+=dt;if(now>previewAt){previewAt=now+33;dialog.className==='stars'?starFrame():avatarFrame()}}

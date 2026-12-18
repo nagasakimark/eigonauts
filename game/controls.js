@@ -230,6 +230,7 @@ window.onkeydown=e=>{
  if(e.key==='n'){e.preventDefault();notebook()}
  if(e.key==='b'){e.preventDefault();dictionary()}
  if(e.key==='h')help()
+ if(e.key==='t'&&teacherMode)teacherTools()
  if(e.key===',')settings()
  if(e.key==='j'&&scene==='school')starBook()
  if(e.key==='e'){

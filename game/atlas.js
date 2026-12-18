@@ -330,7 +330,7 @@ function paintMap(open){
 const doneAt=p=>p.id==='lesson'?taught:starsIn(areas[p.id])===friendsOf(areas[p.id]).length
 const allStars=()=>friends.filter(o=>o.star).length
 // Stars that somebody already has in a place keep it open, whatever the numbers above say later.
-const openAt=p=>p.id==='lesson'||taught&&(allStars()>=p.needs||starsIn(areas[p.id])>0)
+const openAt=p=>p.id==='lesson'||teacherMode||taught&&(allStars()>=p.needs||starsIn(areas[p.id])>0)
 const openIds=()=>new Set(mapPlaces.filter(openAt).map(p=>p.id))
 const shownOpen=p=>openAt(p)&&!(reveal?.fresh.includes(p)&&clock<reveal.at)
 function mapBadge(p){

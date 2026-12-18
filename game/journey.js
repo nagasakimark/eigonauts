@@ -3,7 +3,7 @@ const tutorialKey='eigonauts.lesson.dance.1'
 let sandboxActive=false
 let mapNote='',noteUntil=0,mapHere=null // mapHere: the place the student was in last
 let scene='school',taught=false,schoolSave,step=0,pupil,puppy,meadowLayer,treeLayer,lessonStart=0
-try{taught=localStorage[tutorialKey]==='yes'}catch{}
+try{taught=teacherMode||localStorage[tutorialKey]==='yes'}catch{}
 const inLesson=()=>scene==='lesson'
 function resetInput(){
  keys={};selected=dest=route=drag=focusNPC=null;particles=[];hint=stamp=0

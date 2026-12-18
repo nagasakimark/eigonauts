@@ -1,6 +1,6 @@
 // Only achievements survive a visit. Stars and badges are stored by name, so adding, moving or
 // removing a quest never touches what a student already earned.
-const saveKey='eigonauts.world.1'
+const saveKey=teacherMode?'eigonauts.teacher.1':'eigonauts.world.1' // teacher mode keeps its own save
 let resetting=false
 // The order of the first 18 quests, for saves made before version 3. Never edit this list.
 const firstQuests=['kite','snack','cool','dance','red-flower','bag','duet','band','grow','flyer','fix','melt','fruit','drink','bounce','ride','colours','sizes']
@@ -92,7 +92,7 @@ function saveWorld(){
 }
 try{
  const read=key=>{try{return JSON.parse(localStorage[key]||'null')}catch{return null}}
- const data=read(saveKey),oldest=read('eigoSchool')
+ const data=read(saveKey),oldest=teacherMode?null:read('eigoSchool')
  // The first release stored a bare list of flags. It can still hold stars that a later save lost.
  const flags=Array.isArray(oldest)?{version:2,stars:oldest.map(b=>b===true)}:null
  const main=upgradeSave(data),early=upgradeSave(flags)
