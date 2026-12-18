@@ -463,7 +463,7 @@ words('Home','thing',{
   color:'#4f8fd8',height:84,width:48,draw(o,t,f){
   cut('M-36 -28Q-42 -82 0 -82Q42 -82 36 -28',null,12);cut('M-36 -28Q-42 -82 0 -82Q42 -82 36 -28',null,5.6,f);for(const i of [-1,1]){oval(i*36,-24,13,22,f);oval(i*33,-24,6,14,'#3a3f5c',2)}
  }},
- 'teddy bear':{jp:'くまのぬいぐるみ',aka:['stuffed animal','plushie','stuffed bear'],made:'fabric',fits:['companion','warming','fun'],is:['brown','cute'],kg:0.3,does:['toy','party'],
+ 'teddy bear':{jp:'くまのぬいぐるみ',aka:['stuffed animal','plushie','stuffed bear'],made:'fabric',fits:['companion','warming','fun'],is:['brown','cute','soft'],kg:0.3,does:['toy','party'],
   color:'#c98a52',height:98,width:42,draw(o,t,f){
   for(const i of [-1,1]){oval(i*25,-10,14,12,f);oval(i*27,-9,7,6.4,'#f0d0a0',1.8);oval(i*28,-40,10,14,f,3.6,-i*.6);oval(i*21,-86,11,11,f);oval(i*21,-86,5,5,'#f0d0a0',0)}
   oval(0,-28,25,25,f);oval(0,-26,14,15,'#f0d0a0',0);oval(0,-66,29,26,f);oval(0,-58,13,10,'#f0d0a0',2.4);path([-5,-65,5,-65,0,-59],ink,0);line([0,-60,0,-55],2);for(const x of [-12,12])oval(x,-70,3,3.6,ink,0);path([0,-42,-15,-50,-14,-35],red,2.4);path([0,-42,15,-50,14,-35],red,2.4);oval(0,-42,4,4,red,2)

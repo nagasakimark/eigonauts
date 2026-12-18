@@ -181,6 +181,8 @@ const friends=[],friend={}
 // Things and animals that belong to a request. prop is stored under the id, and each one of cast under id/name.
 const belongings={},casts={}
 const castOf=o=>casts[o.id]||{}
+// A step with at:'key' is answered where that cast member is, so a trade in the next street counts.
+const stepAway=o=>{const k=!o.done&&nowOf(o)?.at,a=k&&castOf(o)[k];return !!a&&here(a)}
 const propOf=o=>belongings[o.id]
 // How everybody looked before anything happened. Saves and "Try again" go back to this.
 const initialFriends=[],initialThings={}
@@ -194,7 +196,7 @@ function enlistActor(q){
 function enlistThings(q){
  const mine=casts[q.id]={}
  for(const [key,p] of [...q.prop?[['',q.prop]]:[],...Object.entries(q.cast||{})]){
-  const {name,x=q.x,y=groundAt(x,q.room),mods=[],free,up,...rest}=p,id=key?q.id+'/'+key:q.id
+  const {name,x=q.x,y=groundAt(x,p.room??q.room),mods=[],free,up,...rest}=p,id=key?q.id+'/'+key:q.id
   const o=Object.assign(add(name,x,y,[...mods]),{room:q.room,...rest,part:q.id,bag:!free})
   if(up){const on=mine[up.on];o.perch=on?{on,is:on.name,dx:up.dx||0,h:up.h||.7}:{x,y};if(on)o.x=on.x+(up.dx||0)}
   if(key)mine[key]=o
