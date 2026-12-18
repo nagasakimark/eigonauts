@@ -21,6 +21,19 @@ function endPlacing(){const o=placing?.o;placing=null;return o}
 // When something made has landed. Mark-sensei hands over a present with something in it, never the same twice running.
 let lastGift=null
 function arrived(o){
+ if(scene==='school'&&restless&&o.byStudent){
+  // Respond to a new arrival once, without moving quest anchors or changing intent.
+  const unusual=airborne(o)||size(o)>1.35||has(o,'glowing')||has(o,'dancing')
+  let seats=0
+  for(const a of objects){
+   if(seats===3)break
+   if(!here(a)||a===player||a===o||a.id!=null||a.part||a.owner||a.intent||a.leader||a.mount||a.rider||a.bout||a.ko||a.afraid||equipped(a)||!a.grounded||has(a,'sleepy')||has(a,'frozen'))continue
+   const animal=kindOf(a)==='animal'
+   if(!animal&&!(unusual&&facts(a).has('kid')))continue
+   if(Math.abs(a.x-o.x)>380||Math.abs(a.y-o.y)>360)continue
+   a.curious={item:o,until:clock+3.6,space:95+seats++*42}
+  }
+ }
  if(!catalog[o.name]?.gift)return
  later(.8,()=>{
   if(!objects.includes(o)||o.ko)return

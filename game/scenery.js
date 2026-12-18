@@ -66,6 +66,10 @@ function eachScene(fn){
 }
 function sceneSpot([,x,y,,,move],i=x){
  const t=clock+i%7
+ if(move==='serve'){
+  const near=clamp(1-Math.abs(x-player.x)/260,0,1)
+  return [x+(x<350?-1:1)*near*55,y-near*(30+8*Math.sin(t*3))]
+ }
  return move==='fly'?[((x+t*46)%(widths[room]+300))-150,y+14*Math.sin(t*2)]:move==='float'?[x+26*Math.sin(t*.7),y+14*Math.sin(t*1.6)]:move==='hop'?[x,y-Math.max(0,Math.sin(t*2.4))*(t%5<2?22:0)]:[x,y]
 }
 function drawScenery(){

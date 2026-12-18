@@ -84,6 +84,7 @@ function drawEntity(o,layer){
  const bob=dance?Math.abs(Math.sin(t*8))*17:0
  c.save();c.translate(o.x,o.y-(o===player?rewardHop():0));c.scale(s*(o.dir||1),s)
  actionPose(o,t)
+ if(o.inShower&&word.kind==='plant')c.rotate(.064*Math.sin(t*5))
  c.translate(0,-bob-flightBob(o)/s);c.rotate(dance&&!p?Math.sin(t*8)*.18:0)
  if(live&&!p&&!dance&&!o.still)liveliness(o,t,o.walk&&!word.rig)
  if(layer==='far'){human(o,t,dance,layer);c.restore();return}
@@ -122,7 +123,7 @@ function drawEntity(o,layer){
  if(music(o)&&!o.plain)label('♫',39,y+8*Math.sin(t*6),35)
  if(has(o,'heavy')||has(o,'light'))label(has(o,'heavy')?'↓':'↑',0,y,23)
  c.restore()
- moodArt(o)
+ if(!o.stagePortrait)moodArt(o)
 }
 // A photo shows whatever was in front of the camera.
 function photoArt(o){

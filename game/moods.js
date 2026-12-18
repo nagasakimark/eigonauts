@@ -105,6 +105,7 @@ function moodArt(o){
 const popSize=m=>Math.min(1,(m.full-m.time)*7,m.time*7)
 // What the face itself does. Heads and faces read this, so every character can show a feeling.
 function expression(o){
+ if(o.stagePortrait&&!o.self)return 'angry'
  if(o.plain)return 'calm'
  const m=o.mood?.kind
  if(m==='confused'||m==='no')return 'confused'
@@ -151,6 +152,7 @@ function onTrack(quest,thing){
  return (quest.towards||'').split(' ').some(t=>tags.has(t)||t==='ice'&&mat.melts!=null||t==='liquid'&&facts(thing).has('drink')||
   t==='heating'&&compiled(thing).heat>0||t==='rideable'&&rideable(thing))
 }
+function coachTry(o,text){o.coach={text,until:clock+4,step:o.step}}
 function answerAttempts(state){
  for(const o of friends){
   if(!here(o)||o.done)continue
@@ -158,7 +160,7 @@ function answerAttempts(state){
   const score=tally(o,state)
   if(score){
    const now=score[0]
-   if(now>(o.progress||0)&&o.met)react(o,'closer')
+   if(now>(o.progress||0)&&o.met){react(o,'closer');coachTry(o,'いいね！ あと '+(score[1]-now)+' つ。')}
    if(now>(o.progress||0))o.trying=null
    o.progress=now
   }
@@ -167,6 +169,13 @@ function answerAttempts(state){
   o.trying=null
   if(o.chew>0)continue
   const eats=goal.action==='eat'&&loose(thing)&&facts(thing).has(goal.need==='thirsty'?'drink':'edible')
-  react(o,eats?'no':onTrack(nowOf(o),thing)?'closer':'confused')
+  const related=onTrack(nowOf(o),thing)
+  react(o,eats?'no':related?'closer':'confused')
+  if(!goal||o.star||tiredTip?.o===o&&tiredTip.until>clock)continue
+  const tags=state.get(thing)
+  const candidate=tags&&(goal.near||goal.any||goal.test)&&
+   (!goal.near||goal.near.every(k=>tags.has(k)))&&(!goal.any||goal.any.some(k=>tags.has(k)))&&(!goal.test||goal.test(thing))
+  const far=Math.abs(thing.x-o.x)>=(goal.radius||218)||Math.abs(thing.y-o.y)>=(goal.height||175)
+  coachTry(o,candidate&&far?'もっと 近くに おいてみよう！':related||candidate?'おしい！ 使い方を かえてみよう。':'お願いを もう一度 読んでみよう。')
  }
 }

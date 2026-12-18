@@ -88,7 +88,7 @@ function holdJump(e){
  canvas.setPointerCapture(climbing)
 }
 canvas.onpointerdown=e=>{
- if(e.button>0||reward)return
+ if(e.button>0||reward||wrath)return
  fingers=e.pointerType!=='mouse'
  let [x,y]=pos(e)
  // A second finger may jump or climb while the first one is walking.
@@ -105,6 +105,7 @@ canvas.onpointerdown=e=>{
   canvas.setPointerCapture(e.pointerId);return
  }
  if(scene==='map'){mapGoal=null;mapSpeed=0;drag={press:()=>mapTap(x,y),pan:mapX,id:e.pointerId,x,y};canvas.setPointerCapture(e.pointerId);return}
+ if(voiceSpot&&Math.abs(x-voiceSpot.x)<39&&Math.abs(y-voiceSpot.y)<23){pronounce(voiceSpot.phrase);return}
  const press=buttonAt(x,y)
  if(press){drag={press,id:e.pointerId,x,y};canvas.setPointerCapture(e.pointerId);return}
  if(inLesson())return lessonPoint(e,x,y)
@@ -216,7 +217,7 @@ function fitKeyboard(){
 window.visualViewport?.addEventListener('resize',fitKeyboard)
 window.visualViewport?.addEventListener('scroll',fitKeyboard)
 window.onkeydown=e=>{
- if(dialog.open||reward)return
+ if(dialog.open||reward||wrath)return
  // With something new in the air, any ordinary key puts it down. Delete takes it back.
  if(placing&&!inLesson()){
   if(e.repeat||drag)return

@@ -198,6 +198,18 @@ function stroll(o,dt){
  const asks=o.id!=null
  if(!restless||o===player||o.bag||!facts(o).has('alive')&&!o.rider||o.ko||airborne(o)||asks&&(goalOf(o).action==='kite'||!o.grounded&&o.y<groundAt(o.x)||o===focusNPC||route===o||o.trying)||
   !asks&&!o.grounded||['sleepy','frozen','broken'].some(m=>has(o,m))||o.chew>0||o.dance||o.afraid){o.roam=null;return}
+ if(o.curious){
+  const {item,until,space}=o.curious
+  if(clock>until||!objects.includes(item)||!here(item)||item.owner||item===drag?.o||o.leader||o.part||o.mount||o.rider||o.id!=null)o.curious=null
+  else{
+   const gap=item.x-o.x
+   o.dir=Math.sign(gap)||o.dir
+   const x=o.x+o.dir*dt*84*gait(o)
+   if(Math.abs(gap)>space&&footing(o,x)&&stepTo(o,x))o.walk=true
+   else if(!o.curious.noticed){o.curious.noticed=true;react(o,'surprised',1.2)}
+   return
+  }
+ }
  const r=o.roam??={home:asks?questBy[o.id].x:o.x,until:clock+1.2+2.5*Math.random(),to:null},busy=has(o,'active')||has(o,'excited')||!!o.rider
  if(r.to==null){
   if(clock<r.until)return

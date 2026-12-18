@@ -76,6 +76,20 @@ const guidePages=[
   draw(t){const g=during(t,2.2,3.4),lean=t>1.4&&t<3.2?.5:0;actor(330);part(404,sheetSize.floor-70,lean,()=>prop('watering can',[],0,20,.8));if(t>1.6&&t<3.1)for(let i=0;i<9;i++){const u=(t*1.6+i/9)%1;oval(462+u*58+i%3*8,sheetSize.floor-74+u*62,3.4,5.4,'#57bbeb',0)}prop('flower',[],545,sheetSize.floor,.45+.95*g);puff(545,170,(t-3.3)/.8);if(t<1.5)finger(545,sheetSize.floor-34,t>.8&&t<1.3)}},
  {id:'join',en:'Tie & stick',jp:'つなぐ・くっつける',loop:5.6,steps:[['rope を 1つ目に のせて、はしを 2つ目へ ドラッグ。','Put a rope on one thing, then drag the end.'],['glue を ぬると、くっつくよ。','Glue sticks things together.'],['何と 何を つなごう？','What will you join?']],
   draw(t){const a=during(t,.6,1.8),up=during(t,2.4,4.4)*86,ex=310+230*a,ey=sheetSize.floor-36+(sheetSize.floor-82-(sheetSize.floor-36))*a;prop('box',[],300,sheetSize.floor-up*.9);prop('balloon',['giant'],560-200*during(t,2.4,3.6),sheetSize.floor-72-up*.5,.62);const bx=560-200*during(t,2.4,3.6),by=sheetSize.floor-72-up*.5;line([300,sheetSize.floor-52-up*.9,t>1.8?bx:ex,t>1.8?by:ey],7,'#5b3b25');line([300,sheetSize.floor-52-up*.9,t>1.8?bx:ex,t>1.8?by:ey],3.6,'#e0a75c');if(t<2.2)finger(ex,ey,t>.5&&t<1.8)}},
+ {id:'combine',en:'Combine',jp:'合わせて 作る',loop:5,steps:[
+  ['１つ目を もう１つに 重ねよう。','Drag one thing onto another.'],
+  ['Combine を えらぼう。','Choose Combine if it appears.'],
+  ['何に なるかな？','Watch what they make.']],
+  draw(t){
+   const u=during(t,.6,2.2)
+   if(t<3){prop('bread',[],285+300*u,265-80*Math.sin(u*3.14));prop('ham',[],610,265);finger(285+300*u,224-80*Math.sin(u*3.14),true);if(t>2.1)cap('Combine',580,110,150)}
+   else{prop('sandwich',[],580,265);puff(580,210,(t-3)/.8)}
+  }},
+ {id:'limits',en:'Word stars',jp:'ことばと 星',loop:6,steps:[
+  ['同じエリアで 同じことばが 星になるのは ２回まで。','A word can earn two stars per area.'],
+  ['ノートの １/２ は あと１回。','1/2 means one use left for stars.'],
+  ['２/２ でも 作れるよ。新しい ことばも ためそう！','At 2/2 you can still create it.']],
+  draw(t){actor(220);prop('ball',[],430,272);for(let i=0;i<2;i++)star(575+i*100,145,42,t>1.5+i*2?gold:'#ddd');label('ball   '+(t<1.5?0:t<3.5?1:2)+'/2',625,236,30)}},
  {id:'ride',en:'Ride & fly',jp:'乗る・飛ぶ',loop:9,steps:[
   ['馬を タップして Ride（乗る）を えらぼう。','Tap the horse and choose Ride.'],
   ['飛べる馬なら、空を タップして 高さを かえよう。','On a flying horse, tap the sky to steer.',['↑','↓']],
@@ -89,8 +103,53 @@ const guidePages=[
 const actorAt=(id,on)=>draw({...player,self:true,avatar:id,mods:[],kit:null,use:null,mount:null,walk:false,grounded:true,speech:null,mood:null,intent:null,rider:null,flight:null,on:null,phase:id.length,chew:0,joy:on?1:0,vy:0,afraid:false,plain:true,x:0,y:on?-Math.abs(Math.sin(clock*5))*16:0,dir:1})
 // Practice lives entirely inside the illustrated page. It cannot move real objects or earn stars.
 let drill=null
+// Each tap advances only the pictured control. No progress, rewards or inventory are changed.
+const miniTasks={
+ ride:[['馬を タップ',246,210],['Ride',410,144],['空を タップ',638,65],['地面を タップ',802,265],['Get off',116,268]],
+ tool:[['道具を 持とう',330,234],['花を タップ',635,244]],
+ help:[['！ を タップ',675,92],['★ を タップ',110,74]],
+ stages:[['１から 順番に タップ',300,190],['つぎは？',450,190],['さいごは？',600,190]],
+ limits:[['あと１回 星を もらえるのは？',300,190]],
+ places:[['地球を タップ',760,86],['公園を タップ',465,205]],
+ me:[['左上の 顔を タップ',112,74],['右の キャラクターを えらぼう',640,240]],
+ book:[['赤い辞書を タップ',746,101],['ねこ の 英語を えらぼう',605,220]]
+}
+function miniPicture(d){
+ const i=d.index,u=during(clock-d.since,0,.55)
+ if(d.page==='ride'){
+  const a=[.35,1,2.4,4.48,6.8,8.35]
+  rideDemo(i?a[i-1]+(a[i]-a[i-1])*u:a[0])
+ }else if(d.page==='tool'){
+  actor(188);part(i?553:330,247,i?u*.55:0,()=>prop('watering can',[],0,18,.9))
+  prop('flower',[],635,278,.56+(d.ok?u*.85:0))
+  if(d.ok)for(let j=0;j<6;j++)oval(596+j*7,192+(j*19+clock*90)%68,3,6,'#499def',0)
+ }else if(d.page==='stages'){
+  for(let j=0;j<3;j++){oval(300+j*150,190,46,46,j<i?gold:cream,4);label(j<i?'✓':j+1,300+j*150,202,36)}
+ }else if(d.page==='limits'){cap('1 / 2',300,190,137,d.ok);cap('2 / 2',590,190,137)}
+ else if(d.page==='help'){actor(300);prop('girl',[],675,276);cap('!',675,92);star(110,74,38,i?gold:cream)}
+ else if(d.page==='places'){part(760,86,0,hudArt.map);if(i)part(465,205,0,()=>mapArt.park());else actor(232)}
+ else if(d.page==='me'){part(112,74,0,hudArt.avatar);const ids=Object.keys(avatars);for(const j of [0,1])part(265+j*375,275,0,()=>actorAt(ids[j],d.ok&&j===1))}
+ else if(d.page==='book'){part(746,101,0,hudArt.dictionary);if(i){cap('dog',295,220,135);cap('cat',605,220,135,d.ok);prop('cat',[],450,260,.8)}}
+ const task=miniTasks[d.page][i]
+ if(task&&d.page!=='limits'&&d.page!=='me'&&!(d.page==='book'&&i))hoop(task[1],task[2],54,49,4,gold)
+ const text=d.ok?'✓ できた！':clock<d.retry?'もう一度！':task[0]
+ box(259,7,382,47,cream,14,3);label(text,450,39,22)
+}
 function paintDrill(){
  const d=drill
+ if(miniTasks[d.page])return miniPicture(d)
+ if(d.page==='join'||d.page==='combine'){
+  const rope=d.page==='join',lift=rope&&d.ok?55*during(clock-d.since,0,.65):0
+  if(rope){
+   prop('box',[],310,276-lift)
+   prop('balloon',['giant'],665,248-lift,.62)
+   line([310,240-lift,d.x,d.y-lift],7);line([310,240-lift,d.x,d.y-lift],3,gold)
+   oval(d.x,d.y-lift,14,14,gold,3)
+  }else if(d.ok)prop(d.result,[],665,266)
+  else{prop('ham',[],665,266);prop('bread',[],d.x,d.y+25);if(d.ready)cap('Combine',665,114,158)}
+  label(d.ok?'✓ できた！':rope?'ロープの はしを 風船に つなごう':d.ready?'Combine を タップ':'パンを ハムに 重ねよう',420,53,25)
+  return
+ }
  if(d.writing){
   actor(170)
   if(d.ok)prop('ball',d.mods,520,268)
@@ -108,7 +167,7 @@ function practicePage(id,head){
  const sheet=$('#demo')
  drill=null;sheet.onpointerdown=sheet.onpointermove=sheet.onpointerup=sheet.onpointercancel=null
  sheet.style.touchAction=''
- if(!['walk','move','hold','make','words'].includes(id))return
+
  const play=node('button','rehearse','やってみる')
  head.append(play)
  play.onclick=()=>{
@@ -126,7 +185,8 @@ function practicePage(id,head){
    field.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();check.click()}}
    play.replaceWith(field,check);field.focus();field.setSelectionRange(0,0);return
   }
-  drill={give:id==='hold',walk:id==='walk',x:id==='walk'?128:335,y:276}
+  drill={page:id,index:0,since:clock,retry:0,give:id==='hold',walk:id==='walk',x:id==='walk'?128:335,y:276}
+  if(id==='join'||id==='combine'){drill.x=350;drill.y=227}
   play.textContent='もう一度'
   sheet.style.touchAction='none'
   function point(e){
@@ -136,16 +196,38 @@ function practicePage(id,head){
   sheet.onpointerdown=e=>{
    if(!e.isPrimary||drill.ok)return
    const [x,y]=point(e)
+   if(miniTasks[id]){
+    const tasks=miniTasks[id],[,tx,ty]=tasks[drill.index]
+    if(Math.hypot(x-tx,y-ty)<(id==='ride'?89:72)){
+     drill.since=performance.now()/1000;drill.retry=0;drill.ok=++drill.index===tasks.length
+    }else drill.retry=performance.now()/1000+.65
+    return
+   }
+   if(drill.ready){
+    if(Math.abs(x-665)<95&&Math.abs(y-114)<55){
+     drill.result=recipes.find(([a,b])=>a==='bread'&&b==='ham')[2];drill.ok=true
+    }
+    return
+   }
+   if(id==='join'||id==='combine'){
+    if(Math.hypot(x-drill.x,y-drill.y)<75){sheet.setPointerCapture(e.pointerId);drill.id=e.pointerId}
+    return
+   }
    if(drill.walk){drill.x=x;drill.ok=Math.hypot(x-684,y-275)<75;return}
    if(Math.hypot(x-drill.x,y-drill.y+30)<72){sheet.setPointerCapture(e.pointerId);drill.id=e.pointerId}
   }
   sheet.onpointermove=e=>{
    if(e.pointerId!==drill.id)return
-   const [x,y]=point(e);drill.x=x;drill.y=y+30
+   const [x,y]=point(e);drill.x=x;drill.y=y+(id==='join'||id==='combine'?0:30)
   }
   sheet.onpointerup=sheet.onpointercancel=e=>{
    if(e.pointerId!==drill.id)return
    const [x,y]=point(e)
+   if(id==='join'||id==='combine'){
+    const rope=id==='join',hit=e.type==='pointerup'&&Math.abs(x-665)<95&&y>(rope?82:170)&&y<303
+    drill.x=hit?665:350;drill.y=hit&&rope?200:227;drill.id=null
+    drill.ok=hit&&rope;drill.ready=hit&&!rope;drill.since=performance.now()/1000;return
+   }
    drill.ok=e.type==='pointerup'&&(drill.give?Math.abs(x-684)<78&&y>96&&y<295:Math.hypot(x-684,y-260)<87)
    drill.x=drill.ok?684:335;drill.y=276;drill.id=null
   }
@@ -179,8 +261,8 @@ function help(at){
  side.replaceChildren()
  for(const [title,...ids] of [
   ['✎　ことばと 操作','walk','make','words','book'],
-  ['★　お願い','help','stages'],
-  ['✦　ものを 使う','move','hold','tool','join','ride'],
+  ['★　お願い','help','stages','limits'],
+  ['✦　ものを 使う','move','hold','tool','join','combine','ride'],
   ['⚑　ぼうけん','places','me']
  ]){
   side.append(node('h3','chapter',title))

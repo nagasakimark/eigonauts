@@ -8,6 +8,11 @@ function solve(o){
  for(const b of partsOf(o))b.covered=null
  o.done=o.star=true;o.starAt=clock;focusNPC=o;
  if(again){o.joy=3;stamp=2;stampText='Another way!';burst(o.x,topOf(o));return}
+ if(restless)for(const a of objects){
+  if(a!==o&&a!==player&&here(a)&&!a.id&&!a.part&&!a.owner&&!a.intent&&!a.ko&&!a.afraid&&facts(a).has('alive')&&!has(a,'sleepy')&&!has(a,'frozen')&&Math.abs(a.x-o.x)<330&&Math.abs(a.y-o.y)<150){
+   a.joy=2;react(a,'happy',1.6)
+  }
+ }
  stampText='';reward={source:o,time:0};keys={};dest=route=drag=null;player.walk=false;
  particles=[];saveWorld()
 }

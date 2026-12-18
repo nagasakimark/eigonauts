@@ -157,6 +157,9 @@ function human(o,t,dance,layer){
  else if(astride)for(const i of [-1,1])arms[i]=[-1.15+i*.12+.1*(o.walk?Math.sin(t*9):0),-.35]
  else if(seated)for(const i of [-1,1])arms[i]=[-1.3+i*.1+(o.walk?.05*Math.sin(t*11):0),-.3]
  else if(how==='stand')for(const i of [-1,1])arms[i]=[i*.85+.08*Math.sin(t*2+i),-.25]
+ if(o.inShower&&!hand&&!riding&&!dance&&!asleep&&!worn&&!u&&!o.ko){
+  arms[1]=armTo(23,-78,39,-118,1);head+=.13;trunk+=.07
+ }
  if(o===player&&reward)for(const i of [-1,1])arms[i]=[i*armSpin(),-.1]
  // ---------- Drawing, from back to front
  function leg(i){

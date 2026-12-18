@@ -159,6 +159,13 @@ function pickUpIdea(o,list){
 }
 // Runs ten times a second, after the plans are made.
 function stepCompany(list){
+ const showers=list.filter(a=>!a.arriving&&!a.owner&&a!==drag?.o&&facts(a).has('rain'))
+ for(const o of list){
+  if(!['person','plant','animal'].includes(kindOf(o))||o.owner||o.arriving)continue
+  const wet=showers.some(a=>a!==o&&Math.abs(a.x-o.x)<135&&a.y<=o.y+15)||rainAt(o)&&Math.abs(o.x-820)<130
+  if(wet&&!o.inShower&&kindOf(o)==='animal'&&!o.id&&!o.part&&!o.mood&&!has(o,'sleepy'))react(o,'surprised',1.3)
+  o.inShower=wet
+ }
  for(const o of list){
   if(!facts(o).has('alive')||o===player||o.owner||o.perch)continue
   const item=o.kit?.hand

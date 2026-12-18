@@ -87,6 +87,7 @@ dialog.addEventListener('close',()=>{if(inLesson()&&step===7&&lessonFound&&!dial
 function lessonNotebook(editing,button){
  const matches=$('#matches'),options=lessonWords[step]||[]
  $('#title').textContent=step===9?'Create  作る':step===3?'Create  作る':step===8?'Adjective ＋ cat':'Add adjectives  ようすを かえる'
+ $('#title').append(listenButton(()=>input.value.trim()))
  $('#ok').textContent=editing?'Change 決定':'Create 作る'
  input.placeholder=step===6?'e.g. blue':options[0]||'English'
  const ask={9:'何か 読めるものを 英語で 書こう。',3:'作りたいものの 名前を 英語で 書こう。犬は「dog」！　下のボタンでも いいよ。',5:'「大きい」は「big」。書いて、緑のボタンを おそう！',6:'すきな adjective を 書いてみよう！　下は れいだよ。ほかの ことばも ためしてね。',8:'前に adjective、後ろに cat。「どんな ＋ もの」の じゅんばんだよ！'}[step]
@@ -111,7 +112,7 @@ function lessonSubmit(){
   $('p').textContent=step===9?'読むものの 名前だけを 書こう。赤い辞書でも さがせるよ。':step===8&&parse(input.value)?.name==='cat'?'cat の 前に、adjective を つけてみよう！　れい：happy cat':step===6&&typed&&parse(input.value)?'「big」の ほかに、もう１つ 足してみよう！':fix?'もしかして「'+fix+'」かな？':step===3?'「dog」と 書くか、下のボタンを タップしよう。':step===5?'「big」と 書くか、下のボタンを タップしよう。':'下のボタンも ヒントに してね。'
   return
  }
- dialog.close()
+ readPhrase(p);dialog.close()
  if(step===3){puppy=fieldObject('dog',575,[],1);burst(575,530);nextStep(4)}
  else if(step===8){lessonCat=fieldObject('cat',650,p.mods,1);burst(650,520);nextStep(9)}
  else if(step===9){lessonGift=fieldObject(p.name,640);beginPlacing(lessonGift);nextStep(10)}

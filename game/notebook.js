@@ -1,5 +1,43 @@
 // True while a student has pressed Create and still has to say which meaning.
 let asking=false
+const voiceKey='eigonauts.readAloud'
+let readAloud=false
+try{readAloud=localStorage[voiceKey]==='yes'}catch{}
+function pronounce(text,button){
+ if(!text)return
+ const unavailable=()=>{if(button&&button.isConnected)button.textContent='音声なし'}
+ try{
+  const synth=window.speechSynthesis,utter=new SpeechSynthesisUtterance(text)
+  const voices=synth.getVoices().filter(v=>/^en[-_]/i.test(v.lang))
+  const voice=voices.find(v=>v.localService&&v.lang==='en-US')||voices.find(v=>v.localService)||voices[0]
+  if(voice)utter.voice=voice
+  utter.lang=voice?.lang||'en-US';utter.rate=.82
+  utter.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))unavailable()}
+  synth.cancel();synth.speak(utter)
+ }catch{unavailable()}
+}
+function listenButton(get){
+ const b=node('button','listen','▶ 聞く')
+ b.type='button';b.onclick=()=>pronounce(get(),b);return b
+}
+function readPhrase(p){
+ if(readAloud&&p?.name)pronounce([...p.mods,p.name].map(spell).join(' '))
+}
+function usageNote(p){
+ if(!p||scene!=='school')return ''
+ const target=nearbyAskerForWriting()
+ if(target?.star)return ''
+ const others=friendsOf(areaOf(room)).filter(a=>a!==target)
+ const labels=[]
+ for(const word of new Set([...p.mods,p.name])){
+  if(!word)continue
+  const n=others.filter(a=>usedWords[a.id]?.includes(word)).length
+  if(n)labels.push(spell(word)+' '+Math.min(n,wearsOutAfter)+'/'+wearsOutAfter+(n>=wearsOutAfter?'  別のことばに 挑戦！':''))
+ }
+ return labels.length?'　★ このエリアで 使用　'+labels.join(' ・ '):''
+}
+const nearbyAskerForWriting=()=>focusNPC&&here(focusNPC)&&!focusNPC.done?focusNPC:tip.o||tracked
+
 function notebook(o=null){
  if(placing)settle()
  asking=false
@@ -17,6 +55,8 @@ function notebook(o=null){
   if(gloss){let s=document.createElement('small');s.textContent=gloss;b.append(s)}
   parent.append(b);return b
  }
+ const listen=listenButton(()=>{const p=parse(input.value);return p?.name?[...p.mods,p.name].map(spell).join(' '):input.value.trim()})
+ $('#title').append?.(listen)
  if(inLesson())return lessonNotebook(editing,button)
  // Students think of the words. The only help is the short row of suggestions.
  let options=[],cursor=-1,meanings=0
@@ -55,6 +95,7 @@ function notebook(o=null){
   for(const fix of fixes)options.push(button(matches,fix.text,()=>{input.value=fix.text;refresh();input.focus()},fix.gloss))
   $('p').textContent=fixes.length?'Did you mean…?   このことばかな？':which?'Which '+which+'?   どの「'+which+'」かな？':typed&&parsed?parsed.mods.concat(parsed.name).map(w=>japanese[w]).join(' · '):
     typed&&!found.length?'Try English words • 英語で入力してね':editing?ownWords(o).length?'自分で書いたことばを消すと、もとの姿にもどるよ。':'どんなようすにしたい？ 英語で書いてみよう！':'作りたいものを 英語で書いてみよう！　わからない ことばは、赤い辞書で さがせるよ。'
+  if(typed&&parsed)$('p').textContent+=usageNote(parsed)
  }
  input.oninput=refresh
  input.onkeydown=e=>{
@@ -90,7 +131,7 @@ $('form').onsubmit=e=>{
  if(objects.filter(a=>loose(a)&&!a.bag&&!a.part).length>=40){$('p').textContent='Remove something first!';return}
  const form=nounForm(normalize(input.value).trim())
  let o=add(p.name,player.x,player.y-220,p.mods);o.written=[...p.mods];o.arriving=true;o.room=room;o.byStudent=true;o.madeAt=clock;o.call=form.includes(' (')?form.split(' (')[0]:null;o.dir=-player.dir;beginPlacing(o);burst(o.x,o.y-40)}
- recordWords(p);dialog.close()
+ readPhrase(p);recordWords(p);dialog.close()
 }
 function settings(){
  keys={};drag=dest=route=selected=null
@@ -106,6 +147,12 @@ function settings(){
   list.replaceChildren()
   note.textContent='地図にもどると作ったものは消えます。星とバッジは残ります。'
   option('How to play  遊び方',()=>{dialog.close();help()})
+  option('Read aloud  英語を 読み上げる　'+(readAloud?'ON':'OFF'),()=>{
+   readAloud=!readAloud
+   try{localStorage[voiceKey]=readAloud?'yes':'no'}catch{}
+   if(readAloud)pronounce('Hello!');else window.speechSynthesis?.cancel()
+   home()
+  })
   option('Words we don’t have  ゲームにない ことば',()=>missedPage(list,note,option,home))
   option('Reset stars & badges  星とバッジを消す',()=>confirmReset(false))
   option('Reset everything  すべてリセット',()=>confirmReset(true))

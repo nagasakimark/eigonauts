@@ -80,10 +80,12 @@ function drawTip(){
  if(near&&stepsOf(near)&&(focusNPC===near||!tracked))trackRequest(near)
  const away=!near&&tracked&&scene==='school'&&!reward&&!frozen()&&!dialog.open&&!piloting()
  const want=near||(away?tracked:null)
- const asks=want?(away?'away':'near')+want.id+(want.step||0)+(tiredTip?.o===want&&tiredTip.until>clock?tiredTip.word:''):''
+ const coach=want?.coach
+ const feedback=coach&&coach.step===want.step&&coach.until>clock?coach.text:''
+ const asks=want?(away?'away':'near')+want.id+(want.step||0)+feedback+(tiredTip?.o===want&&tiredTip.until>clock?tiredTip.word:''):''
  if(want!==tip.o||want&&asks!==tip.asks){
   if(tip.o&&!tip.gone)tip.gone=clock // the old one goes down first
-  if(!tip.o||clock-tip.gone>.2){tip.o=want;tip.gone=0;tip.from=clock+.35;tip.asks=asks;tip.lines=want?wrapJapanese(asks.endsWith(tiredTip?.word)&&tiredTip.o===want?'「'+spell(tiredTip.word)+'」は、もう '+wearsOutAfter+'回 つかったね。ほかに どんなことばが あるかな？':away?want.jp:nowOf(want).hint,21,540):[]}
+  if(!tip.o||clock-tip.gone>.2){tip.o=want;tip.gone=0;tip.from=clock+.35;tip.asks=asks;tip.lines=want?wrapJapanese(asks.endsWith(tiredTip?.word)&&tiredTip.o===want?'「'+spell(tiredTip.word)+'」は、もう '+wearsOutAfter+'回 つかったね。ほかに どんなことばが あるかな？':feedback||(away?want.jp:nowOf(want).hint),21,540):[]}
  }else if(tip.gone)tip.gone=0
  const o=tip.o;if(!o||clock<tip.from)return
  const u=Math.min(1,(clock-tip.from)/.42),out=tip.gone?clamp((clock-tip.gone)/.18,0,1):0

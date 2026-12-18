@@ -54,7 +54,71 @@ function drawFoundation(){
  }
  c.restore()
 }
+function placeDetails(){
+ const time=clock
+ // Light from the cliff lantern sweeps the water. A pair of gulls rides the updraft.
+ if(room===23){
+  const beam=320*Math.sin(time*.68)
+  path([192,-138,1400,beam-185,1400,beam+12,192,-117],'#fff9b43b',0)
+  halo(190,-133,133,.46)
+  for(let i=0;i<3;i++){
+   const x=(time*66+i*219)%4600-120,y=74+38*i+18*Math.sin(time*1.3+i)
+   part(x,y,-.1,()=>{
+    const h=Math.sin(time*4+i)*13
+    path([-28,h,-11,-5,0,3,16,-6,32,h,12,1,0,10,-14,1],cream,2)
+   })
+  }
+ }
+ if(room===25){
+  // Steam rises from the stall only after the waiter has something to sell.
+  if(friend['nothing-to-sell'].star)for(let i=0;i<6;i++){
+   const u=(i/6+time*.52)%1
+   part(304+i%2*100+9*Math.sin(time*3+i),345-u*55,0,()=>{
+    c.globalAlpha=(1-u)*.78
+    cut('M0 0Q-7 -6 0 -12T0 -24',null,3,cream)
+   })
+  }
+  for(const x of [354,770,2710])halo(x,240,145,.28)
+ }
+ if(room===65){
+  for(const [x,y] of [[172,158],[1080,216],[1620,132],[2660,175]]){
+   halo(x,y,160,.32)
+   part(x,y,.08*Math.sin(time+x),()=>{
+    line([0,-640,0,-18],3);oval(0,2,17,25,'#fff2ab',3)
+    path([-33,0,-12,-30,13,-29,35,0],'#41796d',3)
+    line([-29,-3,30,-3],4,gold)
+   })
+  }
+  for(let i=0;i<6;i++){
+   const x=(time*26+i*461)%3000-100,y=63+49*i+29*Math.sin(time+i)
+   part(x,y,.25*Math.sin(time*2+i),()=>{
+    const a=14*Math.sin(time*4+i)
+    path([0,0,-27,-10+a,-23,5+a,0,13,24,4+a,26,-12+a],cream,2)
+    line([0,0,0,13],2)
+   })
+  }
+ }
+ if(room===33||room===34){
+  const a=time*.37
+  for(let i=0;i<3;i++){
+   const x=460+i*1100
+   part(x,646,0,()=>{
+    path([-101,-9,92,-12,109,6,-89,9],'#414d70',2)
+    for(let j=0;j<8;j++)oval(-76+j*22,0,5,4,(j+Math.floor(a*8))%8<2?'#b8fffc':'#478398',0)
+   })
+  }
+ }
+ // A rain source leaves ripples and glints on the ground directly beneath it.
+ for(const a of objects){
+  if(!here(a)||a===drag?.o||a.owner||a.arriving||a.x<cam-190||a.x>cam+viewWidth()+190||!facts(a).has('rain'))continue
+  for(let i=0;i<8;i++){
+   const x=clamp(a.x+Math.sin(i*19)*124,0,widths[room]-1),y=groundAt(x),u=(i*.374+time*1.4)%1
+   c.save();c.globalAlpha=.7*(1-u);hoop(x,y+5+i%3*9,4+20*u,2+4*u,2,'#c2f5ff');c.restore()
+  }
+ }
+}
 function livingDetails(){
+ placeDetails()
  // Window light follows the two panes, with dust suspended in the shafts.
  if(room===1)for(const [x,w] of [[258,300],[1004,270]]){
   for(let j=0;j<3;j++){
@@ -89,7 +153,9 @@ function livingDetails(){
  shade.addColorStop(0,'#30234330');shade.addColorStop(.24,'#30234300');shade.addColorStop(.85,'#30234300');shade.addColorStop(1,'#30234322')
  c.fillStyle=shade;c.fillRect(cam,camY,viewWidth(),H)
 }
+let voiceSpot=null,lastRequest=''
 function render(){
+ voiceSpot=null
  c.clearRect(0,0,W,H)
  if(scene==='map')return atlas()
  if(scene!=='school')return fieldScene()
@@ -131,7 +197,15 @@ function render(){
  c.save();if(cover)c.globalAlpha=.3
  box(x-half,y-42,half*2,82,cream,20,3)
  path([x-12,y+38,x,y+55,x+14,y+38],cream,0);line([x-12,y+40,x,y+55,x+14,y+40])
- label(o.done?o.thanks:o.msg,x,y-4,23);label(o.done?'★':o.jp,x,y+23,18,'#74503c');c.restore()
+ const phrase=o.done?o.thanks:o.msg
+ const request=o.id+'|'+phrase
+ if(readAloud&&lastRequest!==request&&!wrath){lastRequest=request;pronounce(phrase)}
+ if(!cover&&!frozen()&&!wrath){
+  const bx=x+half-34,by=y+58
+  voiceSpot={x:(bx-cam)*lens(),y:(by-camY)*lens(),phrase}
+  box(bx-39,by-20,78,40,'#fff0a2',12,3);label('▶ 聞く',bx,by+6,17)
+ }
+ label(phrase,x,y-4,23);label(o.done?'★':o.jp,x,y+23,18,'#74503c');c.restore()
  }
  for(let p of particles)star(p.x,p.y,p.life*13+2)
  c.restore()
@@ -140,6 +214,7 @@ function render(){
  if(flash>0){c.fillStyle='rgba(255,255,255,'+Math.min(.9,flash*2)+')';c.fillRect(0,0,viewWidth(),H)}
  if(frozen())drawFrozen()
  hud();schoolSigns();drawReward();drawNews()
+ if(wrath)spellStage()
 }
 bootJourney()
 render()

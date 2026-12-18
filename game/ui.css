@@ -53,6 +53,7 @@ dialog.picking::backdrop{background:none;backdrop-filter:none}
 #heading{display:flex;align-items:center;gap:12px;margin:-16px -18px 14px;padding:10px 24px 10px 16px;border-radius:17px 17px 0 0;background:#ffca45;border-bottom:var(--edge);box-shadow:inset 0 5px #ffe58c}
 #heading strong{font-size:22px}
 #subject{font-size:16px}
+button.listen{background:#fff7d2;color:#49322b;min-height:38px;padding:4px 10px;margin-left:9px;font-size:15px;white-space:nowrap}
 form{display:flex;gap:9px;position:sticky;top:0;z-index:1}
 input{-webkit-user-select:text;user-select:text;background:#fffef3;box-shadow:inset 0 4px #9f621d22;cursor:text;min-width:0;flex:1;font-size:clamp(18px,3.2vw,28px);height:62px}
 input:focus{outline:3px solid #2baa9c;outline-offset:-6px}

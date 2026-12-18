@@ -12,7 +12,7 @@ words('People','person',{
  // The teacher is Mark-sensei, who made this game. Made by a student, he brings a present.
  teacher:{jp:'先生',aka:['sensei','tutor','mark-sensei','mark sensei','marksensei','mark'],made:'skin',fits:['clever'],is:['friendly'],kg:60,color:gold,height:184,width:54,
   hello:['Hi! I’m Mark-sensei!','こんにちは！ マーク先生だよ！'],gift:true,wrath:true,
-  looks:{skin:'#f4d2bf',hair:['short','#6b4a34'],top:'#7c7f87',legs:'#3d4150',shoes:'#3a3236',wear:[['collar','#6f727a'],['polo','#4f525a']],face:['specs']}},
+  looks:{skin:'#ffdbb4',hair:['windswept','#674331'],top:'#e2cdb4',legs:'#354055',shoes:'#57372e',wear:['linen'],face:['browline']}},
  innkeeper:{jp:'宿の 人',aka:['innkeepers','inn keeper','hotel owner','landlady'],made:'skin',fits:['clever'],is:['friendly'],kg:58,color:gold,height:184,width:54,
   looks:{skin:'#f0c9a4',hair:['bob','#2f2b38'],top:'#6a5a9a',legs:'#4a4558',wear:[['robe','#6a5a9a'],['kimono','#e4b04a']],holds:['tray',.5]}},
  doctor:{jp:'医者',aka:['optician','optometrist','cardiologist','podiatrist','psychologist','physical therapist','radiologist','nutritionist','anesthesiologist','surgeon','paramedic'],made:'skin',fits:['walkhelp','heal'],is:['friendly'],kg:65,does:['helper'],color:gold,height:184,width:54,

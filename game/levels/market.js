@@ -60,7 +60,7 @@ level('market',{name:'Night Market Stage',jp:'夜市のステージ',start:25,x:
   'paper-dragon':[['lantern',2620,330,.6,['red'],'sway'],['fireworks',2700,438,.5]],
   'dropped-balls':[['ball',470,380,.5,['red'],'float'],['ball',520,350,.5,['yellow'],'float'],['ball',570,376,.5,['blue'],'float']],
   'two-lights':[['candle',3500,368,.5],['candle',3700,368,.5]],
-  'nothing-to-sell':[['ramen',300,378,.5],['takoyaki',400,378,.5]],
+  'nothing-to-sell':[['ramen',300,378,.5,[],'serve'],['takoyaki',400,378,.5,[],'serve']],
   'scoop-goldfish':[['fishbowl',3050,438,.6],['goldfish',3390,260,.4,[],'float']],
   'invisible-box':[['rose',900,500,.6,['red']]],
   'want-guitar':[['electric guitar',1330,602,.8],['drum set',2010,602,.7]],
