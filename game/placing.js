@@ -2,7 +2,7 @@
 // and a round sign shows what will happen over anything that can be touched with it.
 let placing=null,preview=null
 // The world waits while something is in the student's fingers. Things on a rope stay awake, so they can be pulled.
-const frozen=()=>!inLesson()&&(!!placing||!!drag?.moved&&!linksOn(drag.o).length)
+const frozen=()=>inLesson()?!!placing:(!!placing||!!drag?.moved&&!linksOn(drag.o).length)
 // Where a new thing goes if the student just presses Enter: beside the person being talked to.
 function usualSpot(){
  let x=clamp(player.x+player.dir*119,60,widths[room]-60)
@@ -14,7 +14,7 @@ function usualSpot(){
  return [x,Math.max(camY+150,player.y-220)]
 }
 function beginPlacing(o){
- o.x=clamp(cam+W/2,60,widths[room]-60);o.y=Math.min(groundAt(o.x)-60,camY+372+rigHeight(o)*size(o)/2);o.arriving=true
+ o.x=clamp(cam+viewWidth()/2,60,widths[room]-60);o.y=Math.min(groundAt(o.x)-60,camY+372+rigHeight(o)*size(o)/2);o.arriving=true
  placing={o,time:0};drag=dest=route=errand=null;keys={}
 }
 function endPlacing(){const o=placing?.o;placing=null;return o}
@@ -39,7 +39,7 @@ function settle(){
 }
 // What letting go here would do. null: it simply lands. An empty list over somebody: not possible.
 function resultAt(item,x,y){
- if(binAt(x-cam,y-camY)&&loose(item)&&!item.bag&&!item.part)return {bin:true}
+ if(binAt((x-cam)*lens(),(y-camY)*lens())&&loose(item)&&!item.bag&&!item.part)return {bin:true}
  const o=hitAt(x,y,item)
  if(o&&!o.ko){
   const options=dropOptions(item,o)
@@ -68,13 +68,13 @@ function dropAt(item,x,y){
 function slideView(dt){
  const x=drag?.screenX
  if(x==null||!drag.o)return
- const way=x>W-90&&drag.screenY>130?1:x<90&&drag.screenY>130?-1:0,before=cam
- cam=clamp(cam+way*620*dt,0,widths[room]-W)
+ const way=x>viewWidth()-90&&drag.screenY>130?1:x<90&&drag.screenY>130?-1:0,before=cam
+ cam=clamp(cam+way*620*dt,0,widths[room]-viewWidth())
  drag.o.x=clamp(drag.o.x+cam-before,55,widths[room]-55);drag.x-=cam-before
  if(cam!==before)aimDrop()
 }
 function aimDrop(){
- const r=inLesson()?null:resultAt(drag.o,drag.screenX+cam,drag.screenY+camY)
+ const r=inLesson()?step===10&&lessonTarget(drag.screenX,drag.screenY)?{o:pupil,options:[{en:"Give",jp:"あげる"}]}:null:resultAt(drag.o,drag.screenX+cam,drag.screenY+camY)
  preview=r;drag.target=r?.o||null
 }
 // ---------- Pictures
@@ -122,7 +122,7 @@ function drawFrozen(){
  c.globalCompositeOperation='multiply';c.fillStyle='#71747f';c.fillRect(0,0,W,H);c.restore()
  const item=drag?.moved?drag.o:placing?.o
  if(!item)return
- c.save();c.translate(-cam,-camY)
+ c.save();c.scale(lens(),lens());c.translate(-cam,-camY)
  const held=!!drag?.moved,r=held?preview:null
  if(r?.o)lit(r.o,'#ffe27a')
  if(r?.spot){const s=r.spot;c.save();c.setLineDash([14,9]);c.lineWidth=5;c.strokeStyle='#ffe27a';c.beginPath();c.roundRect(...(['ground','pond'].includes(s.is)?[s.x-55,s.y-30,110,60]:[s.left,s.top,s.right-s.left,s.bottom-s.top]),16);c.stroke();c.restore()}
@@ -136,7 +136,7 @@ function drawFrozen(){
  if(r&&!r.bin&&!r.quiet){
   const at=r.spot||r.o,top=r.spot?(['ground','pond'].includes(r.spot.is)?r.spot.y-30:r.spot.top):topOf(r.o)-(r.o===player&&gear.ride?seatHeight(gear.ride):0)
   const best=r.options.find(v=>v.now)||r.options[0]
-  resultSign(clamp(at.x,cam+110,cam+W-110),clamp(Math.min(top-112,topOf(item)-112),camY+75,camY+470),best,!r.options.some(v=>v.now)&&r.options.length>1)
+  resultSign(clamp(at.x,cam+110,cam+viewWidth()-110),clamp(Math.min(top-112,topOf(item)-112),camY+75,camY+470),best,!r.options.some(v=>v.now)&&r.options.length>1)
  }
  c.restore()
  if(!held){

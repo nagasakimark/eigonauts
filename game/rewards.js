@@ -10,8 +10,8 @@ function rewardHop(){return Math.sin(Math.PI*spinProgress())*62}
 function drawReward(){
  if(!reward)return
  const {source,time:t}=reward
- const x0=clamp(source.x-cam,45,W-45),y0=Math.max(110,topOf(source)-27-camY)
- const x1=player.x-cam,y1=Math.max(100,player.y-camY-113*size(player))
+ const x0=clamp((source.x-cam)*lens(),45,W-45),y0=Math.max(110,(topOf(source)-27-camY)*lens())
+ const x1=(player.x-cam)*lens(),y1=Math.max(100,(player.y-camY-113*size(player))*lens())
  const k=clamp((t-.24)/.72,0,1),p=k*k*(3-2*k)
  c.fillStyle='rgba(38,26,60,'+(.19*Math.min(1,t*6,(2.12-t)*5))+')';c.fillRect(0,0,W,H)
  function point(u){return [x0+(x1-x0)*u,y0+(y1-y0)*u-Math.sin(u*Math.PI)*130]}

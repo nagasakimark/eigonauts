@@ -32,6 +32,16 @@ const guidePages=[
   draw(t){const x=170+330*during(t,.4,1.7),won=t>4.1;prop('farmer',[],690,sheetSize.floor,1,{dir:-1,joy:won?1:0});actor(x,sheetSize.floor,{walk:t>.4&&t<1.7,joy:won?1:0});if(t<1.7)part(690,74,0,()=>{oval(0,0,27,27,cream,4);label('!',0,11,32,red)});else if(!won){box(500,22,330,66,cream,18,3.4);path([676,87,690,105,704,87],cream,3.4);label('I want something round!',665,53,24);label('まるいものが ほしいな！',665,76,15)}
    if(t>2.5&&!won)part(330,300-50*during(t,2.5,2.9),0,()=>{box(-210,-28,420,54,'#fffbe6',12,4);box(-200,-40,82,27,'#ffc62e',6,3);label('ヒント',-159,-20,16);label('まるいものって、どんなもの？',20,9,19)})
    if(t>3.4)prop('ball',[],560+60*during(t,3.4,4),sheetSize.floor-70*Math.sin(during(t,3.4,4)*3.14));if(won){puff(690,90,(t-4.1)/.8);star(690,72-10*Math.sin(t*5),36)}}},
+ {id:'stages',en:'One star, many steps',jp:'つづきのある お願い',loop:8,
+  steps:[['１ / ３ は、３つのうち 今は１つ目。','The number shows your current step.'],['✓ が 出たら、つぎの お願いを 読もう。','A check means one step is done.'],['さいごに ★！ まよったら 左上の ★ から もどれるよ。','Finish every step for one star.']],
+  draw(t){
+   const n=Math.min(3,Math.floor(t/2))
+   actor(166);prop('girl',[],735,276,1,{dir:-1,joy:n===3?1:0})
+   box(257,66,390,154,cream,18,4)
+   label(n===3?'できた！':(n+1)+' / 3',450,116,34)
+   for(let i=0;i<3;i++){oval(350+i*100,164,28,28,i<n?gold:i===n?'#a9e9ed':'#e0d7c2',4);label(i<n?'✓':i+1,350+i*100,174,29)}
+   if(n===3)star(735,65,43)
+  }},
  {id:'move',en:'Move & erase',jp:'動かす・消す',loop:6,steps:[['ものを おしたまま 動かして、はなす。','Hold a thing, move it and let go.'],['人や ほかのものの 上で はなすと、何かが おこるかも。','Drop it on somebody or something.'],['右上の ごみ箱に 入れると 消えるよ。','Drop it in the bin to erase it.']],
   draw(t){const a=during(t,.6,2),b=during(t,3,4.1),x=220+300*a+250*b,y=sheetSize.floor-95*Math.sin(a*3.14)-150*b,gone=t>4.2;part(786,92,0,()=>{c.translate(-1210,-62);drawBin()});box(440,sheetSize.floor-4,170,16,'#b97140',5,3);if(!gone)prop('ball',['red'],x,y-(t>2&&t<3?4:0),1-.25*b);else puff(780,90,(t-4.2)/.7);if(t<5)finger(x,y-30,t>.5&&t<2.1||t>2.8&&t<4.2)}},
  {id:'hold',en:'Carry, give, throw',jp:'持つ・あげる・投げる',loop:6.4,steps:[['ものを タップ → Carry で 持つ。','Tap a thing and choose Carry.'],['持ったまま 人を タップすると、あげられるよ。','Tap somebody to give it.'],['Throw で 投げる。Drop で はなす。','Throw it or drop it.',['T','X']]],
@@ -49,6 +59,70 @@ const guidePages=[
   draw(t){const ids=Object.keys(avatars),n=Math.floor(t/1.2)%6;ids.forEach((id,i)=>{const on=i===n;part(130+i*128,sheetSize.floor,0,()=>{const k=on?1.12:.82;c.scale(k,k);if(on)oval(0,2,62,12,gold,3);actorAt(id,on)})})}}
 ]
 const actorAt=(id,on)=>draw({...player,self:true,avatar:id,mods:[],kit:null,use:null,mount:null,walk:false,grounded:true,speech:null,mood:null,intent:null,rider:null,flight:null,on:null,phase:id.length,chew:0,joy:on?1:0,vy:0,afraid:false,plain:true,x:0,y:on?-Math.abs(Math.sin(clock*5))*16:0,dir:1})
+// Practice lives entirely inside the illustrated page. It cannot move real objects or earn stars.
+let drill=null
+function paintDrill(){
+ const d=drill
+ if(d.writing){
+  actor(170)
+  if(d.ok)prop('ball',d.mods,520,268)
+  label(d.ok?'✓ できた！':d.words?'ball の 前に ようすを つけよう':'英語で ボールを 作ろう',450,63,28)
+  if(d.ok)star(675,108,32)
+  return
+ }
+ ring(684,275);actor(d.walk?d.x:128)
+ if(d.give)prop('girl',[],684,276,1,{dir:-1,joy:d.ok?1:0})
+ if(!d.walk)prop('ball',[],d.ok&&d.give?640:d.x,d.ok&&d.give?220:d.y)
+ label(d.ok?'✓ できた！':d.walk?'黄色い丸を タップしよう':d.give?'女の子に ボールを わたそう':'ボールを 黄色い丸まで 運ぼう',450,58,29)
+ if(d.ok)star(684,97,35)
+}
+function practicePage(id,head){
+ const sheet=$('#demo')
+ drill=null;sheet.onpointerdown=sheet.onpointermove=sheet.onpointerup=sheet.onpointercancel=null
+ sheet.style.touchAction=''
+ if(!['walk','move','hold','make','words'].includes(id))return
+ const play=node('button','rehearse','やってみる')
+ head.append(play)
+ play.onclick=()=>{
+  if(id==='make'||id==='words'){
+   drill={writing:true,words:id==='words'}
+   const field=node('input','trial'),check=node('button','rehearse','作る')
+   field.placeholder='English';field.setAttribute('aria-label','練習 English')
+   if(drill.words)field.value='ball'
+   check.onclick=()=>{
+    const p=parse(field.value)
+    drill.ok=p?.name==='ball'&&(!drill.words||p.mods.length>0)
+    drill.mods=p?.mods||[]
+    check.textContent=drill.ok?'✓ できた！':'もう一度'
+   }
+   field.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();check.click()}}
+   play.replaceWith(field,check);field.focus();field.setSelectionRange(0,0);return
+  }
+  drill={give:id==='hold',walk:id==='walk',x:id==='walk'?128:335,y:276}
+  play.textContent='もう一度'
+  sheet.style.touchAction='none'
+  function point(e){
+   const r=sheet.getBoundingClientRect()
+   return [(e.clientX-r.left)*900/r.width,(e.clientY-r.top)*330/r.height]
+  }
+  sheet.onpointerdown=e=>{
+   if(!e.isPrimary||drill.ok)return
+   const [x,y]=point(e)
+   if(drill.walk){drill.x=x;drill.ok=Math.hypot(x-684,y-275)<75;return}
+   if(Math.hypot(x-drill.x,y-drill.y+30)<72){sheet.setPointerCapture(e.pointerId);drill.id=e.pointerId}
+  }
+  sheet.onpointermove=e=>{
+   if(e.pointerId!==drill.id)return
+   const [x,y]=point(e);drill.x=x;drill.y=y+30
+  }
+  sheet.onpointerup=sheet.onpointercancel=e=>{
+   if(e.pointerId!==drill.id)return
+   const [x,y]=point(e)
+   drill.ok=e.type==='pointerup'&&(drill.give?Math.abs(x-684)<78&&y>96&&y<295:Math.hypot(x-684,y-260)<87)
+   drill.x=drill.ok?684:335;drill.y=276;drill.id=null
+  }
+ }
+}
 let guideAt='walk',guideFrom=0
 function guideSky(){
  const g=c.createLinearGradient(0,0,0,sheetSize.h);g.addColorStop(0,'#8fd5ef');g.addColorStop(.85,'#eef6cf');c.fillStyle=g;c.fillRect(0,0,sheetSize.w,sheetSize.h)
@@ -58,7 +132,7 @@ function guideSky(){
 function guideFrame(now){
  const sheet=$('#demo'),page=guidePages.find(p=>p.id===guideAt),world=c,paused=clock;if(!sheet||!page)return
  c=sheet.getContext('2d');clock=now/1000;if(!guideFrom)guideFrom=clock
- try{c.setTransform(sheet.width/sheetSize.w,0,0,sheet.height/sheetSize.h,0,0);c.clearRect(0,0,sheetSize.w,sheetSize.h);c.lineJoin=c.lineCap='round';c.save();guideSky();page.draw((clock-guideFrom)%page.loop);c.restore()}finally{c=world;clock=paused}
+ try{c.setTransform(sheet.width/sheetSize.w,0,0,sheet.height/sheetSize.h,0,0);c.clearRect(0,0,sheetSize.w,sheetSize.h);c.lineJoin=c.lineCap='round';c.save();guideSky();if(drill)paintDrill();else page.draw((clock-guideFrom)%page.loop);c.restore()}finally{c=world;clock=paused}
 }
 function help(at){
  if(placing)settle()
@@ -71,14 +145,28 @@ function help(at){
   for(const b of side.children)b.classList.toggle('active',b.dataset.page===id)
   page.steps.forEach(([jp,en,press])=>{const li=node('li');li.append(node('strong','',jp),node('small','',en));if(press){const k=node('span','caps');for(const key of press)k.append(node('kbd','',key));li.append(k)}list.append(li)})
   const head=node('header');head.append(node('h2','',page.jp),node('span','',page.en))
+  practicePage(id,head)
   $('#advice').replaceChildren(head,list);leaf.scrollTop=0;guideFrame(performance.now())
  }
- side.replaceChildren(...guidePages.map((p,i)=>{const b=node('button');b.dataset.page=p.id;b.append(node('b','',String(i+1)),node('strong','',p.jp),node('small','',p.en));b.onclick=()=>show(p.id);return b}))
+ side.replaceChildren()
+ for(const [title,...ids] of [
+  ['✎　ことばと 操作','walk','make','words','book'],
+  ['★　お願い','help','stages'],
+  ['✦　ものを 使う','move','hold','tool','join','ride'],
+  ['⚑　ぼうけん','places','me']
+ ]){
+  side.append(node('h3','chapter',title))
+  for(const id of ids){
+   const p=guidePages.find(page=>page.id===id),b=node('button')
+   b.dataset.page=id;b.append(node('b','',String(side.querySelectorAll('button').length+1)),node('strong','',p.jp),node('small','',p.en))
+   b.onclick=()=>show(id);side.append(b)
+  }
+ }
  show(guidePages.some(p=>p.id===at)?at:guideAt);dialog.showModal()
  const now=side.querySelector('.active');now?.scrollIntoView?.({block:'nearest'});now?.focus({preventScroll:true})
 }
 $('#shutguide').onclick=()=>dialog.close()
 $('#topics').onkeydown=e=>{
  const way={ArrowDown:1,ArrowUp:-1}[e.key];if(!way)return
- e.preventDefault();const all=[...$('#topics').children],b=all[(all.findIndex(b=>b.dataset.page===guideAt)+way+all.length)%all.length];b.click();b.focus()
+ e.preventDefault();const all=[...$('#topics').querySelectorAll('button')],b=all[(all.findIndex(b=>b.dataset.page===guideAt)+way+all.length)%all.length];b.click();b.focus()
 }

@@ -9,23 +9,45 @@ const lessonSteps=[
  ['Adjective で へんしん！','「大きい」「赤い」など、ようすの ことばが adjective。犬を タップして「big」を 足そう。'],
  ['もう１つ、自分で えらぼう','Adjective は いくつでも OK！　犬を タップして、すきな ことばを 足そう。'],
  ['英語が わからない ときは…','赤い辞書を ひらいて、日本語で「ねこ」を さがしてみよう！'],
- ['Adjective ＋ もの','さいしょから いっしょに 書けるよ。ノートに「happy cat」のように 書いてみよう！']
+ ['Adjective ＋ もの','さいしょから いっしょに 書けるよ。ノートに「happy cat」のように 書いてみよう！'],
+ ['★ １ / ２　お願いを 読もう','女の子が 読めるものを、英語で 作ろう。辞書も 使えるよ。'],
+ ['★ ２ / ２　わたそう','作ったものを 女の子に 重ねて はなそう。キーなら → と Enter。'],
+ ['★ ２ / ２　アクションを えらぼう','「Give あげる」を えらぼう。さいごまで できたら ★ が もらえるよ。']
 ]
 const lessonDone=lessonSteps.length,lessonWants={3:['I want a dog!','犬が ほしいな！'],4:['Here, please!','ここに おねがい！'],5:['I want a BIG dog!','もっと 大きい犬が いいな！'],6:['What else?','つぎは、どんな犬に なる？'],7:['I want a ねこ, too!','「ねこ」って、英語で 何て言うの？'],8:['I want a cat, too!','どんな「cat」に しようかな？']}
 const lessonWords={3:['dog'],5:['big'],6:['red','blue','dancing','sleepy'],8:['happy cat','red cat','tiny cat']}
-let lessonCat=null,lessonFound=false
+Object.assign(lessonWants,{9:['I want to read!','何か 読みたいな！'],10:['Can I have it?','それ、ちょうだい！']})
+function lessonTarget(x,y){return Math.abs(x-pupil.x)<95&&y>386&&y<625}
+function offerLesson(){
+ const item=endPlacing();if(!item)return
+ item.arriving=false;item.x=935;item.y=floor;item.grounded=true
+ preview=drag=null;nextStep(11)
+}
+function deliverLesson(){
+ giveTo(pupil,lessonGift);finishLesson()
+}
+let lessonGift,lessonCat=null,lessonFound=false
 const lessonPet=()=>puppy?.grounded||puppy&&airborne(puppy)
 const nextStep=n=>{step=n;lessonStart=clock}
 function lessonMove(){if(step===0){dest=383;player.dir=1}}
 function lessonJump(){if(step===1&&player.grounded){jump();nextStep(2)}}
 // Somebody who has finished it once may leave whenever they like.
-const lessonLeave=()=>showMap()
+function lessonLeave(){endPlacing();preview=null;showMap()}
 function lessonPoint(e,x,y){
  if(taught&&step<lessonDone&&x<160&&y<76)return lessonLeave()
+ if(step===9&&x>1040&&x<1160&&y<120)return dictionary()
+ if(step===10&&e){
+  const o=lessonGift
+  if(Math.abs(x-o.x)<115&&Math.abs(y-o.y+rigHeight(o)/2)<108){
+   drag={id:e.pointerId,x,y,o,ox:o.x,oy:o.y};canvas.setPointerCapture(e.pointerId)
+  }
+  return
+ }
+ if(step===11&&Math.abs(x-640)<160&&Math.abs(y-404)<40)return deliverLesson()
  if(step===0&&Math.hypot(x-383,y-586)<105)return lessonMove()
  if(step===1&&x>1140&&y>565)return lessonJump()
  if(step===2&&Math.abs(x-1010)<90&&y>273&&y<606)return nextStep(3)
- if((step===3||step===8)&&y<135&&x>1120)return notebook()
+ if((step===3||step===8||step===9)&&y<135&&x>1120)return notebook()
  if(step===7&&y<135&&x>1040&&x<1170)return lessonBook()
  const pet=puppy&&Math.abs(x-puppy.x)<Math.max(108,widthOf(puppy)*size(puppy))&&y>puppy.y-Math.max(170,rigHeight(puppy)*size(puppy)+40)&&y<puppy.y+30
  if((step===5||step===6)&&pet&&lessonPet())return menu(puppy)
@@ -34,10 +56,14 @@ function lessonPoint(e,x,y){
 }
 function lessonKey(key){
  if(key==='Escape'&&taught&&step<lessonDone)return lessonLeave()
+ if(step===9&&key==='b')return dictionary()
+ if(step===10&&key==='ArrowRight'&&!drag){lessonGift.x=1010;lessonGift.y=506;return}
+ if(step===10&&key==='Enter'&&!drag&&lessonTarget(lessonGift.x,lessonGift.y))return offerLesson()
+ if(step===11&&key==='Enter')return deliverLesson()
  if(step===0&&['ArrowRight','d'].includes(key))lessonMove()
  else if(step===1&&[' ','ArrowUp','w'].includes(key))lessonJump()
  else if(step===2&&['Enter','e'].includes(key))nextStep(3)
- else if((step===3||step===8)&&key==='n')notebook()
+ else if((step===3||step===8||step===9)&&key==='n')notebook()
  else if(step===4&&key==='ArrowRight'&&puppy.grounded)puppy.x=858
  else if((step===5||step===6)&&lessonPet()&&key==='Enter')menu(puppy)
  else if(step===7&&key==='b')lessonBook()
@@ -60,10 +86,10 @@ dialog.addEventListener('close',()=>{if(inLesson()&&step===7&&lessonFound&&!dial
 // The notebook, with a little more help than usual.
 function lessonNotebook(editing,button){
  const matches=$('#matches'),options=lessonWords[step]||[]
- $('#title').textContent=step===3?'Create  作る':step===8?'Adjective ＋ cat':'Add adjectives  ようすを かえる'
+ $('#title').textContent=step===9?'Create  作る':step===3?'Create  作る':step===8?'Adjective ＋ cat':'Add adjectives  ようすを かえる'
  $('#ok').textContent=editing?'Change 決定':'Create 作る'
- input.placeholder=step===6?'e.g. blue':options[0]
- const ask={3:'作りたいものの 名前を 英語で 書こう。犬は「dog」！　下のボタンでも いいよ。',5:'「大きい」は「big」。書いて、緑のボタンを おそう！',6:'すきな adjective を 書いてみよう！　下は れいだよ。ほかの ことばも ためしてね。',8:'前に adjective、後ろに cat。「どんな ＋ もの」の じゅんばんだよ！'}[step]
+ input.placeholder=step===6?'e.g. blue':options[0]||'English'
+ const ask={9:'何か 読めるものを 英語で 書こう。',3:'作りたいものの 名前を 英語で 書こう。犬は「dog」！　下のボタンでも いいよ。',5:'「大きい」は「big」。書いて、緑のボタンを おそう！',6:'すきな adjective を 書いてみよう！　下は れいだよ。ほかの ことばも ためしてね。',8:'前に adjective、後ろに cat。「どんな ＋ もの」の じゅんばんだよ！'}[step]
  const write=word=>{input.value=step===6?[...new Set([...input.value.trim().split(/\s+/).filter(Boolean),word])].join(' '):word;input.focus();refresh()}
  function refresh(){
   matches.replaceChildren()
@@ -75,18 +101,20 @@ function lessonNotebook(editing,button){
 }
 function lessonReady(){
  const p=parse(input.value);if(!p)return null
+ if(step===9)return p.name&&!p.mods.length&&facts({name:p.name,mods:[]}).has('readable')&&p
  return step===3?p.name==='dog'&&p:step===5?p.mods.includes('big')&&p:step===6?p.mods.some(m=>m!=='big')&&p:step===8?p.name==='cat'&&p.mods.length&&p:null
 }
 function lessonSubmit(){
  const p=lessonReady()
  if(!p){
   const typed=input.value.trim(),fix=typed&&corrections(typed,!!selected)[0]?.text
-  $('p').textContent=step===8&&parse(input.value)?.name==='cat'?'cat の 前に、adjective を つけてみよう！　れい：happy cat':step===6&&typed&&parse(input.value)?'「big」の ほかに、もう１つ 足してみよう！':fix?'もしかして「'+fix+'」かな？':step===3?'「dog」と 書くか、下のボタンを タップしよう。':step===5?'「big」と 書くか、下のボタンを タップしよう。':'下のボタンも ヒントに してね。'
+  $('p').textContent=step===9?'読むものの 名前だけを 書こう。赤い辞書でも さがせるよ。':step===8&&parse(input.value)?.name==='cat'?'cat の 前に、adjective を つけてみよう！　れい：happy cat':step===6&&typed&&parse(input.value)?'「big」の ほかに、もう１つ 足してみよう！':fix?'もしかして「'+fix+'」かな？':step===3?'「dog」と 書くか、下のボタンを タップしよう。':step===5?'「big」と 書くか、下のボタンを タップしよう。':'下のボタンも ヒントに してね。'
   return
  }
  dialog.close()
  if(step===3){puppy=fieldObject('dog',575,[],1);burst(575,530);nextStep(4)}
- else if(step===8){lessonCat=fieldObject('cat',650,p.mods,1);burst(650,520);finishLesson()}
+ else if(step===8){lessonCat=fieldObject('cat',650,p.mods,1);burst(650,520);nextStep(9)}
+ else if(step===9){lessonGift=fieldObject(p.name,640);beginPlacing(lessonGift);nextStep(10)}
  else{describe(puppy,p.mods);syncGear();burst(puppy.x,puppy.y-90);nextStep(step+1)}
 }
 function finishLesson(){
@@ -152,6 +180,8 @@ function lessonOverlay(){
   ring(858,601);pointer(puppy.x,topOf(puppy)-14)
   for(let x=670;x<800;x+=44)part(x+8*Math.sin(clock*5),500,0,()=>path([-8,-12,9,0,-8,12],gold,3))
  }else if(step===4)ring(858,601)
+ if(step===10)ring(1010,601)
+ if(step===11)plaque(640,404,320,78,'Give   あげる',gold,29)
  if(done){
   star(1010,310-20*Math.sin(clock*3),48)
   plaque(640,661,380,68,'地図へ　→',gold,32)

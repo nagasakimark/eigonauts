@@ -43,12 +43,12 @@ function frozenLake(){
  path([760,592,830,578,1520,578,1600,592,1570,650,1480,668,860,668,780,650],'#8fd0ee',3.6);path([790,596,840,586,1510,586,1566,598,1540,640,1470,656,870,656,804,642],'#b9e6f7',0);for(const [a,b,e] of [[860,600,90],[1060,640,130],[1280,606,80],[1420,634,60]]){line([a,b,a+e,b-5],3,'#ffffff');line([a+16,b+9,a+e*.6,b+6],2.4,'#ffffff')}
 }
 Object.assign(roomArt,{29:slopesView,30:frozenLake})
-const snowfall=(n,f='#ffffff')=>{const up=rise[room]||0;for(let i=0;i<n;i++){const u=(clock*(.05+.012*(i%4))+i*.137)%1,x=((i*197+60*Math.sin(clock*.5+i))%(W+60)+W+60)%(W+60)+cam-30,y=camY-10+u*(H+20);if(y<groundAt(clamp(x,0,widths[room]))+10)oval(x,y,2+i%3,2+i%3,f,0)}}
+const snowfall=(n,f='#ffffff')=>{const up=rise[room]||0;for(let i=0;i<n;i++){const u=(clock*(.05+.012*(i%4))+i*.137)%1,x=((i*197+60*Math.sin(clock*.5+i))%(viewWidth()+60)+viewWidth()+60)%(viewWidth()+60)+cam-30,y=camY-10+u*(H+20);if(y<groundAt(clamp(x,0,widths[room]))+10)oval(x,y,2+i%3,2+i%3,f,0)}}
 roomLooks[29]={
  back:farView({up:170,sky:['#78bce8','#c5e2f3','#fdeede'],ridges:[[250,'#b9d3e6',1,130,1],[370,'#a5c4da',2.4,90,1],[480,'#c9dfea',.7,30]],more:w=>{for(let i=0;i<40;i++)pine((i*173)%w,470+(i*31)%70,.3,'#6f9fae')}}),
  live(){
   const s=friend['stuck-lift'],go=s.star||s.step===3,t=go?clock*.02:0;s.ride??=0
-  for(let i=0;i<7;i++){const u=(i/7+t+.02)%1,[x,y]=cableAt(u);if(Math.abs(x-cam-W/2)<W&&!(!s.star&&Math.abs(x-castOf(s).skier.x)<90))liftChair(x,y,['#d9604e','#4f9ccf',gold][i%3])}
+  for(let i=0;i<7;i++){const u=(i/7+t+.02)%1,[x,y]=cableAt(u);if(Math.abs(x-cam-viewWidth()/2)<viewWidth()&&!(!s.star&&Math.abs(x-castOf(s).skier.x)<90))liftChair(x,y,['#d9604e','#4f9ccf',gold][i%3])}
   const k=castOf(s).skier;if(!s.star&&k.perch){const u=(k.x-1250)/1990,[x,y]=cableAt(u);line([x,y,x,k.y-110],5);oval(x,y,7,7,'#6d7488',2.6);path([x-40,k.y-112,x+40,k.y-114,x+42,k.y-40,x-40,k.y-38],'#4f9ccf',3.4);path([x-46,k.y-40,x+46,k.y-42,x+50,k.y-26,x-44,k.y-24],snowy.log,3.2);line([x-30,k.y-26,x-32,k.y-2],4);line([x+30,k.y-26,x+32,k.y-2],4);timber(x-40,k.y-4,80,9,'#6d7488',0)}
   for(const [x,a] of [[232,430],[1218,400],[2002,190],[2442,74]])for(let i=0;i<3;i++){const u=(clock*.2+i/3)%1;c.globalAlpha=.6*(1-u);oval(x+16*Math.sin(u*5+i),a-u*80,9+u*14,8+u*12,'#ffffff',0);c.globalAlpha=1}
  },

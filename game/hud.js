@@ -1,13 +1,17 @@
 // The pictures along the top, the hint that pops up from below, and who the player is.
+// Keep interface pixels independent of world units. Single-screen rooms frame their own edges.
+function lens(){return scene==='school'?Math.max(.84,W/widths[room]):1}
+function viewWidth(){return W/lens()}
 const hudInk='#4a3020'
 let pointerAt=null // where the mouse is, so the pictures can answer it
 const stars18=()=>count()-(reward&&reward.time<1.6?1:0)
 // Every picture on the screen right now: its name, its place and what it opens.
 function hudIcons(){
+ if(inLesson()&&step===9)return [['dictionary',1107,dictionary],['notebook',1210,notebook]]
  if(inLesson())return step===3||step===8?[['notebook',1210,()=>notebook()]]:step===7?[['dictionary',1107,lessonBook]]:[]
  if(scene==='title')return [['help',56,help],['avatar',154,chooseAvatar],['settings',1004,settings],['dictionary',1107,dictionary],['notebook',1210,()=>notebook()]]
  if(scene!=='school')return []
- return [['help',56,help],['stars',154,starBook],['avatar',252,chooseAvatar],['settings',902,settings],['map',1004,showMap],['dictionary',1107,dictionary],['notebook',1210,()=>notebook()]]
+ return [['help',56,()=>help(gear.hand?'hold':gear.ride?'ride':tracked?'stages':tip.o?'help':guideAt)],['stars',154,starBook],['avatar',252,chooseAvatar],['settings',902,settings],['map',1004,showMap],['dictionary',1107,dictionary],['notebook',1210,()=>notebook()]]
 }
 const iconAt=(x,y)=>y<112?hudIcons().find(i=>Math.abs(i[1]-x)<48):null
 // Thick brown lines, two tones each, a little crooked.
@@ -71,11 +75,15 @@ function wrapJapanese(text,size,wide){
  return out.map(s=>s.trim())
 }
 function drawTip(){
- const want=nearbyAsker()
- const asks=want?want.id+(want.step||0)+(tiredTip?.o===want&&tiredTip.until>clock?tiredTip.word:''):''
+ const near=nearbyAsker()
+ if(tracked&&(!friends.includes(tracked)||tracked.done||areaOf(tracked.room)!==areaOf(room)))tracked=null
+ if(near&&stepsOf(near)&&(focusNPC===near||!tracked))trackRequest(near)
+ const away=!near&&tracked&&scene==='school'&&!reward&&!frozen()&&!dialog.open&&!piloting()
+ const want=near||(away?tracked:null)
+ const asks=want?(away?'away':'near')+want.id+(want.step||0)+(tiredTip?.o===want&&tiredTip.until>clock?tiredTip.word:''):''
  if(want!==tip.o||want&&asks!==tip.asks){
   if(tip.o&&!tip.gone)tip.gone=clock // the old one goes down first
-  if(!tip.o||clock-tip.gone>.2){tip.o=want;tip.gone=0;tip.from=clock+.35;tip.asks=asks;tip.lines=want?wrapJapanese(asks.endsWith(tiredTip?.word)&&tiredTip.o===want?'「'+spell(tiredTip.word)+'」は、もう '+wearsOutAfter+'回 つかったね。ほかに どんなことばが あるかな？':nowOf(want).hint,21,540):[]}
+  if(!tip.o||clock-tip.gone>.2){tip.o=want;tip.gone=0;tip.from=clock+.35;tip.asks=asks;tip.lines=want?wrapJapanese(asks.endsWith(tiredTip?.word)&&tiredTip.o===want?'「'+spell(tiredTip.word)+'」は、もう '+wearsOutAfter+'回 つかったね。ほかに どんなことばが あるかな？':away?want.jp:nowOf(want).hint,21,540):[]}
  }else if(tip.gone)tip.gone=0
  const o=tip.o;if(!o||clock<tip.from)return
  const u=Math.min(1,(clock-tip.from)/.42),out=tip.gone?clamp((clock-tip.gone)/.18,0,1):0
@@ -87,14 +95,19 @@ function drawTip(){
   cut('M-352 -35L-310 -41 -120 -38 90 -42 300 -38 351 -34 346 4 352 40 200 37 20 41 -200 38 -349 42 -344 2Z','#fffbe6',4.6,hudInk)
   for(const a of [-16,8,32])line([-262,a+3,334,a],1.4,'#cfe3ec')
   line([-268,-34,-266,36],2,'#f2a59a')
-  part(-304,0,0,()=>{star(0,0,31,'#d9cfc0');label('?',1,11,29,hudInk)})
-  part(-206,-46,-.05,()=>{path([-52,-15,50,-16,54,13,-50,14],'#ffc62e',4);label('ヒント',0,7,20,hudInk)})
-   tip.lines.forEach((text,i)=>{c.textAlign='left';c.font='900 21px Trebuchet MS,sans-serif';c.fillStyle=hudInk;c.fillText(text,-250,(tip.lines.length>1?-3:9)+i*26)})
+  part(-304,0,0,()=>{star(0,0,31,'#d9cfc0');if(!away)label('?',1,11,29,hudInk)})
+  part(-206,-46,-.05,()=>{path([-52,-15,50,-16,54,13,-50,14],'#ffc62e',4);label(away?'いま':'ヒント',0,7,20,hudInk)})
+   tip.lines.forEach((text,i)=>{c.textAlign='left';c.font='900 21px Trebuchet MS,sans-serif';c.fillStyle=hudInk;c.fillText(text,-250,(tip.lines.length>1?-3:9)+i*26,574)})
   const score=tally(o),steps=stepsOf(o)
-  if(score&&score[1]<=8)for(let i=0;i<score[1];i++)star(322-(score[1]-1-i)*(score[1]>5?30:40),-38,score[1]>5?13:17,i<score[0]?gold:'#d9cfc0')
+  if(score&&!steps&&score[1]<=8)for(let i=0;i<score[1];i++)star(322-(score[1]-1-i)*(score[1]>5?30:40),-38,score[1]>5?13:17,i<score[0]?gold:'#d9cfc0')
   else if(score)label(score.join(' / '),300,-28,24)
   // A mission shows how far it is: one big dot for each step.
-  if(steps)steps.forEach((s,i)=>{const x=-128+i*34;if(i)line([x-24,-46,x-10,-46],4,i<=(o.step||0)?gold:'#b9ab98');oval(x,-46,i===(o.step||0)?12:9,i===(o.step||0)?12:9,i<(o.step||0)?gold:i===(o.step||0)?'#fffbe6':'#d9cfc0',3.4);if(i<(o.step||0))line([x-4,-46,x-1,-42,x+5,-50],2.6);else if(i===(o.step||0))label(i+1,x,-40,15)})
+  if(steps){
+   const n=(o.step||0)+1
+   box(-144,-63,102,34,gold,9,3);label(n+' / '+steps.length,-93,-39,22)
+   if(away)label(!here(o)?'★':o.x<player.x?'←':'→',-304,10,28)
+  }
+  if(steps)steps.forEach((s,i)=>{const x=-18+i*34;if(i)line([x-24,-46,x-10,-46],4,i<=(o.step||0)?gold:'#b9ab98');oval(x,-46,i===(o.step||0)?12:9,i===(o.step||0)?12:9,i<(o.step||0)?gold:i===(o.step||0)?'#fffbe6':'#d9cfc0',3.4);if(i<(o.step||0))line([x-4,-46,x-1,-42,x+5,-50],2.6);else if(i===(o.step||0))oval(x,-46,6,6,'#43b5b8',0)})
  })
 }
 // ---------- Choosing who to be

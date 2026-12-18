@@ -41,7 +41,7 @@ function treeCard(bloom){
  return k
 }
 function bloomTree({x,y,k},bloom,i){
- if(x<cam-220||x>cam+W+220)return
+ if(x<cam-220||x>cam+viewWidth()+220)return
  treeCards??=[treeCard(false),treeCard(true)]
  c.save();c.translate(x,y);c.rotate(.008*Math.sin(clock*1.1+i));c.scale(k,k);c.drawImage(treeCards[+bloom],-180,-368);c.restore()
  if(!bloom)return

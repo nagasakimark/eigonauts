@@ -251,6 +251,11 @@ dialog.guide{width:min(1180px,100vw);height:min(100dvh,740px);max-height:100dvh;
 #shutguide{width:46px;min-height:44px;padding:0;font-size:30px;line-height:30px;color:var(--ink);background:#fff8dc}
 #lesson{flex:1;min-height:0;display:grid;grid-template-columns:292px minmax(0,1fr)}
 #topics{overflow:hidden auto;display:flex;flex-direction:column;gap:7px;padding:11px 8px 14px 11px;background:#ffe9a8;border-right:3px solid var(--ink);touch-action:pan-y;overscroll-behavior:contain}
+#topics .chapter{margin:6px 2px 0;padding:4px 9px;color:#fffbe6;background:#674534;border-radius:4px 10px 5px 6px;font-size:16px;transform:rotate(-.6deg)}
+#advice header{flex-wrap:wrap}
+#advice .trial{width:min(220px,48%);min-height:42px;margin-left:auto;background:#fffbe6;border:3px solid var(--ink);border-radius:9px;padding:4px 10px;font-size:20px}
+#advice .trial+.rehearse{margin-left:0}
+#advice .rehearse{margin-left:auto;background:#ffda57;color:var(--ink);padding:5px 14px;min-height:42px;font-size:17px;transform:rotate(-1deg)}
 #topics button{flex:none;display:grid;grid-template-columns:34px 1fr;column-gap:10px;align-items:center;text-align:left;padding:5px 10px 6px 7px;min-height:52px;background:#fffbe6;border-radius:12px 9px 13px 8px;box-shadow:0 3px #c9a96b}
 #topics b{grid-row:1/span 2;display:grid;place-items:center;width:34px;height:34px;border:3px solid var(--ink);border-radius:50%;background:#fff;font-size:16px}
 #topics strong{font-size:16px;line-height:1.15}

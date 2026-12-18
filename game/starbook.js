@@ -18,13 +18,13 @@ function starBook(){
   part.className='room';head.textContent=key;jp.textContent=portalNames[key]||'';head.append(jp);part.append(head,cards)
   for(const o of here){
    const card=document.createElement('button'),sheet=document.createElement('canvas'),words=document.createElement('span'),en=document.createElement('strong'),gloss=document.createElement('small'),go=document.createElement('em')
-   sheet.width=sheet.height=224;en.textContent=o.star?o.thanks:o.msg;gloss.textContent=o.star?japanese[o.name]:o.jp;go.textContent=o.star?'↻ もう一度':'▶ 行ってみる'
+   sheet.width=sheet.height=224;en.textContent=o.star?o.thanks:o.msg;gloss.textContent=o.star?japanese[o.name]:o.jp;go.textContent=o.star?'↻ もう一度':stepsOf(o)?'▶ '+((o.step||0)+1)+' / '+stepsOf(o).length+'　つづきへ':'▶ 行ってみる'
    card.className='wish'+(o.star?' done':'');card.style.setProperty('--i',i);card.style.setProperty('--n',i%5);i++
    words.append(en,gloss,go)
    // The words that earned this star. The page becomes a record of the student's own ideas.
    if(o.star&&usedWords[o.id]?.length){const mine=document.createElement('i');mine.textContent='✎ '+usedWords[o.id].map(spell).join(', ');gloss.after?.(mine)}
    card.append(sheet,words);cards.append(card)
-   card.onclick=()=>{dialog.close();visit(o);if(o.star)tryAgain(o)}
+   card.onclick=()=>{dialog.close();visit(o);if(o.star)tryAgain(o);trackRequest(o)}
    wishes.push({o,sheet,card})
   }
   list.append(part)

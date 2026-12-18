@@ -71,7 +71,7 @@ function sceneSpot([,x,y,,,move],i=x){
 function drawScenery(){
  eachScene((s,u)=>{
   const [name,,,k,mods=[],move]=s,[x,y]=sceneSpot(s)
-  if(x<cam-200||x>cam+W+200)return
+  if(x<cam-200||x>cam+viewWidth()+200)return
   const pop=u<1?1+.35*Math.sin(u*9)*(1-u):1,poke=touched?.s===s&&touched.until>clock?.14*Math.sin(clock*26)*(touched.until-clock):0
   if(!['sway','fly','float'].includes(move)&&y>=580)oval(x,y+2,Math.min(70,catalog[name].width*k),6,'#28243730',0)
   part(x,y,(move==='sway'?.05*Math.sin(clock*1.8+x):0)+poke,()=>{c.scale(k*u*pop,k*u*pop);draw({name,mods,x:0,y:0,phase:x%6,dir:1,plain:true,walk:move==='fly'})})
@@ -80,7 +80,7 @@ function drawScenery(){
 function drawSceneName(){
  if(!touched||touched.until<clock)return
  const [name,,,k,mods=[]]=touched.s,[x,y]=sceneSpot(touched.s),text=[...mods.map(spell),spell(name)].join(' '),jp=[...mods,name].map(w=>japanese[w]).join('・')
- const wide=Math.max(text.length*13,jp.length*14)+30,at=clamp(x,cam+wide/2+6,cam+W-wide/2-6),top=Math.max(camY+150,y-catalog[name].height*k-34)
+ const wide=Math.max(text.length*13,jp.length*14)+30,at=clamp(x,cam+wide/2+6,cam+viewWidth()-wide/2-6),top=Math.max(camY+150,y-catalog[name].height*k-34)
  box(at-wide/2,top-30,wide,52,cream,13,3);label(text,at,top-6,21);label(jp,at,top+14,14,'#74503c')
 }
 // Tapping a picture that belongs to the room makes it wobble and say its name.

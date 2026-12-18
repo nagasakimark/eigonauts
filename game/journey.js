@@ -11,7 +11,7 @@ function resetInput(){
 function newField(){
  resetInput()
  for(const k in gear)gear[k]=null
- objects=[player];room=2;cam=0;thinkIn=0;placing=null;clearActions()
+ objects=[player];room=2;cam=camY=0;thinkIn=0;placing=null;clearActions()
  Object.assign(player,{flight:null,x:175,y:floor,dir:1,mods:[],room,vy:0,vx:0,grounded:true,walk:false,dance:false,chew:0,joy:0,afraid:false,warmth:0,growth:0,intent:null,speech:null,swing:0,on:null})
 }
 function fieldObject(name,x,mods=[],dir=-1){

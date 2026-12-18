@@ -40,7 +40,7 @@ function echoHall(){
  path([3110,650,3160,626,3410,626,3410,730,3120,730],cav.water,3.6);path([3146,654,3176,637,3410,637,3410,730,3152,730],'#5fb4dc',0)
 }
 Object.assign(roomArt,{40:caveView,41:echoHall})
-const motes=n=>{for(let i=0;i<n;i++){const x=cam+((i*197+clock*(8+i%5*3))%(W+60))-30,y=camY+80+((i*131)%480)+26*Math.sin(clock*.8+i),f=[cav.teal,cav.pink,'#ffe9a0'][i%3];c.globalAlpha=.25;oval(x,y,9,9,f,0);c.globalAlpha=.9;oval(x,y,2.6,2.6,f,0);c.globalAlpha=1}}
+const motes=n=>{for(let i=0;i<n;i++){const x=cam+((i*197+clock*(8+i%5*3))%(viewWidth()+60))-30,y=camY+80+((i*131)%480)+26*Math.sin(clock*.8+i),f=[cav.teal,cav.pink,'#ffe9a0'][i%3];c.globalAlpha=.25;oval(x,y,9,9,f,0);c.globalAlpha=.9;oval(x,y,2.6,2.6,f,0);c.globalAlpha=1}}
 roomLooks[40]={back:caveBack,live(){for(let i=0;i<7;i++){const x=1290+i*84+14*Math.sin(clock+i),y=652+(i%3)*18;line([x,y,x+46,y-3],2.6,'#c9f0ff')}},front(){motes(18)}}
 roomLooks[41]={back:caveBack,live(){
  for(let i=0;i<3;i++){const u=(clock*.35+i/3)%1;c.globalAlpha=.5*(1-u);for(const q of [-1,1])cut(`M${900+q*(190+u*170)} ${120-u*40}Q${900+q*(240+u*210)} 200 ${900+q*(190+u*170)} ${280+u*40}`,null,4,'#c9b9f0');c.globalAlpha=1}

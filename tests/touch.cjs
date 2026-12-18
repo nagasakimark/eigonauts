@@ -29,6 +29,10 @@ try{
   for(const n of [6,7]){await tap(858,560);assert(await open(),device+': a wobbly tap is a tap, not a drag');await tapOn('.Add');await tapOn('#matches button');await tapOn('#ok');await p.waitForFunction(n=>step===n,n)}
   await tap(1107,60);await tapOn('.coach button');await tapOn('[data-entry=cat] .open');await shot('lesson-book');await p.waitForTimeout(1300);await tapOn('.found');await p.waitForFunction(()=>step===8)
   await tap(1210,60);await tapOn('#matches button');await tapOn('#ok')
+  await p.waitForFunction(()=>step===9);await tap(1210,60);await p.fill('form input','comic book');await tapOn('#ok')
+  await p.waitForFunction(()=>step===10);await down(1,await at(640,372))
+  for(let i=1;i<=6;i++)await move(1,await at(640+i*60,372+i*21))
+  await up(1);await p.waitForFunction(()=>step===11);await tap(640,404)
   await p.waitForFunction(()=>step===lessonDone);await p.waitForTimeout(900);await tap(640,661)
   await tap(640,400);await p.waitForFunction(()=>scene==='school'&&room===0)
   // Every button on the top bar opens its own window and leaves it open.
@@ -38,14 +42,14 @@ try{
   }
   await tap(56,52);assert(await p.locator('#guide').isVisible(),device+': how to play');await p.waitForTimeout(500);await shot('guide');await tapOn('[data-page=words]');assert(await p.evaluate(()=>guideAt==='words'));await tapOn('#shutguide');assert(!await open())
   // A tap that opens a window never presses something inside it, wherever the window lands.
-  await p.evaluate(()=>{player.x=1500;cam=1000;focusNPC=null;objects=objects.filter(a=>!loose(a)||a.bag);add('ant',1640,floor).room=0;add('apple',1400,floor).room=0})
+  await p.evaluate(()=>{player.x=1500;cam=player.x-viewWidth()*.41;focusNPC=null;objects=objects.filter(a=>!loose(a)||a.bag);add('ant',1640,floor).room=0;add('apple',1400,floor).room=0})
   await p.waitForTimeout(300)
-  const spot=async n=>p.evaluate(n=>{const o=objects.find(a=>a.name===n);return [o.x-cam,o.y-8]},n)
+  const spot=async n=>p.evaluate(n=>{const o=objects.find(a=>here(a)&&a.name===n);return [(o.x-cam)*lens(),(o.y-8-camY)*lens()]},n)
   for(const n of ['ant','apple','ant','apple']){
    const [x,y]=await spot(n);await tap(x+8,y-4);assert(await open(),device+': '+n+' menu stays open')
    assert.match(await p.locator('#caption').textContent(),new RegExp(n));await shot(n);await tapOn('#dismiss')
   }
-  assert.equal(await p.evaluate(()=>objects.filter(a=>a.name==='ant'||a.name==='apple').length),2)
+  assert.equal(await p.evaluate(()=>objects.filter(a=>here(a)&&(a.name==='ant'||a.name==='apple')).length),2)
   // Pick the apple up, then throw it with the on-screen button.
   {const [x,y]=await spot('apple');await tap(x,y);await tapOn('.Carry');await p.waitForFunction(()=>gear.hand);assert(await p.evaluate(()=>gear.hand?.name==='apple'));await shot('carry');await tap(180,674);assert(await p.evaluate(()=>!gear.hand))}
   // Hold one finger to walk, jump with another.

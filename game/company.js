@@ -18,7 +18,7 @@ function drawSpeech(o){
  if(!s||o.away)return
  const jp=lines[s.text]||'',wide=Math.max(s.text.length*11.4,jp.length*15)+30,k=Math.min(1,(s.full-s.time)*9,s.time*8)
  const lift=o===player&&gear.ride?seatHeight(gear.ride):0
- const x=clamp(o.x,cam+wide/2+8,cam+W-wide/2-8),y=Math.max(camY+150,topOf(o)-lift-flightBob(o)-44)
+ const x=clamp(o.x,cam+wide/2+8,cam+viewWidth()-wide/2-8),y=Math.max(camY+150,topOf(o)-lift-flightBob(o)-44)
  part(x,y,0,()=>{
   c.scale(k,k)
   path([clamp(o.x-x,-wide/2+16,wide/2-16)-10,20,clamp(o.x-x,-wide/2+16,wide/2-16)+12,20,clamp(o.x-x,-wide/2+16,wide/2-16)+2,40],cream,3)
@@ -256,7 +256,7 @@ function stepKnocked(o,dt){
  o.y=groundAt(o.x)
  if(!k.ran){k.ran=true;if(facts(o).has('human'))say(o,'Run away!',1.4)}
  o.dir=k.way;o.x+=k.way*dt*520
- if(o.x<60||o.x>widths[room]-60||k.time>3.1||o.x<cam-90||o.x>cam+W+90){
+ if(o.x<60||o.x>widths[room]-60||k.time>3.1||o.x<cam-90||o.x>cam+viewWidth()+90){
   burst(clamp(o.x,60,widths[room]-60),o.y-40);o.ko=null
   if(movable(o))discard(o)
   else{o.away=true;o.x=k.way<0?-900:widths[room]+900;if(focusNPC===o)focusNPC=null}

@@ -125,7 +125,7 @@ function laneStreet(){
  flowerPots(1180,248,3);flowerPots(902,563,2)
  // alley: vending machine, little homes over the wall, washing
  for(const [x,w,h,f,rf] of [[1392,190,150,'#a67a92',dusk.roof2],[1604,168,120,'#8d7aa6','#3f5480'],[2010,150,140,'#b58494',dusk.roof2]])part(x,470,0,()=>{path([0,0,-2,-h,w,-h-5,w+2,0],f,3.2);warmWindow(22,-h+34,52,52,.01);x===1604?darkWindow(w-70,-h+32,46,52):warmWindow(w-72,-h+30,48,54,-.01);tileRoof(-4,-h,w+6,44,rf,20)})
- vendingMachine(1486,565);laundry(1752,2130,372);wallCat(1660,462);flowerPots(1580,564,3)
+ vendingMachine(1486,565);laundry(1752,2130,372);flowerPots(1580,564,3)
  part(2146,566,0,()=>{path([-26,0,-30,-66,26,-68,24,0],'#4f8fa0',3);line([-28,-50,26,-52],3);line([-27,-18,24,-19],3);oval(-2,-68,28,7,'#3a5f74',2.6)})
  // bakery
  part(2120,0,0,()=>{
@@ -176,8 +176,28 @@ function halo(x,y,r,a=.6){
  c.save();c.globalAlpha*=a;c.drawImage(haloSheet,x-r,y-r,r*2,r*2);c.restore()
 }
 function laneEffects(){
+ // The cat wakes when somebody walks underneath. A reader passes the downstairs curtains.
+ const awake=Math.abs(player.x-1660)<145
+ part(1660,462,0,()=>{
+  c.scale(1,1+.04*Math.sin(clock*2));wallCat(0,0)
+  if(awake)for(const x of [-37,-17]){
+   oval(x,-10,6,6,cream,2);oval(x+Math.sign(player.x-1660)*2,-9,2,4,ink,0)
+  }
+ })
+ const walk=(clock%16)/16
+ if(walk<.5){
+  c.save();c.beginPath();c.rect(1121,433,135,74);c.clip()
+  const x=1095+200*during(walk,0,.5),y=464+2*Math.sin(clock*8)
+  oval(x,y,14,15,'#664155',0)
+  oval(x-4,y-13,9,7,'#664155',0)
+  oval(x,y+39,20,28,'#664155',0)
+  path([x+8,y+29,x+18,y+18,x+31,y+16,x+24,y+34,x+10,y+37],'#553850',0)
+  line([1189,433,1189,508],3);line([1120,469,1255,467],3);c.restore()
+ }
+ halo(1189,469,110,.32)
+ halo(1486,441,100,.22+.03*Math.sin(clock*7))
  const lit=starsIn(areas.lane),bright=friend.lights.star
- if(!bright){c.fillStyle='rgba(28,20,74,.27)';c.fillRect(cam-2,0,W+4,H)}
+ if(!bright){c.fillStyle='rgba(28,20,74,.27)';c.fillRect(cam-2,0,viewWidth()+4,H)}
  for(const x of [1356,2530,3500])streetLamp(x,bright)
  cut('M424 178Q500 190 590 156M3890 170Q3930 186 3972 168',null,2.6)
  if(bright)for(const x of [1356,2530,3500])halo(x+42,300,190,.7)
@@ -195,7 +215,7 @@ function laneEffects(){
  for(const [x,f] of [[1862,'#5f719c'],[1894,'#c9525a'],[1944,'#e0a94a']])part(x,373+Math.max(0,3*Math.sin(clock*5+x)),0,()=>{path([-14,-8,-24,-4,-12,-2],f,2);cut('M-14 -8Q-12 -26 4 -26Q18 -24 15 -8Q6 0 -6 0Q-12 -2 -14 -8Z',f,2.6);path([14,-19,23,-16,14,-13],gold,1.8);oval(8,-19,1.9,2.3,ink,0);oval(0,-8,7,6,cream,0)})
  // anything bright that a student made glows in the dark
  let glows=12
- for(const o of objects)if(glows>0&&here(o)&&o!==drag?.o&&!o.bag&&Math.abs(o.x-cam-W/2)<W){const tags=facts(o);if(tags.has('glow')||tags.has('flame')||tags.has('sunlight'))glows--,halo(o.x,o.y-rigHeight(o)*size(o)*.55,(tags.has('sunlight')?330:170)*Math.max(.7,Math.min(1.5,size(o))),.75)}
+ for(const o of objects)if(glows>0&&here(o)&&o!==drag?.o&&!o.bag&&Math.abs(o.x-cam-viewWidth()/2)<viewWidth()){const tags=facts(o);if(tags.has('glow')||tags.has('flame')||tags.has('sunlight'))glows--,halo(o.x,o.y-rigHeight(o)*size(o)*.55,(tags.has('sunlight')?330:170)*Math.max(.7,Math.min(1.5,size(o))),.75)}
 }
 // ---------- rooms
 function nightPane(x,y,w,h,r=0){

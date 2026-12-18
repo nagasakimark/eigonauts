@@ -37,7 +37,7 @@ function cloudWalk(){
  for(let i=0;i<w/170;i++){const x=70+i*170,b=groundAt(x,id)+130+40*Math.sin(i*1.7);cut(`M${x-60} ${b}q10 -26 34 -16q18 -24 44 -8q32 -8 34 18q10 14 -14 14l-88 0q-16 0 -10 -8Z`,'#ffffff',0)}
 }
 Object.assign(roomArt,{46:airportView,47:cloudWalk})
-const flock=n=>{for(let i=0;i<n;i++){const u=(clock*(.02+.004*i)+i*.23)%1,x=cam-80+u*(W+160),y=camY+90+i*64+26*Math.sin(clock*1.1+i*2);paperBird(x,y,.6+.1*(i%3),['#ffffff','#ff9ac4',gold,'#8fd0ea'][i%4])}}
+const flock=n=>{for(let i=0;i<n;i++){const u=(clock*(.02+.004*i)+i*.23)%1,x=cam-80+u*(viewWidth()+160),y=camY+90+i*64+26*Math.sin(clock*1.1+i*2);paperBird(x,y,.6+.1*(i%3),['#ffffff','#ff9ac4',gold,'#8fd0ea'][i%4])}}
 roomLooks[46]={
  back:farView({up:160,sky:['#63b4e6','#b4def0','#f3f6ea'],clouds:14,ridges:[[430,'#d4ebf5',1,40],[490,'#ffffff',2.4,26]],more:w=>{for(let i=0;i<26;i++)oval((i*131)%w,486+(i%3)*14,70,30,'#ffffff',0);for(const [x,k] of [[500,1],[1500,.8],[2400,1.1]])part(x,360,0,()=>{c.scale(k,k);path([-110,0,-70,60,0,96,76,56,116,0],'#b9a08c',0);path([-120,4,-60,-16,60,-18,124,2,60,14,-70,14],'#9fd08a',0);for(const a of [-40,10,52])treetop(a,-12,.22,'#86bf74')})}}),
  live(){
