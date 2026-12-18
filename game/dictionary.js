@@ -116,7 +116,7 @@ function dictionary(){
   const back=node('button','back','← もどる'),picture=node('canvas'),place=pageOf.get(word)
   back.onclick=()=>show(null)
   picture.id='plate';picture.width=520;picture.height=360
-  const head=node('header');head.append(node('h2','',written(word)),listenButton(()=>spell(word)),starButton(word))
+  const head=node('header');head.append(node('h2','',written(word)),starButton(word))
   page.append(back,picture,head,node('p','meaning',japanese[word]))
   if(readings[word])page.append(node('p','reading',readings[word]))
   page.append(node('p','place',place.en+'  '+place.jp))

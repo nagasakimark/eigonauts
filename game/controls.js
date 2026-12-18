@@ -105,7 +105,6 @@ canvas.onpointerdown=e=>{
   canvas.setPointerCapture(e.pointerId);return
  }
  if(scene==='map'){mapGoal=null;mapSpeed=0;drag={press:()=>mapTap(x,y),pan:mapX,id:e.pointerId,x,y};canvas.setPointerCapture(e.pointerId);return}
- if(voiceSpot&&Math.abs(x-voiceSpot.x)<39&&Math.abs(y-voiceSpot.y)<23){pronounce(voiceSpot.phrase,null,voiceSpot.speaker);return}
  const press=buttonAt(x,y)
  if(press){drag={press,id:e.pointerId,x,y};canvas.setPointerCapture(e.pointerId);return}
  if(inLesson())return lessonPoint(e,x,y)

@@ -153,9 +153,7 @@ function livingDetails(){
  shade.addColorStop(0,'#30234330');shade.addColorStop(.24,'#30234300');shade.addColorStop(.85,'#30234300');shade.addColorStop(1,'#30234322')
  c.fillStyle=shade;c.fillRect(cam,camY,viewWidth(),H)
 }
-let voiceSpot=null,lastRequest=''
 function render(){
- voiceSpot=null
  c.clearRect(0,0,W,H)
  if(scene==='map')return atlas()
  if(scene!=='school')return fieldScene()
@@ -198,13 +196,6 @@ function render(){
  box(x-half,y-42,half*2,82,cream,20,3)
  path([x-12,y+38,x,y+55,x+14,y+38],cream,0);line([x-12,y+40,x,y+55,x+14,y+40])
  const phrase=o.done?o.thanks:o.msg
- const request=o.id+'|'+phrase
- if(readAloud&&lastRequest!==request&&!wrath){lastRequest=request;pronounce(phrase,null,o)}
- if(!cover&&!frozen()&&!wrath){
-  const bx=x+half-34,by=y+58
-  voiceSpot={x:(bx-cam)*lens(),y:(by-camY)*lens(),phrase,speaker:o}
-  box(bx-39,by-20,78,40,'#fff0a2',12,3);label('▶ 聞く',bx,by+6,17)
- }
  label(phrase,x,y-4,23);label(o.done?'★':o.jp,x,y+23,18,'#74503c');c.restore()
  }
  for(let p of particles)star(p.x,p.y,p.life*13+2)

@@ -3,18 +3,17 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
  const p=await b.newPage({viewport:{width:1280,height:720},deviceScaleFactor:.5}),errors=[]
  p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(5000)
  await p.addInitScript(()=>{
-  localStorage['eigonauts.avatar.1']='ren';window.spoken=[]
+  localStorage['eigonauts.avatar.1']='ren'
 
  })
  await p.goto(process.argv[2]||require('url').pathToFileURL(require('path').resolve('index.html')).href)
- await p.evaluate(()=>{pronounce=(text,button,o)=>spoken.push([text,readerFor(o)]);taught=true;enterSchool();settings()})
- await p.getByText('Read aloud',{exact:false}).click();await p.click('#close')
+ await p.evaluate(()=>{taught=true;enterSchool();settings()})
+ assert.equal(await p.getByText('Read aloud',{exact:false}).count(),0);await p.click('#close')
  await p.evaluate(()=>{usedWords.snack=['elephant'];usedWords.dance=['elephant'];notebook()})
  await p.fill('form input','flying purple elephant')
 
  assert.match(await p.locator('#book p').first().textContent(),/2\/2/)
  await p.click('#ok')
- assert((await p.evaluate(()=>spoken)).some(([text,voice])=>text==='flying purple elephant'&&voice==='alba'))
  await p.keyboard.press('Enter')
  await p.evaluate(()=>help('join'))
  for(const id of ['join','combine']){
@@ -49,5 +48,5 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
  for(const name of ['market','library','beach','orbit']){
   await p.evaluate(n=>enterArea(areas[n]),name);await p.waitForTimeout(700)
  }
- assert.deepEqual(errors,[]);console.log('Passed speech dispatch, usage, guided activities, feedback, curiosity, rain and four area visits')
+ assert.deepEqual(errors,[]);console.log('Passed usage, guided activities, feedback, curiosity, rain and four area visits')
 }finally{await b.close()}})()

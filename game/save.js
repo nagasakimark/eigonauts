@@ -1,3 +1,15 @@
+// Retire the old audio preference and only this game's model files on shared origins.
+try{localStorage.removeItem('eigonauts.readAloud')}catch{}
+async function retireModelCache(){
+ const name='pocket-tts-js-v1'
+ if(!window.caches||!await caches.has(name))return
+ const bucket=await caches.open(name)
+ for(const request of await bucket.keys()){
+  if(request.url.startsWith('https://huggingface.co/vlapky/pocket-tts-onnx/resolve/c469236dbc5f68287fa2fbf175b66de3b80123af/onnx/english_2026-04/'))await bucket.delete(request)
+ }
+ if(!(await bucket.keys()).length)await caches.delete(name)
+}
+retireModelCache().catch(()=>{})
 // Only achievements survive a visit. Stars and badges are stored by name, so adding, moving or
 // removing a quest never touches what a student already earned.
 const saveKey=teacherMode?'eigonauts.teacher.1':'eigonauts.world.1' // teacher mode keeps its own save

@@ -1,15 +1,5 @@
 // True while a student has pressed Create and still has to say which meaning.
 let asking=false
-const voiceKey='eigonauts.readAloud'
-let readAloud=false
-try{readAloud=localStorage[voiceKey]==='yes'}catch{}
-function listenButton(get){
- const b=node('button','listen','▶ 聞く')
- b.type='button';b.onclick=()=>pronounce(get(),b);return b
-}
-function readPhrase(p){
- if(readAloud&&p?.name)pronounce([...p.mods,p.name].map(spell).join(' '))
-}
 function usageNote(p){
  if(!p||scene!=='school')return ''
  const target=nearbyAskerForWriting()
@@ -42,8 +32,6 @@ function notebook(o=null){
   if(gloss){let s=document.createElement('small');s.textContent=gloss;b.append(s)}
   parent.append(b);return b
  }
- const listen=listenButton(()=>{const p=parse(input.value);return p?.name?[...p.mods,p.name].map(spell).join(' '):input.value.trim()})
- $('#title').append?.(listen)
  if(inLesson())return lessonNotebook(editing,button)
  // Students think of the words. The only help is the short row of suggestions.
  let options=[],cursor=-1,meanings=0
@@ -118,7 +106,7 @@ $('form').onsubmit=e=>{
  if(objects.filter(a=>loose(a)&&!a.bag&&!a.part).length>=40){$('p').textContent='Remove something first!';return}
  const form=nounForm(normalize(input.value).trim())
  let o=add(p.name,player.x,player.y-220,p.mods);o.written=[...p.mods];o.arriving=true;o.room=room;o.byStudent=true;o.madeAt=clock;o.call=form.includes(' (')?form.split(' (')[0]:null;o.dir=-player.dir;beginPlacing(o);burst(o.x,o.y-40)}
- readPhrase(p);recordWords(p);dialog.close()
+ recordWords(p);dialog.close()
 }
 function settings(){
  keys={};drag=dest=route=selected=null
@@ -133,17 +121,7 @@ function settings(){
  function home(){
   list.replaceChildren()
   note.textContent='地図にもどると作ったものは消えます。星とバッジは残ります。'
-  const credits=node('small','','　音声　Pocket TTS © Kyutai · ')
-  const link=node('a','','CC BY 4.0')
-  link.href='https://creativecommons.org/licenses/by/4.0/';link.target='_blank';link.rel='noopener noreferrer'
-  credits.append(link);note.append(credits)
   option('How to play  遊び方',()=>{dialog.close();help()})
-  option('Read aloud  英語を 読み上げる　'+(readAloud?'ON':'OFF'),()=>{
-   readAloud=!readAloud
-   try{localStorage[voiceKey]=readAloud?'yes':'no'}catch{}
-   if(readAloud)pronounce('Hello!');else stopReading()
-   home()
-  })
   option('Words we don’t have  ゲームにない ことば',()=>missedPage(list,note,option,home))
   option('Reset stars & badges  星とバッジを消す',()=>confirmReset(false))
   option('Reset everything  すべてリセット',()=>confirmReset(true))
@@ -155,7 +133,7 @@ function settings(){
   option('Confirm reset  リセットする',()=>{
    resetting=true
    try{
-    if(all){localStorage.removeItem(voiceKey);localStorage.removeItem(tutorialKey);localStorage.removeItem(saveKey);localStorage.removeItem(favouriteKey);localStorage.removeItem(avatarKey);localStorage.removeItem(missedKey)}
+    if(all){localStorage.removeItem(tutorialKey);localStorage.removeItem(saveKey);localStorage.removeItem(favouriteKey);localStorage.removeItem(avatarKey);localStorage.removeItem(missedKey)}
     else localStorage[saveKey]=JSON.stringify({version:3,room:0,stars:[],badges:[],words:[...discovered]})
     localStorage.removeItem('eigoSchool');localStorage.removeItem(toldKey)
    }catch{resetting=false;note.textContent='保存できませんでした。';return}
