@@ -11,16 +11,17 @@ try{
   await p.waitForFunction(()=>scene==='title')
   const cdp=await x.newCDPSession(p),held=new Map()
   const send=type=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:[...held].map(([id,[x,y]])=>({id,x,y}))})
-  const at=(gx,gy)=>p.evaluate(([x,y])=>{const r=canvas.getBoundingClientRect();return [r.left+x*r.width/1280,r.top+y*r.height/720]},[gx,gy])
+  // at: a point laid out for 1280 (edge pieces move out with the edges); with screen, a point already on the screen
+  const at=(gx,gy,screen)=>p.evaluate(([x,y,screen])=>(()=>{const r=canvas.getBoundingClientRect(),s=x=>inLesson()?x+off():x<300?x:x>880?x+SW-W:x+off();return [r.left+(screen?x:s(x))*r.width/SW,r.top+y*r.height/H]})(),[gx,gy,screen])
   const down=async(id,pt)=>{held.set(id,pt);await send('touchStart')},move=async(id,pt)=>{held.set(id,pt);await send('touchMove')},up=async id=>{held.delete(id);await send('touchEnd')}
   // A fingertip rolls several pixels between landing and lifting.
   const tapAt=async([x,y],roll=7)=>{await down(1,[x,y]);await move(1,[x+roll*.6,y+roll*.5]);await move(1,[x+roll,y+roll*.4]);await p.waitForTimeout(60);await up(1);await p.waitForTimeout(450)}
-  const tap=async(gx,gy,roll)=>tapAt(await at(gx,gy),roll)
+  const tap=async(gx,gy,roll,screen)=>tapAt(await at(gx,gy,screen),roll)
   const tapOn=async o=>{const r=await p.locator(o).first().boundingBox();await tapAt([r.x+r.width/2,r.y+r.height/2],3)}
   const shot=n=>process.argv[3]&&p.screenshot({path:process.argv[3]+'/'+device+'-'+n+'.png'})
   const open=()=>p.evaluate(()=>dialog.open)
   // The whole lesson by finger.
-  await tap(640,661);assert.equal(await p.evaluate(()=>scene),'map',device+': start opens the map');await tap(300,420)
+  await tap(640,661);assert.equal(await p.evaluate(()=>scene),'map',device+': start opens the map');await tap(300,420,7,true)
   await tap(383,590);await p.waitForFunction(()=>step===1);await tap(1213,661);await p.waitForFunction(()=>step===2)
   await tap(1010,420);await tap(1210,60);assert(await open(),device+': the notebook stays open');await shot('lesson')
   await tapOn('#matches button');await tapOn('#ok');await p.waitForFunction(()=>step===4&&puppy.grounded)
@@ -34,7 +35,7 @@ try{
   for(let i=1;i<=6;i++)await move(1,await at(640+i*60,372+i*21))
   await up(1);await p.waitForFunction(()=>step===11);await tap(640,404)
   await p.waitForFunction(()=>step===lessonDone);await p.waitForTimeout(900);await tap(640,661)
-  await tap(640,400);await p.waitForFunction(()=>scene==='school'&&room===0)
+  await tap(...await p.evaluate(()=>{const a=mapPlaces.find(a=>a.id==='school');return [a.x-mapX,a.y-40]}),7,true);await p.waitForFunction(()=>scene==='school'&&room===0)
   // Every button on the top bar opens its own window and leaves it open.
   for(const [x,n] of [[145,'stars'],[902,'Settings'],[252,'avatar'],[1210,'Create an object']]){
    await tap(x,52);assert(await open(),device+': '+n+' stays open')
@@ -46,12 +47,12 @@ try{
   await p.waitForTimeout(300)
   const spot=async n=>p.evaluate(n=>{const o=objects.find(a=>here(a)&&a.name===n);return [(o.x-cam)*lens(),(o.y-8-camY)*lens()]},n)
   for(const n of ['ant','apple','ant','apple']){
-   const [x,y]=await spot(n);await tap(x+8,y-4);assert(await open(),device+': '+n+' menu stays open')
+   const [x,y]=await spot(n);await tap(x+8,y-4,7,true);assert(await open(),device+': '+n+' menu stays open')
    assert.match(await p.locator('#caption').textContent(),new RegExp(n));await shot(n);await tapOn('#dismiss')
   }
   assert.equal(await p.evaluate(()=>objects.filter(a=>here(a)&&(a.name==='ant'||a.name==='apple')).length),2)
   // Pick the apple up, then throw it with the on-screen button.
-  {const [x,y]=await spot('apple');await tap(x,y);await tapOn('.Carry');await p.waitForFunction(()=>gear.hand);assert(await p.evaluate(()=>gear.hand?.name==='apple'));await shot('carry');await tap(180,674);assert(await p.evaluate(()=>!gear.hand))}
+  {const [x,y]=await spot('apple');await tap(x,y,7,true);await tapOn('.Carry');await p.waitForFunction(()=>gear.hand);assert(await p.evaluate(()=>gear.hand?.name==='apple'));await shot('carry');await tap(180,674);assert(await p.evaluate(()=>!gear.hand))}
   // Hold one finger to walk, jump with another.
   await p.evaluate(()=>{player.x=1500;dest=null;focusNPC=null});await p.waitForTimeout(300)
   const from=await p.evaluate(()=>player.x)

@@ -45,15 +45,15 @@ function drawTrails(){
 let gloomSheet=null
 function drawGloom(){
  const bits=darkBits().filter(g=>g.right>cam&&g.left<cam+viewWidth());if(!bits.length)return
- const k=.25,list=lights();gloomSheet??=Object.assign(document.createElement('canvas'),{width:400,height:H*k})
+ const k=.25,list=lights();gloomSheet??=Object.assign(document.createElement('canvas'),{width:560,height:H*k})
  const g=gloomSheet.getContext('2d')
- g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';g.clearRect(0,0,400,H*k);g.setTransform(k,0,0,k,-cam*k,-camY*k)
+ g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';g.clearRect(0,0,560,H*k);g.setTransform(k,0,0,k,-cam*k,-camY*k)
  for(const b of bits){const f=g.createLinearGradient(b.left,0,b.right,0),e=Math.min(.3,225/(b.right-b.left));f.addColorStop(0,'#1b173000');f.addColorStop(e,'#20183dc9');f.addColorStop(1-e,'#20183dc9');f.addColorStop(1,'#1b173000');g.fillStyle=f;g.fillRect(b.left,camY,b.right-b.left,H)}
  g.globalCompositeOperation='destination-out'
  for(const [x,y,r] of list){
-  if(r>1e8){g.fillStyle='#000';g.fillRect(cam,camY,1600,H);break}
+  if(r>1e8){g.fillStyle='#000';g.fillRect(cam,camY,2240,H);break}
   const q=r*(1+.02*Math.sin(clock*5+x)),f=g.createRadialGradient(x,y,q*.35,x,y,q);f.addColorStop(0,'#000');f.addColorStop(1,'#0000');g.fillStyle=f;g.beginPath();g.arc(x,y,q,0,7);g.fill()
  }
- c.drawImage(gloomSheet,cam,camY,1600,H)
+ c.drawImage(gloomSheet,cam,camY,2240,H)
  for(const o of objects)if(here(o)&&hidden(o)&&facts(o).has('alive')&&(clock+o.phase)%3.4>.16)for(const i of [-1,1]){const y=topOf(o)+26*size(o);oval(o.x+i*11,y,7,9,cream,0);oval(o.x+i*11+2*Math.sign(player.x-o.x),y+1,3,4.4,ink,0)}
 }

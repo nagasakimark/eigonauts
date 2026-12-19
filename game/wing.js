@@ -1,4 +1,4 @@
-const roomArt={3:musicRoom,4:roofGarden,5:labRoom,6:lunchRoom,7:gymRoom,8:studioRoom}
+const roomArt={0:outside,1:inside,3:musicRoom,4:roofGarden,5:labRoom,6:lunchRoom,7:gymRoom,8:studioRoom}
 function roomBase(base,shadow,boards,tiles,sign='CLASS'){
  wall(base,shadow,boards)
  floorboards(tiles||'#dba166',W,!!tiles)

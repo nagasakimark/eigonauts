@@ -5,7 +5,8 @@ const url='file://'+path.resolve('index.html'),out=process.argv[2]
  const browser=await chromium.launch({channel:'chrome'}),errors=[]
  const open=async o=>{const c=await browser.newContext(o),p=await c.newPage();p.on('pageerror',e=>errors.push(e.stack));await p.addInitScript(()=>{try{localStorage['eigonauts.avatar.1']??='ren'}catch{}});await p.goto(url);await p.waitForFunction(()=>scene==='title');return [c,p]}
  const shot=async(p,name)=>{if(out){await p.waitForTimeout(250);await p.screenshot({path:path.join(out,name+'.png')})}}
- const press=async(p,x,y,touch)=>{const b=await p.locator('body>canvas').boundingBox();const at=[b.x+x*b.width/1280,b.y+y*b.height/720];touch?await p.touchscreen.tap(...at):await p.mouse.click(...at)}
+ // x is laid out for 1280; pieces at the sides of the screen move out with the edges.
+ const press=async(p,x,y,touch)=>{const b=await p.locator('body>canvas').boundingBox(),sw=await p.evaluate(()=>SW),sx=x<300?x:x>880?x+sw-1280:x+(sw-1280)/2;const at=[b.x+sx*b.width/sw,b.y+y*b.height/720];touch?await p.touchscreen.tap(...at):await p.mouse.click(...at)}
  {
   const [c,p]=await open({viewport:{width:1366,height:598}})
   await press(p,1107,56)

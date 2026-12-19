@@ -1,17 +1,72 @@
 let stampText=''
+// A far layer scrolls slower than the room. On a wide screen it slows a little more, so its picture never runs out.
+function farShift(sheetWide,f=.48){const vw=viewWidth(),span=widths[room]-vw;return span>0?-cam*Math.min(f,Math.max(0,(sheetWide-vw)/span)):0}
+// A one-screen room on a screen wider than it: the room is a lit box in the middle and the street, sky and ground carry on outside it.
+const sideLooks={
+ school:{wall:'#f2bd6c',side:'#cf8f4c',stone:'#e0a55c',grass:'#88c434',blade:'#577f29',soil:'#c48251',crumb:'#94513c'},
+ lane:{wall:'#8f739f',side:'#634e79',stone:'#7c6290',grass:'#6c8c57',blade:'#44603b',soil:'#7a5f6e',crumb:'#584259'},
+ park:{wall:'#c68a56',side:'#8f5a36',stone:'#b07448',grass:'#88c434',blade:'#577f29',soil:'#c48251',crumb:'#94513c'},
+ other:{wall:'#d3ab7d',side:'#9a7450',stone:'#c0966a',grass:'#88c434',blade:'#577f29',soil:'#c48251',crumb:'#94513c'}
+}
+function sideLook(){
+ const a=areaOf(room)
+ if(a===areas.lane){laneBack??=cache(2640,laneSky);return {...sideLooks.lane,back:laneBack}}
+ if(a===areas.park){parkBack??=cache(3300,parkSky);return {...sideLooks.park,back:parkBack}}
+ return {...(a===areas.school?sideLooks.school:sideLooks.other),back:skyline}
+}
+// The colour at the very top of a far picture, to carry the sky on above it.
+function skyTop(img){
+ if(img.top)return img.top
+ try{const d=img.getContext('2d').getImageData(4,1,1,1).data;img.top='rgb('+d[0]+','+d[1]+','+d[2]+')'}catch{img.top='#9bd6ea'}
+ return img.top
+}
+function roomSides(){
+ const w=widths[room],vw=viewWidth(),look=sideLook(),img=look.back,wide=img.width/(img.k||1),top=camY-20,bottom=camY+H+20,ground=598,slab=44
+ c.save();c.translate(-cam,-camY)
+ for(const [a,b,way] of [[cam-6,0,-1],[w,cam+vw+6,1]]){
+  c.save();c.beginPath();c.rect(a,top,b-a,bottom-top);c.clip()
+  c.fillStyle=skyTop(img);c.fillRect(a,top,b-a,bottom-top)
+  paste(img,(w-wide)/2,0)
+  // the ground the building stands on
+  c.fillStyle=look.soil;c.fillRect(a,ground,b-a,bottom-ground)
+  for(let x=Math.floor(a/60)*60;x<b;x+=60)path([x-2,ground+14,x+29,ground+40,x+62,ground+14],look.crumb,0)
+  for(let i=0;i<40;i++){const x=(way<0?-1:1)*(i*47%((b-a)+40))+(way<0?0:w),y=ground+56+(i*29)%90;if(y<bottom)oval(x,y,3+i%6,3,look.crumb,0)}
+  box(a-6,ground-8,b-a+12,24,look.grass,5,3)
+  for(let i=0;i<30;i++){const x=way<0?-14-(i*37)%(b-a+20):w+14+(i*37)%(b-a+20);oval(x,ground-2+i%10,4,1.7,look.blade,0)}
+  c.restore()
+  // the outside wall, cut through, from above the screen down into the ground
+  const x0=way<0?-slab:w,x1=way<0?0:w+slab,outer=way<0?x0:x1
+  oval((x0+x1)/2+way*22,ground+6,slab,8,'#2b1a3530',0)
+  path([x0,top,x1,top,x1+(way<0?0:3),ground+10,x0-(way<0?3:0),ground+12],look.wall,3.6)
+  path([outer-way*9,top,outer,top,outer-(way<0?3:-3),ground+11,outer-way*9,ground+10],look.side,0)
+  line([outer,top,outer-(way<0?3:-3),ground+11],3.6)
+  for(let y=Math.ceil(top/46)*46,r=0;y<ground;y+=46,r++){
+   const x=(x0+x1)/2+(r%2?-9:6)+3*Math.sin(r*5),k=r%3?1:.8
+   path([x-12*k,y+9,x+11*k,y+7,x+12*k,y+25,x-11*k,y+27],look.stone,0)
+  }
+ }
+ c.restore()
+}
+// A soft shadow just inside the walls, so the room reads as a box.
+function roomEdges(){
+ const w=widths[room]
+ c.save();c.translate(-cam,-camY)
+ for(const [x,way] of [[0,1],[w,-1]]){const g=c.createLinearGradient(x,0,x+way*26,0);g.addColorStop(0,'#2b1a3540');g.addColorStop(1,'#2b1a3500');c.fillStyle=g;c.fillRect(way>0?x:x-26,camY-20,26,H+40)}
+ c.restore()
+}
 function hud(){
  drawIcons()
  if(inLesson()&&step!==1)return
  const down=climbing!=null
- part(1213,661,.03*Math.sin(clock*1.4),()=>{c.scale(down?.9:1,down?.9:1);oval(0,0,41,40,'#fffbeacc',4.4);path([-24,2,-1,-27,25,1,10,3,11,23,-9,24,-9,3],'#79bb34',4.4)})
+ part(rightEdge(1213),661,.03*Math.sin(clock*1.4),()=>{c.scale(down?.9:1,down?.9:1);oval(0,0,41,40,'#fffbeacc',4.4);path([-24,2,-1,-27,25,1,10,3,11,23,-9,24,-9,3],'#79bb34',4.4)})
  if(!inLesson())drawTip()
  drawGame()
  if(piloting()&&!gear.hand)plaque(scene==='title'?986:635,665,scene==='title'?340:465,54,'↑ ↓  飛ぶ高さ  ·  タップで移動',cream,scene==='title'?18:22)
  if(hint>0&&!tip.o&&!gear.hand&&!piloting()){box(350,644,580,50,'#fffbeaee',19,3);label(fingers?'タップで歩く    •    ↑ でジャンプ    •    ノートで ことば':'Click to walk    •    Space to jump    •    N for words',640,677,22)}
  if(!reward&&gear.hand){
-  box(100,650,328,47,cream,16,3);const pet=facts(gear.hand).has('alive');label(pet?(fingers?'':'X  ')+'Put down おろす':fingers?'Throw 投げる      Drop はなす':'T  Throw 投げる    X  Drop はなす',264,681,18)
+  box(leftEdge(100),650,328,47,cream,16,3);const pet=facts(gear.hand).has('alive');label(pet?(fingers?'':'X  ')+'Put down おろす':fingers?'Throw 投げる      Drop はなす':'T  Throw 投げる    X  Drop はなす',leftEdge(264),681,18)
  }else if(!reward&&(gear.ride||gear.hat)){
-  box(100,650,210,47,cream,16,3);label(fingers?'Get off / Drop':'X  Get off / Drop',205,681,19)
+  box(leftEdge(100),650,210,47,cream,16,3);label(fingers?'Get off / Drop':'X  Get off / Drop',leftEdge(205),681,19)
  }
  if(stamp>0){box(460,24,360,64,cream,18);star(500,55,24);label(stampText||count()===friendsOf(areaOf(room)).length?stampText||'Everyone helped!':'Thank you!',661,65,25)}
 }
@@ -188,18 +243,21 @@ function livingDetails(){
  c.fillStyle=shade;c.fillRect(cam,camY,viewWidth(),H)
 }
 function render(){
- c.clearRect(0,0,W,H)
+ c.setTransform(PX,0,0,PX,0,0);c.clearRect(0,0,SW,H)
  if(scene==='map')return atlas()
  if(scene!=='school')return fieldScene()
  if(room===9&&!laneBack)laneBack=cache(2640,laneSky)
  if(room>12&&!parkBack)parkBack=cache(3300,parkSky)
- if(!maps[room])maps[room]=cache(widths[room],roomArt[room],rise[room])
+ if(!maps[room]){for(const n in maps)if(+n!==room&&!(n in areaOf(room).rooms))delete maps[n];maps[room]=cache(widths[room],roomArt[room],rise[room])}
  c.save();c.scale(lens(),lens())
- if(room===13){c.drawImage(parkBack,-cam*.48,0);c.save();c.translate(-cam*.48,0);parkWindmill();c.restore()}
- if(room===9){c.drawImage(laneBack,-cam*.48,0);c.save();c.translate(-cam*.48,0);laneTram();c.restore()}
- if(!room){c.globalAlpha=.75;c.fillStyle='#fff4d7';c.fillRect(0,0,viewWidth(),H);c.globalAlpha=1;c.drawImage(skyline,-cam*.48,0);c.fillStyle='#aaebff24';c.fillRect(0,0,viewWidth(),H)}
+ if(room===13){const x=farShift(3300);paste(parkBack,x,0);c.save();c.translate(x,0);parkWindmill();c.restore()}
+ if(room===9){const x=farShift(2640);paste(laneBack,x,0);c.save();c.translate(x,0);laneTram();c.restore()}
+ if(!room){c.globalAlpha=.75;c.fillStyle='#fff4d7';c.fillRect(0,0,viewWidth(),H);c.globalAlpha=1;paste(skyline,farShift(2200),0);c.fillStyle='#aaebff24';c.fillRect(0,0,viewWidth(),H)}
  if(roomLooks[room]?.back)drawBack(roomLooks[room])
- c.drawImage(maps[room],-cam,-(rise[room]||0)-camY)
+ const narrow=widths[room]<viewWidth()
+ if(narrow)roomSides()
+ paste(maps[room],-cam,-(rise[room]||0)-camY)
+ if(narrow)roomEdges()
  c.save();c.translate(-cam,-camY);roomLooks[room]?roomLooks[room].live?.():roomEffects()
  if(room===40)for(const x of [265,980,1620])paperLight(x,390,323,'#0bffd34f')
  livingDetails()
@@ -238,11 +296,12 @@ function render(){
  c.restore()
  drawFoundation()
  c.restore()
- if(flash>0){c.fillStyle='rgba(255,255,255,'+Math.min(.9,flash*2)+')';c.fillRect(0,0,viewWidth(),H)}
+ if(flash>0){c.fillStyle='rgba(255,255,255,'+Math.min(.9,flash*2)+')';c.fillRect(0,0,SW,H)}
  if(frozen())drawFrozen()
- hud();schoolSigns();drawReward();drawNews()
- if(wrath)spellStage()
+ inFrame(()=>{hud();schoolSigns()});drawReward();inFrame(()=>{drawNews();if(wrath)spellStage()})
 }
+// The HUD is drawn in the 1280 frame in the middle of the screen.
+function inFrame(fn){c.save();c.translate(off(),0);try{fn()}finally{c.restore()}}
 bootJourney()
 render()
 let saveAt=0,previewAt=0

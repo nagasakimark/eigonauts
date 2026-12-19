@@ -65,13 +65,14 @@ function tree(x,y,s){
  })
 }
 // up: how much picture there is above the usual view
+// A picture painted once. It is painted at ART pixels a unit, and paste draws it back at its size in units.
 function cache(w,fn,up=0){
- let a=document.createElement('canvas');a.width=w;a.height=H+up
- if(up){const world=c;c=a.getContext('2d');try{c.lineJoin=c.lineCap='round';c.translate(0,up);fn()}finally{c=world}return a}
- c.clearRect(0,0,W,H)
- for(let i=0;i<w;i+=W){c.clearRect(0,0,W,H);part(-i,0,0,fn);a.getContext('2d').drawImage(canvas,i,0)}
- return a
+ const k=ART,a=document.createElement('canvas');a.width=Math.ceil(w*k);a.height=Math.ceil((H+up)*k);a.k=k
+ const world=c;c=a.getContext('2d');try{c.lineJoin=c.lineCap='round';c.scale(k,k);c.translate(0,up);fn()}finally{c=world}return a
 }
+const paste=(img,x,y)=>{const k=img.k||1;c.drawImage(img,x,y,img.width/k,img.height/k)}
+// Only part of a cached picture: the source is given in units too.
+const pasteFrom=(img,sx,sy,sw,sh,dx,dy)=>{const k=img.k||1;c.drawImage(img,sx*k,sy*k,sw*k,sh*k,dx,dy,sw,sh)}
 const skyline=cache(2200,city),maps=[cache(widths[0],outside),cache(widths[1],inside)]
 function draw(o,layer='full'){
  const previous=pigment,priorInk=actorInk

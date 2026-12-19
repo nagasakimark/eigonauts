@@ -63,7 +63,7 @@ function resultAt(item,x,y){
  const s=scene==='school'&&spotAt(x,y,item),v=s&&spotRows(item,s)[0]
  return v?{spot:s,options:[{en:v.en,jp:v.jp,run:()=>v.run(item,s,player)}]}:null
 }
-const binAt=(x,y)=>y<115&&x>1156
+const binAt=(x,y)=>y<115&&x-(SW-W)>1156 // on the screen
 // Finish a drag or a tap at this point of the world.
 function dropAt(item,x,y){
  const r=resultAt(item,x,y),was=drag
@@ -83,7 +83,7 @@ function slideView(dt){
  const x=drag?.screenX
  if(x==null||!drag.o)return
  const way=x>viewWidth()-90&&drag.screenY>130?1:x<90&&drag.screenY>130?-1:0,before=cam
- cam=clamp(cam+way*620*dt,0,widths[room]-viewWidth())
+ if(widths[room]>viewWidth())cam=clamp(cam+way*620*dt,0,widths[room]-viewWidth())
  drag.o.x=clamp(drag.o.x+cam-before,55,widths[room]-55);drag.x-=cam-before
  if(cam!==before)aimDrop()
 }
@@ -132,8 +132,8 @@ function resultSign(x,y,option,more){
  box(x-wide/2,y+42,wide,46,cream,12,3);label(text,x,y+62,20);label(option.jp,x,y+80,13,'#74503c')
 }
 function drawFrozen(){
- c.save();c.globalCompositeOperation='saturation';c.fillStyle='#777';c.fillRect(0,0,W,H)
- c.globalCompositeOperation='multiply';c.fillStyle='#71747f';c.fillRect(0,0,W,H);c.restore()
+ c.save();c.globalCompositeOperation='saturation';c.fillStyle='#777';c.fillRect(0,0,SW,H)
+ c.globalCompositeOperation='multiply';c.fillStyle='#71747f';c.fillRect(0,0,SW,H);c.restore()
  const item=drag?.moved?drag.o:placing?.o
  if(!item)return
  c.save();c.scale(lens(),lens());c.translate(-cam,-camY)
@@ -155,16 +155,16 @@ function drawFrozen(){
  c.restore()
  if(!held){
   const text=[...item.mods.map(spell),nameOf(item)].join(' '),wide=Math.max(540,text.length*17+70)
-  box(W/2-wide/2,566,wide,78,cream,18,4);label(text,W/2,600,30);label('ドラッグして、すきなところへ はこぼう！　Enter で おく',W/2,628,14,'#74503c')
+  box(SW/2-wide/2,566,wide,78,cream,18,4);label(text,SW/2,600,30);label('ドラッグして、すきなところへ はこぼう！　Enter で おく',SW/2,628,14,'#74503c')
  }
 }
 // The notebook becomes a bin while something is being moved.
 function drawBin(){
  const open=preview?.bin
- part(1210,62,open?-.06:.04,()=>{
+ part(rightEdge(1210),62,open?-.06:.04,()=>{
   path([-30,-24,30,-24,24,42,-24,42],'#e8483d',4);path([-30,-24,-12,-24,-12,42,-24,42],'#ff7a6a',0)
   for(const i of [-1,1])part(0,10,i*.785,()=>box(-5,-19,10,38,cream,3,2.4))
   part(open?-22:0,open?-34:-30,open?-.5:0,()=>{box(-37,-9,74,14,'#e8483d',5,4);box(-11,-17,22,10,'#ff7a6a',4,3.4)})
  })
- if(open){box(1118,112,140,40,cream,12,3);label('Erase  消す',1188,138,18)}
+ if(open){box(rightEdge(1118),112,140,40,cream,12,3);label('Erase  消す',rightEdge(1188),138,18)}
 }

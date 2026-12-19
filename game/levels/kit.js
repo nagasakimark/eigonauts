@@ -52,7 +52,7 @@ function farTown(x0,x1,n,y0,walls,roofs,lit='#8fc4d6'){for(let i=0;i<n;i++){cons
 function drawBack(look){
  const up=rise[room]||0
  look.sheet??=cache(3000,()=>look.back(3000),Math.ceil(up*.4)+4)
- c.drawImage(look.sheet,-cam*.48,-Math.ceil(up*.4)-4-camY*.4)
+ paste(look.sheet,farShift(3000),-Math.ceil(up*.4)-4-camY*.4)
 }
 // ---------- Buildings. Each one stands on the ground at x and leans a little in its own way.
 //   wall, side, roof, trim   colours    w, h   size    floors   rows of windows    style   'gable' | 'flat' | 'tiles' | 'round'

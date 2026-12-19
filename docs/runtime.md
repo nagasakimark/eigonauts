@@ -54,6 +54,10 @@ Words and progress stay on the device. Use the gear icon for Settings. Reset sta
 - **pose and art** layer the existing articulated rigs with riding, carrying, eating, shivering, visibility and status effects. Use the same ground anchors for graphics and hit tests.
 - **save** keeps stars and badges by name, word history, the last room, the step and notes of every mission, and the words that earned each star. Versions 1 and 2 and the oldest flag list are upgraded on load. Progress this edition does not recognise is kept and written back. Never edit the firstQuests list or rename a quest id.
 
+## The screen
+
+The world is always 720 units tall. A screen wider than 16:9 shows more of it, up to 1760 units across (`SW`); a narrower one keeps 1280 and is letterboxed. `W` (1280) is still the width that rooms, the title and the HUD are designed in. The HUD is drawn in a 1280 frame in the middle of the screen (`inFrame`, `off()`), and the pieces that belong to a side, such as the top icons, the jump button and the carry buttons, move out with it (`leftEdge`, `rightEdge`). The first lesson keeps its own layout. A one-screen room on a wide screen sits in the middle with its outside walls, the street and the ground around it (`roomSides`). The canvas is drawn at real pixels (`PX`), and cached scenery at up to 1.5 times (`ART`), so 1080p monitors and phones are sharp. Paint cached pictures with `paste`, never `drawImage`, so they keep their size. Pointer positions from `pos` are in screen units; subtract `off()` for anything drawn in the HUD frame.
+
 ## Release checks
 
 Run `node tests/run.cjs` from the root. It first rejects incomplete words, rules and quests (tests/check.js), plays every line of tests/expectations.txt, and tests old saves. It also checks parser and quest regressions, every noun and modifier pair for tag application and removal, interrupted actions, ownership, saves, social responses, transformations and a full room. It does not establish that every adjective has a special interaction with every noun.

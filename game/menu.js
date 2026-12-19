@@ -101,7 +101,7 @@ function portrait(o){
 function placeMenu(o){
  const box=canvas.getBoundingClientRect?.()
  if(!box||!dialog.style)return
- const k=box.width/W,lift=gear.ride&&(o===player||equipped(o))?seatHeight(gear.ride):0
+ const k=box.width/SW*lens(),lift=gear.ride&&(o===player||equipped(o))?seatHeight(gear.ride):0
  const wide=dialog.offsetWidth||360,tall=dialog.offsetHeight||300,x=box.left+(o.x-cam)*k,top=box.top+(topOf(o)-camY-lift-14)*k
  const roomAbove=top-tall>=2,half=Math.max(60,widthOf(o)*size(o))*k
  // Above it when there is space. Otherwise at its side.

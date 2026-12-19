@@ -49,7 +49,7 @@ function visit(o){
   player.vy=0;player.flight=null
  }
  player.x=clamp(o.x-150,60,widths[room]-60);player.y=groundAt(player.x);camY=aimCamY();dest=route=null;syncGear()
- cam=clamp(player.x-viewWidth()*.41,0,widths[room]-viewWidth());focusNPC=o
+ cam=camFor(player.x);focusNPC=o
 }
 // hurry is above 1 for a chase and below 1 for a stroll.
 function walkTo(o,x,dt,hurry=1){
@@ -73,7 +73,7 @@ function goDoor(exit=exits.find(e=>e.from===room)){
  player.y=groundAt(player.x)-(way?.up||0);player.vy=0;player.flight=null;camY=aimCamY()
  for(const item of Object.values(gear))if(item)item.room=room
  party.forEach((o,i)=>Object.assign(o,{room,x:clamp(player.x+(exit.arrival<widths[room]/2?45:-45)*(i+2),55,widths[room]-55),y:player.y-4,vx:0,vy:0,flight:null,intent:null,roam:null}))
- syncGear();focusNPC=dest=route=null;particles=[];cam=clamp(player.x-viewWidth()*.41,0,widths[room]-viewWidth())
+ syncGear();focusNPC=dest=route=null;particles=[];cam=camFor(player.x)
 }
 function approach(o){
  if(o===doors)o=exits.find(e=>e.from===room)
@@ -123,7 +123,7 @@ function update(dt){
  }
  if(focusNPC&&Math.abs(player.x-focusNPC.x)>340)focusNPC=null
  camY+=(aimCamY()-camY)*Math.min(1,dt*(player.grounded?5:2.4))
- cam+=(clamp(player.x-viewWidth()*.41,0,widths[room]-viewWidth())-cam)*Math.min(1,dt*7)
+ cam+=(camFor(player.x)-cam)*Math.min(1,dt*7)
  syncGear();syncCompany()
  for(const o of local){if(o.speech&&(o.speech.time-=dt)<=0)o.speech=null}
  stepMissions(local,dt)

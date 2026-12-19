@@ -177,7 +177,7 @@ function treeRoom(){
  cut('M660 610Q820 590 1010 612Q1040 640 1000 664Q830 690 660 662Q628 636 660 610Z','#6fae8f',3.4);cut('M686 620Q820 604 984 622Q1004 638 978 654Q830 674 686 652Q664 636 686 620Z','#a8d8b4',2.4)
 }
 function pondRoom(){
- c.drawImage(parkBack,-700,0)
+ paste(parkBack,-700,0)
  for(let x=-30;x<1300;x+=230)hedge(x,470,240,50+12*Math.sin(x),'#83b45c')
  path([0,456,1280,452,1280,580,0,580],'#9ccb62',0)
  // the pond

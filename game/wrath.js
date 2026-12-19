@@ -44,9 +44,9 @@ function spellStage(){
  c.globalAlpha=enter
  const sky=c.createRadialGradient(358,322,40,358,322,875)
  sky.addColorStop(0,'#6e439c');sky.addColorStop(.57,'#272054');sky.addColorStop(1,'#100e29')
- c.fillStyle=sky;c.fillRect(0,0,W,H)
- for(let i=0;i<45;i++){
-  const x=(i*277+12*t)%W,y=H-(i*199+t*34)%H
+ c.fillStyle=sky;c.fillRect(-off(),0,SW,H)
+ for(let i=0;i<62;i++){
+  const x=(i*277+12*t)%SW-off(),y=H-(i*199+t*34)%H
   if(i%6)oval(x,y,2,2,'#ede3ff90',0)
   else star(x,y,5+3*Math.sin(t*4+i),cream)
  }

@@ -22,7 +22,7 @@ function revealPlaces(){
  const fresh=mapPlaces.filter(p=>p.id!=='lesson'&&openAt(p)&&!shownTo[p.id])
  if(!fresh.length)return
  for(const p of fresh)shownTo[p.id]=1
- keepTold();reveal={fresh,at:clock+1.1};mapPainted='';mapTo(fresh[0].x-W/2)
+ keepTold();reveal={fresh,at:clock+1.1};mapPainted='';mapTo(fresh[0].x-SW/2)
 }
 // Called when the star has landed. A new place waits for the 'Thank you!' to go away.
 function checkUnlocks(){
@@ -41,7 +41,7 @@ function drawNews(){
  if(!newsNow())return
  const t=clock-n.at,u=clamp(t/.45,0,1),back=clamp((t-newsStay+.35)/.35,0,1),y=-70+128*(1-(1-u)**3)*(1-back)+(u<1?0:3*Math.sin(clock*3)),{p}=n
  n.picture??=newsPicture(p)
- if(u>=1&&!n.popped){n.popped=true;burst(cam+340,camY+90);burst(cam+816,camY+90)}
+ if(u>=1&&!n.popped){n.popped=true;burst(cam+(340+off())/lens(),camY+90);burst(cam+(816+off())/lens(),camY+90)}
  part(578,y,0,()=>{
   box(-260,-40,524,94,'#2b1a3533',20,0);box(-264,-46,528,94,cream,20,4.4);box(-258,-40,516,9,'#ffffff',6,0)
   c.save();c.beginPath();c.roundRect(-254,-37,96,76,13);c.clip();c.drawImage(n.picture,-254,-37,96,76);c.restore();box(-254,-37,96,76,null,13,3.4)

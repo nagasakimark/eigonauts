@@ -11,7 +11,7 @@ function resetInput(){
 function newField(){
  resetInput()
  for(const k in gear)gear[k]=null
- objects=[player];room=2;cam=camY=0;thinkIn=0;placing=null;clearActions()
+ objects=[player];room=2;camY=0;cam=(W-SW)/2;thinkIn=0;placing=null;clearActions()
  Object.assign(player,{flight:null,x:175,y:floor,dir:1,mods:[],room,vy:0,vx:0,grounded:true,walk:false,dance:false,chew:0,joy:0,afraid:false,warmth:0,growth:0,intent:null,speech:null,swing:0,on:null})
 }
 function fieldObject(name,x,mods=[],dir=-1){
@@ -26,7 +26,7 @@ function showMap(){
  if(scene==='school')newField()
  resetInput();scene='map';noteUntil=0;mapGoal=null;mapSpeed=0
  mapHere=area?Object.keys(areas).find(id=>areas[id]===area):'lesson'
- mapX=clamp(mapPlaces.find(p=>p.id===mapHere).x-W/2,0,mapLimit)
+ mapX=clamp(mapPlaces.find(p=>p.id===mapHere).x-SW/2,0,mapLimit())
  revealPlaces()
 }
 function beginLesson(){
@@ -44,8 +44,8 @@ const enterSchool=()=>enterArea(areas.school)
 function bootJourney(){
  schoolSave=snapshotWorld()
  widths[2]=W;platforms[2]=[]
- meadowLayer=cache(W,meadowArt)
- treeLayer=cache(W,meadowTrees)
+ meadowLayer=cache(W+2*meadowMargin,()=>{c.translate(meadowMargin,0);meadowArt()})
+ treeLayer=cache(W+2*meadowMargin,()=>{c.translate(meadowMargin,0);meadowTrees()})
  showTitle();bootUnlocks()
 }
 function journeyKeys(key){
@@ -59,11 +59,14 @@ function journeyKeys(key){
  if(key==='m'||scene==='title'&&key==='Enter'){showMap();return true}
  return scene==='title'&&key==='e'
 }
+// The title and the first lesson are a 1280 stage in the middle. The meadow carries on to the edges of a wider screen.
 function fieldScene(){
+ cam=(W-SW)/2
+ c.save();c.translate(-cam,0)
  meadow()
  if(scene!=='lesson'&&styleChoice.dusk){
-  path([0,0,W,0,W,H,0,H],'#77336942',0)
-  for(let i=0;i<27;i++)star((i*353)%W,84+i*73%265,2.8+Math.sin(i+clock*2),cream)
+  path([cam,0,cam+SW,0,cam+SW,H,cam,H],'#77336942',0)
+  for(let i=0;i<36;i++)star(cam+(i*353)%SW,84+i*73%265,2.8+Math.sin(i+clock*2),cream)
   oval(1080,129,48,48,'#fff4bd',3)
   oval(1066,113,10,8,'#ecd39b',0);oval(1096,147,6,7,'#ecd39b',0)
  }
@@ -71,9 +74,12 @@ function fieldScene(){
  for(const o of local)if(!equipped(o)&&!o.mount)oval(o.x,floor+2,42*size(o),7,'#28243736',0)
  drawSceneActors(local);drawCompany(local)
  for(const p of particles)star(p.x,p.y,p.life*13+2)
- if(flash>0){c.fillStyle='rgba(255,255,255,'+Math.min(.9,flash*2)+')';c.fillRect(0,0,W,H)}
+ c.restore()
+ if(flash>0){c.fillStyle='rgba(255,255,255,'+Math.min(.9,flash*2)+')';c.fillRect(0,0,SW,H)}
  if(frozen())drawFrozen()
- hud()
- if(inLesson())lessonOverlay()
- else{if(!sandboxActive&&!frozen())titleArt();if(!frozen())startTab()}
+ inFrame(()=>{
+  hud()
+  if(inLesson())lessonOverlay()
+  else{if(!sandboxActive&&!frozen())titleArt();if(!frozen())startTab()}
+ })
 }

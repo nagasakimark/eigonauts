@@ -361,21 +361,21 @@ function mapMoving(){
  part(2700,150+7*Math.sin(clock*.8),.03*Math.sin(clock),()=>{oval(0,-34,25,28,red,3);cut('M-9 -60Q-16 -34 -8 -8M9 -60Q16 -34 8 -8',null,2.4);line([-14,-10,-8,10],2);line([14,-10,8,10],2);path([-10,10,10,10,8,22,-8,22],'#d9a264',2.6)})
  for(let i=0;i<3;i++){const x=(i*1300+clock*14)%(mapWide+300)-150,y=70+i*190;c.globalAlpha=.1;oval(x+20,y+70,110,26,'#2b1a35',0);c.globalAlpha=1}
 }
-const mapLimit=mapWide-W
+const mapLimit=()=>mapWide-SW
 function atlas(){
  const open=openIds(),key=[...open].join()
  if(key!==mapPainted){
   mapBefore=reveal?cache(mapWide,()=>paintMap(new Set([...open].filter(id=>!reveal.fresh.some(p=>p.id===id))))):null
   mapLayer=cache(mapWide,()=>paintMap(open));mapPainted=key
  }
- c.drawImage(mapBefore||mapLayer,mapX,0,W,H,0,0,W,H)
+ pasteFrom(mapBefore||mapLayer,mapX,0,SW,H,0,0)
  // The colour runs out from the middle of a place that has just opened.
  if(reveal&&mapBefore){
   const far=Math.max(0,clock-reveal.at)*420
-  if(far>0){c.save();c.beginPath();for(const p of reveal.fresh){c.moveTo(p.x-mapX+far,p.y-40);c.arc(p.x-mapX,p.y-40,far,0,7)}c.clip();c.drawImage(mapLayer,mapX,0,W,H,0,0,W,H);c.restore()}
+  if(far>0){c.save();c.beginPath();for(const p of reveal.fresh){c.moveTo(p.x-mapX+far,p.y-40);c.arc(p.x-mapX,p.y-40,far,0,7)}c.clip();pasteFrom(mapLayer,mapX,0,SW,H,0,0);c.restore()}
  }
  c.save();c.translate(-mapX,0);mapMoving()
- const seen=mapPlaces.filter(p=>p.x>mapX-140&&p.x<mapX+W+140)
+ const seen=mapPlaces.filter(p=>p.x>mapX-140&&p.x<mapX+SW+140)
  for(const p of seen)mapName(p);for(const p of seen)mapBadge(p)
  const me=mapPlaces.find(p=>p.id===mapHere);if(me)part(me.x-(me.id==='lesson'?70:88),me.y-me.up+4+4*Math.sin(clock*3.4),0,()=>{cut('M-30 -2Q-30 -32 0 -32Q30 -32 30 -2Q30 22 16 26L24 44L-2 29Q-30 26 -30 -2Z',gold,3.6);c.save();c.beginPath();c.arc(0,-3,25,0,7);c.clip();oval(0,-3,25,25,'#fff0b0',0);c.translate(0,-5);c.scale(.72,.72);hudArt.avatar();c.restore();oval(0,-3,25,25,null,2.6)})
  if(reveal){
@@ -384,25 +384,25 @@ function atlas(){
   if(t>1.8){reveal=null;mapBefore=null}
  }
  c.restore()
- for(const way of [-1,1])if(way<0?mapX>8:mapX<mapLimit-8)part(way<0?50:W-50,H-56,0,()=>{const k=1+.05*Math.sin(clock*4);c.scale(way*k,k);oval(2,5,31,31,'#2b1a3533',0);oval(0,0,31,31,gold,4);path([-8,-15,14,0,-8,15],cream,3.4)})
- plaque(87,53,130,58,'←  もどる',cream,21);plaque(1170,53,170,58,'★  '+allStars()+' / '+friends.length,cream,26)
- if(clock<noteUntil||!taught)plaque(640,H-40,800,54,taught?mapNote:'はじめの草原を タップして、遊び方を おぼえよう！',cream,21)
+ for(const way of [-1,1])if(way<0?mapX>8:mapX<mapLimit()-8)part(way<0?50:SW-50,H-56,0,()=>{const k=1+.05*Math.sin(clock*4);c.scale(way*k,k);oval(2,5,31,31,'#2b1a3533',0);oval(0,0,31,31,gold,4);path([-8,-15,14,0,-8,15],cream,3.4)})
+ plaque(87,53,130,58,'←  もどる',cream,21);plaque(SW-110,53,170,58,'★  '+allStars()+' / '+friends.length,cream,26)
+ if(clock<noteUntil||!taught)plaque(SW/2,H-40,800,54,taught?mapNote:'はじめの草原を タップして、遊び方を おぼえよう！',cream,21)
 }
-const mapTo=x=>{mapGoal=clamp(x,0,mapLimit);mapSpeed=0}
+const mapTo=x=>{mapGoal=clamp(x,0,mapLimit());mapSpeed=0}
 function stepMap(dt){
  if(drag?.pan!=null)return
  if(mapGoal!=null){mapX+=(mapGoal-mapX)*Math.min(1,dt*9);if(Math.abs(mapGoal-mapX)<1){mapX=mapGoal;mapGoal=null}}
- else if(Math.abs(mapSpeed)>8){mapX=clamp(mapX+mapSpeed*dt,0,mapLimit);mapSpeed*=Math.exp(-dt*4)}
+ else if(Math.abs(mapSpeed)>8){mapX=clamp(mapX+mapSpeed*dt,0,mapLimit());mapSpeed*=Math.exp(-dt*4)}
 }
-function mapDrag(x){const d=drag;if(Math.abs(x-d.x)>wobble())d.moved=true;if(!d.moved)return;const to=clamp(d.pan-(x-d.x),0,mapLimit),now=performance.now();mapSpeed=.6*mapSpeed+.4*(to-mapX)/Math.max(.004,(now-(d.last||now-16))/1000);d.last=now;mapX=to}
+function mapDrag(x){const d=drag;if(Math.abs(x-d.x)>wobble())d.moved=true;if(!d.moved)return;const to=clamp(d.pan-(x-d.x),0,mapLimit()),now=performance.now();mapSpeed=.6*mapSpeed+.4*(to-mapX)/Math.max(.004,(now-(d.last||now-16))/1000);d.last=now;mapX=to}
 function mapTap(x,y){
  if(y<100&&x<176)return showTitle()
- if(y>H-104){if(x<100&&mapX>8)return mapTo(mapX-W*.7);if(x>W-100&&mapX<mapLimit-8)return mapTo(mapX+W*.7)}
+ if(y>H-104){if(x<100&&mapX>8)return mapTo(mapX-SW*.7);if(x>SW-100&&mapX<mapLimit()-8)return mapTo(mapX+SW*.7)}
  const near=p=>Math.hypot(mapX+x-p.x,(y-(p.y-40))*.9),p=mapPlaces.filter(p=>Math.abs(mapX+x-p.x)<118&&y>p.y-p.up-30&&y<p.y+62).sort((a,b)=>near(a)-near(b))[0]
  if(!p)return
  if(p.id==='lesson')return beginLesson()
  if(openAt(p))return enterArea(areas[p.id])
  noteUntil=clock+3.5
  if(taught)mapNote=p.jp+'は、★を あと '+(p.needs-allStars())+'こ あつめると ひらくよ！'
- else mapTo(mapPlaces[0].x-W/2)
+ else mapTo(mapPlaces[0].x-SW/2)
 }

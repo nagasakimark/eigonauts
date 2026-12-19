@@ -33,9 +33,9 @@ function speedFrame(dt){
  if(!showSpeed)return
  frameTimes.push(dt*1000);if(frameTimes.length>90)frameTimes.shift()
  const avg=frameTimes.reduce((a,b)=>a+b,0)/frameTimes.length,worst=Math.max(...frameTimes)
- c.save();c.setTransform(1,0,0,1,0,0);box(W/2-120,8,240,34,'#1d1630cc',12,0)
+ c.save();c.setTransform(PX,0,0,PX,0,0);box(SW/2-120,8,240,34,'#1d1630cc',12,0)
  c.fillStyle=worst>40?'#ff8a7a':worst>24?'#ffd36b':'#9ff08a';c.font='bold 18px system-ui';c.textAlign='center'
- c.fillText(Math.round(1000/avg)+' fps · slowest '+Math.round(worst)+' ms',W/2,31);c.restore()
+ c.fillText(Math.round(1000/avg)+' fps · slowest '+Math.round(worst)+' ms',SW/2,31);c.restore()
 }
 if(teacherMode&&typeof document!=='undefined')addEventListener('DOMContentLoaded',()=>{
  const b=document.createElement('button');b.id='teacherButton';b.innerHTML='先生<small>Teacher</small>';b.onclick=()=>teacherTools();document.body.append(b)

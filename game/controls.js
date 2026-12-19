@@ -1,4 +1,4 @@
-function pos(e){let b=canvas.getBoundingClientRect();return [(e.clientX-b.left)*W/b.width,(e.clientY-b.top)*H/b.height]}
+function pos(e){let b=canvas.getBoundingClientRect();return [(e.clientX-b.left)*SW/b.width,(e.clientY-b.top)*H/b.height]}
 function topOf(o){return o.y-size(o)*(rigHeight(o))}
 // Chairs and beds are stood on at the seat, not at the top of the back.
 function standOn(o){return o.y-size(o)*(catalog[o.name].top??rigHeight(o))}
@@ -32,7 +32,7 @@ let fingers=matchMedia('(pointer:coarse)').matches,climbing=null
 // Things that belong to a mission stay where the mission put them, unless the student has them in the hand.
 const pinned=o=>!!(o.path||o.wild||o.target||o.escort||o.drop||o.part&&o!==gear.hand&&(o.perch||o.bag&&keyOf(o)!==o.part||mass(o)>40))
 // How far a press may wobble and still be a tap. A finger is measured in real screen pixels, so phones are as easy as big screens.
-const slop=px=>px*W/canvas.getBoundingClientRect().width
+const slop=px=>px*SW/canvas.getBoundingClientRect().width
 const wobble=()=>fingers?slop(13):7
 // A finger is wider than an ant: look around the tap before giving up.
 function pick(x,y){
@@ -70,11 +70,13 @@ function aimPointer(dt=0){
 }
 const stopRunning=()=>{dest=null;player.walk=false;if(piloting())hover(player,player.x,player.y)}
 // Buttons act when the finger lifts, so the tap that opens a window can never also press something inside it.
+// x is on the screen. hx is the same point in the 1280 frame in the middle that the HUD is drawn in.
 function buttonAt(x,y){
- if(inLesson())return (step===4||step===10)&&!(x<160&&y<76)?null:()=>lessonPoint(null,x,y)
- if(scene==='title'&&y>613&&Math.abs(x-640)<194)return showMap
- if(scene==='school'&&newsHit(x,y))return showMap
- const icon=iconAt(x,y);if(icon)return icon[2]
+ const hx=x-off()
+ if(inLesson())return (step===4||step===10)&&!(hx<160&&y<76)?null:()=>lessonPoint(null,hx,y)
+ if(scene==='title'&&y>613&&Math.abs(hx-640)<194)return showMap
+ if(scene==='school'&&newsHit(hx,y))return showMap
+ const icon=iconAt(hx,y);if(icon)return icon[2]
  if(y>=(fingers?625:650)&&(y<=697||fingers)&&x>=(fingers?70:100)){
   if(gear.hand&&x<=440)return x<265?toss:release
   if(!gear.hand&&(gear.ride||gear.hat)&&x<=(fingers?340:310))return release
@@ -92,7 +94,7 @@ canvas.onpointerdown=e=>{
  fingers=e.pointerType!=='mouse'
  let [x,y]=pos(e)
  // A second finger may jump or climb while the first one is walking.
- if(climbing==null&&['school','title'].includes(scene)&&y>(fingers?595:615)&&x>(fingers?1135:1160))return holdJump(e)
+ if(climbing==null&&['school','title'].includes(scene)&&y>(fingers?595:615)&&x-(SW-W)>(fingers?1135:1160))return holdJump(e)
  if(drag||e.isPrimary===false)return
  hint=0
  if(placing&&!inLesson()){
@@ -107,7 +109,7 @@ canvas.onpointerdown=e=>{
  if(scene==='map'){mapGoal=null;mapSpeed=0;drag={press:()=>mapTap(x,y),pan:mapX,id:e.pointerId,x,y};canvas.setPointerCapture(e.pointerId);return}
  const press=buttonAt(x,y)
  if(press){drag={press,id:e.pointerId,x,y};canvas.setPointerCapture(e.pointerId);return}
- if(inLesson())return lessonPoint(e,x,y)
+ if(inLesson())return lessonPoint(e,x-off(),y)
  if(scene==='title')sandboxActive=true
  x=x/lens()+cam;y=y/lens()+camY
  const exit=portalNear(x,70),o=exit?hitAt(x,y):pick(x,y)
@@ -148,7 +150,7 @@ canvas.onpointermove=e=>{
  d.o.y=clamp(d.oy+y-d.y,airborne(d.o)?ceiling(d.o):camY+120,groundAt(d.o.x))
  aimDrop();syncCompany()
 }
-canvas.onwheel=e=>{if(scene==='map'){mapGoal=null;mapX=clamp(mapX+(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY),0,mapLimit)}}
+canvas.onwheel=e=>{if(scene==='map'){mapGoal=null;mapX=clamp(mapX+(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY),0,mapLimit())}}
 canvas.onpointerup=e=>{
  letGo(e)
  if(!drag||drag.id!==e.pointerId)return
@@ -168,7 +170,7 @@ canvas.onpointerup=e=>{
  if(inLesson()){
   if(step===10){
    const [x,y]=pos(e)
-   if(lessonTarget(x,y))return offerLesson()
+   if(lessonTarget(x-off(),y))return offerLesson()
    preview=null;beginPlacing(lessonGift);return
   }
   if(Math.abs(drag.o.x-858)>91){puppy.x=575;puppy.y=floor;puppy.grounded=true}

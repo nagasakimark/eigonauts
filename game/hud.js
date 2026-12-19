@@ -1,12 +1,17 @@
 // The pictures along the top, the hint that pops up from below, and who the player is.
 // Keep interface pixels independent of world units. Single-screen rooms frame their own edges.
 function lens(){return scene==='school'?Math.max(.84,W/widths[room]):1}
-function viewWidth(){return W/lens()}
+function viewWidth(){return SW/lens()}
+// Where the camera wants to be. A room narrower than the screen sits in the middle, with the outside around it.
+function camFor(x){const vw=viewWidth(),w=widths[room];return w<=vw?(w-vw)/2:clamp(x-vw*.41,0,w-vw)}
+// HUD pieces that belong to a side of the screen move out with it. The first lesson keeps its own layout.
+const leftEdge=x=>inLesson()?x:x-off(),rightEdge=x=>inLesson()?x:x+off()
 const hudInk='#4a3020'
 let pointerAt=null // where the mouse is, so the pictures can answer it
 const stars18=()=>count()-(reward&&reward.time<1.6?1:0)
 // Every picture on the screen right now: its name, its place and what it opens.
-function hudIcons(){
+function hudIcons(){return iconsHere().map(([n,x,f])=>[n,x<640?leftEdge(x):rightEdge(x),f])}
+function iconsHere(){
  if(inLesson()&&step===9)return [['dictionary',1107,dictionary],['notebook',1210,notebook]]
  if(inLesson())return step===3||step===8?[['notebook',1210,()=>notebook()]]:step===7?[['dictionary',1107,lessonBook]]:[]
  if(scene==='title')return [['help',56,help],['avatar',154,chooseAvatar],['settings',1004,settings],['dictionary',1107,dictionary],['notebook',1210,()=>notebook()]]
@@ -51,7 +56,7 @@ const hudArt={
  }
 }
 function drawIcons(){
- const bin=frozen(),under=pointerAt&&!fingers?iconAt(...pointerAt):null
+ const bin=frozen(),under=pointerAt&&!fingers?iconAt(pointerAt[0]-off(),pointerAt[1]):null
  for(const [name,x] of hudIcons()){
   if(name==='notebook'&&bin){drawBin();continue}
   const hover=under?.[0]===name&&!drag,pressed=drag?.press&&Math.abs(drag.x-x)<48&&drag.y<112
@@ -91,7 +96,7 @@ function drawTip(){
  const o=tip.o;if(!o||clock<tip.from)return
  const u=Math.min(1,(clock-tip.from)/.42),out=tip.gone?clamp((clock-tip.gone)/.18,0,1):0
  const back=1+2.9*(u-1)**3+1.9*(u-1)**2,y=672+150*(1-back)+150*out*out
- const wide=700,x=gear.hand||gear.ride||gear.hat?798:640
+ const wide=700,x=gear.hand||gear.ride||gear.hat?Math.max(640,798-off()):640
  part(x,y,-.006+.005*Math.sin(clock*1.6),()=>{
   cut('M-352 -35L-310 -41 -120 -38 90 -42 300 -38 351 -34 346 4 352 40 200 37 20 41 -200 38 -349 42 -344 2Z','#2b1a3533',0)
   c.translate(-3,-5)
