@@ -109,6 +109,31 @@ $('form').onsubmit=e=>{
  let o=add(p.name,player.x,player.y-220,p.mods);o.written=[...p.mods];o.arriving=true;o.room=room;o.byStudent=true;o.madeAt=clock;o.call=form.includes(' (')?form.split(' (')[0]:null;o.dir=-player.dir;beginPlacing(o);burst(o.x,o.y-40)}
  recordWords(p);dialog.close()
 }
+// ---------- Settings: big tiles, the sound meters on the same page, and the teacher's things at the bottom.
+const fullscreenOK=()=>typeof document!=='undefined'&&!!(document.fullscreenEnabled||document.webkitFullscreenEnabled)
+const isFullscreen=()=>typeof document!=='undefined'&&!!(document.fullscreenElement||document.webkitFullscreenElement)
+function toggleFullscreen(){
+ try{
+  if(isFullscreen())(document.exitFullscreen||document.webkitExitFullscreen).call(document)
+  else{const el=document.documentElement;const go=el.requestFullscreen||el.webkitRequestFullscreen;go?.call(el,{navigationUI:'hide'})?.catch?.(()=>{})}
+ }catch{}
+}
+// Little brown-ink pictures for the settings, in the style of the icons along the top.
+const settingIcon={
+ full:on=>`<path d="${on?'M15 6v9H6M33 6v9h9M15 42v-9H6M33 42v-9h9':'M6 15V6h9M42 15V6h-9M6 33v9h9M42 33v9h-9'}" fill="none" stroke="#4a3020" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="14" y="15" width="20" height="18" rx="4" fill="#8fd9d2" stroke="#4a3020" stroke-width="3.4"/>`,
+ help:()=>`<path d="M8 41Q5 18 13 10Q24 4 35 10Q43 18 40 41Q24 45 8 41Z" fill="#43b5b8" stroke="#4a3020" stroke-width="3.6"/><path d="M16 23Q24 20 32 23Q33 32 31 36Q24 38 17 36Q15 30 16 23Z" fill="#ffd45a" stroke="#4a3020" stroke-width="3"/><text x="24" y="35" font-size="13" font-weight="900" text-anchor="middle" fill="#4a3020">?</text>`,
+ prize:()=>`<path d="M24 4l5.6 11.6 12.8 1.7-9.3 8.8 2.3 12.6L24 32.6l-11.4 6.1 2.3-12.6-9.3-8.8 12.8-1.7z" fill="#ffc62e" stroke="#4a3020" stroke-width="3.4" stroke-linejoin="round"/><path d="M16 19l5-1" stroke="#fff6cf" stroke-width="3" stroke-linecap="round"/>`,
+ effects:()=>`<path d="M10 30l8-20 4 12 6-14 4 16 6-8" fill="none" stroke="#4a3020" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="38" r="5" fill="#ffd45a" stroke="#4a3020" stroke-width="3"/><circle cx="34" cy="37" r="4" fill="#f7594b" stroke="#4a3020" stroke-width="3"/>`,
+ voices:()=>`<path d="M6 12Q6 6 12 6H36Q42 6 42 12V26Q42 32 36 32H22L12 41V32Q6 32 6 26Z" fill="#fffbe6" stroke="#4a3020" stroke-width="3.6" stroke-linejoin="round"/><circle cx="16" cy="19" r="3" fill="#4a3020"/><circle cx="24" cy="19" r="3" fill="#4a3020"/><circle cx="32" cy="19" r="3" fill="#4a3020"/>`,
+ music:()=>`<path d="M18 34V10l20-5v24" fill="none" stroke="#4a3020" stroke-width="4" stroke-linejoin="round"/><ellipse cx="13" cy="35" rx="7" ry="5.5" fill="#79bb34" stroke="#4a3020" stroke-width="3.4"/><ellipse cx="33" cy="30" rx="7" ry="5.5" fill="#79bb34" stroke="#4a3020" stroke-width="3.4"/>`,
+ mute:on=>`<path d="M6 18h8l10-9v30l-10-9H6Z" fill="${on?'#ffb3a3':'#ffd45a'}" stroke="#4a3020" stroke-width="3.6" stroke-linejoin="round"/>${on?'<path d="M31 18l10 12M41 18 31 30" stroke="#4a3020" stroke-width="4" stroke-linecap="round"/>':'<path d="M30 17q5 7 0 14M35 12q10 12 0 24" fill="none" stroke="#4a3020" stroke-width="3.6" stroke-linecap="round"/>'}`,
+ scarf:()=>`<path d="M9 14q15 9 30 0l2 9q-17 10-34 0Z" fill="#f7594b" stroke="#4a3020" stroke-width="3.4" stroke-linejoin="round"/><path d="M29 22l-3 19 9-2 1-17" fill="#ff9a5c" stroke="#4a3020" stroke-width="3.4" stroke-linejoin="round"/>`,
+ dusk:()=>`<rect x="4" y="4" width="40" height="40" rx="10" fill="#7a4a9c" stroke="#4a3020" stroke-width="3.4"/><circle cx="30" cy="17" r="7" fill="#fff4bd" stroke="#4a3020" stroke-width="3"/><path d="M4 34q10-8 20-2t20-3V40q0 4-4 4H8q-4 0-4-4Z" fill="#4f9a52" stroke="#4a3020" stroke-width="3"/><circle cx="13" cy="15" r="1.6" fill="#fff4bd"/><circle cx="19" cy="9" r="1.2" fill="#fff4bd"/>`,
+ lock:()=>`<path d="M15 21v-6a9 9 0 0 1 18 0v6" fill="none" stroke="#4a3020" stroke-width="4"/><rect x="9" y="21" width="30" height="21" rx="5" fill="#d9cfc0" stroke="#4a3020" stroke-width="3.4"/><circle cx="24" cy="31" r="3" fill="#4a3020"/>`,
+ words:()=>`<path d="M8 8h26l6 6v26H8Z" fill="#fffbe6" stroke="#4a3020" stroke-width="3.4" stroke-linejoin="round"/><path d="M14 18h18M14 25h18M14 32h10" stroke="#b9a37a" stroke-width="3" stroke-linecap="round"/>`,
+ reset:()=>`<path d="M37 17A15 15 0 1 0 39 29" fill="none" stroke="#4a3020" stroke-width="4.4" stroke-linecap="round"/><path d="M30 8l9 9-11 3" fill="none" stroke="#4a3020" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>`
+}
+const iconSVG=(name,on)=>'<svg viewBox="0 0 48 48" aria-hidden="true">'+settingIcon[name](on)+'</svg>'
 function settings(){
  keys={};drag=dest=route=selected=null
  dialog.className='settings'
@@ -116,47 +141,76 @@ function settings(){
  $('#subject').textContent='★ '+friends.filter(o=>o.star).length+' / '+friends.length
  $('form').style.display='none';$('#tabs').hidden=$('#matches').hidden=true
  const list=$('div'),note=$('p')
+ const el=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+ const words=(en,jp)=>'<span class="t"><strong>'+en+'</strong><small>'+jp+'</small></span>'
+ // a plain row button, also used by the teacher's word list
  function option(text,fn){
-  const b=document.createElement('button');b.textContent=text;b.onclick=fn;list.append(b)
+  const b=el('button','row');const [en,...jp]=text.split('  ');b.innerHTML=words(en,jp.join('  ').trim());b.onclick=fn;list.append(b);return b
  }
+ function back(){const b=option('Back  もどる',home);b.classList.add('back');return b}
+ let page='home'
  function home(){
-  list.replaceChildren()
-  note.textContent='地図にもどると作ったものは消えます。星とバッジは残ります。'
-  option('How to play  遊び方',()=>{dialog.close();help()})
-  option('Sound  音の設定',audioSettings)
-  option('Rewards  ごほうび',prizes)
-  option('Words we don’t have  ゲームにない ことば',()=>missedPage(list,note,option,home))
-  option('Reset stars & badges  星とバッジを消す',()=>confirmReset(false))
-  option('Reset everything  すべてリセット',()=>confirmReset(true))
- }
- function audioSettings(){
-  list.replaceChildren()
-  note.textContent='タップして 音の大きさを かえよう。0% で音が消えるよ。'
-  for(const [k,title] of [['effects','Effects  効果音'],['voices','Voices  声'],['music','Music  音楽']]){
-   const level=soundscape.levels[k]
-   option(title+'　'+level+'%',()=>{
-    soundscape.volume(k,level===100?0:Math.floor(level/25)*25+25)
-    if(k==='voices')soundscape.chatter(player,true)
-    if(k==='music')soundscape.tone(440,440,.55,.15,0,'triangle','music')
-    if(k==='effects')soundscape.cue('success')
-    audioSettings()
-   })
+  page='home';list.replaceChildren();list.className='home'
+  note.textContent='地図にもどると、作ったものは消えます。★とバッジは のこります。'
+  const tiles=el('section','tiles')
+  const tile=(icon,en,jp,fn,cls='',on)=>{const b=el('button','tile '+cls,iconSVG(icon,on)+words(en,jp));b.onclick=fn;tiles.append(b);return b}
+  if(fullscreenOK()){
+   const on=isFullscreen()
+   tile('full',on?'Exit full screen':'Full screen',on?'全画面を やめる':'全画面に する',()=>{toggleFullscreen();soundscape.cue('success')},on?'on':'',on).setAttribute('aria-pressed',on)
   }
-  option('Mute all  すべて消音',()=>{for(const k in soundscape.levels)soundscape.volume(k,0);audioSettings()})
-  option('Restore sound  音をもどす',()=>{for(const [k,v] of Object.entries(soundscape.defaults))soundscape.volume(k,v);soundscape.cue('success');audioSettings()})
-  option('Back  もどる',home)
+  tile('help','How to play','遊び方',()=>{dialog.close();help()})
+  const stars=friends.filter(o=>o.star).length,open=(discovered.size>=5)+(stars>=3)
+  tile('prize','Rewards','ごほうび',prizes).append(el('span','pill',open+' / 2'))
+  list.append(tiles)
+  // Sound: one meter for each kind of sound, right here.
+  const sound=el('section','panel sound'),quiet=Object.values(soundscape.levels).every(v=>v===0)
+  const head=el('header',null,'<strong>Sound</strong><small>音の大きさ</small>')
+  const mute=el('button','mute'+(quiet?' on':''),iconSVG('mute',quiet)+words(quiet?'Restore sound':'Mute all',quiet?'音を もどす':'すべて 消音'))
+  mute.onclick=()=>{if(quiet){for(const [k,v] of Object.entries(soundscape.defaults))soundscape.volume(k,v);soundscape.cue('success')}else for(const k in soundscape.levels)soundscape.volume(k,0);home();list.querySelector('.mute')?.focus()}
+  head.append(mute);sound.append(head)
+  for(const [k,en,jp] of [['effects','Effects','効果音'],['voices','Voices','声'],['music','Music','音楽']]){
+   const level=soundscape.levels[k],line=el('div','meter')
+   line.append(el('span','name',iconSVG(k)+words(en,jp)))
+   const steps=el('span','steps')
+   for(const n of [0,25,50,75,100]){
+    const b=el('button','step'+(n===0?' zero':'')+(n&&level>=n?' lit':'')+(level===n||n===0&&!level?' now':''),n?'<i style="--h:'+(6+n*.22)+'px"></i>':iconSVG('mute',true))
+    b.setAttribute('aria-label',en+' '+n+'%')
+    b.onclick=()=>{
+     soundscape.volume(k,n)
+     if(k==='voices')soundscape.chatter(player,true)
+     if(k==='music')soundscape.tone(440,440,.55,.15,0,'triangle','music')
+     if(k==='effects')soundscape.cue('success')
+     home();list.querySelector('[aria-label="'+en+' '+n+'%"]')?.focus()
+    }
+    steps.append(b)
+   }
+   line.append(steps,el('span','level',level+'%'));sound.append(line)
+  }
+  list.append(sound)
+  // For the teacher, kept apart at the bottom.
+  const teacher=el('section','panel teacher','<header><strong>For teachers</strong><small>先生へ</small></header>'),row=el('div','row3')
+  const small=(icon,en,jp,fn,cls='')=>{const b=el('button','small '+cls,iconSVG(icon)+words(en,jp));b.onclick=fn;row.append(b)}
+  small('words','Words we don’t have','ゲームにない ことば',()=>{page='missed';list.className='page';missedPage(list,note,option,home)})
+  small('reset','Reset stars & badges','星とバッジを 消す',()=>confirmReset(false),'danger')
+  small('reset','Reset everything','すべて リセット',()=>confirmReset(true),'danger')
+  teacher.append(row);list.append(teacher)
  }
  function prizes(){
-  list.replaceChildren()
+  page='prizes';list.replaceChildren();list.className='page'
   const stars=friends.filter(o=>o.star).length
-  note.textContent='見つけたことば '+discovered.size+'　★ '+stars
-  for(const [key,title,ready,need] of [['scarf','Sunset scarf  夕やけマフラー',discovered.size>=5,'ことば 5つ'],['dusk','Twilight  夕方の広場',stars>=3,'★ 3つ']]){
-   option(title+'  '+(ready?styleChoice[key]?'✓ ON':'OFF':'🔒 '+need),()=>{if(ready){changeStyle(key);prizes()}})
+  note.textContent='見つけたことば '+discovered.size+'　★ '+stars+'　　タップで ON / OFF'
+  const grid=el('section','prizes')
+  for(const [key,en,jp,ready,need] of [['scarf','Sunset scarf','夕やけマフラー',discovered.size>=5,'ことば 5つで ひらく'],['dusk','Twilight','夕方の広場',stars>=3,'★ 3つで ひらく']]){
+   const on=ready&&styleChoice[key]
+   const b=el('button','prize'+(ready?'':' locked')+(on?' on':''),iconSVG(ready?key:'lock')+words(en,jp)+'<span class="pill">'+(ready?on?'ON':'OFF':need)+'</span>')
+   b.setAttribute('aria-pressed',on);if(!ready)b.setAttribute('aria-disabled','true')
+   b.onclick=()=>{if(ready){changeStyle(key);soundscape.cue('success');prizes();list.querySelectorAll('.prize')[key==='scarf'?0:1]?.focus()}}
+   grid.append(b)
   }
-  option('Back  もどる',home)
+  list.append(grid);back()
  }
  function confirmReset(all){
-  list.replaceChildren()
+  page='reset';list.replaceChildren();list.className='page'
   note.textContent=all?'星とバッジを消して、チュートリアルからやり直しますか？':'星とバッジを消してやり直しますか？ チュートリアルの記録は残ります。'
   option('Cancel  やめる',home)
   option('Confirm reset  リセットする',()=>{
@@ -168,8 +222,11 @@ function settings(){
     localStorage.removeItem('eigoSchool');localStorage.removeItem(toldKey)
    }catch{resetting=false;note.textContent='保存できませんでした。';return}
    location.reload()
-  })
+  }).classList.add('danger')
   list.firstChild.focus()
  }
+ // Full screen can also change with the keyboard or the browser; the tile follows it.
+ settings.refresh=()=>{if(dialog.open&&dialog.className==='settings'&&page==='home'){const f=document.activeElement?.classList?.contains('tile');home();if(f)list.querySelector('.tile')?.focus()}}
  home();dialog.showModal();dialog.scrollTop=0
 }
+if(typeof document!=='undefined'&&document.addEventListener){for(const e of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(e,()=>settings.refresh?.())}

@@ -240,6 +240,7 @@ window.onkeydown=e=>{
  if(e.key==='h')help()
  if(e.key==='t'&&teacherMode)teacherTools()
  if(e.key===',')settings()
+ if(e.key==='f')toggleFullscreen()
  if(e.key==='j'&&scene==='school')starBook()
  if(e.key==='e'){
  const exit=portalNear(player.x,125)
