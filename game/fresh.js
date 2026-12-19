@@ -45,9 +45,10 @@ function again(o,word){
 // Which words did it? Leave each one out and see whether the answer still works.
 function credit(o){
  const list=objects.filter(a=>here(a)&&!a.arriving&&a!==gear.hat&&a!==gear.hand&&!(typed(a)&&tired(o,a)&&!typedWords(a).length)),found=new Set(o.words||[]),size0=found.size,goal=goalOf(o)
- const mine=list.filter(typed)
+ const mine=list.filter(a=>typed(a)||a.ingredients?.length)
  // The thing itself, unless it would be no use without the adjective that came with it.
  const take=a=>{
+  if(a.ingredients){a.ingredients.forEach(w=>found.add(w));return}
   const own=typedWords(a),plain=!own.length||!(goal.near||goal.any)||stripped([[a,own]],()=>nearbySolutions(o,{...goal,distinct:null},new Map([[a,facts(a)]])))>0
   plain?found.add(a.name):own.forEach(m=>found.add(m))
  }
@@ -56,7 +57,7 @@ function credit(o){
   for(const a of [...mine,o,...partsOf(o),player]){
    const own=typedWords(a),key=own.filter(m=>!stripped([[a,[m]]],()=>wouldDo(o,list)))
    key.forEach(m=>found.add(m))
-   if(!key.length&&typed(a)&&!wouldDo(o,list.filter(b=>b!==a)))take(a)
+   if(!key.length&&(typed(a)||a.ingredients?.length)&&!wouldDo(o,list.filter(b=>b!==a)))take(a)
   }
   if(found.size===size0){const one=mine.find(a=>wouldDo(o,list.filter(b=>b===a||!mine.includes(b))));if(one)take(one)}
  }

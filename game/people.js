@@ -160,6 +160,17 @@ function human(o,t,dance,layer){
  if(o.inShower&&!hand&&!riding&&!dance&&!asleep&&!worn&&!u&&!o.ko){
   arms[1]=armTo(23,-78,39,-118,1);head+=.13;trunk+=.07
  }
+ if(!hand&&!asleep&&!riding&&!dance&&!worn&&!o.ko&&u==null){
+  if(o===player&&clinging||o.id==='kite'&&o.walk&&o.y<floor-4){
+   for(const i of [-1,1])arms[i]=armTo(i*23,-78,32,-106+i*19*Math.sin(o.y*.048),1)
+  }else if(o.project?.time&&!o.done){
+   const beat=Math.sin(o.project.time*14)
+   trunk+=.09*beat;head-=.12*beat
+   arms[1]=armTo(23,-78,49,-70+beat*24,1)
+  }else if(o!==player&&o.joy>0){
+   for(const i of [-1,1])arms[i]=[i*(2.15+.32*Math.sin(t*9+i)),.25*i]
+  }
+ }
  if(o===player&&reward)for(const i of [-1,1])arms[i]=[i*armSpin(),-.1]
  // ---------- Drawing, from back to front
  function leg(i){
@@ -211,7 +222,7 @@ function human(o,t,dance,layer){
    if(skirt)path([-21,-52,22,-50,35+3*s,-22,4,-18,-32+3*s,-20],skirt,3)
    // The scarf trails behind and answers every move.
    const w=3*Math.sin(t*(o.walk?16:3)),drag=amp*9
-   if(!hides('scarf'))path([-21,-91,-63-drag,-99+w-drag*.5,-55-drag,-86+w*.6-drag*.3,-67-drag,-80-w-drag*.4,-18,-79,13,-70,24,-89],look.scarf,3)
+   if(!hides('scarf'))path([-21,-91,-63-drag,-99+w-drag*.5,-55-drag,-86+w*.6-drag*.3,-67-drag,-80-w-drag*.4,-18,-79,13,-70,24,-89],styleChoice.scarf?'#ff694e':look.scarf,3)
    if(!o.plain||me)star(10,-60,7,gold)
   }else{
    if(skirt)path([-21,-52,22,-50,36,-19,-34,-17],skirt,3)

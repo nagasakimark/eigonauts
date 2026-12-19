@@ -41,6 +41,7 @@ function playKey(i){
 }
 // Short, user-triggered motifs use the room keyboard's local audio context.
 function playInstrument(o){
+ o.sounded=clock
  o.off=false
  const sound=catalog[o.name].sound,drum=sound==='drum',wind=sound==='wind',plucked=sound==='pluck'
  const pitch=drum?140:plucked?196:wind?220:330
@@ -100,4 +101,30 @@ function schoolSigns(){
   const won=badges.has(task.id)
   plaque(577,56,476,56,won?'★  '+task.hint+'    できた！':task.hint+'    '+task.text,won?gold:cream,21)
  }else if(room===1&&cam>680)plaque(577,52,520,46,'音楽室 · 屋上 · 理科室 · 食堂 · 体育館 · 図工室  →',cream,18)
+}
+
+// Only advance performances in live play. Word attribution repeatedly probes hypothetical worlds.
+function paletteOf(o){
+ return [...new Set(String(o.notes?.palette||'').split(' ').filter(w=>Object.hasOwn(colors,w)))].slice(0,3)
+}
+function projectComplete(o,state,dt,valid){
+ if(!['band','fruit','colours','drink'].includes(o.id))return valid
+ const items=[],goal=goalOf(o)
+ nearbySolutions(o,goal,state,items)
+ items.length=Math.min(items.length,goal.count||1)
+ const saved=goal.swatches?paletteOf(o):[],hues=items.map((a,i)=>a?colorOf(a):saved[i])
+ let p=o.project
+ if(!p||items.length!==p.items.length||items.some((a,i)=>p.items[i]!==a||p.hues[i]!==hues[i]))
+  p=o.project={items,hues,time:0,played:0}
+ if(o.id==='drink')belongings.drink.filling=valid
+ if(!valid){p.time=p.played=0;return false}
+ p.time+=dt
+ if(o.id==='band'){
+  while(p.played<items.length&&p.time>p.played*.48){
+   const a=items[p.played++]
+   if(!(a.sounded>=clock-1))playInstrument(a)
+   o.dir=a.x<o.x?-1:1;o.joy=.7;strike(a,o.dir)
+  }
+ }else if(o.id==='drink'&&p.time>.46)o.chew=.32
+ return p.time>=1
 }

@@ -23,6 +23,7 @@ icons.Cut='<path d="M8 28 26 4M28 28 10 4" stroke-width="3.4"/><circle cx="8" cy
 Object.assign(icons,{
  Throw:'<circle cx="25" cy="11" r="8" fill="#ff6153"/><path fill="none" d="M3 31Q6 18 15 16M8 33q4-9 9-11"/>',
  Open:'<path fill="#e0a05a" d="M5 18h26v14H5z"/><path fill="#ffc85a" d="M4 17 8 5h24l-1 12z"/><path fill="#ffe368" d="M15 18h6v6h-6z"/>',
+ Fill:'<path fill="#58cbfa" d="M18 2Q4 19 18 19Q32 19 18 2Z"/><path fill="#e97855" d="M3 21H33L27 33H9Z"/><path fill="#fff" d="M9 25H26"/>',
  Empty:'<path fill="#e0a05a" d="m4 14 20-9 7 14-20 10z"/><circle cx="27" cy="28" r="4" fill="#ffe368"/><circle cx="17" cy="32" r="3" fill="#ff6153"/>',
  'Put in':'<path fill="#e0a05a" d="M5 19h26v14H5z"/><path fill="#aeed5a" d="M14 3h8v9h6L18 22 8 12h6z"/>',
  'Put on':'<path fill="#57c8b1" d="m12 5 6 4 6-4 9 6-4 8-4-2v15H11V17l-4 2-4-8z"/>',

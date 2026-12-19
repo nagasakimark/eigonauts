@@ -13,6 +13,13 @@ retireModelCache().catch(()=>{})
 // Only achievements survive a visit. Stars and badges are stored by name, so adding, moving or
 // removing a quest never touches what a student already earned.
 const saveKey=teacherMode?'eigonauts.teacher.1':'eigonauts.world.1' // teacher mode keeps its own save
+let alternatives={},styleChoice={scarf:false,dusk:false}
+const styleKey=saveKey+'.style'
+try{const pref=JSON.parse(localStorage[styleKey]);styleChoice={scarf:!!pref?.scarf,dusk:!!pref?.dusk}}catch{}
+function changeStyle(key){
+ styleChoice[key]=!styleChoice[key]
+ try{localStorage[styleKey]=JSON.stringify(styleChoice)}catch{}
+}
 let tracked=null
 function trackRequest(o){tracked=o&&stepsOf(o)?o:null}
 let resetting=false
@@ -24,7 +31,7 @@ let unknown={stars:[],badges:[],words:[],missions:{},used:{},kept:{}}
 const knownWord=w=>!!catalog[w]||axes.has(w)
 const knownBadge=id=>Object.values(activities).some(a=>a.id===id)
 function snapshotWorld(){
- return {version:3,room,tracking:tracked?.id,
+ return {version:3,room,painting:friend.colours.star?friend.colours.painting:undefined,alternatives:{...alternatives},tracking:tracked?.id,
   stars:[...friends.filter(o=>o.star).map(o=>o.id),...unknown.stars],
   badges:[...badges,...unknown.badges],words:[...discovered,...unknown.words],
   // How far each mission is, and the words that earned each star.
@@ -58,7 +65,7 @@ function upgradeSave(data){
  if(!data||typeof data!=='object')return null
  const table=(t,ok)=>Object.fromEntries(Object.entries(t&&typeof t==='object'&&!Array.isArray(t)?t:{}).filter(([,v])=>ok(v)))
  const names=list=>Array.isArray(list)?list.filter(s=>typeof s==='string'):[]
- if(data.version>=3)return Array.isArray(data.stars)?{tracking:data.tracking,room:data.room,stars:names(data.stars),badges:names(data.badges),words:names(data.words),missions:table(data.missions,m=>m&&Number.isInteger(m.step)&&m.step>=0),used:table(data.used,Array.isArray),kept:table(data.kept,Array.isArray)}:null
+ if(data.version>=3)return Array.isArray(data.stars)?{tracking:data.tracking,painting:names(data.painting).filter(w=>Object.hasOwn(colors,w)).slice(0,3),alternatives:table(data.alternatives,v=>Array.isArray(v)&&v.every(x=>Array.isArray(x)&&x.every(w=>typeof w==="string"))),room:data.room,stars:names(data.stars),badges:names(data.badges),words:names(data.words),missions:table(data.missions,m=>m&&Number.isInteger(m.step)&&m.step>=0),used:table(data.used,Array.isArray),kept:table(data.kept,Array.isArray)}:null
  const flags=data.version===1?data.friends?.map?.(r=>r?.done===true):data.version===2?data.stars:null
  if(!Array.isArray(flags)||!flags.length||flags.length>firstQuests.length||flags.some(b=>typeof b!=='boolean'))return null
  return {room:data.room,stars:firstQuests.filter((id,i)=>flags[i]),
@@ -71,6 +78,7 @@ function restoreWorld(saved){
   for(const key of Object.keys(o))delete o[key]
   Object.assign(o,base,{mods:[...base.mods]})
  }
+ alternatives=data.alternatives||{}
  room=schoolRoom(data.room)?data.room:0
  for(const k of Object.keys(gear))gear[k]=null
  friends.forEach((o,i)=>{
@@ -84,6 +92,7 @@ function restoreWorld(saved){
  clearActions()
  restoreKept(data.kept);resetTrains();agePast()
  for(const o of friends)restoreMission(o,data.missions?.[o.id])
+ if(friend.colours.star&&data.painting?.length===3)friend.colours.painting=data.painting
  trackRequest(friends.find(o=>o.id===data.tracking&&!o.done&&areaOf(o.room)===areaOf(room)))
  Object.assign(player,{room,x:room===areaOf(room).start?areaOf(room).x:220,y:floor,dir:1,mods:[],vx:0,vy:0,grounded:true,flight:null})
  freshSpots();placing=null
@@ -112,7 +121,7 @@ try{
  const flags=Array.isArray(oldest)?{version:2,stars:oldest.map(b=>b===true)}:null
  const main=upgradeSave(data),early=upgradeSave(flags)
  if(main||early){
-  restoreWorld({version:3,room:main?.room,tracking:main?.tracking,missions:main?.missions,used:main?.used,badges:main?.badges||[],words:main?.words||[],
+  restoreWorld({version:3,room:main?.room,alternatives:main?.alternatives,tracking:main?.tracking,painting:main?.painting,missions:main?.missions,used:main?.used,badges:main?.badges||[],words:main?.words||[],
    kept:main?.kept,stars:[...new Set([...main?.stars||[],...early?.stars||[]])]})
   localStorage[saveKey]=JSON.stringify(snapshotWorld())
   localStorage.removeItem('eigoSchool')

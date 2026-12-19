@@ -52,7 +52,8 @@ const hop=o=>{if(!airborne(o)&&loose(o)&&o.grounded){o.vy=-210;o.grounded=false}
 // ---------- Two things that make a new thing.
 function recipeFor(a,b){
  if(!movable(a)||!movable(b)||a.inside?.length||b.inside?.length)return null
- return recipes.find(([x,y])=>a.name===x&&b.name===y||a.name===y&&b.name===x)
+ return recipes.find(([x,y])=>a.name===x&&b.name===y||a.name===y&&b.name===x)||
+  (a.name!==b.name&&[a,b].every(v=>facts(v).has('fruit')&&!has(v,'rotten'))?[a.name,b.name,'juice']:null)
 }
 function mix(item,o){
  const r=recipeFor(item,o);if(!r)return
@@ -69,6 +70,10 @@ function mix(item,o){
  const mods=o.mods.filter(m=>scales[m]||colors[m])
  const made=produce(r[2],o.x,o.y,mods);if(!made)return
  made.grounded=o.grounded;made.turned=2.6
+ if(item.name!==o.name&&facts(item).has('fruit')&&facts(o).has('fruit')){
+  made.blend=[item.name,o.name]
+  made.ingredients=[item,o].filter(typed).map(a=>a.name)
+ }
  letGoOf(o);discard(o);burst(made.x,topOf(made));burst(made.x,topOf(made))
 }
 // ---------- What happens
@@ -191,6 +196,14 @@ const verbs=[
  {en:'Catch',jp:'つかまえる',tool:'catches',on:'alive',not:'human',when:(i,o)=>movable(o)&&!o.rider&&mass(o)<=30&&(!roomy(i)||insideOf(i).length<4),run:catchIt},
  {en:'Fight',jp:'たたかう',tool:'fights',on:'alive',now:true,when:(i,o,by)=>by===player&&!o.ko&&(facts(o).has('villain')||has(o,'scary')&&!facts(o).has('kid'))&&!facts(o).has('friendly'),run:swing},
  {en:'Take a photo',jp:'写真をとる',tool:'photographs',kind:true,when:(i,o)=>!i.off&&!has(i,'broken'),run:photo},
+ {en:'Paint together',jp:'いっしょにぬる',tool:'any',now:true,
+  when:(i,o)=>o.id==='colours'&&!o.done&&!!colorOf(i)&&!paletteOf(o).includes(colorOf(i)),
+  run:(i,o)=>{
+   const hue=colorOf(i)
+   o.notes??={};o.notes.palette=[...paletteOf(o),hue].join(' ')
+   if(typed(i))o.words=[...new Set([...(o.words||[]),ownWords(i).includes(hue)?hue:i.name])]
+   o.met=true;o.joy=.8;burst(597,420+paletteOf(o).length*29)
+  }},
  {en:'Paint',jp:'色をぬる',tool:'paints',when:(i,o)=>o!==player,run:paintIt},
  {en:'Brush',jp:'きれいにととのえる',tool:'grooms',on:'alive',run:(i,o)=>{gain(o,'beautiful');o.joy=2.5;burst(o.x,topOf(o));if(facts(o).has('human')&&o!==player)say(o,'I look nice!')}},
  {en:'Tickle',jp:'くすぐる',tool:'tickles',on:'alive',run:(i,o)=>{lose(o,'sad','angry','bored');gain(o,'funny');o.joy=3;hop(o);if(facts(o).has('human')&&o!==player)say(o,'Ha ha ha!')}},
@@ -199,6 +212,10 @@ const verbs=[
  {en:'Pump up',jp:'ふくらませる',tool:'inflates',when:(i,o)=>movable(o)&&(facts(o).has('pops')||facts(o).has('rolls')&&material(o)===materials.rubber),run:(i,o)=>{if(resize(o,1))burst(o.x,topOf(o));else pop(i,o)}},
  {en:'Wake up',jp:'起こす',tool:'rings',on:'alive sleepy',now:true,when:(i,o)=>loose(o),run:(i,o)=>{outcomes.rest(o);if(facts(o).has('human'))say(o,'Good morning!')}},
  {en:'Cast a spell',jp:'魔法をかける',tool:'magic',when:(i,o,by)=>!recipeFor(i,o)&&o!==by&&(loose(o)||!o.done),run:castSpell},
+ {en:'Empty',jp:'中身を出す',hands:true,when:(i,o)=>!!o.serving&&movable(o),run:(i,o)=>{if(produce(o.serving,o.x+55,o.y-35))delete o.serving}},
+ {en:'Fill',jp:'そそぐ',tool:'drink water dairy',now:true,
+  when:(i,o)=>facts(o).has('serves')&&!o.serving&&!has(o,'broken')&&movable(i)&&!i.part&&mass(i)<=5&&!facts(i).has('alive')&&!has(i,'hot')&&!has(i,'frozen'),
+  run:(i,o)=>{o.serving=i.name;did('Fill',player,i,o);letGoOf(i);discard(i);burst(o.x,topOf(o))}},
  {en:'Mix',jp:'合わせる',now:true,tool:'any',when:(i,o)=>!!recipeFor(i,o),run:mix},
  // With empty hands
  {en:'Open',jp:'開ける',hands:true,when:(i,o)=>roomy(o)&&!o.opened&&!!(o.holds||catalog[o.name].stores).length&&movable(o),run:(i,o,by)=>{

@@ -6,7 +6,8 @@
 
 const quests=[
  {id:'kite',needs:'kite',towards:'climbable lift airborne tall',who:'girl',x:538,room:0,says:'I want my kite!',jp:'たこをとりたい！',thanks:'I got it!',
-  goal:{action:'kite'},
+  prop:{name:'kite',x:588,y:251,up:{},tethered:true},
+  goal:{action:'kite',prop:p=>!p.perch&&!p.offstage&&!p.drop&&!p.escort},finish:(o,p)=>{letGoOf(p);p.drop=p.escort=null;p.seated=true;p.perch={x:o.x+86,y:o.y-160};p.x=p.perch.x;p.y=p.perch.y},
   hint:'たこは、どこに ひっかかっているかな？ 手がとどかないね。'},
  {id:'snack',needs:'hungry',who:'rabbit',x:1080,room:0,says:'I’m hungry!',jp:'おなかがすいた！',thanks:'Yummy!',
   goal:{action:'eat',need:'hungry'},
@@ -18,7 +19,7 @@ const quests=[
   goal:{self:'dancing',near:[],any:['media','song'],radius:236,height:visible},finish:o=>{o.mods=['dancing']},
   hint:'君がおどりたくなるのは、どんなとき？'},
  {id:'red-flower',needs:'flower',who:'teacher',x:710,room:1,says:'I need a red flower.',jp:'赤い花がほしい！',thanks:'Thank you!',
-  goal:{near:['red','flower']},
+  prop:{name:'flower',x:850,mods:['white']},goal:{prop:p=>facts(p).has('red'),near:['red','flower']},finish:(o,p)=>{p.mods=['red']},
   hint:'どんな花を知っているかな？ 赤い花を思い出してみよう。'},
  {id:'bag',needs:'weight',towards:'strong',who:'doctor',x:1150,room:1,says:'My bag is too heavy!',jp:'かばんが重すぎる！',thanks:'Thank you so much!',
   goal:{bag:true},prop:{name:'box',x:1000,mods:['heavy'],look:'case'},finish:(o,p)=>{if(has(p,'heavy'))p.mods=['light']},
@@ -26,7 +27,7 @@ const quests=[
  {id:'duet',needs:'music',towards:'singing',who:'owl',x:456,room:3,says:'Sing with me!',jp:'いっしょに歌って！',thanks:'What a duet!',
   goal:{near:[],test:a=>has(a,'singing')||a!==player&&(facts(a).has('song')||facts(a).has('music')&&facts(a).has('alive')),height:visible},
   hint:'フクロウは、ひとりで歌うのが さびしいみたい。'},
- {id:'band',needs:'music',who:'pig',x:1020,room:3,says:'Two instruments, please!',jp:'楽器を２つ集めて！',thanks:'Let’s play!',
+ {id:'band',needs:'music',who:'pig',x:1020,room:3,says:'Let’s play two instruments!',jp:'楽器を２つ鳴らそう！',thanks:'Let’s play!',
   goal:{near:['instrument'],count:2,radius:W,height:visible},
   hint:'音楽の時間に、どんな楽器を使ったかな？'},
  {id:'grow',needs:'sprout',towards:'plant sunlight water rain irrigate cultivate',who:'farmer',x:423,room:4,says:'Grow a plant for me!',jp:'植物を育ててね！',thanks:'It grew!',
@@ -41,11 +42,12 @@ const quests=[
  {id:'melt',needs:'ice',towards:'ice heating',who:'scientist',x:993,room:5,says:'Melt some ice!',jp:'氷をとかしてみよう！',thanks:'It’s water!',
   goal:{near:[],test:a=>a.did?.melt},
   hint:'氷は、どんなときに とけるかな？'},
- {id:'fruit',needs:'pair',who:'cook',x:460,room:6,says:'Two kinds of fruit!',jp:'くだものを２種類集めて！',thanks:'Fruit salad!',
-  goal:{near:['fruit'],distinct:a=>a.name,count:2},
+ {id:'fruit',needs:'pair',who:'cook',x:460,room:6,says:'Let’s mix two fruits!',jp:'２種類のくだものをまぜよう！',thanks:'Fruit salad!',
+  goal:{near:['fruit'],distinct:a=>a.name,count:2,when:(_,o,state)=>[...state.keys()].some(a=>a.blend&&a!==drag?.o&&Math.abs(a.x-o.x)<218&&Math.abs(a.y-o.y)<175)},
   hint:'くだもの屋さんには、何がならんでいるかな？ 色がちがっても、同じくだものは１種類だよ。'},
  {id:'drink',needs:'cup',towards:'liquid',who:'cat',x:988,room:6,says:'I need a drink!',jp:'のどがかわいたよ！',thanks:'So refreshing!',
-  goal:{action:'eat',need:'thirsty',near:[],any:['refreshing','water','rain','dairy'],radius:130,height:visible,test:a=>!has(a,'hot')},
+  prop:{name:'bowl',x:904},finish:(o,p)=>{p.serving??='water'},
+  goal:{action:'eat',need:'thirsty',prop:p=>!!p.serving,near:[],any:['drink','refreshing','water','rain','dairy'],radius:130,height:visible,test:a=>!has(a,'hot')&&!has(a,'frozen')&&!facts(a).has('alive')},
   hint:'のどがかわいたとき、君は何を飲む？ 熱すぎると飲めないよ。'},
  {id:'bounce',needs:'bounce',towards:'bouncy',who:'dog',x:460,room:7,says:'Show me a bounce!',jp:'何かをはずませて！',thanks:'Boing!',
   goal:{near:[],test:a=>a.bounced,height:visible},
@@ -53,8 +55,8 @@ const quests=[
  {id:'ride',needs:'wheel',towards:'rideable',who:'elephant',x:991,room:7,says:'Ride over to me!',jp:'何かに乗って来てね！',thanks:'Nice ride!',
   goal:{near:[],test:a=>gear.ride===a,height:visible},
   hint:'君が乗ってみたいものは何？'},
- {id:'colours',needs:'palette',who:'artist',x:456,room:8,says:'Show me three colors!',jp:'ちがう色を３つ見せて！',thanks:'So colorful!',
-  goal:{near:[],includeSelf:true,selfTest:a=>a.mods.some(m=>Object.hasOwn(colors,m)),distinct:colorOf,count:3},
+ {id:'colours',needs:'palette',who:'artist',x:456,room:8,says:'Let’s paint in three colors!',jp:'３色で絵をかこう！',thanks:'So colorful!',
+  goal:{near:[],includeSelf:true,selfTest:a=>a.mods.some(m=>Object.hasOwn(colors,m)),distinct:colorOf,count:3,swatches:true},
   hint:'まわりには、どんな色があるかな？ 同じ色は１つと数えるよ。'},
  {id:'sizes',needs:'sizes',who:'fox',x:980,room:8,says:'Big and small together!',jp:'大きいものと小さいものを並べて！',thanks:'What a pair!',
   goal:{near:[],includeSelf:true,selfTest:a=>size(a)!==1,distinct:sizeWord,count:2},
@@ -209,13 +211,16 @@ quests.forEach(enlistActor);quests.forEach(enlistThings)
 const bag=belongings.bag
 const doors=[1910,135],widths=[2640,3560,W,W,W,W,W,W,W,3960,W,W,W,4700,W,W,W],platforms=[[[729,990,392],[1000,1220,484],[2120,2500,496]],[[335,590,480],[853,1095,480]],[],[],[],[],[],[],[],[[812,1312,250],[2112,2560,342]],[],[],[],[[1640,1960,470]],[],[],[]]
 for(const l of levels)for(const [n,r] of Object.entries(l.rooms)){widths[n]=r.width||W;platforms[n]=[]}
-function nearbySolutions(o,goal,state){
+function nearbySolutions(o,goal,state,samples){
  const found=new Set()
+ if(goal.swatches&&goal.distinct){
+  for(const hue of paletteOf(o)){found.add(hue);samples?.push(null)}
+ }
  for(const [a,tags] of state){
   if((a===o&&!(goal.includeSelf&&goal.selfTest(o)))||a===player&&goal.selfTest&&!goal.selfTest(a)||a===drag?.o||Math.abs(a.x-o.x)>=(goal.radius||218)||Math.abs(a.y-o.y)>=(goal.height||175))continue
   if(a.bag||a.part||goal.near&&!goal.near.every(tag=>tags.has(tag))||goal.any&&!goal.any.some(tag=>tags.has(tag))||goal.test&&!goal.test(a))continue
   const key=goal.distinct?goal.distinct(a):a
-  if(key)found.add(key)
+  if(key&&!found.has(key)){found.add(key);samples?.push(a)}
  }
  return found.size
 }
@@ -236,7 +241,7 @@ function fulfilled(o,state,dt){
  if(goal.action==='eat')return !!o.fed
  if(goal.action==='kite'){
   // Anything that floats, reaches high or is simply very tall will do.
-  const lift=own.has('bouncy')||[...state.keys()].some(a=>a!==o&&a!==player&&a!==drag?.o&&Math.abs(a.x-o.x)<188&&
+  const lift=own.has('bouncy')||[...state.keys()].some(a=>a.part!==o.id&&a!==o&&a!==player&&a!==drag?.o&&Math.abs(a.x-o.x)<188&&
    (state.get(a).has('lift')||state.get(a).has('reach')&&!(state.get(a).has('climbable')&&rigHeight(a)*size(a)>=180)||a.grounded&&loose(a)&&floor-topOf(a)>=(state.get(a).has('surface')?115:190)))
   const ladder=[...state.keys()].find(a=>matches(a,['climbable'])&&a.grounded&&size(a)>=1&&Math.abs(a.x-588)<75)
   if(ladder&&rigHeight(ladder)*size(ladder)>=180&&!lift&&!own.has('airborne')&&!own.has('tall')){
@@ -244,7 +249,7 @@ function fulfilled(o,state,dt){
    o.walk=true
    o.y=Math.max(topOf(ladder)-32,o.y-dt*205)
   }else if(!own.has('airborne'))o.y=lift||own.has('tall')?o.y-dt*205:Math.min(floor,o.y+dt*205)
-  return o.y-145*size(o)<252||[...state.keys()].some(a=>a!==o&&matches(a,['airborne'])&&!state.get(a).has('sky')&&Math.abs(a.x-588)<130&&a.y<350)
+  return o.y-145*size(o)<252||[...state.keys()].some(a=>a.part!==o.id&&a!==o&&matches(a,['airborne'])&&!state.get(a).has('sky')&&Math.abs(a.x-588)<130&&a.y<350)
  }
  return false
 }

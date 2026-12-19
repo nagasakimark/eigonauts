@@ -60,7 +60,9 @@ const ways={
   open:k=>[...kanaRows[k]].map(ch=>titled(ch,'',allWords.filter(w=>kanaOrder.get(w)[0]===ch).sort(inKana))).filter(s=>s.words.length)},
  textbook:{en:'Textbook',jp:'教科書',side:()=>Object.keys(textbook).map(b=>({id:b,en:b})),open:b=>[titled(b,'',[...new Set(textbook[b])].filter(w=>pageOf.has(w)))]},
  made:{en:'My words',jp:'作ったことば',side:()=>[],open:()=>[titled('Words I made','自分で作ったことば',allWords.filter(w=>discovered.has(w)))],empty:'まだ ないよ。ノートで ことばを作ってみよう！'},
- stars:{en:'★ Favourites',jp:'お気に入り',side:()=>[],open:()=>[titled('Favourites','お気に入り',[...favourites])],empty:'ことばの ☆ をおすと、ここに集まるよ。'}
+ stars:{en:'★ Favourites',jp:'お気に入り',side:()=>[],open:()=>[titled('Favourites','お気に入り',[...favourites]),
+   titled('Star words','星をとったことば',[...new Set([...Object.values(usedWords).flat(),...Object.values(alternatives).flat(2)])].filter(w=>pageOf.has(w))),
+   titled('My collection','見つけたことば',[...discovered].filter(w=>pageOf.has(w)).sort())],empty:'ことばの ☆ をおすと、ここに集まるよ。'}
 }
 // Where the student was, so the book opens at the same page again.
 const look={way:'type',group:'animals',at:{type:'animals',abc:'a',kana:'あ',textbook:Object.keys(textbook)[0]},word:null}

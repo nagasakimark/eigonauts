@@ -20,6 +20,7 @@ function starBook(){
    const card=document.createElement('button'),sheet=document.createElement('canvas'),words=document.createElement('span'),en=document.createElement('strong'),gloss=document.createElement('small'),go=document.createElement('em')
    sheet.width=sheet.height=224;en.textContent=o.star?o.thanks:o.msg;gloss.textContent=o.star?japanese[o.name]:o.jp;go.textContent=o.star?'↻ もう一度':stepsOf(o)?'▶ '+((o.step||0)+1)+' / '+stepsOf(o).length+'　つづきへ':'▶ 行ってみる'
    card.className='wish'+(o.star?' done':'');card.style.setProperty('--i',i);card.style.setProperty('--n',i%5);i++
+   if(o.star&&alternatives[o.id]?.length)go.textContent+='  •  '+(1+alternatives[o.id].length)+'通り'
    words.append(en,gloss,go)
    // The words that earned this star. The page becomes a record of the student's own ideas.
    if(o.star&&usedWords[o.id]?.length){const mine=document.createElement('i');mine.textContent='✎ '+usedWords[o.id].map(spell).join(', ');gloss.after?.(mine)}

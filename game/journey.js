@@ -61,6 +61,12 @@ function journeyKeys(key){
 }
 function fieldScene(){
  meadow()
+ if(scene!=='lesson'&&styleChoice.dusk){
+  path([0,0,W,0,W,H,0,H],'#77336942',0)
+  for(let i=0;i<27;i++)star((i*353)%W,84+i*73%265,2.8+Math.sin(i+clock*2),cream)
+  oval(1080,129,48,48,'#fff4bd',3)
+  oval(1066,113,10,8,'#ecd39b',0);oval(1096,147,6,7,'#ecd39b',0)
+ }
  const local=objects.filter(a=>a!==placing?.o)
  for(const o of local)if(!equipped(o)&&!o.mount)oval(o.x,floor+2,42*size(o),7,'#28243736',0)
  drawSceneActors(local);drawCompany(local)

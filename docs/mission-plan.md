@@ -375,7 +375,7 @@ Each piece is used by many missions, so nothing is made for one puzzle. **All of
 | **One-off pieces** | Flowing water, moving trains, deep water, gravity, a play with actors, a mouse that hides, a torn map | 1 mission each. Last |
 
 1. **First:** the shared pieces (done). Then **The Lost Cat**, which uses nearly all of them.
-2. **Second:** the other five missions in the first three levels (done). The 19 rebuilt requests are the only part left.
+2. **Second:** the other five missions in the first three levels (done). The [six school requests](school-projects.md) now have physical props or performances. The remaining 13 are in Lantern Lane and Pocket Park.
 3. **Then one level at a time**, starting with Saturday Arcade and Terrace Farm (done).
 
 The other 36 places in the atlas wait. Their names and art ideas are kept. None is built until it has two missions as solid as these.

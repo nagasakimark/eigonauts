@@ -55,7 +55,7 @@ function stepHeights(list,dt){
   if(!o.perch)continue
   if(equipped(o)||o.mount||o.ko||o.shot||drag?.o===o&&drag.moved){o.perch=null;o.drop=null;continue}
   if(!holdsUp(o)){fallDown(o,Math.sign(o.x-(o.perch.on?.x??o.x)));continue}
-  if(airborne(o)&&o.id==null){o.perch=null;o.flight=null;o.landed={soft:true,at:clock};continue}
+  if(airborne(o)&&o.id==null&&(!o.tethered||has(o,"flying")&&!o.seated)){o.perch=null;o.flight=null;o.landed={soft:true,at:clock};continue}
   [o.x,o.y]=perchAt(o);o.vx=o.vy=0;o.grounded=true;o.arriving=false;o.walk=false
   if(o.seated||!facts(o).has('alive')||has(o,'sleepy')||has(o,'frozen')){o.dare=0;continue}
   // Brave ones jump by themselves. The others jump when there is something soft to land on.

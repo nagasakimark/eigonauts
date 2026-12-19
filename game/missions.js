@@ -14,7 +14,7 @@ function tally(o,state){
 // enter runs when a step begins, and again when the student comes back to it later. Then live is false.
 function begin(o,live=true){
  const q=questBy[o.id],s=nowOf(o)
- o.since=clock;o.progress=0;o.run=null;o.trying=null;o.lastTry=null;o.notes??={}
+ o.project=null;o.since=clock;o.progress=0;o.run=null;o.trying=null;o.lastTry=null;o.notes??={}
  if(q.steps){o.msg=s.says||q.says;o.jp=s.jp||q.jp}
  s.enter?.(o,castOf(o),live)
 }
@@ -22,7 +22,7 @@ function begin(o,live=true){
 function advance(o){
  const q=questBy[o.id],steps=q.steps
  if(!steps){solve(o);return true}
- if(!o.star)credit(o)
+ credit(o)
  steps[o.step||0].finish?.(o,propOf(o),castOf(o))
  const thanks=steps[o.step||0].thanks
  let n=(o.step||0)+1

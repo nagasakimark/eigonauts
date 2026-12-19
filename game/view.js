@@ -171,9 +171,10 @@ function render(){
  for(const e of exits)if(e.from===room)doorCue(e)
  if(!room){let girl=friend.kite
  if(!girl.done&&girl.met&&localBalloon())line([girl.x+28,girl.y-61,609,girl.y-170],2)
- part(girl.done?girl.x+81:588,girl.done?girl.y-222:208,Math.sin(clock*3)*.15,()=>{
- line([0,39,17,62,-8,85,7,105],2);path([0,-43,38,-6,0,47,-38,-6],red);path([-38,-6,0,-43,0,-6,38,-6,0,47,0,-6],gold,2)})
+ if(!girl.done&&belongings.kite.perch)line([588,243,602,273,592,298,625,315],2,'#704337')
+ if(girl.done&&belongings.kite.perch)line([girl.x+26,girl.y-68,belongings.kite.x,belongings.kite.y],2)
  }
+ schoolProjects()
  if(dest!=null&&!drag?.held){oval(dest,groundAt(dest),17,6,gold,2)}
  drawSpots();drawScenery();drawTrails()
  let local=objects.filter(a=>here(a)&&a!==placing?.o&&!hidden(a)&&!knocked(a))
@@ -223,3 +224,103 @@ function frame(now){
  last=now;requestAnimationFrame(frame)
 }
 requestAnimationFrame(frame)
+
+function schoolProjects(){
+ // Motions are phase shifted so that small details never move in lockstep.
+ if(room===0){
+  for(let i=0;i<8;i++){
+   const x=(clock*42+i*359)%2720-35,y=460+(i*47)%135+Math.sin(clock*2+i)*12
+   part(x,y,Math.sin(i+clock*3),()=>path([-10,1,0,-5,12,-2,4,4,-5,5],i%2?'#adc443':'#e4ae4a',1.4))
+  }
+ }
+ if(room===1){
+  const flower=belongings['red-flower']
+  part(flower.x,flower.y,0,()=>{
+   oval(0,0,29,5,'#33213f40',0)
+   path([-22,-22,22,-24,16,0,-14,1],'#c46d47',2)
+   path([-26,-30,26,-31,24,-20,-24,-19],'#ed995b',2)
+   if(friend['red-flower'].done)star(1,-10,8,gold)
+  })
+ }
+ if(room===4){
+  for(let i=0;i<6;i++){
+   const x=550+i*84,h=friend.grow.done?46+i%3*10:8+i%3*3
+   part(x,576,Math.sin(clock*2+i)*.12,()=>{
+    line([0,0,2,-h],3,'#417447')
+    for(let j of [-1,1])path([0,-h*.5,j*15,-h-4,j*19,-h*.45,0,-h*.28],j<0?'#99c953':'#609941',1.5)
+    if(friend.grow.done)star(2,-h,13,i%2?gold:cream)
+   })
+  }
+ }
+ if(room===5){
+  for(let i=0;i<7;i++){
+   const u=(clock*.36+i/7)%1
+   oval(1064+Math.sin(i+clock*2)*14,367-44*u,2+u*4,2+u*4,'#f7ffe6aa',1)
+  }
+  if(friend.fix.done)for(let i=0;i<3;i++)oval(460+i*12,452,4,4,(clock*3|0)%3===i?'#baff80':'#457372',1)
+ }
+ if(room===7){
+  for(const [x,o] of [[525,friend.bounce],[880,friend.ride]]){
+   if(o.done)part(x,171,.08*Math.sin(clock*2+x),()=>{
+    star(0,0,30,gold)
+    star(0,-1,17,cream)
+   })
+  }
+ }
+
+ if(room===3){
+  const o=friend.band
+  for(const x of [372,910]){
+   const a=x+Math.sin(clock*1.1+x)*(o.done?140:45)
+   path([x-15,54,x+15,54,a+143,586,a-155,586],o.done?'#fff9ae39':'#fff4c017',0)
+   oval(a,585,149,16,'#ffecb131',0)
+  }
+  if(o.done||o.project?.time)for(let i=0;i<5;i++){
+   const h=(clock*.67+i/5)%1
+   part(993+Math.sin(i*8+h*4)*62,400-h*132,-.22+h*.5,()=>{
+    oval(0,0,7,5,i%2?gold:cream,2);line([6,0,6,-24,16,-19],3)
+   })
+  }
+ }
+ if(room===6){
+  const o=friend.fruit,p=o.project,t=o.done?1:p?.time||0
+  part(572,531,-.018,()=>{
+   path([-54,10,-39,10,-42,59,-55,59],'#965633',3)
+   const end=o.done?233:67
+   path([end-25,10,end-12,9,end-9,61,end-22,62],'#965633',3)
+   path([-68,-2,end,-3,end+1,12,-67,15],'#e6a459',3)
+   line([-62,2,end-6,1],2,cream)
+   if(o.done){
+    path([48,1,212,-1,211,30,188,34,168,29,146,33,125,29,103,34,80,30,49,32],'#ed6862',2)
+    for(let j=0;j<5;j++)path([56+j*32,3,69+j*32,3,70+j*32,30,58+j*32,30],cream,0)
+    line([49,16,211,14],5,'#ffffff80')
+   }
+   oval(0,5,52,8,'#44314540',0)
+   path([-45,-26,43,-29,30,1,-27,3],'#66bac1',3)
+   path([-39,-21,-30,-20,-21,-3,-30,-4],cream,0)
+   oval(0,-27,44,10,cream,3)
+   if(t)for(let i=0;i<8;i++){
+    if(i>t*11)break
+    const h=Math.max(0,1-(t-i/11)*4)
+    oval((i*23%54)-26,-28-i*2-55*h,10,8,colors[p?.hues[i%2]]||[red,gold][i%2],2)
+   }
+
+  })
+ }
+ if(room===8){
+  const o=friend.colours,p=o.project,saved=paletteOf(o)
+  if(o.done){
+   path([645,518,735,512,739,529,643,534],'#bd7746',3)
+   path([712,530,724,530,730,585,719,585],'#834831',3)
+  }
+  part(597,481,-.05,()=>{
+   line([-52,119,-4,-98,55,119],9,'#633e32')
+   path([-68,-78,68,-83,65,36,-64,32],cream,4)
+   for(let i=0;i<3;i++){
+    const w=o.done||i<saved.length?1:Math.min(1,Math.max(0,(p?.time||0)*4-i))
+    if(w)part(-48,i*29-53,i%2?.04:-.06,()=>path([0,0,96*w,-4,91*w,6,98*w,16,3,19],colors[saved[i]||(p?.hues||o.painting)?.[i]]||[red,gold,'#52b3cb'][i],0))
+   }
+   line([-75,36,77,38],8,'#865339')
+  })
+ }
+}

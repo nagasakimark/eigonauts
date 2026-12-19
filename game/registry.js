@@ -40,6 +40,7 @@ const purposes={
  speedy:'fast, or makes somebody fast',alarm:'wakes a sleeper'
 }
 const traits={
+ serves:'can hold a serving of a drink',
  alive:'thinks, moves, dances and feels',plant:'grows with water, sun or care',edible:'food for most characters',
  fruit:'food',root:'food',leaf:'food for grazing animals',seafood:'food',snack:'food',meat:'food',dairy:'food mice and cats love',drink:'ends thirst',
  rhythm:'others dance along with it',music:'makes living things dance',instrument:'can be played',switchable:'has an on and off switch',

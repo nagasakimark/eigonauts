@@ -28,6 +28,29 @@
   start(id);for(const w of words)enter(w)
   tick(2);assert(!reward,'false reward '+id+' via '+words)
  }
+ start(0);tick(2);assert(!reward&&belongings.kite.perch,"kite must stay stuck")
+ start(4);enter('red',belongings['red-flower']);tick(.3);assert(friend['red-flower'].done)
+ start(7);enter('drum');enter('piano');tick(.3);assert(!friend.band.done)
+ tick(2);assert(friend.band.done&&friend.band.project.items.every(a=>a.sounded!=null))
+ start(12);enter('apple');enter('banana')
+ const pair=objects.slice(-2)
+ dropOptions(...pair).find(v=>v.en==='Mix').run()
+ tick(2.5);assert(friend.fruit.done&&usedWords.fruit.includes("banana"))
+ start(13);enter('milk')
+ dropOptions(objects.at(-1),belongings.drink).find(v=>v.en==='Fill').run()
+ tick(2.5);assert(friend.drink.done&&belongings.drink.serving==='milk')
+ start(16);enter('red ball');enter('blue ball');enter('green ball');tick(2.5)
+ assert(friend.colours.done&&new Set(friend.colours.project.hues).size===3)
+ const painting=friend.colours.painting.slice()
+ assert(restoreWorld(snapshotWorld()));assert.deepEqual(friend.colours.painting,painting)
+ start(16)
+ for(const hue of ['red','blue','yellow']){
+  enter(hue+' ball')
+  const ball=objects.at(-1)
+  dropOptions(ball,friend.colours).find(v=>v.en==='Paint together').run()
+  discard(ball)
+ }
+ tick(2);assert(friend.colours.done)
  // Taking words away never answers a request. Only the words a student added can go.
  function untouched(id,extra){const actor=start(id);extra(actor);tick(2);assert(!reward,'solved '+id+' by taking a word away')}
  win(6,['singer']);win(6,[],()=>enter('singing',player))

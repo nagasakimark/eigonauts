@@ -122,9 +122,19 @@ function settings(){
   list.replaceChildren()
   note.textContent='地図にもどると作ったものは消えます。星とバッジは残ります。'
   option('How to play  遊び方',()=>{dialog.close();help()})
+  option('Rewards  ごほうび',prizes)
   option('Words we don’t have  ゲームにない ことば',()=>missedPage(list,note,option,home))
   option('Reset stars & badges  星とバッジを消す',()=>confirmReset(false))
   option('Reset everything  すべてリセット',()=>confirmReset(true))
+ }
+ function prizes(){
+  list.replaceChildren()
+  const stars=friends.filter(o=>o.star).length
+  note.textContent='見つけたことば '+discovered.size+'　★ '+stars
+  for(const [key,title,ready,need] of [['scarf','Sunset scarf  夕やけマフラー',discovered.size>=5,'ことば 5つ'],['dusk','Twilight  夕方の広場',stars>=3,'★ 3つ']]){
+   option(title+'  '+(ready?styleChoice[key]?'✓ ON':'OFF':'🔒 '+need),()=>{if(ready){changeStyle(key);prizes()}})
+  }
+  option('Back  もどる',home)
  }
  function confirmReset(all){
   list.replaceChildren()
@@ -133,6 +143,7 @@ function settings(){
   option('Confirm reset  リセットする',()=>{
    resetting=true
    try{
+    localStorage.removeItem(styleKey)
     if(all){localStorage.removeItem(tutorialKey);localStorage.removeItem(saveKey);localStorage.removeItem(favouriteKey);localStorage.removeItem(avatarKey);localStorage.removeItem(missedKey)}
     else localStorage[saveKey]=JSON.stringify({version:3,room:0,stars:[],badges:[],words:[...discovered]})
     localStorage.removeItem('eigoSchool');localStorage.removeItem(toldKey)
