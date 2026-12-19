@@ -2,7 +2,7 @@
 // Reads docs/word-queue.csv, most common first, and leaves out everything already in the game.
 const fs=require('node:fs'),vm=require('node:vm')
 const ctx=vm.createContext({document:{querySelector:()=>({getContext:()=>({})})}})
-const files=[...fs.readFileSync('index.html','utf8').matchAll(/<script src="([^"]+)"/g)].map(m=>m[1])
+const files=[...fs.readFileSync('index.html','utf8').matchAll(/<script src="([^"?]+)/g)].map(m=>m[1])
 for(const f of files.slice(0,files.indexOf('game/words.js')+1))vm.runInContext(fs.readFileSync(f,'utf8'),ctx,{filename:f})
 const known=new Set(vm.runInContext('[...nouns,...Object.keys(aliases),...adjectives,...Object.keys(adjectiveNames),...Object.values(twoWords)]',ctx))
 const [,...rows]=fs.readFileSync('docs/word-queue.csv','utf8').trim().split('\n').map(l=>l.split(','))

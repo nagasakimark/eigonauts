@@ -14,7 +14,9 @@ dom.canvas.addEventListener??=()=>{};dom.canvas.getBoundingClientRect??=()=>({le
 const document={querySelector:s=>dom[s]??=element(),createElement:s=>s==='canvas'?createCanvas(1280,720):element()}
 const Path2D=createCanvas(1,1).toBuffer?require('@napi-rs/canvas').Path2D:class{}
 const context=vm.createContext({createCanvas,performance,innerWidth:1280,innerHeight:720,Path2D,window:{},matchMedia:()=>({matches:false}),document,requestAnimationFrame(){},assert,console,fs,localStorage:{}})
-for(const [,file] of fs.readFileSync('index.html','utf8').matchAll(/<script src="([^"]+)"/g)){
+// Every file index.html loads carries a version tag from its contents, so devices never mix old and new files.
+if(require('./stamp.cjs').stamped(fs.readFileSync('index.html','utf8'))!==fs.readFileSync('index.html','utf8'))throw new Error('Version tags in index.html are out of date. Run: node tests/stamp.cjs')
+for(const [,file] of fs.readFileSync('index.html','utf8').matchAll(/<script src="([^"?]+)/g)){
  vm.runInContext(fs.readFileSync(file,'utf8'),context,{filename:file})
 }
 const load=file=>vm.runInContext(fs.readFileSync('tests/'+file,'utf8'),context,{filename:'tests/'+file})

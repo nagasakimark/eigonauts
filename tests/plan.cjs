@@ -1,6 +1,6 @@
 // Every `word` in the plans (docs/mission-plan.md and docs/next-places.md) must be something the game understands, and the totals must be right.
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict')
-const files=[...fs.readFileSync('index.html','utf8').matchAll(/<script src="([^"]+)"/g)].map(m=>m[1]).filter(f=>f.includes('content/')||/registry|game\/words/.test(f)),ctx=vm.createContext({console,selected:null})
+const files=[...fs.readFileSync('index.html','utf8').matchAll(/<script src="([^"?]+)/g)].map(m=>m[1]).filter(f=>f.includes('content/')||/registry|game\/words/.test(f)),ctx=vm.createContext({console,selected:null})
 for(const f of files)vm.runInContext(fs.readFileSync(f,'utf8'),ctx,{filename:f})
 const next=fs.readFileSync('docs/next-places.md','utf8'),plan=fs.readFileSync('docs/mission-plan.md','utf8').replace('# What to build',()=>next.slice(next.indexOf('\n## 1 ·'),next.indexOf('# What to build'))+'\n# What to build'),levels=plan.slice(plan.indexOf('# The levels'),plan.indexOf('# What to build')),bad=new Set(),used={}
 for(const part of levels.split(/^### /m).slice(1)){

@@ -13,3 +13,7 @@ Read docs/art-direction.md before drawing or changing a scene. Keep the crooked,
 For each request, brainstorm familiar English words a child might actually try, including alternative nouns and spelling variants. Check typed suggestions, drawing, behavior and the actual reward. Test adding the opposite adjective, using helpers, combining materials and saving progress. A large matrix of modifier checks alone cannot establish that an ordinary classroom solution works. Keep spawned objects temporary and progress persistent.
 
 Preserve the English notebook, Japanese guidance, existing saves and open-ended solutions. Use original programmatic vector art. Keep static scenery cached and test with node tests/run.cjs and the relevant Chrome walkthroughs.
+
+# Releasing
+
+Every file index.html loads has a version tag from its contents (game/view.js?v=1a2b3c4d), so phones and Chromebooks fetch changed files instead of old cached copies. After changing any game file, run node tests/stamp.cjs before committing. node tests/run.cjs fails if a tag is out of date.

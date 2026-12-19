@@ -4,7 +4,7 @@ const {createCanvas,Path2D}=require('@napi-rs/canvas')
 const canvas=createCanvas(1440,730);canvas.addEventListener=()=>{}
 const document={querySelector:s=>s==='canvas'?canvas:{addEventListener(){},style:{},classList:{add(){},remove(){},toggle(){}}},createElement:()=>createCanvas(1280,720)}
 const ctx=vm.createContext({document,Path2D,window:{},matchMedia:()=>({matches:false}),addEventListener(){},setInterval(){},localStorage:{},requestAnimationFrame(){}})
-for(const [,file] of fs.readFileSync('index.html','utf8').matchAll(/<script src="([^"]+)"/g)){
+for(const [,file] of fs.readFileSync('index.html','utf8').matchAll(/<script src="([^"?]+)/g)){
  vm.runInContext(fs.readFileSync(file,'utf8'),ctx,{filename:file})
 }
 vm.runInContext(`
