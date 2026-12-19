@@ -75,3 +75,4 @@ Pending work includes school Chromebook profiling, more complex terrain navigati
 ## Touch notebook
 
 On coarse-pointer devices, object creation and adjective editing share the game keyboard, including the guided lesson. Set inputMode before the modal opens. Keep suggestion selection, spelling correction and validation in the existing notebook handlers. The blue key switches between game and device input for the current session. Dictionary search still supports Japanese input. Run node tests/keypad.cjs with Chrome to check phone, tablet and physical keyboard entry.
+The game keyboard uses original uppercase Stamp lettering in game/stamp.ttf. Keep the input, keys and English suggestions uppercase visually. The parser still receives normal English text. The bottom green check submits the same form as desktop Enter.
