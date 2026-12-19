@@ -28,7 +28,12 @@ function deliverLesson(){
 }
 let lessonGift,lessonCat=null,lessonFound=false
 const lessonPet=()=>puppy?.grounded||puppy&&airborne(puppy)
-const nextStep=n=>{step=n;lessonStart=clock}
+const nextStep=n=>{
+ if(n===3)soundscape.chatter(pupil)
+ else if(n===4||n===9)soundscape.cue('make')
+ else if(n===6||n===7)soundscape.cue('change')
+ else if(n!==10)soundscape.cue('success')
+ step=n;lessonStart=clock}
 function lessonMove(){if(step===0){dest=383;player.dir=1}}
 function lessonJump(){if(step===1&&player.grounded){jump();nextStep(2)}}
 // Somebody who has finished it once may leave whenever they like.
@@ -107,6 +112,7 @@ function lessonReady(){
 function lessonSubmit(){
  const p=lessonReady()
  if(!p){
+  soundscape.cue('oops')
   const typed=input.value.trim(),fix=typed&&corrections(typed,!!selected)[0]?.text
   $('p').textContent=step===9?'読むものの 名前だけを 書こう。赤い辞書でも さがせるよ。':step===8&&parse(input.value)?.name==='cat'?'cat の 前に、adjective を つけてみよう！　れい：happy cat':step===6&&typed&&parse(input.value)?'「big」の ほかに、もう１つ 足してみよう！':fix?'もしかして「'+fix+'」かな？':step===3?'「dog」と 書くか、下のボタンを タップしよう。':step===5?'「big」と 書くか、下のボタンを タップしよう。':'下のボタンも ヒントに してね。'
   return
@@ -118,6 +124,7 @@ function lessonSubmit(){
  else{describe(puppy,p.mods);syncGear();burst(puppy.x,puppy.y-90);nextStep(step+1)}
 }
 function finishLesson(){
+ soundscape.cue('star');soundscape.chatter(pupil,true)
  nextStep(lessonDone);taught=true;burst(pupil.x,440)
  try{localStorage[tutorialKey]='yes'}catch{}
 }

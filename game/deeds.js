@@ -12,7 +12,7 @@ let deeds=[]
 const seenAs=o=>o&&(o.spot?{name:o.is,tags:new Set([o.is])}:{name:o.name,tags:facts(o)})
 // Look before it happens: an apple that is eaten is not an apple any more.
 const witness=(what,by,item,on)=>({do:what,by,item:item||null,on:on||null,a:seenAs(item),b:seenAs(on),room})
-function note(d){d.at=clock;deeds.push(d);if(deeds.length>240)deeds.splice(0,60);provoked(d);return d}
+function note(d){d.at=clock;deeds.push(d);if(deeds.length>240)deeds.splice(0,60);provoked(d);soundscape.deed(d);return d}
 const did=(what,by,item,on,more)=>note(Object.assign(witness(what,by,item,on),more))
 // The same verb, but it is written down.
 const told=(en,run)=>(item,o,by=player,...rest)=>{const d=witness(en,by,item,o),out=run(item,o,by,...rest);note(d);return out}

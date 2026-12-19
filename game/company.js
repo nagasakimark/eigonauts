@@ -12,7 +12,10 @@ const lines={
  'It’s too high!':'高すぎて とどかないよ！','Here I go!':'行くよ！','OK! Let’s go!':'うん！行こう！','Splash!':'バシャーン！','How can I cross?':'どうやって わたろう？','Too far!':'遠すぎる！','Oh no! It melted!':'ああ！ とけちゃった！','Now go back!':'さあ、もどろう！','The next train is here!':'次の電車が 来たよ！','One!':'１！','Two!':'２！','Three!':'３！','Four!':'４！',
  'Hello, human!':'こんにちは、人間さん！','Hello!':'こんにちは！','Hi!':'やあ！','I need a coin!':'コインがいるよ！','Nice shot!':'ナイスシュート！','Goal!':'ゴール！','I caught a fish!':'つれた！','What is this?':'これは何だろう？','Let’s read!':'読もう！','I can’t hold it!':'持てないよ！','Nothing here!':'何もないよ！'
 }
-function say(o,text,time=2.2){if(text&&o)o.speech={text,time,full:time}}
+function say(o,text,time=2.2){if(text&&o){
+ o.speech={text,time,full:time}
+ if(here(o)&&o.x>=cam&&o.x<=cam+viewWidth())soundscape.chatter(o,o.joy>0)
+}}
 function drawSpeech(o){
  const s=o.speech
  if(!s||o.away)return

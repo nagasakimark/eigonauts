@@ -97,7 +97,7 @@ canvas.onpointerdown=e=>{
  hint=0
  if(placing&&!inLesson()){
   const o=placing.o,wx=x/lens()+cam,wy=y/lens()+camY,mid=o.y-rigHeight(o)*size(o)/2
-  if(binAt(x,y)){drag={press:()=>{const a=endPlacing();if(a)discard(a)},id:e.pointerId,x,y};canvas.setPointerCapture(e.pointerId);return}
+  if(binAt(x,y)){drag={press:()=>{const a=endPlacing();if(a){soundscape.cue('erase');discard(a)}},id:e.pointerId,x,y};canvas.setPointerCapture(e.pointerId);return}
   // Anywhere near it picks it up. A tap further away puts it there.
   const near=Math.abs(wx-o.x)<Math.max(85,widthOf(o)*size(o)+35)&&Math.abs(wy-mid)<Math.max(85,rigHeight(o)*size(o)/2+35)
   if(!near){o.x=clamp(wx,55,widths[room]-55);o.y=clamp(wy+rigHeight(o)*size(o)/2,camY+120,groundAt(o.x))}

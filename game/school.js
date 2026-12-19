@@ -23,7 +23,7 @@ const schoolRoom=id=>exits.some(e=>e.from===id)
 const portalNear=(x,range)=>exits.find(e=>e.from===room&&Math.abs(x-e.x)<range)
 const portalNames={SCHOOL:'校舎',YARD:'校庭',MUSIC:'音楽室',GARDEN:'屋上',CLASS:'教室',LAB:'理科室',LUNCH:'食堂',GYM:'体育館',ART:'図工室',HOUSE:'家',STREET:'通り',BAKERY:'パン屋',UPSTAIRS:'２階',DOWNSTAIRS:'１階',PARK:'公園',LODGE:'ロッジ',TREEHOUSE:'ツリーハウス',POND:'池'}
 for(const l of levels)Object.assign(portalNames,l.signs)
-let noteEnd=0,noteIndex=-1,rainEnd=0,audioBus
+let noteEnd=0,noteIndex=-1,rainEnd=0
 const badges=new Set() // names, such as 'music'
 const activities={
  3:{id:'music',text:'３人で おどろう！',hint:'Dance together',test:state=>[...state.values()].filter(tags=>tags.has('alive')&&tags.has('dancing')).length>=3},
@@ -32,7 +32,7 @@ const activities={
 function checkActivity(state){
  const task=activities[room]
  if(!task||badges.has(task.id)||!task.test(state))return
- badges.add(task.id);burst(player.x,player.y-140);saveWorld()
+ soundscape.cue('star');badges.add(task.id);burst(player.x,player.y-140);saveWorld()
 }
 function rainAt(o){return room===4&&clock<rainEnd}
 function playKey(i){
@@ -48,18 +48,6 @@ function playInstrument(o){
  const notes=drum?[0,0,7,0]:wind?[0,4,7,12]:[0,7,12,16]
  notes.forEach((step,j)=>playTone(pitch*2**(step/12),j*.16,wind?'sawtooth':plucked?'triangle':'sine',drum))
  burst(o.x,topOf(o))
-}
-function playTone(hz,delay=0,wave='sine',drum=false){
- try{
-  audioBus??=new AudioContext()
-  if(audioBus.state==='suspended')audioBus.resume()
-  const sound=audioBus.createOscillator(),gain=audioBus.createGain(),t=audioBus.currentTime+delay
-  sound.type=wave;sound.frequency.setValueAtTime(hz,t)
-  if(drum)sound.frequency.exponentialRampToValueAtTime(55,t+.1)
-  gain.gain.setValueAtTime(0,t);gain.gain.linearRampToValueAtTime(wave==='sawtooth'?.045:.11,t+.015)
-  gain.gain.exponentialRampToValueAtTime(.0001,t+(drum?.16:.65))
-  sound.connect(gain);gain.connect(audioBus.destination);sound.start(t);sound.stop(t+.8)
- }catch{} // Musical cues and the puzzle work without audio.
 }
 function touchFixture(x,y){
  if(room===3&&x>=424&&x<1032&&y>309&&y<425){

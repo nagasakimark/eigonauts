@@ -28,7 +28,7 @@ function advance(o){
  let n=(o.step||0)+1
  while(n<steps.length&&steps[n].skip?.(castOf(o),o))n++
  if(n>=steps.length){solve(o);return true}
- o.step=n;begin(o)
+ soundscape.cue('success');o.step=n;begin(o)
  o.mood=null;o.joy=2.2;o.stepAt=clock;burst(o.x,topOf(o));burst(o.x,topOf(o)-20)
  say(o,thanks||'Great! Thank you!',1.8);stamp=1.9;trackRequest(o);stampText='✓ '+n+'  できた！   →   '+(n+1)+' / '+steps.length
  saveWorld();return true

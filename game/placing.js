@@ -14,6 +14,7 @@ function usualSpot(){
  return [x,Math.max(camY+150,player.y-220)]
 }
 function beginPlacing(o){
+ soundscape.cue('make')
  o.x=clamp(cam+viewWidth()/2,60,widths[room]-60);o.y=Math.min(groundAt(o.x)-60,camY+372+rigHeight(o)*size(o)/2);o.arriving=true
  placing={o,time:0};drag=dest=route=errand=null;keys={}
 }
@@ -67,7 +68,7 @@ const binAt=(x,y)=>y<115&&x>1156
 function dropAt(item,x,y){
  const r=resultAt(item,x,y),was=drag
  placing=null;preview=null;drag=null
- if(r?.bin){burst(item.x,item.y-30);discard(item);return}
+ if(r?.bin){soundscape.cue('erase');burst(item.x,item.y-30);discard(item);return}
  if(airborne(item)){hover(item,item.x,item.y);item.intent=null}
  // Somebody from a mission is put down beside the player, not across the room.
  if(item.part&&item.bag&&facts(item).has('alive')&&!r?.options?.length)item.x=clamp(item.x,player.x-150,player.x+150)

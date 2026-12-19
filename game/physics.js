@@ -56,6 +56,7 @@ function physics(list,dt){
   if(o.y>=ground){
    // Round things keep rolling after a throw and slow down.
    const hop=bounceOf(o,o.vy,ground,list)
+   if(o!==player&&o.vy>305)soundscape.impact(o,hop)
    o.vx=Math.abs(o.vx||0)>25?hop?o.vx*.6:facts(o).has('rolls')?o.vx*Math.exp(-3.5*dt):0:0
    o.arriving=false;o.y=ground;o.bounced=hop>0;o.vy=-hop;o.grounded=!hop;o.on=hop?null:stoodOn;o.snap=!hop
    roll(o,dt)

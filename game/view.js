@@ -221,6 +221,7 @@ function frame(now){
  else if(dialog.className==='guide'&&now>previewAt){previewAt=now+33;guideFrame(now)}
  else if(dialog.className==='dictionary'&&now>previewAt){previewAt=now+50;dictionaryFrame(now)}
  if(now>saveAt&&!drag&&!reward){saveWorld();saveAt=now+5000}
+ soundscape.frame()
  last=now;requestAnimationFrame(frame)
 }
 requestAnimationFrame(frame)

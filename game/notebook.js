@@ -93,12 +93,12 @@ $('#close').onclick=()=>{
 $('form').onsubmit=e=>{
  e.preventDefault();if(inLesson())return lessonSubmit()
  let p=parse(input.value)
- if(!p||selected&&selected.name!==p.name){if(!p)recordMissed(input.value);$('p').textContent='Choose words below • 下の言葉を選んでね';return}
+ if(!p||selected&&selected.name!==p.name){soundscape.cue('oops');if(!p)recordMissed(input.value);$('p').textContent='Choose words below • 下の言葉を選んでね';return}
  if(!selected&&whichWord(input.value)){asking=true;$('#matches').className='ask';$('p').textContent='Which '+whichWord(input.value)+'?   下から えらんでね';return}
  if(selected){
   if(selected.id!=null)selected.met=true
   const wasBroken=has(selected,'broken')
-  describe(selected,p.mods)
+  soundscape.cue('change');describe(selected,p.mods)
   if(wasBroken&&!has(selected,'broken'))mended(selected)
   selected.intent=null;syncGear();attempt(selected)
  }
@@ -122,10 +122,28 @@ function settings(){
   list.replaceChildren()
   note.textContent='地図にもどると作ったものは消えます。星とバッジは残ります。'
   option('How to play  遊び方',()=>{dialog.close();help()})
+  option('Sound  音の設定',audioSettings)
   option('Rewards  ごほうび',prizes)
   option('Words we don’t have  ゲームにない ことば',()=>missedPage(list,note,option,home))
   option('Reset stars & badges  星とバッジを消す',()=>confirmReset(false))
   option('Reset everything  すべてリセット',()=>confirmReset(true))
+ }
+ function audioSettings(){
+  list.replaceChildren()
+  note.textContent='タップして 音の大きさを かえよう。0% で音が消えるよ。'
+  for(const [k,title] of [['effects','Effects  効果音'],['voices','Voices  声'],['music','Music  音楽']]){
+   const level=soundscape.levels[k]
+   option(title+'　'+level+'%',()=>{
+    soundscape.volume(k,level===100?0:Math.floor(level/25)*25+25)
+    if(k==='voices')soundscape.chatter(player,true)
+    if(k==='music')soundscape.tone(440,440,.55,.15,0,'triangle','music')
+    if(k==='effects')soundscape.cue('success')
+    audioSettings()
+   })
+  }
+  option('Mute all  すべて消音',()=>{for(const k in soundscape.levels)soundscape.volume(k,0);audioSettings()})
+  option('Restore sound  音をもどす',()=>{for(const [k,v] of Object.entries(soundscape.defaults))soundscape.volume(k,v);soundscape.cue('success');audioSettings()})
+  option('Back  もどる',home)
  }
  function prizes(){
   list.replaceChildren()

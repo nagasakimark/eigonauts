@@ -2,6 +2,7 @@ function burst(x,y){for(let i=0;i<17;i++)particles.push({x,y,vx:Math.random()*50
 // star: earned for good. done: the request is answered right now. They differ while a student tries one again.
 function solve(o){
  const again=o.star
+ soundscape.cue(again?'success':'star');soundscape.chatter(o,true)
  if(o.id==='colours'&&o.project)o.painting=o.project.hues.slice()
  if(!stepsOf(o))credit(o)
  if(!again){usedWords[o.id]=o.words||[];usedVersion++}
@@ -57,7 +58,7 @@ function walkTo(o,x,dt,hurry=1){
  const to=o.x+o.dir*Math.min(dt*(o===player?355*pace(o)*(gear.ride?(catalog[gear.ride.name].speed||1.35)*pace(gear.ride):1):180*gait(o)*hurry),Math.abs(x-o.x))
  stepTo(o,to)
 }
-function jump(){if(player.grounded){player.vy=-875;player.grounded=false}
+function jump(){if(player.grounded){soundscape.cue('jump');player.vy=-875;player.grounded=false}
  // Under water every jump is a swimming stroke, also far from the ground.
  else if(underwater[room]&&player.vy>-120&&player.y>surfaceOf(room)+150){player.vy=-520;burst(player.x,player.y-20)}}
 function goDoor(exit=exits.find(e=>e.from===room)){
