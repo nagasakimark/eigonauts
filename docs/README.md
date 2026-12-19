@@ -1,6 +1,6 @@
 # Eigonauts • Vocabulary and simulation plan
 
-**What to build next** — The [Mission plan](mission-plan.md): 17 levels with 34 missions. All are built, and every place on the map can be opened. The [school pass](school-projects.md) covers six legacy requests. Four in Lantern Lane and nine in Pocket Park remain.
+**What to build next** — The [Mission plan](mission-plan.md): 17 levels with 34 missions. All are built, and every place on the map can be opened. The [school pass](school-projects.md) covers six legacy requests. The [neighbourhood pass](neighbourhoods.md) covers four in Lantern Lane and nine in Pocket Park.
 
 **How to build one** — [How to write a mission](missions.md): steps, deeds, high places, followers, barriers, the dark and games.
 

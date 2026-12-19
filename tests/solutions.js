@@ -51,6 +51,17 @@
   discard(ball)
  }
  tick(2);assert(friend.colours.done)
+ // Equipment has to be in use. Test both the player's and the requester's loadout.
+ start(0);enter('jetpack')
+ const pack=objects.at(-1)
+ tick(2.4);assert(!reward&&friend.kite.y===floor&&belongings.kite.perch)
+ dropOptions(pack,friend.kite).find(v=>v.en==='Put on').run()
+ tick(1.5);assert(friend.kite.done&&friend.kite.kit.hat===pack)
+ start(6);enter('microphone')
+ const mic=objects.at(-1)
+ tick(1.8);assert(!friend.duet.done)
+ player.x=mic.x-45;assert(attach(mic,'hand'));player.x=friend.duet.x-90
+ tick(1.6);assert(friend.duet.done&&friend.duet.project.partner===player)
  // Taking words away never answers a request. Only the words a student added can go.
  function untouched(id,extra){const actor=start(id);extra(actor);tick(2);assert(!reward,'solved '+id+' by taking a word away')}
  win(6,['singer']);win(6,[],()=>enter('singing',player))

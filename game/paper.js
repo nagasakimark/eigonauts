@@ -58,6 +58,7 @@ function paperSky(w){
 }
 function city(){
  paperSky(2240)
+ part(0,-34,0,()=>farTown(2240))
  for(let i=0;i<15;i++)part(i*158-65,301+Math.sin(i*8)*42,.032*Math.sin(i*5),()=>{
   path([0,0,144,-6,168,39,166,246,1,248],['#eab278','#ecda97','#95c8bf'][i%3],2)
   path([-8,6,21,-55,115,-66,157,-3],i%2?'#a76553':'#627797',2)
@@ -86,6 +87,7 @@ function pane(x,y,w,h,r=0){
   c.save()
   path([8,10,w-7,7,w-13,h-12,13,h-9],'#a5dcec',2)
   c.clip()
+  part(-44,-104,0,()=>{c.scale(.74,.75);farTown(w*2)})
   path([0,h*.61,w*.51,h*.31,w,h*.44,w,h,0,h],'#98c6b3',0)
   path([0,h*.47,w*.32,h*.4,w*.79,h*.6,w,h*.56,w,h,0,h],'#c9dd77',0)
   for(let i=0;i<3;i++)treetop(w*(i*.45+.12),h*(.89+.08*Math.sin(2*i)),w/340,i===1?'#81af58':'#98c758')

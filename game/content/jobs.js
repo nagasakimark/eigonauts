@@ -2,6 +2,7 @@
 // The verbs themselves are in game/verbs.js. Nothing there names a word. tests/check.js rejects a misspelled name.
 const listed=text=>text.split(',').map(s=>s.trim()).filter(Boolean)
 const jobs={
+ vocals:'microphone',
  serves:'bowl, goblet, measuring cup',
  // Tools
  chops:'axe, saw',

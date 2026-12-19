@@ -75,6 +75,7 @@ function wrapJapanese(text,size,wide){
  return out.map(s=>s.trim())
 }
 function drawTip(){
+ if(focusNPC&&requestTimes[focusNPC.id]&&requestProgress(focusNPC.id))return
  const near=nearbyAsker()
  if(tracked&&(!friends.includes(tracked)||tracked.done||areaOf(tracked.room)!==areaOf(room)))tracked=null
  if(near&&stepsOf(near)&&(focusNPC===near||!tracked))trackRequest(near)

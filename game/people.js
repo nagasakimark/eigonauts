@@ -171,6 +171,7 @@ function human(o,t,dance,layer){
    for(const i of [-1,1])arms[i]=[i*(2.15+.32*Math.sin(t*9+i)),.25*i]
   }
  }
+ if(o.id==='sports'&&o.project&&!o.done)legs[1]=[-1.3*Math.sin(Math.min(1,o.project.time*2.4)*Math.PI),.22]
  if(o===player&&reward)for(const i of [-1,1])arms[i]=[i*armSpin(),-.1]
  // The upper body can bob, but the supporting shoe stays on the surface.
  const running=o===player&&o.walk&&o.grounded&&!ride&&!clinging&&!goingUp&&!dance&&!air&&u==null&&!reward&&!o.ko
@@ -268,6 +269,8 @@ function human(o,t,dance,layer){
     else hairStyles[front]?.(hairTone)
     if(look.cap&&!cover){
      path([-46,-36,-49,-57,-39,-79,-17,-91,13,-91,34,-77,43,-56,20,-60,-16,-58,-28,-35],look.cap[0],4)
+     path([-46,-56,-38,-78,-16,-89,13,-89,26,-80,-13,-84,-32,-74],'#fffef7',0)
+     path([12,-65,23,-76,22,-82,33,-76,40,-59],'#1a24584d',0)
      path([-45,-58,-16,-64,31,-65,54,-54,49,-48,7,-53,-28,-47],look.cap[1],3);star(-9,-76,11)
     }
     if(look.ears&&!cover){cut('M-40 -60Q-2 -78 42 -62',null,8);cut('M-40 -60Q-2 -78 42 -62',null,3,look.ears);for(const i of [-1,1])part(2+i*25,-72,i*.24+.05*Math.sin(t*2+i),()=>{path([-13,8,-2,-22,13,6],look.ears,3);path([-6,4,-1,-11,6,3],'#ff9ac4',0)})}

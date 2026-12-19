@@ -8,6 +8,7 @@ const onGroundAt=(id,x,fn,lean=1)=>part(x,groundAt(x,id),lean?Math.atan2(groundA
 //   built: a house below the ground, so no soil and no stones
 //   grass, light, dark: the top   way: stones|planks|dirt|snow|sand|tiles|none   path, path2: its colours   soil, deep: the cut below
 function earth(id,k){
+ if(id===29)return iceShelf(id,widths[id])
  const w=widths[id],deep=k.deep||'#8f5e3f'
  band(id,0,w,-40,-2,k.back||k.grass);band(id,0,w,-46,-36,k.light)
  path([0,H,...groundLine(id,0,w,0),w,H],k.soil,0)

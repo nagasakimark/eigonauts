@@ -1,12 +1,13 @@
 // Pocket Park: the last day of winter. Every star earned here makes one cherry tree burst into bloom.
 // The far hills scroll slowly. Trees, petals, the windmill and the pond are drawn live by parkEffects().
-const spring={grass:'#a9cf63',grassDark:'#7fae4c',path:'#f0cf84',soil:'#a9744d',hedge:'#6fa552',log:'#c08450',logDark:'#8f5a3c',plank:'#d9a264'}
+const spring={grass:'#afe340',grassDark:'#73b631',path:'#f0cf84',soil:'#a9744d',hedge:'#6fa552',log:'#c08450',logDark:'#8f5a3c',plank:'#d9a264'}
 const parkTrees=[[-14,.9],[398,.78],[672,1.04],[1148,.84],[1584,.8],[2000,1.02],[2142,.8],[2716,.86],[3112,1.02],[3240,.78],[3450,.8],[3846,.66],[4014,.78],[4172,.84],[4660,1]].map(([x,k])=>({x,k,y:560}))
 function parkSky(){
- const w=3000,sky=c.createLinearGradient(0,0,0,480)
+ const w=3300,sky=c.createLinearGradient(0,0,0,480)
  sky.addColorStop(0,'#86cdf0');sky.addColorStop(.6,'#c9ebf2');sky.addColorStop(1,'#fdf0cf');c.fillStyle=sky;c.fillRect(0,0,w,H)
  for(let i=0;i<10;i++)vignette(150+i*310,104+44*Math.sin(i*4),.95+.25*Math.sin(i*3),0,()=>{cut('M-104 10Q-112 -12 -84 -14Q-74 -40 -44 -32Q-22 -62 14 -46Q46 -54 56 -26Q92 -28 96 -4Q104 10 88 14L-92 15Z','#ffffff',0);cut('M-92 15Q-60 2 -30 8Q10 -4 40 6Q70 0 96 6Q98 14 88 14Z','#dcebf0',0)})
  const ridge=(base,f,k,a=44)=>{const p=[0,H];for(let x=0;x<=w;x+=90)p.push(x,base-a*Math.sin(x*.0037+k)-18*Math.sin(x*.013+k*2));p.push(w,H);path(p,f,0)}
+ farTown(w)
  ridge(318,'#a9cfd0',1,52);ridge(372,'#9cc79a',2.6,40)
  // a small town on the hillside, so the park feels part of Windmill Town
  for(let i=0;i<26;i++){const x=1180+(i*137)%1000,y=392+(i%4)*17-18*Math.sin(x*.013);vignette(x,y,.46+.05*(i%4),.02*Math.sin(i*5),()=>{path([-30,0,-31,-36,24,-38,26,0],['#fff0d4','#f3d7b0','#e9c9bd'][i%3],2);path([-38,-34,-22,-58,18,-60,34,-37],['#d9604e','#4f8fb5','#c9803c'][(i*2)%3],2);for(const a of [-20,0])path([a,-26,a+11,-26,a+11,-12,a,-12],'#8fc4d6',1.4)})}
@@ -22,9 +23,9 @@ function parkWindmill(){
  // a hot-air balloon drifts over the hills
  part((clock*9)%3300-150,168+12*Math.sin(clock*.5),.03*Math.sin(clock),()=>{c.scale(.8,.8);line([-18,34,-11,58],2);line([18,34,11,58],2);cut('M-20 34Q-56 4 -48 -28Q-38 -66 0 -68Q38 -66 48 -28Q56 4 20 34Z','#ef6b52',3);cut('M-8 34Q-26 0 -18 -34Q-12 -62 0 -68Q12 -62 18 -34Q26 0 8 34Z','#ffd85c',2);path([-13,57,13,57,11,76,-11,76],'#b9763c',2.6)})
 }
-// ---------- the cherry trees, painted once bare and once in bloom
+// ---------- the cherry trees, painted once in bud and once in bloom
 let treeCards
-function treeCard(bloom){
+function treeCard(bloom,variant=0){
  const k=document.createElement('canvas');k.width=360;k.height=380
  const keep=c;c=k.getContext('2d');c.lineJoin=c.lineCap='round';c.translate(180,368)
  try{
@@ -36,14 +37,14 @@ function treeCard(bloom){
    cut('M-124 -172Q-140 -196 -122 -216Q-126 -250 -88 -250Q-82 -294 -38 -290Q-16 -320 22 -306Q58 -312 70 -280Q20 -282 -2 -250Q-50 -256 -62 -216Q-108 -214 -124 -172Z','#ffd0e0',0)
    cut('M-100 -158Q-58 -172 -34 -160Q6 -178 40 -164Q84 -176 118 -196Q120 -160 88 -156Q60 -152 36 -148Q-2 -148 -30 -142Q-70 -146 -100 -158Z','#ec84ad',0)
    for(let i=0;i<19;i++){const a=i*2.4,r=24+i*5.2,x=Math.cos(a)*r*1.05,y=-226+Math.sin(a)*r*.62;for(let j=0;j<5;j++)part(x,y,j*1.257+i,()=>oval(0,-6,4.6,5.6,'#fff2f6',1.4));oval(x,y,2.6,2.6,'#e0567f',0)}
-  }else for(const [x,y] of [[-94,-202],[-60,-178],[-40,-234],[6,-254],[50,-220],[106,-188],[76,-174],[-24,-200],[-74,-188],[30,-198],[-34,-176],[60,-200]]){line([x,y,x+5*Math.sin(x),y-13],2.4);oval(x+5*Math.sin(x),y-15,3.8,5,'#e88aa8',1.6)}
+  }else leafCrown(variant)
  }finally{c=keep}
  return k
 }
 function bloomTree({x,y,k},bloom,i){
  if(x<cam-220||x>cam+viewWidth()+220)return
- treeCards??=[treeCard(false),treeCard(true)]
- c.save();c.translate(x,y);c.rotate(.008*Math.sin(clock*1.1+i));c.scale(k,k);c.drawImage(treeCards[+bloom],-180,-368);c.restore()
+ treeCards??=[treeCard(false),treeCard(true),treeCard(false,1)]
+ c.save();c.translate(x,y);c.rotate(.008*Math.sin(clock*1.1+i));c.scale(i%3?-k:k,k*(1+.103*Math.sin(i*5)));c.drawImage(treeCards[bloom?1:i%2*2],-180,-368);c.restore()
  if(!bloom)return
  for(let j=0;j<4;j++){const u=(clock*.11+j*.25+i*.13)%1;part(x-90+j*56+42*Math.sin(u*7+j),y-190*k+u*190,u*9+j,()=>{c.globalAlpha*=Math.min(1,(1-u)*5);oval(0,0,5,3,'#ffb9d0',1)})}
 }
@@ -78,11 +79,11 @@ function garden(){
  for(let x=-30;x<w;x+=340)hedge(x,566,352,76+14*Math.sin(x),x%680?'#7db05a':'#73a653')
  // path, grass lip and the earth below
  path([0,552,w,552,w,H,0,H],spring.grass,0);path([0,560,w,556,w,575,0,577],'#c3e07c',0)
- path([0,586,w,583,w,656,0,658],'#d9ad62',3)
- for(let r=0;r<3;r++)for(let i=-1;i<w/74+1;i++){const x=i*74+(r%2)*37-r*5,y=587+r*23;path([x+2,y+1,x+71,y,x+68,y+21,x-1,y+21],(i*5+r*3)%7===0?'#ffe3a0':(i+r)%3?spring.path:'#e8c172',1.5)}
- const lip='M-5 650'+Array.from({length:Math.ceil(w/58)+1},(_,i)=>`L${i*58-4} 668Q${i*58+25} ${694+7*Math.sin(i*5)} ${i*58+54} 668`).join('')
+ cut('M0 600'+Array.from({length:26},(_,i)=>'l91 '+(i%2?5:-5)+' 94 '+(i%2?7:-7)).join('')+'L4800 639 0 636Z','#f7d98b',0)
+
+ const lip='M-5 650'+Array.from({length:Math.ceil(w/44)+1},(_,i)=>'L'+i*44+' '+(683+9*Math.sin(i*.7)+5*Math.sin(i*5))).join('')
  path([0,690,w,690,w,H,0,H],spring.soil,0);for(let i=0;i<w/96;i++)oval(30+i*96+20*Math.sin(i*7),706+5*Math.sin(i*3),13,7,i%3?'#8f5e3f':'#c9986a',2)
- cut(lip+`L${w+60} 650Z`,spring.grassDark,3.4);path([0,655,w,652,w,661,0,664],'#b9dd70',0)
+ cut(lip+`L${w+60} 650Z`,spring.grassDark,3.4);meadowFlorets(w,643)
  for(let i=0;i<150;i++){const x=(i*163)%w,y=i%2?566+(i*7)%16:668+(i*5)%9;path([x,y,x-5,y-10,x+1,y-6,x+6,y-11,x+4,y-3,x+11,y-6,x+7,y],'#5f9440',1)}
  // gate and sign
  part(196,0,0,()=>{for(const i of [-1,1]){path([i*112-12,566,i*112-10,300,i*112+10,300,i*112+13,566],'#e9dcc4',4);for(let j=0;j<6;j++)line([i*112-10,340+j*40,i*112+11,338+j*40],2);oval(i*112,290,15,15,mint,3.4)}cut('M-112 300Q0 196 112 300L112 322Q0 222 -112 322Z','#4f8fa8',4);strip(-100,308,200,74,'#f2f7d8',-2,4);label('Pocket Park',0,342,27);label('ポケット公園',0,368,19,'#5f8f4f');for(const i of [-70,70])line([i,284,i,310],3)})
@@ -127,7 +128,6 @@ function garden(){
  part(3960,0,0,()=>{for(const i of [-60,60])path([i-6,566,i-5,330,i+5,330,i+7,566],'#f6efe0',3);cut('M-64 336Q0 246 64 336',null,17);cut('M-64 336Q0 246 64 336',null,10,'#f6efe0');for(let i=0;i<17;i++){const a=Math.PI*i/16,x=i<4||i>12?(i<8?-62:62):-62*Math.cos(a),y=i<4?520-i*54:i>12?520-(16-i)*54:342-62*Math.sin(a);treetop(x,y,.15,'#75a552');part(x+6*Math.sin(i*5),y-4,i,()=>{for(let j=0;j<5;j++)part(0,0,j*1.257,()=>oval(0,-5,4.6,5.4,i%2?red:'#ff9ac4',1.5));oval(0,0,3,3,gold,1)})}})
  part(4098,566,0,()=>{path([-74,0,-82,-34,82,-36,74,0],'#c9d3cc',4);oval(0,-36,82,13,'#8ed3ea',3.6);path([-10,-36,-7,-88,7,-88,10,-36],'#e2e8de',3);oval(0,-88,32,8,'#c9d3cc',3.4);for(const x of [-44,0,44])oval(x,-14,9,9,'#aebbb2',2)})
  // sports corner
- part(4500,566,0,()=>{path([-96,0,-92,-150,96,-152,100,0],'#ffffff55',0);for(let i=0;i<9;i++)line([-92+i*23,-150,-96+i*24,-2],1.6);for(let i=0;i<7;i++)line([-94,-130+i*21,98,-131+i*21],1.6);line([-96,0,-92,-152,96,-154,100,0],11);line([-96,0,-92,-152,96,-154,100,0],5.4);c.strokeStyle=cream;c.stroke()})
  part(4330,566,0,()=>{line([0,0,2,-236],10);line([0,0,2,-236],4.4);c.strokeStyle='#d9604e';c.stroke();strip(-46,-290,96,70,cream,2,4);path([-18,-270,22,-271,22,-244,-18,-243],null,3);oval(2,-218,25,7,null,7);oval(2,-218,25,7,null,3);c.strokeStyle='#ff8a3c';c.stroke();for(let i=0;i<5;i++)line([-20+i*11,-213,-13+i*8,-184],1.8)})
  parkBench(3560-250,0,'#0000') ;parkBench(4200,564,'#4f9a8c')
  for(const x of [420,1060,1590,2650,3140,3830,4640])treetop(x,566,.36+.07*Math.sin(x),'#9cc45c')

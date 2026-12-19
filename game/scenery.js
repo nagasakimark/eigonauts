@@ -38,7 +38,7 @@ const scenery={
  'lost-ball':[['beach ball',610,592,.72],['soccer ball',680,596,.7],['tennis ball',735,598,.55]],
  see:[['stairs',1490,590,.9],['flower',1230,590,.6,['pink'],'sway']],
  bored:[['chimpanzee',1690,600,.62,[],'hop'],['banana',1908,598,.6],['yo-yo',1950,598,.5]],
- fast:[['finish line',2130,590,.8],['snail',2330,600,.5]],
+ fast:[['trophy',2390,596,.56]],
  wake:[['daisy',2690,596,.65,[],'sway'],['tulip',2880,598,.65,['red'],'sway'],['honey',3060,600,.6],['butterfly',2900,360,.45,[],'float']],
  picnic:[['lunch box',3405,598,.62],['watermelon',3480,600,.62],['lemonade',3250,598,.5]],
  fancy:[['mirror',3785,592,.82],['peacock',3995,598,.7],['rose',3835,596,.6,['pink'],'sway']],

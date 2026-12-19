@@ -142,7 +142,8 @@ function update(dt){
  o.met=true;focusNPC=o;o.dir=player.x<o.x?-1:1
  }
  if(!o.met)continue
- if(projectComplete(o,state,dt,answered(o,state,dt))){if(advance(o))return}
+ const evidence=projectEvidence(o,state)
+ if(projectComplete(o,evidence,dt,answered(o,evidence,dt))){if(advance(o))return}
  }
  for(let o of local){
  if(o.id==='kite'&&o.done){

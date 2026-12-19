@@ -62,9 +62,10 @@ const quests=[
   goal:{near:[],includeSelf:true,selfTest:a=>size(a)!==1,distinct:sizeWord,count:2},
   hint:'大きいものと小さいもの。何が思いうかぶ？'},
  // Lantern Lane. Rooms 9 to 12. prop is something or somebody that belongs to the request.
- {id:'hill',needs:'stairs',who:'grandmother',x:700,room:9,says:'I can’t climb the stairs!',jp:'階段をのぼれないの！',thanks:'Thank you, dear!',
+ {id:'hill',needs:'stairs',who:'grandmother',x:502,room:9,says:'I can’t climb the stairs!',jp:'階段をのぼれないの！',thanks:'Thank you, dear!',
   goal:{selfAny:['young','healthy','strong','flying','active','fast','bouncy','giant','huge'],near:[],radius:240,height:visible,
    test:a=>(a!==player||has(a,'strong'))&&(canCarry(a,friend.hill)||facts(a).has('lift')||facts(a).has('walkhelp')&&a!==player)},
+  finish:o=>arriveAt(o,816,264),
   hint:'君がおばあさんなら、どうやって上まで行く？'},
  {id:'lights',needs:'dark',who:'police officer',x:1230,room:9,says:'It’s too dark!',jp:'暗すぎる！',thanks:'It’s so bright!',
   goal:{near:[],any:['glow','flame','sunlight'],selfAny:['glow'],radius:300,height:visible},
@@ -74,8 +75,8 @@ const quests=[
   goal:{prop:p=>!has(p,'wet')||['new','clean'].some(m=>has(p,m)),near:['wearable'],test:a=>!has(a,'wet'),radius:300,height:visible},
   finish:(o,p)=>{p.mods=['dry']},
   hint:'ぬれた服は、どんな日によくかわくかな？'},
- {id:'photo',needs:'camera',who:'photographer',x:2580,room:9,says:'Show me something cute!',jp:'かわいいものを見せて！',thanks:'So cute! Click!',
-  goal:{near:[],any:['cute','lovely','flower','tiny','beautiful','funny','happy'],selfAny:['cute','beautiful','funny'],radius:260,height:visible},
+ {id:'photo',needs:'camera',who:'photographer',x:2580,room:9,says:'Let’s take a cute photo!',jp:'かわいい写真をとろう！',thanks:'So cute! Click!',
+  goal:{near:[],test:a=>!!a.photo||['cute','lovely','flower','tiny','beautiful','funny','happy'].some(t=>facts(a).has(t)),selfAny:['cute','beautiful','funny'],radius:260,height:visible},
   hint:'君が「かわいい！」と思うものは何？'},
  {id:'big-dog',needs:'scared',who:'child',x:3080,room:9,says:'That dog is scary!',jp:'あの犬、こわいよ！',thanks:'Good dog!',
   prop:{name:'dog',x:3260,mods:['big','scary']},
@@ -90,9 +91,9 @@ const quests=[
  {id:'bake',needs:'steam',who:'baker',x:450,room:10,says:'Let’s cook something!',jp:'何か料理しよう！',thanks:'It smells great!',towards:'edible heating',
   goal:{near:[],test:a=>a.did?.cook||facts(a).has('cooked'),radius:330,height:visible},
   hint:'大きなオーブンがあるね。何を料理しようかな？'},
- {id:'birthday',needs:'excited',who:'cousin',x:960,room:10,says:'It’s my birthday!',jp:'今日は ぼくの誕生日！',thanks:'Best birthday ever!',
-  goal:{near:[],any:['party','toy','snack','wearable','cute','music','flower','fun','sport','song','media','friendly','fancy','lovely','instrument','drink'],distinct:a=>a.name,count:2,radius:300,height:visible},
-  hint:'君が誕生日にもらって、うれしいものは何？ ２つ考えてみよう。'},
+ {id:'birthday',needs:'excited',who:'cousin',x:960,room:10,says:'A birthday surprise for me?',jp:'誕生日のプレゼント、あるかな？',thanks:'Best birthday ever!',
+  goal:{when:(_,o,state)=>[...state].some(([a,t])=>a!==drag?.o&&(a.owner===o||a.name==='present'&&Math.abs(a.x-o.x)<240&&a.byStudent)),near:[],any:['party','toy','snack','wearable','cute','music','flower','fun','sport','song','media','friendly','fancy','lovely','instrument','drink'],distinct:a=>a.name,count:2,radius:300,height:visible},
+  hint:'君が誕生日にもらって、うれしいものは何？ どんな お祝いが できるかな？'},
  {id:'bath',needs:'dirty',who:'mother',x:450,room:11,says:'My cat is so dirty!',jp:'ねこが どろだらけなの！',thanks:'Nice and clean!',
   prop:{name:'cat',x:600,mods:['dirty']},
   goal:{prop:(p,o,state)=>!has(p,'dirty')||['wet','new','shiny','beautiful'].some(m=>has(p,m))||[...state.keys()].some(a=>loose(a)&&a!==drag?.o&&Math.abs(a.x-p.x)<150&&facts(a).has('helper'))},
@@ -115,20 +116,22 @@ const quests=[
   hint:'赤ちゃんは、どんなときに笑うかな？'},
  // Pocket Park. Rooms 13 to 16.
  {id:'lost-ball',needs:'ball',who:'sister',x:470,room:13,says:'Where is my ball?',jp:'わたしのボールはどこ？',thanks:'My ball! Thank you!',towards:'rolls',
-  prop:{name:'ball',x:2080,mods:['blue'],carry:true},
+  prop:{name:'ball',x:2040,y:538,hang:true,mods:['blue'],carry:true},
   goal:{prop:(p,o)=>Math.abs(p.x-o.x)<220&&p.y>floor-190,near:[],any:['toy','sport'],height:visible},
-  finish:(o,p)=>{if(gear.hand===p)detach('hand');p.x=o.x+78;p.y=floor},
-  hint:'ボールは、公園のどこかに ころがっていったみたい。'},
+  finish:(o,p)=>{letGoOf(p);p.hang=false;p.x=o.x+78;p.y=floor},
+  hint:'青いボールは どこかな？ かわりになるものも あるかな？'},
  {id:'see',needs:'eye',who:'classmate',x:1330,room:13,says:'I can’t see!',jp:'かべが高くて 見えないよ！',thanks:'Wow! I can see it!',
   goal:{selfAny:['tall','high','big','huge','giant','flying','bouncy','long'],near:[],any:['reach','lift','surface','climbable','strong'],test:a=>a!==player||has(a,'strong')||has(a,'tall'),height:visible},
   hint:'かべの向こうを見るには、どうなればいいかな？'},
- {id:'bored',needs:'bored',who:'monkey',x:1800,room:13,says:'I’m bored!',jp:'つまんないなあ！',thanks:'This is fun!',
-  goal:{selfAny:['dancing','singing','happy','excited','funny','flying','fun','bouncy','active'],near:[],any:['fun','toy','sport','music','song','media','party','companion','instrument','speedy'],radius:240,height:visible,
+ {id:'bored',needs:'bored',who:'monkey',x:1800,room:13,says:'Let’s play catch!',jp:'いっしょに キャッチボールしよう！',thanks:'This is fun!',
+  prop:{name:'ball',x:1910,mods:['small'],hang:true},
+  goal:{when:(_,o)=>o.playUntil>clock,selfAny:['dancing','singing','happy','excited','funny','flying','fun','bouncy','active'],near:[],any:['fun','toy','sport','music','song','media','party','companion','instrument','speedy'],radius:240,height:visible,
    test:a=>a!==player||ownWords(a).length>0},
+  finish:(o,p)=>{p.x=o.x+64;p.y=floor},
   hint:'君は、ひまなとき何をする？'},
- {id:'fast',needs:'speed',who:'turtle',x:2235,room:13,says:'I want to be fast!',jp:'速くなりたい！',thanks:'Zoom! I’m so fast!',towards:'rideable',
+ {id:'fast',needs:'speed',who:'turtle',x:2235,room:13,says:'Help me win the race!',jp:'かけっこで 勝ちたい！',thanks:'Zoom! I’m so fast!',towards:'rideable',
   goal:{selfAny:['fast','active','flying','strong','windy','bouncy','young'],near:[],any:['speedy','wind'],radius:230,height:visible},
-  finish:o=>{o.mods=['fast']},
+  finish:o=>{o.mods=['fast'];arriveAt(o,2480,floor)},
   hint:'速いものといえば、何が思いうかぶ？'},
  {id:'wake',needs:'sleepy',who:'zookeeper',x:2790,room:13,says:'Wake up, bear!',jp:'クマさん、起きて！もう春だよ！',thanks:'Good morning!',
   prop:{name:'bear',x:2960,mods:['sleepy']},
@@ -143,8 +146,10 @@ const quests=[
   goal:{selfAny:['beautiful','cute','cool','shiny','new','colorful','young','wonderful','amazing','fantastic','great','clean','gold','silver','happy'],near:[],any:['fancy','wearable','flower'],test:a=>a!==player||has(a,'beautiful'),height:visible},
   finish:o=>{if(!has(o,'shiny'))o.mods=combine(o.mods,'shiny')},
   hint:'おしゃれをするとき、君ならどうする？'},
- {id:'sports',needs:'sport',who:'soccer player',x:4270,room:13,says:'Let’s play sports!',jp:'スポーツをしよう！',thanks:'Nice play!',towards:'toy rolls',
-  goal:{near:[],any:['sport'],test:a=>a!==player,radius:250,height:visible},
+ {id:'sports',needs:'sport',who:'soccer player',x:4270,room:13,says:'Let’s score a goal!',jp:'ゴールを 決めよう！',thanks:'Nice play!',towards:'toy rolls',
+  prop:{name:'soccer ball',x:4342,hang:true},
+  goal:{when:(_,o)=>o.playUntil>clock,near:[],any:['sport'],test:a=>a!==player,radius:250,height:visible},
+  finish:(o,p)=>{p.x=4540;p.y=floor},
   hint:'君の好きなスポーツは何？ それには何がいるかな？'},
  {id:'sick-duck',needs:'sick',who:'vet',x:430,room:14,says:'This duck is sick!',jp:'アヒルが病気なの！',thanks:'Quack! All better!',
   prop:{name:'duck',x:590,mods:['sick']},
@@ -162,15 +167,18 @@ const quests=[
   hint:'かくれんぼのとき、君はどこにかくれる？'},
  {id:'space',needs:'stars',who:'astronaut',x:930,room:15,says:'I want to go to space!',jp:'宇宙へ行きたい！',thanks:'3, 2, 1… Go!',
   goal:{selfAny:['flying','high'],near:[],any:['space','lift'],test:a=>a!==player,radius:250,height:visible},
+  finish:o=>{o.mods=[];arriveAt(o,930,floor)},
   hint:'空のずっと上まで行くには、どうすればいいかな？'},
  {id:'rainy',needs:'rain',who:'frog',x:300,room:16,says:'I want some rain!',jp:'雨がほしいケロ！',thanks:'Ribbit! So wet!',
   goal:{selfAny:['wet','rainy','cloudy'],near:[],any:['rain','water','irrigate','refreshing'],test:a=>a!==player||has(a,'rainy'),radius:250,height:visible},
   hint:'雨は、どこからふってくるかな？'},
  {id:'catch',needs:'fish',who:'uncle',x:660,room:16,says:'Let’s catch a fish!',jp:'魚をつかまえよう！',thanks:'I got one!',
-  goal:{near:[],any:['fishing'],test:a=>a!==player,radius:230,height:visible},
+  prop:{name:'fish',x:515,y:522,hang:true,carry:true},finish:(o,p)=>{letGoOf(p);p.hang=true;p.x=749;p.y=558},
+  goal:{prop:(p,o)=>gear.hand===p||!p.hang&&Math.abs(p.x-o.x)<140,near:[],any:['fishing'],test:a=>a!==player,radius:230,height:visible},
   hint:'つりが上手なのは、だれだろう？ 何を使うかな？'},
  {id:'island',needs:'island',who:'man',x:1040,room:16,says:'I want to go to the island!',jp:'あの島へ行きたい！',thanks:'Here I go!',
   goal:{selfAny:['flying','strong','bouncy'],near:[],any:['crossing','lift'],test:a=>a!==player,radius:260,height:visible},
+  finish:o=>arriveAt(o,831,512),
   hint:'池をこえる方法は、１つだけじゃないよ。'}
 ]
 for(const l of levels)quests.push(...l.quests)
@@ -217,8 +225,8 @@ function nearbySolutions(o,goal,state,samples){
   for(const hue of paletteOf(o)){found.add(hue);samples?.push(null)}
  }
  for(const [a,tags] of state){
-  if((a===o&&!(goal.includeSelf&&goal.selfTest(o)))||a===player&&goal.selfTest&&!goal.selfTest(a)||a===drag?.o||Math.abs(a.x-o.x)>=(goal.radius||218)||Math.abs(a.y-o.y)>=(goal.height||175))continue
-  if(a.bag||a.part||goal.near&&!goal.near.every(tag=>tags.has(tag))||goal.any&&!goal.any.some(tag=>tags.has(tag))||goal.test&&!goal.test(a))continue
+  if((a===o&&!(goal.includeSelf&&goal.selfTest(o)))||a===player&&goal.selfTest&&!goal.selfTest(a)||a===drag?.o||a!==o.project?.carrier&&(Math.abs(a.x-(o.project?.origin?.x??o.x))>=(goal.radius||218)||Math.abs(a.y-(o.project?.origin?.y??o.y))>=(goal.height||175)))continue
+  if(a.bag||a.part||!projectItem(o,a,tags)||goal.near&&!goal.near.every(tag=>tags.has(tag))||goal.any&&!goal.any.some(tag=>tags.has(tag))||goal.test&&!goal.test(a))continue
   const key=goal.distinct?goal.distinct(a):a
   if(key&&!found.has(key)){found.add(key);samples?.push(a)}
  }
@@ -240,8 +248,10 @@ function fulfilled(o,state,dt){
  if((goal.near||goal.any)&&nearbySolutions(o,goal,state)>=(goal.count||1))return true
  if(goal.action==='eat')return !!o.fed
  if(goal.action==='kite'){
-  // Anything that floats, reaches high or is simply very tall will do.
-  const lift=own.has('bouncy')||[...state.keys()].some(a=>a.part!==o.id&&a!==o&&a!==player&&a!==drag?.o&&Math.abs(a.x-o.x)<188&&
+  // A wearable only lifts its wearer. A flying helper has to reach the kite.
+  const pack=o.kit?.hat
+  const usable=a=>!state.get(a).has('wearable')&&!has(a,'broken')&&!a.owner&&a!==gear.hat&&a!==gear.hand
+  const lift=own.has('bouncy')||liftsWearer(pack)&&state.has(pack)||[...state.keys()].some(a=>a.part!==o.id&&a!==o&&a!==player&&a!==drag?.o&&usable(a)&&Math.abs(a.x-o.x)<188&&
    (state.get(a).has('lift')||state.get(a).has('reach')&&!(state.get(a).has('climbable')&&rigHeight(a)*size(a)>=180)||a.grounded&&loose(a)&&floor-topOf(a)>=(state.get(a).has('surface')?115:190)))
   const ladder=[...state.keys()].find(a=>matches(a,['climbable'])&&a.grounded&&size(a)>=1&&Math.abs(a.x-588)<75)
   if(ladder&&rigHeight(ladder)*size(ladder)>=180&&!lift&&!own.has('airborne')&&!own.has('tall')){
@@ -249,7 +259,7 @@ function fulfilled(o,state,dt){
    o.walk=true
    o.y=Math.max(topOf(ladder)-32,o.y-dt*205)
   }else if(!own.has('airborne'))o.y=lift||own.has('tall')?o.y-dt*205:Math.min(floor,o.y+dt*205)
-  return o.y-145*size(o)<252||[...state.keys()].some(a=>a.part!==o.id&&a!==o&&matches(a,['airborne'])&&!state.get(a).has('sky')&&Math.abs(a.x-588)<130&&a.y<350)
+  return o.y-145*size(o)<252||[...state.keys()].some(a=>a.part!==o.id&&a!==o&&a!==drag?.o&&(a===player||usable(a)&&matches(a,['airborne'])&&state.get(a).has('alive'))&&Math.abs(a.x-588)<130&&a.y<350)
  }
  return false
 }

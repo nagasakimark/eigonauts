@@ -49,7 +49,7 @@ function attach(o,slot){
  detach(slot)
  gear[slot]=o;o.intent=null;o.vx=0;o.fetchable=false;o.arriving=false;o.vy=0
  if(slot==='ride'){player.flight=null;player.x=o.x;player.y=o.y;player.vy=0}
- o.perch=null;o.leader=null;o.held=clock;did(slot==='hand'?'Carry':slot==='hat'?'Wear':'Ride',player,null,o);syncGear();return true
+ o.perch=null;o.hang=false;o.leader=null;o.held=clock;did(slot==='hand'?'Carry':slot==='hat'?'Wear':'Ride',player,null,o);syncGear();return true
 }
 function seatHeight(o){
  const w=catalog[o.name]
@@ -78,6 +78,7 @@ function contextual(o,add){
  const held=gear.hand
  if(o===player||o===held){
   if(held){
+   if(facts(held).has('vocals')&&facts(held).has('music'))add('Sing','歌う',()=>singTogether(player))
    const need=['hungry','thirsty'].find(n=>accepts(player,held,n))
    if(need)add(need==='hungry'?'Eat':'Drink',need==='hungry'?'食べる':'飲む',()=>consume(player,held,need))
    if(facts(held).has('readable'))add('Read','読む',()=>readIt(held))

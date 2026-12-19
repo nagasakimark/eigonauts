@@ -38,10 +38,11 @@ function outside(){
  timber(-6,476,2650,17,'#dc9158',-4)
  for(const x of [70,1305,2579])tree(x,571,x===70?1.36:1.15)
  schoolFront()
- box(-5,559,2650,170,'#a4ce51',0,2)
- path([0,588,379,573,642,600,1131,581,1480,585,1924,560,2308,597,2640,592,2640,717,0,725],'#c4db62',0)
+ box(-5,559,2650,170,'#85c936',0,2)
+ path([0,588,379,573,642,600,1131,581,1480,585,1924,560,2308,597,2640,592,2640,717,0,725],'#b4e742',0)
  path([0,625,403,612,899,626,1456,606,1815,585,1999,571,2184,607,2640,612,2640,672,1674,645,922,674,0,662],'#efd180',0)
- for(let j=0;j<175;j++){
+ meadowFlorets(2630,688)
+ for(let j=0;j<118;j++){
   const x=(j*109)%2640,y=571+j*37%140
   if(y>610&&y<658){oval(x,y,6,2,'#cc9f61',0);continue}
   path([x,y,x-6,y-11,x+1,y-6,x+6,y-12,x+5,y-3,x+13,y-6,x+8,y],'#669c3c',1)
@@ -146,26 +147,35 @@ function kidPrint(x,y,k,r,id){
  })
 }
 function inside(){
- wall('#f2d295','#d3a565')
+ wall('#fac878','#cd8845')
  pane(251,68,319,333,.014);pane(997,71,284,329,-.015)
  timber(601,151,356,198,'#965934',-4)
- strip(614,161,329,169,'#305853',-3)
+ strip(614,161,329,169,'#196557',-3)
  part(774,221,-.045,()=>{
   label('Hello!',0,0,43,cream);label('A   B   C',0,63,32,'#ffdc8c')
   cut('M-63 10Q-14 3 72 11',null,2,cream)
  })
  star(901,206,20,gold)
+ // Chalk airplane and a dotted, looping route.
+ cut('M631 213L686 187 669 224 659 212Z','#fffde6',2,'#e3f9ff')
+ line([686,187,655,206,659,212],2,'#5a8687')
+ for(let j=0;j<13;j++)oval(646+j*6,246+Math.sin(j*.6)*7-j*1.8,2,2,cream,0)
  timber(593,335,372,14,'#e9a555',-4)
  strip(842,319,47,12,'#5f7888',-2,2)
  timber(243,420,1040,135,'#b78052')
  for(let x=253;x<1260;x+=102){
-  strip(x,429,98,119,'#d39961',2,2)
+  strip(x,429,98,119,'#e99e51',2,2)
   oval(x+82,480,4,5,gold,2)
  }
- floorboards('#92accc',W,true)
+ floorboards('#88afe0',W,true)
  for(const x of [265,1015])for(let j=0;j<3;j++){
   const a=x+96*j
-  path([a,565,a+85,565,a-51,H,a-151,H],'#fffada35',0)
+  path([a,565,a+85,565,a-51,H,a-151,H],'#fffcd45c',0)
+ }
+ // Sun catches the sill and spills onto the reading corner.
+ for(const x of [409,1138]){
+  paperLight(x,327,258,'#fff8bc4d')
+  path([x-125,395,x+127,399,x+60,552,x-220,553],'#fff7bb24',0)
  }
  door(135,564)
  kidPrint(628,486,.5,-.1,1);kidPrint(800,487,.5,.09,2)
@@ -192,7 +202,7 @@ function inside(){
 function corridor(){
  box(1280,0,2280,H,'#edc985',0,0)
  path([1280,0,3560,0,3560,81,1301,92,1360,572,1280,579],'#c88f55',0)
- part(1280,0,0,()=>floorboards('#92accc',2280,true))
+ part(1280,0,0,()=>floorboards('#88afe0',2280,true))
  timber(1280,540,2280,16)
  for(let i=0;i<wing.length;i++){
   const x=1480+i*390

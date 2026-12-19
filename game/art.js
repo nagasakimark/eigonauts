@@ -1,4 +1,4 @@
-function paint(f,w){if(f){c.fillStyle=tint(f);c.fill()}if(w){c.lineWidth=w;c.strokeStyle=ink;c.stroke()}}
+function paint(f,w){if(f){c.fillStyle=tint(f);c.fill()}if(w){c.lineWidth=w*(actorInk?1.25:1);c.strokeStyle=ink;c.stroke()}}
 function oval(x,y,a,b,f,w=4,r=0){c.beginPath();c.ellipse(x,y,a,b,r,0,7);paint(f,w)}
 function box(x,y,a,b,f,r=6,w=4){c.beginPath();c.roundRect(x,y,a,b,r);paint(f,w)}
 function path(points,f,w=4){c.beginPath();for(let i=0;i<points.length;i+=2)c.lineTo(points[i],points[i+1]);if(f)c.closePath();paint(f,w)}
@@ -33,6 +33,7 @@ function starShape(r,n,k=1){
  }
  c.closePath()
 }
+let actorInk=false
 let insideThing=0 // a star printed on an object stays still and takes the object's colours
 function star(x,y,r,f=gold){
  const free=!insideThing,boil=free&&r>=13?Math.floor(clock*5+x*.013)%4:0,tilt=.16*Math.sin(x*.37+y*.21)+(free&&r>=13?.05*Math.sin(clock*2.1+x):0)
@@ -73,9 +74,10 @@ function cache(w,fn,up=0){
 }
 const skyline=cache(2200,city),maps=[cache(widths[0],outside),cache(widths[1],inside)]
 function draw(o,layer='full'){
- const previous=pigment
+ const previous=pigment,priorInk=actorInk
+ actorInk=catalog[o.name].kind==='person'
  pigment=pigmentFor(o);insideThing++
- try{drawEntity(o,layer)}finally{pigment=previous;insideThing--}
+ try{drawEntity(o,layer)}finally{actorInk=priorInk;pigment=previous;insideThing--}
 }
 function drawEntity(o,layer){
  const word=catalog[o.name],n=o.name,s=size(o),t=clock+o.phase,f=word.color

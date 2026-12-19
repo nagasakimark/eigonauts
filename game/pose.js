@@ -122,7 +122,26 @@ function drawWithKit(o){
 const apart=o=>kindOf(o)==='person'?[]:ownedBy(o)
 function drawSceneActors(local){
  const held=drag?.moved?drag.o:null
- for(const o of local)if(!equipped(o)&&!o.mount&&o!==player&&o!==held&&!ropeLink(o))drawWithKit(o)
+ const rides=new Map(),cover=room===15&&requestProgress('hide')?friend.hide.project.item:null
+ for(const o of local)if(o.project?.carrier&&!o.done&&local.includes(o.project.carrier))rides.set(o.project.carrier,o)
+ for(const o of local)if(!equipped(o)&&!o.mount&&o!==player&&o!==held&&!ropeLink(o)&&!rides.has(o)&&o!==cover){
+  // Duck beneath the cover's top edge before the seeker's beam reaches it.
+  if(o===friend.hide&&cover&&local.includes(cover)&&!equipped(cover)){
+   const u=requestProgress('hide'),duck=clamp((u-.12)*6,0,1)
+   c.save()
+   c.beginPath();c.rect(o.x-300,o.y-460,600,460);c.clip()
+   c.translate(0,duck*(o.y-topOf(o)));drawWithKit(o);c.restore()
+   continue
+  }
+  const vehicle=o.project?.carrier
+  if(rides.get(vehicle)!==o){drawWithKit(o);continue}
+  if(rideStyle(vehicle)==='cabin'){draw(vehicle);drawCabin(vehicle,o);continue}
+  const lift=rideStyle(vehicle)==='inside'&&kindOf(o)!=='person'
+   ?rigHeight(vehicle)*size(vehicle)*.56
+   :Math.min(128,seatHeight(vehicle)||rigHeight(vehicle)*size(vehicle)*.55)
+  drawWithKit({...vehicle,rider:{...o,y:o.y-lift,mount:vehicle}})
+ }
+ if(cover&&local.includes(cover)&&!equipped(cover)&&cover!==held&&cover!==player)drawWithKit(cover)
  drawLinks()
  const lift=gear.ride?seatHeight(gear.ride):0
  const style=rideStyle(gear.ride),inside=style==='inside' // drawn behind the bodywork

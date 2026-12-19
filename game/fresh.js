@@ -44,7 +44,7 @@ function again(o,word){
 }
 // Which words did it? Leave each one out and see whether the answer still works.
 function credit(o){
- const list=objects.filter(a=>here(a)&&!a.arriving&&a!==gear.hat&&a!==gear.hand&&!(typed(a)&&tired(o,a)&&!typedWords(a).length)),found=new Set(o.words||[]),size0=found.size,goal=goalOf(o)
+ const list=objects.filter(a=>here(a)&&!a.arriving&&(sharedRequest(o)||a!==gear.hat&&a!==gear.hand)&&!(typed(a)&&tired(o,a)&&!typedWords(a).length)),found=new Set(o.words||[]),size0=found.size,goal=goalOf(o)
  const mine=list.filter(a=>typed(a)||a.ingredients?.length)
  // The thing itself, unless it would be no use without the adjective that came with it.
  const take=a=>{

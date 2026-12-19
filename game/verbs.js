@@ -275,6 +275,14 @@ function dropOptions(item,o){
 }
 // ---------- Pressing something. What is in the hand comes first.
 function touchOptions(o,add){
+ if(!o.done&&(o.id==='sports'||o.id==='bored')){
+  add(o.id==='sports'?'Kick':'Throw',o.id==='sports'?'ける':'投げる',()=>go(o,180,()=>{
+   o.met=true;o.playUntil=clock+3;perform(player,'throw');soundscape.cue('throw')
+  }))
+ }
+ if(o===belongings.catch&&!friend.catch.done)add('Catch','つかまえる',()=>go(o,155,()=>{
+  if(attach(o,'hand'))friend.catch.met=true
+ }))
  const item=gear.hand
  if(o===player)return
  if(item&&item!==o){

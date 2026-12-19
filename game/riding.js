@@ -67,7 +67,7 @@ const cabinHead=107 // from the feet to the middle of the face, sitting down
 function cabinSeat(o){const f=rideFit(o);return -f.window.y*size(o)*stretch(o)[1]-cabinHead*cabinScale(o)}
 // The rider of a cabin, drawn on a sheet of its own and cut to the shape of the glass.
 let cabinSheet=null
-function drawCabin(ride){
+function drawCabin(ride,rider=player){
  if(typeof DOMMatrix!=='function')return // the tests run without a browser
  const f=rideFit(ride),k=cabinScale(ride),[wide,high]=stretch(ride),s=size(ride),dir=ride.dir||1
  // Where the glass is on the screen, in real pixels: only that much is drawn twice.
@@ -82,7 +82,16 @@ function drawCabin(ride){
  g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,bw,bh);g.setTransform(shift.multiply(place));g.lineJoin=g.lineCap='round'
  c=g
  try{
-  c.save();c.translate(ride.x+f.window.x*s*wide*dir,ride.y-cabinSeat(ride));c.scale(k/size(player),k/size(player));c.translate(-player.x,-player.y);draw(player,'cabin');c.restore()
+  c.save()
+  if(kindOf(rider)==='person'){
+   c.translate(ride.x+f.window.x*s*wide*dir,ride.y-cabinSeat(ride))
+   c.scale(k/size(rider),k/size(rider));c.translate(-rider.x,-rider.y);draw(rider,'cabin')
+  }else{
+   const scale=Math.min(1,f.window.h*s*high/rigHeight(rider)/size(rider))
+   c.translate(ride.x+f.window.x*s*wide*dir,ride.y+(f.window.y+f.window.h*.46)*s*high)
+   c.scale(scale,scale);c.translate(-rider.x,-rider.y);draw(rider)
+  }
+  c.restore()
   // keep only what is behind the glass
   c.globalCompositeOperation='destination-in';c.setTransform(shift.multiply(glass));c.drawImage(f.mask,0,0)
   c.globalCompositeOperation='source-over'

@@ -31,7 +31,7 @@ const dressing={
  mask:{hat:['mask','$']},beard:{face:[['beard','$']]},mustache:{face:[['moustache','$']]},wig:{hair:['curly','$']},
  scarf:{wear:[['scarf','$']],hide:['scarf']},'feather boa':{wear:[['scarf','$']],hide:['scarf']},collar:{wear:[['collar','$']]},tie:{wear:[['tie','$']]},'bow tie':{wear:[['bow','$']]},
  belt:{wear:[['belt','$']]},'fanny pack':{wear:[['belt','$']]},suspenders:{wear:[['pack','$']]},medal:{wear:[['medal','$']]},brooch:{wear:[['badge','$']]},lei:{wear:[['lei']]},heart:{wear:[['heart','$']]},
- cape:{wear:[['cape','$']],hide:['pack']},wings:{wear:[['whiteWings','$']],hide:['pack']},jetpack:{wear:[['tanks','$']],hide:['pack']},bag:{wear:[['strap','$']]}
+ cape:{wear:[['cape','$']],hide:['pack']},wings:{wear:[['whiteWings','$']],hide:['pack']},jetpack:{wear:[['thrusters','$']],hide:['pack']},bag:{wear:[['strap','$']]}
 }
 // The colour a worn thing gives: its colour word if it has one, or its own colour.
 function hueOf(o){const word=o.mods?.find(m=>colors[m]&&m!=='colorful');return word?colors[word]:catalog[o.name].color||cream}

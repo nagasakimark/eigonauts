@@ -96,7 +96,7 @@ function paletteOf(o){
  return [...new Set(String(o.notes?.palette||'').split(' ').filter(w=>Object.hasOwn(colors,w)))].slice(0,3)
 }
 function projectComplete(o,state,dt,valid){
- if(!['band','fruit','colours','drink'].includes(o.id))return valid
+ if(!['band','fruit','colours','drink'].includes(o.id))return performRequest(o,state,dt,valid)
  const items=[],goal=goalOf(o)
  nearbySolutions(o,goal,state,items)
  items.length=Math.min(items.length,goal.count||1)

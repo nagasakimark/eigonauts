@@ -28,6 +28,28 @@ function drawFoundation(){
  const coastal=district===areas.beach||district===areas.reef
  const base=coastal?'#36607a':garden?'#9a6042':night?'#50435f':'#736065'
  c.save();c.translate(-cam,H-5)
+ if(room===29||room===40||room===23||room===13||!room){
+  c.fillStyle=room===29?'#719fba':room===40?'#352c54':coastal?'#c48e55':'#a9744d'
+  c.fillRect(cam,0,viewWidth(),150)
+  if(!room||room===13){
+   // Two broken strata and roots below the turf, with occasional buried finds.
+   for(let i=Math.floor(cam/332)-1;i<=(cam+viewWidth())/332;i++)part(i*332,0,0,()=>{
+    const h=57+25*Math.sin(i*5)
+    path([-2,h,67,71,133,49,168,58,248,42,334,57+25*Math.sin((i+1)*5),334,154,-2,154],'#874836',0)
+    for(let j=0;j<4;j++)oval(31+78*j,19+23*Math.sin(i*7+j*4)+14,8+j,5,j%2?'#d98b52':'#854434',0,j)
+    if(i%3===0)cut('M65 0L73 49 59 69 84 54 107 77 91 45 119 28 85 33 79 0Z','#693637',0)
+    if(i%4===1)part(158,99,-.34,()=>{
+     cut('M-48 -8L-20 -15 -5 -29 22 -26 41 -7 27 18 -9 18 -23 6 -48 11Z','#e9ae68',3)
+     oval(16,-9,7,8,'#764037',2);line([-19,-11,-17,7],3)
+    })
+   })
+  }
+  if(room===40)for(let i=Math.floor(cam/166);i<(cam+viewWidth())/166;i++){
+   const x=i*166
+   path([x,0,x+122,0,x+101,65+49*Math.sin(i),x+39,107],'#ffffff12',0)
+  }
+  c.restore();return
+ }
  c.fillStyle=base;c.fillRect(cam,0,viewWidth(),150)
  for(let i=Math.floor(cam/216)-1;i<=(cam+viewWidth())/216;i++){
   const x=i*216
@@ -37,6 +59,18 @@ function drawFoundation(){
     for(let j=0;j<3;j++){
      const h=(clock*18+j*36+i*87)%108
      oval(50+j*63+6*Math.sin(h*.08),148-h,6+j,7+j,'#85c9ce77',1.5)
+    }
+   }else if(room===1||room===9){
+    path([0,0,216,0,216,21,0,19],night?'#9186b0':'#f3cd94',3)
+    path([0,21,216,21,216,128,0,132],night?'#514468':'#a77957',2)
+    line([0,37,215,35],7,'#34243b66')
+    if(night){
+     line([0,101,216,101],25,ink);line([0,101,216,101],17,'#766480')
+     if(i%3===1){paperLight(112,53,111,'#ffb53791');box(69,42,88,15,'#ffde83',3,3)}
+    }else{
+     path([18,40,199,43,196,125,19,124],'#bc906e',3)
+     path([24,46,191,49,184,57,32,57,32,122,24,122],'#855c4c',0)
+     line([0,18,0,148],13,'#644038');line([1,22,1,148],7,'#f2c995')
     }
    }else if(garden){
     path([0,0,216,0,216,36,171,31,150,48,116,32,56,42,31,28,0,36],'#cf8951',3)
@@ -158,15 +192,16 @@ function render(){
  if(scene==='map')return atlas()
  if(scene!=='school')return fieldScene()
  if(room===9&&!laneBack)laneBack=cache(2640,laneSky)
- if(room>12&&!parkBack)parkBack=cache(3000,parkSky)
+ if(room>12&&!parkBack)parkBack=cache(3300,parkSky)
  if(!maps[room])maps[room]=cache(widths[room],roomArt[room],rise[room])
  c.save();c.scale(lens(),lens())
  if(room===13){c.drawImage(parkBack,-cam*.48,0);c.save();c.translate(-cam*.48,0);parkWindmill();c.restore()}
  if(room===9){c.drawImage(laneBack,-cam*.48,0);c.save();c.translate(-cam*.48,0);laneTram();c.restore()}
- if(!room){c.globalAlpha=.75;c.fillStyle='#fff4d7';c.fillRect(0,0,viewWidth(),H);c.globalAlpha=1;c.drawImage(skyline,-cam*.48,0);c.fillStyle='#fff4db77';c.fillRect(0,0,viewWidth(),H)}
+ if(!room){c.globalAlpha=.75;c.fillStyle='#fff4d7';c.fillRect(0,0,viewWidth(),H);c.globalAlpha=1;c.drawImage(skyline,-cam*.48,0);c.fillStyle='#aaebff24';c.fillRect(0,0,viewWidth(),H)}
  if(roomLooks[room]?.back)drawBack(roomLooks[room])
  c.drawImage(maps[room],-cam,-(rise[room]||0)-camY)
  c.save();c.translate(-cam,-camY);roomLooks[room]?roomLooks[room].live?.():roomEffects()
+ if(room===40)for(const x of [265,980,1620])paperLight(x,390,323,'#0bffd34f')
  livingDetails()
  for(const e of exits)if(e.from===room)doorCue(e)
  if(!room){let girl=friend.kite
@@ -174,12 +209,12 @@ function render(){
  if(!girl.done&&belongings.kite.perch)line([588,243,602,273,592,298,625,315],2,'#704337')
  if(girl.done&&belongings.kite.perch)line([girl.x+26,girl.y-68,belongings.kite.x,belongings.kite.y],2)
  }
- schoolProjects()
+ schoolProjects();drawRequests()
  if(dest!=null&&!drag?.held){oval(dest,groundAt(dest),17,6,gold,2)}
  drawSpots();drawScenery();drawTrails()
  let local=objects.filter(a=>here(a)&&a!==placing?.o&&!hidden(a)&&!knocked(a))
  for(let o of local)if(!equipped(o)&&!o.mount)part(o.x,(o.grounded&&o.y<groundAt(o.x)-30&&!o.perch?o.y:groundAt(o.x))+2,o.y<groundAt(o.x)-30?0:slopeAt(o.x),()=>oval(0,0,42*size(o),7,'#28243736',0))
- drawSceneActors(local)
+ drawSceneActors(local);requestFront()
  roomLooks[room]?.front?.()
  drawGloom();drawCompany(local);drawSceneName()
  for(let o of friends.filter(here)){
@@ -189,7 +224,7 @@ function render(){
  if(o.done)star(o.x-(moodNow(o)?42:0),y,19)
  else if(!o.mood)moodBubble(nowOf(o).needs,o.x-4,y+34,.96)
  }
- if(focusNPC&&!reward&&!focusNPC.mood){
+ if(focusNPC&&!reward&&!focusNPC.mood&&!(requestTimes[focusNPC.id]&&requestProgress(focusNPC.id))){
  let o=focusNPC,half=speechHalf(o.done?o.thanks:o.msg,o.done?'':o.jp),x=clamp(o.x,cam+half+11,cam+viewWidth()-half-11),y=Math.max(camY+145,marker(o)-31)
  // See-through while it would hide the player.
  const cover=Math.abs(player.x-x)<235&&player.y-75<y+75&&player.y>y-60

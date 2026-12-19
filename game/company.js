@@ -39,7 +39,7 @@ function canHold(o,item){
  return o!==player&&steady(o)&&!ropeLink(item)&&!item.rider&&!item.kit?.hand&&(movable(item)||item.carry)&&(!facts(item).has('alive')||cuddly(item)&&facts(o).has('human'))&&mass(item)<=gripOf(o)&&!airborne(item)&&!has(item,'melted')&&
   widthOf(item)*size(item)<=Math.max(60,widthOf(o)*size(o)*(handy(o)?1.7:.9))&&kindOf(item)!=='person'
 }
-const canWear=(o,item)=>o!==player&&steady(o)&&movable(item)&&facts(item).has('wearable')&&!facts(item).has('alive')&&!o.kit?.hat&&!airborne(item)&&size(item)<=size(o)*1.7&&mass(o)>.2
+const canWear=(o,item)=>o!==player&&steady(o)&&movable(item)&&facts(item).has('wearable')&&!facts(item).has('alive')&&!o.kit?.hat&&(!airborne(item)||liftsWearer(item))&&size(item)<=size(o)*1.7&&mass(o)>.2
 const canRide=(who,m)=>who!==player&&m!==player&&who!==m&&m!==gear.ride&&who!==gear.ride&&movable(who)&&movable(m)&&facts(who).has('alive')&&(handy(who)||mass(who)<60)&&steady(who)&&!who.mount&&!who.rider&&!m.rider&&!m.mount&&!equipped(m)&&
  rideable(m)&&!facts(m).has('surface')&&!has(m,'frozen')&&!has(m,'broken')&&kindOf(m)!=='person'&&capacity(m)>=mass(who)&&mass(m)>mass(who)*.12&&mass(who)<=mass(m)*4
 // What somebody would eat or drink from this thing, now. People waiting for something else keep food for later.
@@ -78,7 +78,7 @@ function giveTo(o,item,quiet=false){
 function dress(o,item){
  did('Put on',player,item,o)
  letGoOf(item);own(o,item,'hat')
- o.joy=2;if(handy(o))say(o,opinion(o,item)<0?'Thank you!':'I look nice!')
+ o.joy=2;if(handy(o))say(o,liftsWearer(item)?'Wow!':opinion(o,item)<0?'Thank you!':'I look nice!')
 }
 function own(o,item,slot){
  (o.kit??={})[slot]=item

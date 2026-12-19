@@ -1,9 +1,9 @@
 // Lantern Lane: a hillside street at dusk, with a bakery and a family house.
 // The far hillside scrolls slowly behind the street. Each star earned here lights one of the twelve lanterns.
-const dusk={wall:'#c98f7c',wall2:'#a8788c',wood:'#8a5548',stone:'#8f88a8',stoneDark:'#6b6488',glow:'#ffd97a',roof:'#4d5f8f',roof2:'#8c4a5c'}
+const dusk={wall:'#ed874d',wall2:'#bd516b',wood:'#8a5548',stone:'#8f88a8',stoneDark:'#6b6488',glow:'#ffd97a',roof:'#4d5f8f',roof2:'#8c4a5c'}
 function laneSky(){
  const w=2640,sky=c.createLinearGradient(0,0,0,470)
- sky.addColorStop(0,'#4b4a8c');sky.addColorStop(.42,'#9a6aa6');sky.addColorStop(.74,'#f08f86');sky.addColorStop(1,'#ffc98a')
+ sky.addColorStop(0,'#313483');sky.addColorStop(.42,'#ab4c94');sky.addColorStop(.74,'#ff8367');sky.addColorStop(1,'#ffc98a')
  c.fillStyle=sky;c.fillRect(0,0,w,H)
  for(let i=0;i<64;i++)oval((i*397)%w,8+(i*71)%190,i%5?1.6:2.6,i%5?1.6:2.6,'#fff4cf',0)
  for(let i=0;i<9;i++)vignette(140+i*300,96+50*Math.sin(i*5),.82+.2*Math.sin(i*3),.02*Math.cos(i),()=>{
@@ -44,6 +44,7 @@ function warmWindow(x,y,w,h,r=0,shape){
  part(x,y,r,()=>{
   path([3,8,w+12,3,w+10,h+10,4,h+9],shade,0);path([-5,-1,w+5,-4,w+3,h+3,-3,h+4],'#f3d9b0',3)
   path([3,4,w-3,3,w-4,h-4,4,h-3],'#ffdc7c',2);path([3,4,w*.3,4,w*.22,h*.5,w*.1,h*.8,4,h*.82],'#e8846a',1.6);path([w-3,3,w*.7,4,w*.78,h*.5,w*.9,h*.8,w-4,h*.82],'#e8846a',1.6)
+  paperLight(w*.5,h*.54,Math.max(w,h)*1.38,'#ffae368c')
   shape?.(w/2,h-6);line([w/2,4,w/2,h-4],3);line([4,h*.48,w-4,h*.46],3);timber(-10,h-1,w+14,10,'#f0d3a6',-1)
  })
 }
@@ -64,7 +65,7 @@ function stoneWall(x,y,w,h,f=dusk.stone){
   path([0,0,w,-4,w+3,h,-3,h],f,3.4);let row=0
   for(let yy=6;yy<h-8;yy+=30,row++)for(let xx=row%2?-18:6;xx<w-14;xx+=64){const a=Math.max(5,xx),b=Math.min(w-5,xx+56);if(b-a<14)continue
    path([a,yy+2*Math.sin(xx),b,yy-1,b-1,yy+23,a+2,yy+24],(row+xx/64|0)%3?'#ffffff16':'#2b244826',1.7)}
-  timber(-5,-8,w+6,15,'#b3abc4',-3)
+  timber(-5,-8,w+6,15,'#e1a997',-3)
  })
 }
 function flowerPots(x,y,n=3){for(let i=0;i<n;i++)plantPot(x+i*44,y,.36+.08*Math.sin(i*4+x))}
@@ -100,16 +101,16 @@ function laneSign(x,y){
 function laneStreet(){
  // pavement first, so buildings stand on it
  path([0,556,3960,556,3960,H,0,H],'#8c83a6',0)
- for(let r=0;r<4;r++){const y=[566,592,626,668][r],h=[26,34,42,56][r];for(let i=-1;i<3960/118+1;i++){const x=i*118+(r%2)*56-r*9;path([x+3,y+2,x+113,y+1,x+106,y+h-3,x-6,y+h-2],(i*3+r)%4===0?'#a196b4':(i+r)%3?'#968cad':'#82799d',1.5)}}
+ for(let r=0;r<4;r++){const y=[566,592,626,668][r],h=[26,34,42,56][r];for(let i=-1;i<3960/118+1;i++){const x=i*118+(r%2)*56-r*9;path([x+3,y+2,x+113,y+1,x+106,y+h-3,x-6,y+h-2],(i*3+r)%4===0?'#ce84a2':(i+r)%3?'#aa6b94':'#885384',1.5)}}
  path([0,556,3960,556,3960,566,0,568],'#5d5680',2)
  // low walls that close the street between buildings
  stoneWall(-10,452,330,112);stoneWall(1360,470,860,96,'#857d9e')
- part(2500,0,0,()=>{timber(0,470,470,13,'#b3abc4',-2);for(let i=0;i<14;i++)path([8+i*34,484,20+i*34,484,22+i*34,560,6+i*34,560],'#a59cba',2.6);timber(-6,552,482,13,'#8f88a8')})
+ part(2500,0,0,()=>{timber(0,470,470,13,'#e1a997',-2);for(let i=0;i<14;i++)path([8+i*34,484,20+i*34,484,22+i*34,560,6+i*34,560],'#b786a8',2.6);timber(-6,552,482,13,'#8f88a8')})
  stoneWall(2970,448,180,116);stoneWall(3850,430,130,136,'#746c90')
  // camphor tree and gate
  duskTree(52,566,1.12);laneSign(296,186)
  // the great stair, which turns into the balcony of the house
- for(let i=0;i<11;i++){const x=470+i*31,y=540-i*27.6;path([x,y,x+400-i*31,y-1,x+400-i*31,y+30,x,y+31],i%2?'#a59cba':'#b3abc4',2.4);path([x,y+24,x+400-i*31,y+23,x+400-i*31,y+31,x,y+31],'#4b446a66',0)}
+ for(let i=0;i<11;i++){const x=470+i*31,y=540-i*27.6;path([x,y,x+400-i*31,y-1,x+400-i*31,y+30,x,y+31],i%2?'#b786a8':'#e1a997',2.4);path([x,y+24,x+400-i*31,y+23,x+400-i*31,y+31,x,y+31],'#4b446a66',0)}
  path([462,566,462,548,870,545,870,566],'#8f88a8',2.4)
  for(let i=0;i<5;i++){const x=494+i*78,y=528-i*69;path([x-4,y,x-3,y-56,x+3,y-56,x+5,y],'#4a4670',2.4)}line([492,474,812,192],9);line([492,474,812,192],4);c.strokeStyle='#6f68a0';c.stroke()
  // corner house
@@ -176,6 +177,33 @@ function halo(x,y,r,a=.6){
  c.save();c.globalAlpha*=a;c.drawImage(haloSheet,x-r,y-r,r*2,r*2);c.restore()
 }
 function laneEffects(){
+ const lit=starsIn(areas.lane),bright=friend.lights.star
+ if(!bright){c.fillStyle='rgba(34,14,79,.18)';c.fillRect(cam-2,0,viewWidth()+4,H)}
+ for(const x of [443,1180,2140,2870]){
+  const y=(x===443?134:215)+21*Math.sin(x)
+  cut('M'+x+' '+y+'q-96 -39 -216 5',null,3,'#392f53')
+  for(let j=0;j<7;j++){
+   const b=x-17-j*30,t=(17+j*30)/216,h=y-78*t*(1-t)+5*t*t
+   line([b,h-4,b,h+13],2);halo(b,h+17,51,.73)
+   oval(b,h+15,6,8,'#fff4a3',1.8)
+  }
+ }
+ // Permanent gate lights give the street a warm pool even before the festival.
+ for(const x of [175,418,1095,1856,2995,3580]){
+  if(x<cam-220||x>cam+viewWidth()+220)continue
+  part(x,x<500?274:315,0,()=>{
+   halo(0,36,206+6*Math.sin(x+clock*3),.99)
+   cut('M-31 9L-21 67 19 66 30 9Z','#ffdc69',4)
+   path([-40,9,-23,-8,-8,-10,0,-24,9,-10,24,-9,40,10],'#364164',3)
+   line([0,10,0,67],3);line([-23,68,23,68],7)
+   path([-24,15,-13,58,-6,60,-12,16],'#ffffed',0)
+   oval(0,x<500?332:291,120,16,'#ffcc6a35',0)
+  })
+ }
+ for(let i=0;i<24;i++){
+  const x=cam+((i*197+clock*11-cam*.82)%1600+1600)%1600,y=327+159*Math.sin(i*6.9+clock*.45)
+  halo(x,y,17,.4);oval(x,y,2.3,2.6,'#fff9a9',0)
+ }
  // The cat wakes when somebody walks underneath. A reader passes the downstairs curtains.
  const awake=Math.abs(player.x-1660)<145
  part(1660,462,0,()=>{
@@ -196,18 +224,18 @@ function laneEffects(){
  }
  halo(1189,469,110,.32)
  halo(1486,441,100,.22+.03*Math.sin(clock*7))
- const lit=starsIn(areas.lane),bright=friend.lights.star
- if(!bright){c.fillStyle='rgba(28,20,74,.27)';c.fillRect(cam-2,0,viewWidth()+4,H)}
+
  for(const x of [1356,2530,3500])streetLamp(x,bright)
  cut('M424 178Q500 190 590 156M3890 170Q3930 186 3972 168',null,2.6)
  if(bright)for(const x of [1356,2530,3500])halo(x+42,300,190,.7)
  for(let i=0;i<laneLanterns.length;i++){
   const {x,y}=laneLanterns[i],next=laneLanterns[i+1],on=i<lit,sway=.06*Math.sin(clock*1.6+i)
   if(next)cut(`M${x} ${y-40}Q${(x+next.x)/2} ${y+14} ${next.x} ${next.y-40}`,null,2.6)
+  if(!on)halo(x,y+10,78,.19)
   if(on)halo(x,y+4,118+6*Math.sin(clock*3+i),.8)
   part(x,y-40,sway,()=>{
-   line([0,0,0,12],2.6);path([-12,10,12,10,13,18,-13,18],'#3a3038',2.6);cut('M-13 18Q-36 30 -32 50Q-32 70 -13 78L13 78Q32 70 32 50Q36 30 13 18Z',on?'#ff6a4d':'#7d5570',3.4)
-   cut('M-6 20Q-16 48 -6 77L6 77Q16 48 6 20Z',on?'#ffe9a0':'#95708a',0);for(const a of [32,46,61])cut(`M${-31+Math.abs(a-48)*.3} ${a}Q0 ${a+6} ${31-Math.abs(a-48)*.3} ${a}`,null,1.8);path([-12,78,12,77,11,84,-11,85],'#3a3038',2.4);for(const a of [-5,0,5])line([a,85,a,93],1.6)
+   line([0,0,0,12],2.6);path([-12,10,12,10,13,18,-13,18],'#3a3038',2.6);cut('M-13 18Q-36 30 -32 50Q-32 70 -13 78L13 78Q32 70 32 50Q36 30 13 18Z',on?'#ff6a4d':i%2?'#ab3655':'#c04541',3.4)
+   cut('M-6 20Q-16 48 -6 77L6 77Q16 48 6 20Z',on?'#ffe9a0':'#e46256',0);for(const a of [32,46,61])cut(`M${-31+Math.abs(a-48)*.3} ${a}Q0 ${a+6} ${31-Math.abs(a-48)*.3} ${a}`,null,1.8);path([-12,78,12,77,11,84,-11,85],'#3a3038',2.4);for(const a of [-5,0,5])line([a,85,a+2,103-Math.abs(a)],3,'#f4b538')
   })
  }
  // bakery smoke and three birds on the washing line
@@ -226,7 +254,7 @@ function nightPane(x,y,w,h,r=0){
   for(let i=1;i<3;i++)path([w*i/3-5,8,w*i/3+5,8,w*i/3+3,h-10,w*i/3-6,h-10],cream,2);strip(8,h*.5,w-16,10,cream,-3,2);timber(-14,h-7,w+21,15,'#fff0cd',-2)
  })
 }
-function hangingLamp(x,y,f=red){part(x,0,0,()=>{line([0,0,0,y-30],3);path([-12,y-32,12,y-32,40,y,-40,y],f,3.4);path([-34,y-4,34,y-4,20,y+12,-20,y+12],'#fff0a8',2.4)})}
+function hangingLamp(x,y,f=red){part(x,0,0,()=>{paperLight(0,y+35,220,'#ffeb8399');path([-28,y,29,y,158,560,-164,560],'#fff77b27',0);line([0,0,0,y-30],3);path([-12,y-32,12,y-32,40,y,-40,y],f,3.4);path([-34,y-4,34,y-4,20,y+12,-20,y+12],'#fff0a8',2.4)})}
 function bakeryRoom(){
  roomBase('#ffd9a0','#d99a68','#a5563f','#d9a173','STREET')
  // brick oven
