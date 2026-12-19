@@ -8,3 +8,7 @@ The school references from December 16 established a hand-built storybook world.
 * Tell a small story with objects. A paper plane caught in the rafters, a student sketch pinned askew, the last lunch tray. Group detail around a focal point and leave breathing room for children, animals and speech.
 * Build depth from the view outside, the walls, fixtures and furniture to the playable strip and cutaway below it. Keep walkable edges, doors and interactive silhouettes aligned with their game coordinates. Preserve readable English and Japanese.
 * Draw original vector paths in code. Cache stationary layers. Use deliberate small motion only where it makes physical sense. Review the actual game at Chromebook size, including both ends of a scrolling scene. Check actors, doors, speech, target areas and the transition to the next room.
+
+## Running on slopes
+
+Check shoe contact in both directions on the beach and snowy slopes. The supporting sole follows the local ground angle while the other shoe swings. Keep platforms flat and preserve the independent poses for jumping, climbing and riding. Run node tests/run.cjs ground to check that steering updates the contact height before rendering.

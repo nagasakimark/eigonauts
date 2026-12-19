@@ -98,6 +98,7 @@ function update(dt){
  for(const o of local)if(o.ko)stepKnocked(o,dt)
  stepBouts(dt)
  local=objects.filter(here)
+ const startX=player.x
  let move=Number(!!(keys.ArrowRight||keys.d))-Number(!!(keys.ArrowLeft||keys.a))
  holdOn(local,move)
  const support=!piloting()&&(keys.ArrowUp||keys.w||goingUp)&&supportAt(player,local)
@@ -114,6 +115,12 @@ function update(dt){
  if(route){focusNPC=route;route.met=true;player.dir=Math.sign(route.x-player.x)||1;route.dir=-player.dir;route=null}
  }
  player.x=clamp(player.x,50,widths[room]-50)
+ // Physics ran at startX. Keep contact after steering, before the camera and gear follow.
+ if(player.x!==startX&&player.grounded&&player.snap&&!player.on&&!support&&!clinging&&hills[room]&&player.y===groundAt(startX)){
+  const y=groundAt(player.x)
+  if(Math.abs(y-player.y)<=Math.abs(player.x-startX)*1.25)player.y=y
+  else if(y>player.y){player.grounded=false;player.snap=false}
+ }
  if(focusNPC&&Math.abs(player.x-focusNPC.x)>340)focusNPC=null
  camY+=(aimCamY()-camY)*Math.min(1,dt*(player.grounded?5:2.4))
  cam+=(clamp(player.x-viewWidth()*.41,0,widths[room]-viewWidth())-cam)*Math.min(1,dt*7)

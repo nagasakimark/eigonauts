@@ -29,6 +29,11 @@ if(process.argv[2]==='levels'){
  load('levels.js');for(const f of fs.readdirSync('tests/levels').sort())if(!process.argv[3]||f===process.argv[3]+'.js')load('levels/'+f)
  return
 }
+// node tests/run.cjs ground   contact on slopes and at platform edges
+if(process.argv[2]==='ground'){
+ vm.runInContext('showMap();beginLesson();taught=true;enterSchool();function tick(t){for(let i=0;i<60*t;i++)update(1/60)}',context)
+ load('ground.js');return
+}
 // node tests/run.cjs missions   only the shared pieces of missions, a few seconds
 if(process.argv[2]==='missions'){
  vm.runInContext('showMap();beginLesson();taught=true;enterSchool();function tick(t){for(let i=0;i<60*t;i++)update(1/60)}',context)
@@ -120,5 +125,5 @@ console.log('Passed pilot art, inheritance, dual reactions, climbing and aliases
 console.log('Passed vocabulary, reactions, notebook, doors, six quests, reward freeze and resume')
 `,context)
 // Unused pictures are only thrown away between two turns of the event loop, so every part gets its own turn.
-const parts=['check.js',first,'systems.js','expect.js','solutions.js','saves.js','alive.js','verbs.js','practice.js','missions.js']
+const parts=['check.js',first,'systems.js','expect.js','solutions.js','saves.js','alive.js','verbs.js','practice.js','missions.js','ground.js']
 ;(async()=>{for(const file of parts){for(let i=0;i<3;i++){tidy();await new Promise(setImmediate)};typeof file==='string'?load(file):file()}})().catch(e=>{console.error(e);process.exitCode=1})
