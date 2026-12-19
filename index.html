@@ -14,8 +14,8 @@
  <section id="book">
   <button id="close" aria-label="Close">×</button>
   <header id="heading"><strong id="title"></strong><span id="subject"></span></header>
-  <form><input maxlength="74" autocomplete="off" autocapitalize="none" autocorrect="off" enterkeyhint="done" lang="en" spellcheck="false" aria-label="English words"><button id="ok">Create</button></form>
-  <p aria-live="polite"></p><section id="matches"></section><nav id="tabs"></nav><div></div>
+  <form><input maxlength="74" autocomplete="off" autocapitalize="none" autocorrect="off" enterkeyhint="done" lang="en" spellcheck="false" aria-label="English words"><button id="ok">Create</button><button type="button" id="switchKeys" hidden>⌨</button></form>
+  <p aria-live="polite"></p><section id="matches"></section><section id="keypad" aria-label="English keyboard" hidden></section><nav id="tabs"></nav><div></div>
  </section>
  <section id="dictionary" aria-label="Dictionary">
   <header><strong>Dictionary <small>辞書</small></strong><input id="search" type="text" maxlength="40" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="search" placeholder="英語か日本語で さがす　dog / いぬ" aria-label="Search in English or Japanese"><button id="shut" aria-label="Close">×</button></header>
@@ -134,6 +134,7 @@
 <script src="game/shading.js"></script>
 <script src="game/instruments.js"></script>
 <script src="game/discovery.js"></script>
+<script src="game/keypad.js"></script>
 <script src="game/notebook.js"></script>
 <script src="game/dictionary-data.js"></script>
 <script src="game/dictionary.js"></script>

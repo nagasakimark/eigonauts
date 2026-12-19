@@ -19,6 +19,7 @@ function notebook(o=null){
  if(placing)settle()
  asking=false
  dialog.className='writing'
+ prepareKeys()
  $('#title').textContent=o?'Add adjectives':'Create an object'
  selected=o;keys={};dest=route=drag=null
  const editing=!!o,d=$('div'),matches=$('#matches'),tabs=$('#tabs')
@@ -47,7 +48,7 @@ function notebook(o=null){
   if(decided)$('form').requestSubmit()
  }
  function refresh(){
-  cursor=-1;asking=false;matches.className='';matches.replaceChildren();d.replaceChildren()
+  cursor=-1;asking=false;matches.scrollLeft=0;matches.className='';matches.replaceChildren();d.replaceChildren()
   const typed=input.value.trim(),parsed=parse(typed),which=editing?null:whichWord(typed)
   // An empty page suggests nothing: the idea has to come from the student.
   const found=typed?complete(input.value,editing):[]

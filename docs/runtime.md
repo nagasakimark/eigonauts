@@ -71,3 +71,7 @@ Pending work includes school Chromebook profiling, more complex terrain navigati
 * One finger can walk while another jumps. Holding ↑ climbs ladders. The student stays on the ladder after letting go, and comes off by walking, jumping or ↓.
 * When the on-screen keyboard opens, the notebook moves into the free space above it. `[data-keyboard]` in `ui.css` sets that layout.
 * `tests/touch.cjs` plays on an emulated phone and tablet, with the wobble of a real fingertip.
+
+## Touch notebook
+
+On coarse-pointer devices, object creation and adjective editing share the game keyboard, including the guided lesson. Set inputMode before the modal opens. Keep suggestion selection, spelling correction and validation in the existing notebook handlers. The blue key switches between game and device input for the current session. Dictionary search still supports Japanese input. Run node tests/keypad.cjs with Chrome to check phone, tablet and physical keyboard entry.
