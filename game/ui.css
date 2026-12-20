@@ -75,19 +75,21 @@ dialog.stars{width:min(1080px,98vw);max-height:98dvh}
 .stars #heading{background:#4fb3c4;justify-content:space-between;padding-right:46px}
 .stars #heading strong{font-size:clamp(20px,3vw,30px);color:#fffbe6;text-shadow:0 3px #2b6d7c}
 .stars #subject{flex:none}
-.stars #tally{display:block;width:236px;height:62px;margin:-8px 0}
+.stars #tally{display:block;width:min(236px,62vw);height:auto;margin:-8px 0}
 .stars #book p{margin:0 0 4px;font-size:15px;text-align:center;color:#6e4a1c}
 .stars #book div{display:block;margin-right:-10px;padding:2px 12px 10px 6px}
 .room{margin:0 0 14px}
 .room h3{display:inline-block;margin:8px 0 8px 4px;padding:4px 18px 5px;font-size:18px;background:#fffbe6;border:3px solid var(--ink);border-radius:4px 12px 5px 10px;transform:rotate(-1.4deg);box-shadow:0 3px #00000022}
 .room h3 small{display:inline;font-size:13px;margin-left:8px}
-.room section{display:grid;grid-template-columns:repeat(auto-fill,minmax(224px,1fr));gap:13px}
-.wish{position:relative;display:grid;grid-template-columns:104px 1fr;align-items:center;gap:6px;min-height:122px;padding:7px 9px 7px 5px;text-align:left;background:#fffbe6;border:4px solid var(--ink);border-radius:8px 16px 7px 14px;box-shadow:0 5px #00000026;transform:rotate(calc((var(--n) - 2)*.45deg));overflow:visible}
+.room section{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(224px,100%),1fr));gap:13px}
+.wish{position:relative;display:grid;grid-template-columns:min(35%,104px) minmax(0,1fr);align-items:center;gap:6px;min-height:122px;padding:7px 9px 7px 5px;text-align:left;background:#fffbe6;border:4px solid var(--ink);border-radius:8px 16px 7px 14px;box-shadow:0 5px #00000026;transform:rotate(calc((var(--n) - 2)*.45deg));overflow:visible}
 .wish.done{background:linear-gradient(160deg,#fff3a6,#ffd659)}
-.wish canvas{width:112px;height:112px;margin-left:-4px}
+.wish canvas{width:calc(100% + 6px);height:auto;aspect-ratio:1;margin-left:-4px}
+.wish>span{min-width:0;overflow-wrap:anywhere}
+.wish i{display:block;margin-top:4px;font-size:14px}
 .wish strong{display:block;font-size:17px;line-height:1.16}
 .wish small{font-size:12px;line-height:1.3;margin-top:4px}
-.wish em{white-space:nowrap;display:inline-block;margin-top:7px;padding:3px 9px;font:700 13px "Yu Gothic",sans-serif;background:#9bdc4c;border:2.5px solid var(--ink);border-radius:9px}
+.wish em{display:inline-block;max-width:100%;text-align:center;text-wrap:balance;word-break:keep-all;margin-top:7px;padding:3px 6px;font:700 13px "Yu Gothic",sans-serif;background:#9bdc4c;border:2.5px solid var(--ink);border-radius:9px}
 .wish.done em{background:#fffbe6}
 .wish:is(:focus-visible,.active){background:#fffbe6}.wish.done:focus-visible{background:linear-gradient(160deg,#fff3a6,#ffd659)}
 .wish:active{transform:scale(.96)}
@@ -105,7 +107,7 @@ dialog.avatars{width:min(960px,98vw)}
 .who strong{font-size:21px;line-height:1}
 .who.chosen{background:#aeea5e}
 @media(max-width:620px){.avatars #book div{grid-template-columns:repeat(3,1fr)}}
-@media(max-height:500px){.who strong{font-size:16px}.wish{min-height:96px}.wish canvas{width:92px;height:92px}}
+@media(max-height:500px){.who strong{font-size:16px}.wish{min-height:96px}.wish canvas{max-width:92px}}
 
 /* Teacher mode (?teacher): a button in the corner and a window of tools. */
 #teacherButton{position:fixed;left:10px;bottom:10px;z-index:5;display:flex;flex-direction:column;align-items:center;padding:6px 12px 5px;font-size:18px;line-height:1.05;background:#2b2140;color:#ffe27a;border-color:#ffe27a}
