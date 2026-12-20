@@ -64,7 +64,7 @@ const quests=[
  // Lantern Lane. Rooms 9 to 12. prop is something or somebody that belongs to the request.
  {id:'hill',needs:'stairs',who:'grandmother',x:502,room:9,says:'Help me get up the stairs!',jp:'階段を のぼれるように して！',thanks:'Thank you, dear!',
   goal:{selfAny:['young','healthy','strong','flying','active','fast','bouncy','giant','huge'],near:[],radius:240,height:visible,
-   test:a=>(a!==player||has(a,'strong'))&&(canCarry(a,friend.hill)||facts(a).has('lift')||facts(a).has('walkhelp')&&a!==player)},
+   test:a=>(a!==player||has(a,'strong'))&&(canCarry(a,friend.hill)||a===friend.hill.kit?.hat&&facts(a).has('speedy')||facts(a).has('lift')||facts(a).has('walkhelp')&&a!==player)},
   finish:o=>arriveAt(o,816,264),
   hint:'道具を 身につけるのは だれかな？ おばあさんに 使ってね。'},
  {id:'lights',needs:'dark',who:'police officer',x:1230,room:9,says:'Light up this dark place!',jp:'ここを 明るくして！',thanks:'It’s so bright!',
@@ -225,7 +225,10 @@ function nearbySolutions(o,goal,state,samples){
   for(const hue of paletteOf(o)){found.add(hue);samples?.push(null)}
  }
  for(const [a,tags] of state){
-  if((a===o&&!(goal.includeSelf&&goal.selfTest(o)))||a===player&&goal.selfTest&&!goal.selfTest(a)||a===drag?.o||a!==o.project?.carrier&&(Math.abs(a.x-(o.project?.origin?.x??o.x))>=(goal.radius||218)||Math.abs(a.y-(o.project?.origin?.y??o.y))>=(goal.height||175)))continue
+  if((a===o&&!(goal.includeSelf&&goal.selfTest(o)))||a===player&&goal.selfTest&&!goal.selfTest(a)||a===drag?.o)continue
+  // Loose props stay near the start. A moving participant takes their own kit along.
+  const origin=o.project?.origin||o
+  if(a!==o.project?.carrier&&a.owner!==o&&(Math.abs(a.x-origin.x)>=(goal.radius||218)||Math.abs(a.y-origin.y)>=(goal.height||175)))continue
   if(a.bag||a.part||!projectItem(o,a,tags)||goal.near&&!goal.near.every(tag=>tags.has(tag))||goal.any&&!goal.any.some(tag=>tags.has(tag))||goal.test&&!goal.test(a))continue
   const key=goal.distinct?goal.distinct(a):a
   if(key&&!found.has(key)){found.add(key);samples?.push(a)}

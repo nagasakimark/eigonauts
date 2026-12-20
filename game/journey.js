@@ -1,6 +1,5 @@
 // Returning to the map ends the current school visit.
 const tutorialKey='eigonauts.lesson.dance.1'
-let sandboxActive=false
 let mapNote='',noteUntil=0,mapHere=null // mapHere: the place the student was in last
 let scene='school',taught=false,schoolSave,step=0,pupil,puppy,meadowLayer,treeLayer,lessonStart=0
 try{taught=teacherMode||localStorage[tutorialKey]==='yes'}catch{}
@@ -18,9 +17,10 @@ function fieldObject(name,x,mods=[],dir=-1){
  return Object.assign(add(name,x,floor,mods),{room:2,dir,grounded:true})
 }
 function showTitle(){
- newField();scene='title';sandboxActive=false
+ newField();scene='title';logoDrop=logoLift=null
 }
 function showMap(){
+ if(scene==='title')liftLogo()
  if(scene==='school')saveWorld()
  const area=scene==='school'?areaOf(room):taught?areaOf(schoolSave.room):null
  if(scene==='school')newField()
@@ -89,9 +89,10 @@ function fieldScene(){
  if(frozen())drawFrozen()
  inFrame(()=>{
   if(scene==='crossing'&&rescue.done)return riverHUD()
+  if(scene==='title')titleArt()
   hud()
   if(scene==='crossing'){if(!frozen())riverHUD()}
   else if(inLesson())lessonOverlay()
-  else{if(!sandboxActive&&!frozen())titleArt();if(!frozen())startTab()}
+  else if(!frozen())startTab()
  })
 }

@@ -34,3 +34,7 @@ Chrome captures at matching positions, 640 by 360. Mean HSV saturation across th
 | Lane gate | 33.1 | 33.1 | 37.3 | 44.2 mansion |
 
 The first pass left repeated tree silhouettes, a gap below the ice shelf and insufficient contrast between the street and its lamps. The revision changed the shape and spacing of the foliage, extended the ice to the bottom of the terrain, warmed the classroom and placed the dusk shading behind the gate lamps. The park deliberately retains spring greens and the street retains a cool evening sky. Check the scene at full speed before increasing detail further.
+
+## Moving requests and dragging
+
+Measure loose solutions from the request origin. Equipment belonging to the requester travels with them, so reaching the stairs or finish line cannot invalidate it. Worn speed gear can help with the climb. Run node tests/neighbourhoods.cjs for both rocket boot routes and node tests/bin.cjs for dragging new and settled objects outside the playable room to the HUD bin.

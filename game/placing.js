@@ -87,7 +87,7 @@ function slideView(dt){
  if(x==null||!drag.o)return
  const way=x>viewWidth()-90&&drag.screenY>130?1:x<90&&drag.screenY>130?-1:0,before=cam
  if(widths[room]>viewWidth())cam=clamp(cam+way*620*dt,0,widths[room]-viewWidth())
- drag.o.x=clamp(drag.o.x+cam-before,55,widths[room]-55);drag.x-=cam-before
+ drag.o.x=clamp(drag.o.x+cam-before,55,widths[room]-55)
  if(cam!==before)aimDrop()
 }
 function aimDrop(){
@@ -157,7 +157,14 @@ function drawFrozen(){
  }
  const y=item.y
  if(!held)item.y+=6*Math.sin(clock*3)
+ // The HUD can extend beyond the room. Keep the physical drop point legal,
+ // but let the preview follow the original grab point all the way to the bin.
+ c.save()
+ if(held&&!inLesson()){
+  c.translate(drag.ox+drag.screenX+cam-drag.x-item.x,drag.oy+drag.screenY+camY-drag.y-item.y)
+ }
  lit(item,held?'#ffffff':'#8fe3ff');item.y=y
+ c.restore()
  if(r&&!r.bin&&!r.quiet){
   const at=r.spot||r.o,top=r.spot?(['ground','pond'].includes(r.spot.is)?r.spot.y-30:r.spot.top):topOf(r.o)-(r.o===player&&gear.ride?seatHeight(gear.ride):0)
   const best=r.options.find(v=>v.now)||r.options[0]

@@ -2,7 +2,7 @@
 // paths stay available. Only the pupil reaching the far bank unlocks the map.
 let rescue
 function startCrossing(){
- newField();scene='crossing';sandboxActive=true
+ newField();scene='crossing'
  pupil=fieldObject('girl',989);pupil.bag=true;pupil.stayForLesson=true
  rescue={water:{name:'water',mods:[],x:640,y:floor,dir:1,phase:0,room:2},start:clock,help:0,done:false}
 }

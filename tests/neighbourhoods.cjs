@@ -41,9 +41,25 @@ const {chromium}=require('playwright')
     if(id==='kite'&&o.kit?.hat?.name!=='jetpack')errors.push('unworn jetpack')
     if(id==='duet'&&o.project?.partner!==player)errors.push('missing player')
    }
+   for(const id of ['hill','fast']){
+    reward=null;stamp=0;resetInput();restoreWorld(base)
+    const o=friend[id]
+    room=player.room=o.room;player.x=o.x-132;o.met=true;focusNPC=o
+    const boots=add('rocket boots',o.x,floor)
+    const put=dropOptions(boots,o).find(v=>v.en==='Put on')
+    if(!put){errors.push('cannot equip '+id);continue}
+    put.run()
+    let last=o.x
+    for(let i=0;i<240&&!reward;i++){
+     update(1/60)
+     if(o.x<last-10){errors.push(id+' restarted at '+last);break}
+     last=o.x
+    }
+    if(reward?.source!==o)errors.push('boots '+id)
+   }
    return errors
   })
   if(failed.length)throw Error(failed.join(', '))
-  console.log('Passed 13 neighbourhood projects, held microphone and worn jetpack')
+  console.log('Passed 13 neighbourhood projects, held microphone, worn jetpack and both rocket boot journeys')
  }finally{await b.close()}
 })()

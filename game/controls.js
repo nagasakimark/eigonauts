@@ -96,6 +96,7 @@ function holdJump(e){
 }
 canvas.onpointerdown=e=>{
  if(e.button>0||reward||wrath)return
+ if(scene==='title')liftLogo()
  fingers=e.pointerType!=='mouse'
  let [x,y]=pos(e)
  if(scene==='crossing'&&rescue.plan&&!rescue.done)return
@@ -116,7 +117,6 @@ canvas.onpointerdown=e=>{
  const press=buttonAt(x,y)
  if(press){drag={press,id:e.pointerId,x,y};canvas.setPointerCapture(e.pointerId);return}
  if(inLesson())return lessonPoint(e,x-off(),y)
- if(scene==='title')sandboxActive=true
  x=x/lens()+cam;y=y/lens()+camY
  const exit=portalNear(x,70),o=exit?hitAt(x,y):pick(x,y)
  if((!o||o!==player&&!loose(o))&&exit&&y-doorLow(exit)>225&&y-doorLow(exit)<580)return approach(exit)
@@ -235,8 +235,8 @@ window.onkeydown=e=>{
   if(e.key!=='n')return
  }
  if(e.repeat&&['Enter','m','n','e','b'].includes(e.key))return
+ if(scene==='title'&&(e.key.length===1||e.key.startsWith('Arrow')))liftLogo()
  if(journeyKeys(e.key)){e.preventDefault();return}
- if(scene==='title')sandboxActive=true
  keys[e.key]=true;hint=0;goingUp=['ArrowUp','w'].includes(e.key)?goingUp:null
  if(e.repeat)return
  if(!piloting()&&(e.key===' '||(['ArrowUp','w'].includes(e.key)&&!supportAt(player,objects))))jump()

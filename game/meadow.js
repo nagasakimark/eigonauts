@@ -74,27 +74,33 @@ function meadow(){
  windmill(748,420,.57,clock*.42)
  paste(treeLayer,-meadowMargin,0)
 }
-// The logo is a picture. Until it has loaded, the drawn title stands in for it.
+// Start only once the picture and the player are both ready.
 const logo=typeof Image==='function'?Object.assign(new Image(),{src:'game/logo.webp'}):{}
+let logoDrop=null,logoLift=null
+function liftLogo(){
+ if(logoLift===null)logoLift=clock
+}
 function titleArt(){
- if(logo.complete&&logo.naturalWidth){
-  const w=700,h=w*logo.naturalHeight/logo.naturalWidth
-  part(640,198+4*Math.sin(clock*1.7),-.02+.008*Math.sin(clock*1.1),()=>{c.drawImage(logo,-w/2,-h/2,w,h)})
-  return
+ if(!logo.naturalWidth)return
+ if(logoDrop===null){
+  if(dialog.open||logoLift!==null||scene!=='title')return
+  logoDrop=clock
  }
- part(640,185+4*Math.sin(clock*1.7),-.045,()=>{
-  path([-239,36,-309,31,-283,59,-309,92,-200,85,200,85,309,92,283,59,309,31,239,36],'#dc593b',5)
-  box(-236,31,472,68,'#ff7650',8,5)
-  paperText('えいごで あそぼう！',0,79,32)
-  const text='EIGONAUTS'
-  for(let i=0;i<text.length;i++){
-   part((i-4)*79,Math.abs(i-4)*5,(i-4)*.037,()=>{
-    c.scale(text[i]==='I'?1.4:1,1)
-    paperText(text[i],0,24,107,'#186c79')
-    paperText(text[i],0,14,107,i<4?'#ffcf40':'#fff8da')
-   })
+ const up=logoLift===null?0:(clock-logoLift)/.42
+ if(up>=1)return
+ // A quick drop into taut cords, a short rebound, then a gentle sway.
+ // Freeze the drop at the instant of an early tap so the lift never snaps.
+ const t=(logoLift??clock)-logoDrop,f=Math.min(1,t/.52)
+ const bounce=Math.max(0,t-.52)
+ const y=-135+333*f*f+30*Math.sin(bounce*18)*Math.exp(-6*bounce)
+ const sway=Math.sin(t*1.65),tilt=-.015+.012*sway+.045*Math.sin(11*t)*Math.exp(-2.6*t)
+ const w=662,h=w*logo.naturalHeight/logo.naturalWidth
+ part(640+6*sway,y+3*sway-(y+145)*up*up,tilt,()=>{
+  for(const x of [-210,210]){
+   line([x,-400,x,-42],5,'#483325')
+   line([x,-400,x,-42],2.2,'#edc27a')
   }
-  star(-389,-17,27);star(391,17,29);star(368,-28,13,cream)
+  c.drawImage(logo,-w/2,-h/2,w,h)
  })
 }
 function startTab(){

@@ -277,7 +277,7 @@ function livingDetails(){
 }
 function render(){
  c.setTransform(PX,0,0,PX,0,0);c.clearRect(0,0,SW,H)
- if(scene==='map')return atlas()
+ if(scene==='map'){atlas();if(logoLift!==null)inFrame(titleArt);return}
  if(scene!=='school')return fieldScene()
  if(room===9&&!laneBack)laneBack=cache(2640,laneSky)
  if(room>12&&!parkBack)parkBack=cache(3300,parkSky)

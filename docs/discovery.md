@@ -33,3 +33,7 @@ Both the illustrated dictionary and toolbar book open the lesson search. Keep th
 ## Guided practice cues
 
 Name the next tap in Japanese, matching the English action on the button. Use the placement shade with cutouts for the active target or both ends of a drag. Highlight the next menu action. Leave the independent crossing open to different solutions.
+
+## Opening meadow
+
+Use only game/logo.webp for the title. Wait for the graphic and avatar selection, then lower it on two cords behind the HUD. First play input lifts it without delaying interaction. Returning to the meadow replays the entrance.
