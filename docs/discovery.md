@@ -27,3 +27,5 @@ Start with empty browser storage and choose an avatar. The first noun prompt tea
 At the river, a hint tap advances from the hint currently on screen, including timed hints. Tap open water down to the bottom of the screen to change it. Objects in the water retain their own hit targets. Verify the bridge, flying and frozen routes across tests/journey.cjs and tests/touch.cjs. The latter starts fresh on both phone and tablet and types using the in-game keys.
 
 For star menu changes, run node tests/star-layout.cjs. It opens every area at six viewport sizes with new, in-progress and completed requests, including long lists of words and alternate solutions. Keep the stage count and replay labels inside their cards without clipping text.
+
+Both the illustrated dictionary and toolbar book open the lesson search. Keep the guided shortcut visible on touch without forcing keyboard focus. Run node tests/lesson-dictionary.cjs to verify both paths, reopening and progression.

@@ -8,7 +8,7 @@ const lessonSteps=[
  ['すきなところへ 動かそう','犬を おしたまま、女の子の となりの 丸まで 運んで、はなそう。'],
  ['Adjective で へんしん！','「大きい」「赤い」など、ようすの ことばが adjective。犬を タップして「big」を 足そう。'],
  ['もう１つ、自分で えらぼう','Adjective は いくつでも OK！　犬を タップして、すきな ことばを 足そう。'],
- ['英語が わからない ときは…','赤い辞書を ひらいて、日本語で「ねこ」を さがしてみよう！'],
+ ['英語が わからない ときは…','赤い辞書を タップして、「ねこ」ボタンを おすか、日本語で さがそう！'],
  ['Adjective ＋ もの','さいしょから いっしょに 書けるよ。ノートに「happy cat」のように 書いてみよう！'],
  ['★ １ / ２　お願いを 読もう','女の子が 読めるものを、英語で 作ろう。辞書も 使えるよ。'],
  ['★ ２ / ２　わたそう','作ったものを 女の子に 重ねて はなそう。キーなら → と Enter。'],
@@ -77,7 +77,8 @@ function lessonPoint(e,x,y){
  if(step===1&&x>1140&&y>565)return lessonJump()
  if(step===2&&Math.abs(x-1010)<90&&y>273&&y<606)return nextStep(3)
  if((step===3||step===8||step===9)&&y<135&&x>1120)return notebook()
- if(step===7&&y<135&&x>1040&&x<1170)return lessonBook()
+ // Both red books and the arrow pointing at the toolbar are tap targets.
+ if(step===7&&((y<172&&x>1038&&x<1175)||(x>=54&&x<=398&&y>=186&&y<=318)))return lessonBook()
  const pet=puppy&&Math.abs(x-puppy.x)<Math.max(108,widthOf(puppy)*size(puppy))&&y>puppy.y-Math.max(170,rigHeight(puppy)*size(puppy)+40)&&y<puppy.y+30
  if((step===5||step===6)&&pet&&lessonPet())return menu(puppy)
  if(step===4&&pet&&e){drag={id:e.pointerId,x,y,o:puppy,ox:puppy.x,oy:puppy.y};canvas.setPointerCapture(e.pointerId)}
@@ -96,7 +97,7 @@ function lessonKey(key){
  else if((step===3||step===8||step===9)&&key==='n')notebook()
  else if(step===4&&key==='ArrowRight'&&puppy.grounded)puppy.x=858
  else if((step===5||step===6)&&lessonPet()&&key==='Enter')menu(puppy)
- else if(step===7&&key==='b')lessonBook()
+ else if(step===7&&['b','B','Enter'].includes(key))lessonBook()
  else if(step===lessonDone&&key==='Enter'&&clock-lessonStart>.8)startCrossing()
 }
 function lessonBook(){
@@ -104,7 +105,9 @@ function lessonBook(){
  const search=$('#search'),shelf=$('#shelf'),tip=node('section','coach'),fill=node('button','','ねこ')
  fill.onclick=()=>{search.value='ねこ';search.oninput()}
  tip.append(node('strong','','上の 白いところに、日本語で「ねこ」と 書いてみよう。'),node('small','','このボタンでも いいよ →'),fill)
- shelf.prepend(tip);search.focus()
+ shelf.prepend(tip);shelf.scrollTop=0
+ // dictionary() handles focus. On touch, leave the search box unfocused
+ // until tapped so the device keyboard cannot cover the guided choice.
 }
 // The dictionary calls this when a word is opened.
 function lessonLook(word,page){
