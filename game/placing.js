@@ -134,9 +134,17 @@ function resultSign(x,y,option,more){
  const text=more?option.en+' …':option.en,wide=Math.max(text.length*12,option.jp.length*14)+26
  box(x-wide/2,y+42,wide,46,cream,12,3);label(text,x,y+62,20);label(option.jp,x,y+80,13,'#74503c')
 }
+function dimWorld(spots=[],left=0){
+ c.save()
+ // Intersect the masks so overlapping drag and drop targets stay bright.
+ for(const [x,y,w,h] of spots){
+  c.beginPath();c.rect(left,0,SW,H);c.roundRect(x-w/2,y-h/2,w,h,22);c.clip('evenodd')
+ }
+ c.globalCompositeOperation='saturation';c.fillStyle='#777';c.fillRect(left,0,SW,H)
+ c.globalCompositeOperation='multiply';c.fillStyle='#71747f';c.fillRect(left,0,SW,H);c.restore()
+}
 function drawFrozen(){
- c.save();c.globalCompositeOperation='saturation';c.fillStyle='#777';c.fillRect(0,0,SW,H)
- c.globalCompositeOperation='multiply';c.fillStyle='#71747f';c.fillRect(0,0,SW,H);c.restore()
+ if(!inLesson())dimWorld()
  const item=drag?.moved?drag.o:placing?.o
  if(!item)return
  c.save();c.scale(lens(),lens());c.translate(-cam,-camY)

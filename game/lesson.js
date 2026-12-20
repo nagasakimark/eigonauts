@@ -4,19 +4,19 @@ const lessonSteps=[
  ['歩いてみよう','黄色い丸を タップ！　キーボードなら → で すすもう。'],
  ['ジャンプしよう','右下の ↑ を タップ！　スペースキーでも いいよ。'],
  ['お話を聞こう','女の子の上の「！」を タップしてね。'],
- ['英語で書くと、本物になる！','右上の 緑のノートを タップして、「dog」と 書いてみよう。'],
- ['すきなところへ 動かそう','犬を おしたまま、女の子の となりの 丸まで 運んで、はなそう。'],
- ['Adjective で へんしん！','「大きい」「赤い」など、ようすの ことばが adjective。犬を タップして「big」を 足そう。'],
- ['もう１つ、自分で えらぼう','Adjective は いくつでも OK！　犬を タップして、すきな ことばを 足そう。'],
- ['英語が わからない ときは…','赤い辞書を タップして、「ねこ」ボタンを おすか、日本語で さがそう！'],
- ['Adjective ＋ もの','さいしょから いっしょに 書けるよ。ノートに「happy cat」のように 書いてみよう！'],
- ['★ １ / ２　お願いを 読もう','女の子が 読めるものを、英語で 作ろう。辞書も 使えるよ。'],
- ['★ ２ / ２　わたそう','作ったものを 女の子に 重ねて はなそう。キーなら → と Enter。'],
- ['★ ２ / ２　アクションを えらぼう','「Give あげる」を おすと、女の子に わたせるよ。']
+ ['英語で書くと、本物になる！','右上の緑のノートを タップ → dog と書く → 緑のボタンを タップ！'],
+ ['すきなところへ 動かそう','犬を おしたまま 右の丸まで 動かして、丸の中で はなそう！'],
+ ['Adjective で へんしん！','犬を タップ →「Add adjectives」を タップ → big（大きい）と書こう！'],
+ ['もう１つ、自分で えらぼう','もう一度 犬を タップ →「Add adjectives」を タップ → big のあとに 色などを 足そう！'],
+ ['英語が わからない ときは…','赤い辞書 →「ねこ」→ cat →「わかった！」の じゅんに タップ！'],
+ ['Adjective ＋ もの','右上の緑のノートを タップして、happy cat のように「どんな ＋ もの」を 書こう！'],
+ ['★ １ / ２　お願いを 読もう','右上の緑のノートを タップして、読めるものを 英語で 書こう。こまったら 赤い辞書！'],
+ ['★ ２ / ２　わたそう','作ったものを おしたまま 女の子の上まで 動かして はなそう！　キーなら → と Enter。'],
+ ['★ ２ / ２　アクションを えらぼう','まん中の「Give あげる」を タップして、女の子に わたそう！']
 ]
 lessonSteps.push(
- ['重さと大きさを かえよう','ゾウをタップ！　tiny（とても小さい）か light（軽い）で、持てるようにしよう。'],
- ['持ち上げよう','もう一度 ゾウをタップして、Carry（持つ）を えらぼう。']
+ ['重さと大きさを かえよう','ゾウを タップ →「Add adjectives」を タップ → tiny（小さい）か light（軽い）と書こう！'],
+ ['持ち上げよう','もう一度 ゾウを タップ →「Carry 持つ」を タップ！']
 )
 let lessonElephant
 const lessonDone=lessonSteps.length,lessonWants={3:['I want a dog!','犬が ほしいな！'],4:['Here, please!','ここに おねがい！'],5:['I want a BIG dog!','もっと 大きい犬が いいな！'],6:['What else?','つぎは、どんな犬に なる？'],7:['I want a ねこ, too!','「ねこ」って、英語で 何て言うの？'],8:['I want a cat, too!','どんな「cat」に しようかな？']}
@@ -104,7 +104,7 @@ function lessonBook(){
  look.word=null;dictionary()
  const search=$('#search'),shelf=$('#shelf'),tip=node('section','coach'),fill=node('button','','ねこ')
  fill.onclick=()=>{search.value='ねこ';search.oninput()}
- tip.append(node('strong','','上の 白いところに、日本語で「ねこ」と 書いてみよう。'),node('small','','このボタンでも いいよ →'),fill)
+ tip.append(node('strong','','「ねこ」を タップして、出てきた cat を タップしよう！'),node('small','','上に「ねこ」と 書いても いいよ →'),fill)
  shelf.prepend(tip);shelf.scrollTop=0
  // dictionary() handles focus. On touch, leave the search box unfocused
  // until tapped so the device keyboard cannot cover the guided choice.
@@ -122,7 +122,7 @@ function lessonNotebook(editing,button){
  $('#title').textContent=step===9?'Create  作る':step===3?'Create  作る':step===8?'Adjective ＋ cat':'Add adjectives  ようすを かえる'
  $('#ok').textContent=editing?'Change 決定':'Create 作る'
  input.placeholder=editing?'ようすを 英語で 書こう':'英語で 書こう'
- const ask={12:'tiny は大きさ、light は重さをかえるよ。どちらかを試そう！',9:'何か 読めるものを 英語で 書こう。',3:'作りたいものの 名前を 英語で 書こう。犬は「dog」！　下のボタンでも いいよ。',5:'「大きい」は「big」。書いて、緑のボタンを おそう！',6:'すきな adjective を 書いてみよう！　下は れいだよ。ほかの ことばも ためしてね。',8:'前に adjective、後ろに cat。「どんな ＋ もの」の じゅんばんだよ！'}[step]
+ const ask={12:'tiny は大きさ、light は重さをかえるよ。どちらかを試そう！',9:'何か 読めるものを 英語で 書こう。',3:'作りたいものの 名前を 英語で 書こう。犬は「dog」！　下のボタンでも いいよ。',5:'「大きい」は「big」。書いて、緑のボタンを おそう！',6:'big の あとに もう１つ 書こう。下の red などを タップしても いいよ！',8:'happy と cat の 間に スペースを 入れよう。下の れいを タップしても いいよ！'}[step]
  function write(word){
   // Recover from a misspelling instead of appending a suggestion to invalid text.
   const words=parse(input.value)?.mods||ownWords(selected||player)
@@ -205,8 +205,30 @@ function lessonIdea(){
   else label('？',x+4,274,56,red)
  })
 }
+// Lesson coordinates are relative to the centred 1280-wide play area.
+function lessonSpotlight(){
+ const item=o=>[o.x,(o.y+topOf(o))/2,2*widthOf(o)*size(o)+56,o.y-topOf(o)+54]
+ const note=[1210,60,118,116],book=[1107,58,98,112]
+ let spots=[]
+ switch(step){
+  case 0:spots=[[383,584,140,100]];break
+  case 1:spots=[[1213,658,120,118]];break
+  case 2:spots=[[1010,457,202,330]];break
+  case 3:case 8:spots=[note];break
+  case 4:spots=[item(puppy),[858,568,156,130]];break
+  case 5:case 6:spots=[item(puppy)];break
+  case 7:spots=[book];break
+  case 9:spots=[note,book];break
+  case 10:spots=[item(lessonGift),[1010,500,190,244]];break
+  case 11:break // Give is painted above the shade.
+  case 12:case 13:spots=[item(lessonElephant)];break
+  default:return
+ }
+ dimWorld(spots,-off())
+}
 function lessonOverlay(){
- const done=step===lessonDone,[heading,text]=done?['じゅんび OK！','さいごは 自分のアイデアで、川のむこうの子を 助けよう。']:lessonSteps[step]
+ lessonSpotlight()
+ const done=step===lessonDone,[heading,text]=done?['じゅんび OK！','下の「さいごの チャレンジ」を タップ！　川のむこうの子を 助けよう。']:lessonSteps[step]
  const left=step===7||step===9?150:175,right=step===7||step===9?1030:1105
  box(left,29,right-left,139,'#ba7130',20);box(left,22,right-left,138,cream,20)
  box(left+22,40,94,50,gold,13);label(done?'★':(step+1)+' / '+lessonDone,left+69,74,27)
@@ -237,7 +259,7 @@ function lessonOverlay(){
   oval(1010,356,31,33,cream);label('!',1010,370,42,red);pointer(1010,305)
  }
  const wants=lessonWants[step]
- if(wants){
+ if(wants&&!dialog.open){
   box(787,237,444,101,cream,18)
   path([988,336,1010,362,1027,336],cream,3)
   label(wants[0],1009,278,30);label(wants[1],1009,314,21)

@@ -54,6 +54,8 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
  }),'tutorial dog remained at its drop spot')
  await click(858,548)
  assert.equal(await p.locator('.action').count(),2)
+ assert(await p.locator('.Add.lesson-next').isVisible())
+ await shot('AddAction')
  await p.locator('.Add').click()
  await p.fill('form input','big');await p.keyboard.press('Enter');await wait(()=>step===6&&has(puppy,'big'))
  // The second adjective is the student's own, and the first one stays.

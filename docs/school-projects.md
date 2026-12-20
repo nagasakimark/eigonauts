@@ -15,7 +15,7 @@ The six original request IDs still earn the same stars. Students can make use of
 
 Keep side effects out of hypothetical word checks. Live performances run in projectComplete. The animation timer restarts if materials change. The star book stores alternate sets of credited words separately from the original answer so repeated play does not exhaust vocabulary. Responses with identical credited words count as one idea. The artwork stores three palette names. No live actor references enter the save.
 
-The dictionary's Favourites page includes star words and discoveries. The sunset scarf is available immediately. Twilight is a title backdrop earned after three stars. Both progress resets clear these two settings.
+The dictionary's Favourites page includes star words and discoveries. Settings no longer includes a Rewards page. Existing sunset scarf and twilight preferences survive the menu change. Both progress resets clear these two settings.
 
 ## Character customisation
 

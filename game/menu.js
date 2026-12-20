@@ -140,6 +140,7 @@ function menu(o,target=null,options=null){
  let first=null
  if(!target){
   const open=!chosen.length,book=document.createElement('section'),head=button(list,'Use notebook','ノートを使う',()=>{
+   if(inLesson())return first.click()
    book.hidden=!book.hidden;head.className='action Use'+(book.hidden?'':' open');placeMenu(o)
   },open?' open':'')
   book.className='fold';book.hidden=!open;list.append(book)
@@ -151,8 +152,16 @@ function menu(o,target=null,options=null){
   first=open?book.children[inLesson()?0:o===player?0:1]:null
  }
  const buttons=chosen.map(([en,jp,fn])=>button(list,en,jp,()=>{closeMenu();fn()}))
+ if(inLesson()){
+  const next=first||buttons[0]
+  next.classList.add('lesson-next')
+  $('#meaning').textContent=next.querySelector('strong').textContent+' を タップ！'
+ }
  ;[...list.querySelectorAll?.('button')||[]].forEach((b,i)=>b.style.setProperty('--i',i))
- dialog.showModal();dialog.scrollTop=0;placeMenu(target||o);(first||buttons[0]||list.firstChild).focus()
+ dialog.showModal()
+ // The frame loop pauses under dialogs. Clear the overlapping request bubble now.
+ if(inLesson())render()
+ dialog.scrollTop=0;placeMenu(target||o);(first||buttons[0]||list.firstChild).focus()
 }
 // Everything a thing offers when it is touched, best first.
 function things(o,add){

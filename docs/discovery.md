@@ -29,3 +29,7 @@ At the river, a hint tap advances from the hint currently on screen, including t
 For star menu changes, run node tests/star-layout.cjs. It opens every area at six viewport sizes with new, in-progress and completed requests, including long lists of words and alternate solutions. Keep the stage count and replay labels inside their cards without clipping text.
 
 Both the illustrated dictionary and toolbar book open the lesson search. Keep the guided shortcut visible on touch without forcing keyboard focus. Run node tests/lesson-dictionary.cjs to verify both paths, reopening and progression.
+
+## Guided practice cues
+
+Name the next tap in Japanese, matching the English action on the button. Use the placement shade with cutouts for the active target or both ends of a drag. Highlight the next menu action. Leave the independent crossing open to different solutions.

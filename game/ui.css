@@ -344,20 +344,16 @@ dialog.writing:has(#keypad:not([hidden])){
 /* Settings: three big tiles, the sound meters, then the teacher's things. */
 .settings #book>div{display:grid;gap:11px;padding:3px 3px 7px;margin:0 -3px}
 .settings #book p{margin:10px 0 8px;font-size:14px;color:#6e4a1c}
-.settings :is(.tile,.mute,.small,.row,.prize,.step) strong{display:block;line-height:1.15}
+.settings :is(.tile,.mute,.small,.row,.step) strong{display:block;line-height:1.15}
 .settings .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:11px}
-.tile,.prize{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:10px 8px 9px;min-height:104px;border-width:3.5px;border-radius:16px;background:linear-gradient(#fffef6,#fff0c2);box-shadow:inset 0 3px #ffffffc0,inset 0 -5px #c9873a26,0 4px var(--ink)}
-.tile svg,.prize svg{width:50px;height:50px;transition:transform .15s}
-.tile strong,.prize strong{font-size:19px;color:#4a3020}
-.tile small,.prize small{font-size:13px}
-.tile:hover svg,.prize:not(.locked):hover svg{transform:rotate(-7deg) scale(1.1)}
-.tile.on,.prize.on{background:linear-gradient(#d4f78c,#96d846)}
-.pill{position:absolute;top:7px;right:8px;font:900 12px "Trebuchet MS",sans-serif;padding:1px 8px;border:2.5px solid var(--ink);border-radius:20px;background:var(--gold);color:#4a3020}
-.prize .pill{position:static;margin-top:5px;font-size:13px}
-.prize.on .pill{background:#fffbe6}
-.prize.locked{background:#ece4d3;cursor:default;box-shadow:inset 0 3px #ffffff90,0 4px #38273866}
-.prize.locked:active{transform:none}
-.prize.locked .pill{background:#fffbe6;font-size:12px}
+.tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:10px 8px 9px;min-height:104px;border-width:3.5px;border-radius:16px;background:linear-gradient(#fffef6,#fff0c2);box-shadow:inset 0 3px #ffffffc0,inset 0 -5px #c9873a26,0 4px var(--ink)}
+.tile svg{width:50px;height:50px;transition:transform .15s}
+.tile strong{font-size:19px;color:#4a3020}
+.tile small{font-size:13px}
+.tile:hover svg{transform:rotate(-7deg) scale(1.1)}
+.tile.on{background:linear-gradient(#d4f78c,#96d846)}
+.picking .action.lesson-next{outline:5px solid #ffdf41;outline-offset:3px;background:linear-gradient(#fffda4,#ffbc27)}
+.picking #choices:has(.lesson-next) .Use{filter:brightness(.64) grayscale(.8)}
 .panel{border:3px solid var(--ink);border-radius:16px;padding:7px 12px 6px;background:#fffdf3ee;box-shadow:0 4px var(--ink)}
 .panel header{display:flex;align-items:center;gap:9px;margin-bottom:3px;min-height:34px}
 .panel header strong{font-size:18px}.panel header small{display:inline;font-size:13px}
@@ -388,16 +384,15 @@ dialog.writing:has(#keypad:not([hidden])){
 .row{display:flex;align-items:baseline;gap:12px;width:100%;padding:9px 16px;text-align:left;border-radius:12px}
 .row strong{font-size:18px}.row small{display:inline;font-size:13px}
 .row.back{justify-self:start;width:auto;padding:7px 16px}
-.prizes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:11px}
 .settings #missed{width:100%;font:600 16px "Trebuchet MS",sans-serif;border:3px solid var(--ink);border-radius:12px;padding:8px 12px;background:#fffef6}
 @media (max-width:620px){
  .settings #book .row3{grid-template-columns:1fr}
  .settings #book .meter{grid-template-columns:minmax(0,1fr) auto}.meter .level,.meter .name small{display:none}
  .step{width:40px}
 }
-@media (max-height:620px){.tile,.prize{min-height:80px;padding:5px 8px}.tile svg,.prize svg{width:38px;height:38px}.settings #book .meter{padding:2px 0}.step{height:36px}.settings #book p{margin:6px 0 6px}.settings #book>div{gap:8px}.panel header{min-height:30px}.small{min-height:44px}}
+@media (max-height:620px){.tile{min-height:80px;padding:5px 8px}.tile svg{width:38px;height:38px}.settings #book .meter{padding:2px 0}.step{height:36px}.settings #book p{margin:6px 0 6px}.settings #book>div{gap:8px}.panel header{min-height:30px}.small{min-height:44px}}
 @media(prefers-reduced-motion:no-preference){.settings .tile,.settings .panel{animation:deal .3s calc(80ms + var(--i,0)*40ms) cubic-bezier(.2,1.6,.5,1) backwards}}
-@media (max-height:430px){.settings .tile{flex-direction:row;gap:10px;min-height:56px;padding:5px 10px}.settings .tile .t{display:flex;flex-direction:column;align-items:flex-start}.settings .tile svg{width:34px;height:34px}.settings .tile strong{font-size:17px}.settings .tile .pill{position:static;margin-left:auto}}
+@media (max-height:430px){.settings .tile{flex-direction:row;gap:10px;min-height:56px;padding:5px 10px}.settings .tile .t{display:flex;flex-direction:column;align-items:flex-start}.settings .tile svg{width:34px;height:34px}.settings .tile strong{font-size:17px}}
 
 .avatars .customise{grid-column:1/-1;justify-self:center;background:#a9eb58;padding:8px 24px}
 dialog.wardrobe[open]{display:flex;flex-direction:column;width:min(890px,99vw)}
