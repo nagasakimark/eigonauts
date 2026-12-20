@@ -63,7 +63,7 @@ const soundscape=(()=>{
   tone(f*2.01,f*2,d*.45,a*.29,t,'sine',k)
   tone(f*3.98,f*4,d*.18,a*.14,t,'sine',k)
  }
- // Bound rendered PCM across rooms. No files or decoding on the playback path.
+ // Decode each sample on first use and bound the PCM cache across rooms.
  const clips=new Map()
  function play(kind,level=.25,delay=0,k='effects',pitch=0,variant=0,rate=1,loop=false){
   if(!ready(k))return
@@ -87,11 +87,19 @@ const soundscape=(()=>{
   }}
   return clip.duration/rate
  }
+ const contacts={glass:'glass',metal:'metal',liquid:'splash',paper:'paper',fabric:'cloth',wood:'wood',
+  stone:'stoneHit',soil:'grit',ice:'iceHit',plastic:'plasticHit',rubber:'bounce',cream:'splat',fruit:'splat',leaf:'grass'}
+ function place(o){
+  if(!ready('effects')||!allowed('place',.06)||kindOf(o)==='animal')return
+  const id=contacts[o.mods&&madeNow(o)||catalog[o.name]?.made]||'land'
+  play(id,.12,0,'effects',0,Math.floor(Math.random()*4),1.13)
+ }
  function impact(o,hop){
   if(!ready('effects')||o.x<cam||o.x>cam+viewWidth()||!allowed('impact',.083))return
-  const material=catalog[o.name]?.made
-  const kind=({'ping pong ball':'ping',football:'kick','bowling ball':'bowl',basketball:'bounce'})[o.name]||(hop?'bounce':({glass:'glass',metal:'metal',liquid:'water',paper:'paper',fabric:'paper',wood:'wood'})[material]||'land')
-  play(kind,Math.min(.25,o.vy*.00038),0,'effects',0,0,.89+Math.random()*.2)
+  if(hop&&kindOf(o)==='animal'&&o.vy<600)return
+  const material=o.mods&&madeNow(o)||catalog[o.name]?.made
+  const kind=({'ping pong ball':'ping',football:'kick','bowling ball':'bowl',basketball:'bounce'})[o.name]||(hop?'bounce':contacts[material]||'land')
+  play(kind,Math.min(kindOf(o)==='animal'?.062:.25,o.vy*.00038),0,'effects',0,0,.89+Math.random()*.2)
  }
  const volumeByCue={tap:.17,pencil:.115,step:.084,grass:.103,snow:.115,star:.34,make:.29,water:.23,hit:.28,door:.21}
  function cue(id){
@@ -100,14 +108,18 @@ const soundscape=(()=>{
   const layer=(clip,gain,delay=0)=>play(clip,gain,delay,'effects',0,0,.96+Math.random()*.08)
   switch(id){
    case 'tap':layer('mouse_click0',.24);layer('wood',.07,.012);return
-   case 'pencil':layer('keyboard_typing0',.15);return
+   case 'pencil':play('keyboard_typing0',.115,0,'effects',0,0,.88+Math.random()*.36);return
+   case 'bookOpen':layer('paper',.17);layer('spine',.18,.046);return
+   case 'bookClose':layer('cloth',.17);layer('wood',.14,.055);return
+   case 'starPage':layer('paper',.13);layer('chime',.135,.042);return
+   case 'mapOpen':case 'mapClose':layer('paper',.13);layer(id,.15,.05);return
    case 'pickup':layer('can_opening0',.14);layer('pop',.085,.023);return
    case 'launch':layer('throw',.22);layer('whistle',.09);return
    case 'page':layer('chain',.095);layer('paper',.2,.036);return
    case 'close':layer('door_wood_knock0',.14);layer('paper',.16);return
    case 'door':layer('door_wood_creaks0',.11);layer('door_wood_knock0',.16,.27);return
    case 'step':case 'grass':case 'snow':layer('footsteps0',.135);if(id!=='step')layer(id,.055);return
-   case 'make':layer('bubble',.16);layer('chime',.13,.055);layer('pop',.15,.02);return
+   case 'make':layer('bubble',.13);layer('chime',.083,.055);return
    case 'change':layer('jingle',.14);layer('marimba',.13,.04);return
    case 'water':layer('pouring_water0',.24);layer('water_drops0',.12,.15);return
    case 'broadcast':instrument({name:'piano'});return
@@ -125,13 +137,27 @@ const soundscape=(()=>{
   if(!ready(bus)||o.ko||has(o,'broken'))return
   if(facts(o).has('instrument'))return instrument(o)
   let call=objectSound(o)
+  if(call==='vocals')return sing(player)
   if(call==='broadcast')return cue(call)
   if(!call||!allowed((automatic?'auto:':'listen:')+call,automatic?.35:.08))return
   if(!automatic&&call==='dog0')call='dog2'
   if(!automatic&&call==='cat0')call='cat1'
   play(call,animal?.33:.23,0,bus,0,0,.97+Math.random()*.07)
  }
+ function sing(o,reply=false){
+  if(!o||o.ko||o.mods?.includes('broken'))return
+  const octave=register(o)<180?.5:1
+  const phrase=reply?[494,440,392]:[294,370,440]
+  phrase.forEach((hz,j)=>{
+   const at=j*.155
+   play('sung',.21,at,'voices',hz*octave,j)
+   play('marimba',.044,at,'effects',0,0,hz/392)
+  })
+  if(ctx)voiceUntil=Math.max(voiceUntil,ctx.currentTime+.57)
+ }
  function arrival(o){
+  if(o.mods?.includes('singing'))return sing(o)
+  if(o.name==='music')return listen(o,true)
   if(kindOf(o)==='animal'){listen(o,true);return}
   if(['rain','fire','lightning','thunderstorm','bubbles','alarm clock'].includes(o.name))listen(o,true)
  }
@@ -143,7 +169,7 @@ const soundscape=(()=>{
   for(const ch of o.name)seed=(Math.imul(seed,31)+ch.charCodeAt(0))>>>0
   const emotion={sad:'sigh',angry:'angry',sick:'cough',surprised:'wonder',excited:'laugh',scared:'ouch'}
   const call=o.name==='robot'?'zap':emotion[o.mood?.kind]|| (happy?'voiceJoy':'voice')
-  const delay=play(call,.29,0,'voices',register(o),seed%13+Math.floor(Math.random()*3),happy?1.09:1)
+  const delay=play(call,.27,0,'voices',register(o),seed%13+Math.floor(Math.random()*3),happy?1.025:1)
   voiceUntil=ctx.currentTime+delay+.12
   const bed=channels.music.gain
   bed.cancelScheduledValues(ctx.currentTime)
@@ -187,16 +213,22 @@ const soundscape=(()=>{
   if(!sparse&&pitch&&(title||bar<4))bell(hz(pitch),delay,.091,'music',.56)
 
  }
+ function menuSound(){
+  const menu=dialog.open?dialog.className:''
+  if(menu===panel||!ctx)return
+  const open={writing:'bookOpen',dictionary:'bookOpen',settings:'switchTick',picking:'pop',stars:'starPage'}
+  cue(menu?open[menu]||'page':panel==='writing'||panel==='dictionary'?'bookClose':'close')
+  panel=menu
+ }
  function frame(){
   if(!ctx||ctx.state!=='running'||document.hidden)return
   const t=ctx.currentTime,place=scene+room,menu=dialog.open?dialog.className:''
   if(place!==location){
-   if(location)cue('door')
+   if(location)cue(scene==='map'?'mapOpen':location.startsWith('map')?'mapClose':'door')
+   weatherAt=t+1.2
    location=place;next=t+.38;beat=0;speaker=null;ground=true
   }
-  if(menu!==panel){
-   cue(menu?menu==='picking'?'pop':'page':'close');panel=menu
-  }
+  menuSound()
   music(t)
   const mount=gear.ride||gear.hat
   const n=!menu&&!reward&&scene!=='map'&&ready('effects')&&mount&&(!player.grounded||player.walk)?mount.name:''
@@ -214,8 +246,11 @@ const soundscape=(()=>{
   if(t>weatherAt&&scene==='school'&&ready('effects')){
    if(room===4&&clock<rainEnd)play('rain0',.13)
    else if(room===29)play('wind',.08)
-   else if(room===13&&!speaker)play('chirping_birds0',.073)
-   weatherAt=t+(room===13?8+Math.random()*6:1.7)
+   else if(!speaker){
+    const bed=({0:'chirping_birds0',4:'chirping_birds0',9:'street',13:'chirping_birds0',15:'chirping_birds0',16:'water_drops0',23:'sea_waves0'})[room]
+    if(bed)play(bed,.074,0,'effects',0,0,.91+Math.random()*.18)
+   }
+   weatherAt=t+(room===29||room===4&&clock<rainEnd?1.7:room===23?3.4:7+Math.random()*7)
   }
   if(!ground&&player.grounded)cue('land')
   ground=player.grounded
@@ -244,7 +279,11 @@ const soundscape=(()=>{
   if(actionClip)return cue(actionClip)
   if(d.do==='Pet'&&d.on&&kindOf(d.on)==='animal'&&objectSound(d.on))return listen(d.on)
   if(d.do==='Wake up'&&objectSound(d.item))return listen(d.item)
-  if(d.do==='Break'&&catalog[d.b?.name]?.made==='glass')return cue('glass_breaking0')
+  if(d.do==='Break'&&catalog[d.b?.name]){
+   const m=d.on?.mods&&madeNow(d.on)||catalog[d.b.name].made
+   cue(({glass:'glass_breaking0',stone:'rubble',ice:'iceHit',wood:'snap',fabric:'tear',paper:'tear',plastic:'plasticHit',metal:'metal'})[m]||'break')
+   return
+  }
   if(d.do==='Sweep up'&&d.item?.name==='vacuum cleaner')return cue('vacuum_cleaner0')
   if(d.do==='Cut'&&/saw/.test(d.item?.name))return cue('hand_saw0')
   if(d.do==='Light'&&d.b?.tags.has('launches'))return
@@ -262,8 +301,11 @@ const soundscape=(()=>{
   if(typeof id==='string')cue(id)
  }
  if(window.addEventListener){
+  if(window.MutationObserver)new MutationObserver(menuSound).observe(dialog,{attributes:true,attributeFilter:['open','class']})
   for(const name of ['pointerdown','keydown','touchend','click'])window.addEventListener(name,wake,true)
-  window.addEventListener('click',e=>{if(e.target.closest?.('button')&&!e.target.closest('#keypad'))cue('tap')},true)
+  window.addEventListener('click',e=>{const b=e.target.closest?.('button')
+   if(!b||b.closest('#keypad'))return
+   cue(b.closest('#matches')?'suggest':b.closest('.settings')?'switchTick':b.type==='submit'&&b.form?'confirm':'tap')},true)
   window.addEventListener('input',e=>{if(e.target.tagName==='INPUT')cue('pencil')},true)
   document.addEventListener('visibilitychange',()=>{
    if(!ctx)return
@@ -271,7 +313,7 @@ const soundscape=(()=>{
    else wake()
   })
  }
- return {defaults,levels,volume,cue,chatter,frame,deed,tone,impact,instrument,switched,listen,arrival,piano}
+ return {defaults,levels,volume,cue,chatter,frame,deed,tone,impact,place,instrument,switched,listen,arrival,piano,sing}
 })()
 function playTone(hz,delay=0,wave='sine',drum=false){
  soundscape.tone(hz,drum?55:hz,drum?.2:.72,wave==='sawtooth'?.062:.15,delay,wave)

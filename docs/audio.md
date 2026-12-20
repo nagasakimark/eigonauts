@@ -10,6 +10,13 @@ Use soundscape.cue for short cues and soundscape.deed for shared verbs. Keep sou
 
 Run node tests/audio.cjs with Chrome and Playwright. It checks actual Web Audio samples at the mixer output, channel isolation and saved mute preferences. It does not use a microphone or change the device volume.
 
+## Playback rules
+
+- Menu opening and closing follow dialog changes. The frame check also covers older browsers. Notebook, map, suggestions, settings and star book use separate cues.
+- The sound of a placed object follows its current material, including wooden and metal modifiers. A subsequent high-speed collision can also sound. Keep animal bounces quiet so their calls stay clear.
+- A singing creation or a newly applied singing adjective starts a three-note phrase. The duet uses the same syllable generator for call and reply. The voices slider controls the syllables and effects controls accompaniment. No speech API or text input is involved.
+- Outdoor rooms use quiet intermittent sounds. Restart the ambient timer on room changes. Keep the opening sandbox free from repeated ambient calls.
+
 ## Sound coverage
 
 The old Paper Parade export counted 810 reference filenames. Repeated or varied renders of the same generic recipe made that count misleading. Retire it as a coverage measure. No reference audio ships in the game.

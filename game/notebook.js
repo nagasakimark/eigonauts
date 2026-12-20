@@ -99,7 +99,9 @@ $('form').onsubmit=e=>{
  if(selected){
   if(selected.id!=null)selected.met=true
   const wasBroken=has(selected,'broken')
+  const wasSinging=has(selected,'singing')
   soundscape.cue('change');describe(selected,p.mods)
+  if(!wasSinging&&has(selected,'singing'))soundscape.sing(selected)
   if(wasBroken&&!has(selected,'broken'))mended(selected)
   selected.intent=null;syncGear();attempt(selected)
  }

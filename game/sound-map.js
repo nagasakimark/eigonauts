@@ -10,6 +10,8 @@ const objectSounds={
  crow:'crow0',raven:'crow0',bird:'chirping_birds0',sparrow:'chirping_birds0',
  camera:'camera','video camera':'camera',toilet:'toilet_flush0',clock:'clock_tick0','grandfather clock':'clock_tick0',
  'cuckoo clock':'cuckoo','alarm clock':'clock_alarm0','fire alarm':'siren0',telephone:'phoneRing',
+ microphone:'vocals',megaphone:'vocals',speaker:'broadcast',music:'broadcast',jukebox:'broadcast',
+ whistle:'whistle',rattle:'tambourine','merry-go-round':'broadcast',
  radio:'broadcast',tv:'static',computer:'keyboard_typing0',smartphone:'bell',printer:'printerFeed',
  'washing machine':'washing_machine0','vacuum cleaner':'vacuum_cleaner0',saw:'hand_saw0',
  shovel:'shovel',drill:'drill',hammer:'door_wood_knock0',fireworks:'fireworks0',fire:'crackling_fire0',

@@ -17,7 +17,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
    }
    result.unknown=Object.keys({...objectSounds,...playedSounds}).filter(k=>!parse(k))
    for(const key of [...Object.values(objectSounds),...Object.values(playedSounds)]){
-    if(key!=='broadcast'&&!Object.hasOwn(recordings,key))paperSounds.render(key)
+    if(!['broadcast','vocals'].includes(key)&&!Object.hasOwn(recordings,key))paperSounds.render(key)
    }
    soundscape.chatter(parse('girl'))
    for(const word of ['dog','cat','frog','rooster','toilet','clock','helicopter','violin']){
@@ -34,6 +34,14 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
     played.length=0
     things(o,(en,jp,run)=>{if(en==='Play sound')run()})
     if(!played.includes('synth'))throw Error('Missing synthesised sound for '+word)
+   }
+   played.length=0
+   soundscape.arrival(parse('singing dog'))
+   if(played.filter(k=>k==='synth').length!==3||played.filter(k=>k==='marimba').length!==3)
+    throw Error('Singing adjective did not produce all three notes')
+   for(const id of ['mapOpen','mapClose','switchTick','suggest','confirm','spine','cloth','stoneHit','rubble','grit','iceHit','plasticHit','splash','splat','snap','tear','street']){
+    const data=paperSounds.render(id)
+    if(!data.every(Number.isFinite)||!data.some(n=>Math.abs(n)>.1))throw Error(id)
    }
    return result
   })

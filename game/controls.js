@@ -222,7 +222,7 @@ window.onkeydown=e=>{
  // With something new in the air, any ordinary key puts it down. Delete takes it back.
  if(placing&&!inLesson()){
   if(e.repeat||drag)return
-  if(['Delete','Backspace'].includes(e.key)){const o=endPlacing();if(o)discard(o);return}
+  if(['Delete','Backspace'].includes(e.key)){const o=endPlacing();if(o){soundscape.cue('erase');discard(o)}return}
   if(!['Enter',' ','Escape','ArrowLeft','ArrowRight','ArrowUp','ArrowDown','a','d','w','s','n','e','t','x'].includes(e.key))return
   settle();e.preventDefault()
   if(e.key!=='n')return

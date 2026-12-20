@@ -68,7 +68,7 @@ function performRequest(o,state,dt,valid){
   case 'duet':{
    const partner=p.partner||player
    once('call',0,()=>{singTogether(partner);p.committed=true})
-   once('reply',.46,()=>{playTone(587);playTone(784,.18);playTone(494,.18);o.joy=1;partner.joy=1})
+   once('reply',.46,()=>{soundscape.sing(o,true);o.joy=1;partner.joy=1})
    return u===1&&p.reply
   }
   case 'hill':{
@@ -146,8 +146,7 @@ function performRequest(o,state,dt,valid){
 
 function singTogether(o){
  o.singsUntil=clock+1.3
- soundscape.chatter(o,true)
- for(const [i,f] of [392,494,587,784].entries())playTone(f,i*.19)
+ soundscape.sing(o)
 }
 function requestFigure(name,x,y,k=1,dir=1){
  part(x,y,0,()=>{c.scale(k,k);draw({name,x:0,y:0,dir,phase:x,mods:[],plain:true,grounded:true})})

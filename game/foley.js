@@ -141,18 +141,35 @@ const paperSounds=(()=>{
     angry:[.47,.8,1.13,.67,550,1450,.39]
    }[kind]
    voice(0,d,pitch*f,pitch*m,pitch*g,v,w,h,kind==='cry'?.086:.023)
-  }else if(/^voice/.test(kind)){
-   const base=(pitch||186)*bend,up=kind==='voiceJoy'
-   let at=0
-   for(let j=0;j<(up?3:4);j++){
-    const d=(.114+.085*rand())*(j===2?1.32:1)
-    const [v,w]=[[708,1250],[342,2060],[436,910],[546,1680],[815,1645]][Math.floor(rand()*5)]
-    if(j===0||j===2)knock(at,620+rand()*500,.064)
-    const a=base*(up?[1,1.28,1.48]:[1,.89,1.18,.93])[j]
-    air(at,.038,1820,.28)
-    voice(at+.012,d,a*.9,a*1.15,a*(j===3?.72:.99),v,w,.13,.018)
-    at+=d*(j===1?1.34:.94)
-   }
+  }else if(/^voice/.test(kind)||kind==='sung'){
+   // Cartoon syllables. A sliding vowel follows a short consonant burst.
+   const sung=kind==='sung',base=(pitch||186)*(sung?1:bend),up=kind==='voiceJoy',scale=.88+base/1150
+   const vowels=[[760,1250],[350,2180],[432,917],[545,1720],[814,1540]]
+   const melody=sung?[1]:up?[.97,1.24,1.41]:seed%2?[1.1,.92,1.22,.86]:[.93,1.16,1.04]
+   let at=0,phase=0,previous=[380,1080]
+   melody.forEach((ratio,j)=>{
+    const last=j===melody.length-1,d=sung?(seed===2?.315:.161):(.107+rand()*.052)*(last?1.46:1)
+    // Keep the opening vowel distinctive even when two speakers roll the same variation.
+    const lead=base>272?1:base>216?0:base>168?2:3
+    const vowel=vowels[sung?[0,3,2][seed]:j===0?lead:(lead+j+Math.floor(rand()*3))%5]
+    const attack=(seed+j*3)%5
+    if(attack!==0)air(at,attack===1?.058:.027,[0,3650,1780,960,2660][attack],attack===1?.24:.39,.08,3)
+    if(attack===3)knock(at,495,.17)
+    const hz=base*ratio
+    layer(at+(attack===1?.031:.009),d,(u,t)=>{
+     const f=sung?hz*(1-.09*Math.exp(-u*22)+.013*Math.sin(36*t)):hz*(.935+.14*Math.sin(u*3.8)+(up?.11:last?-.11:0)*u)
+     phase=(phase+f/rate)%1
+     const glide=Math.min(1,u*4.6),age=phase/f
+     const formant=(k,bw)=>{
+      const freq=scale*(previous[k]+glide*(vowel[k]-previous[k]))
+      return Math.sin(turn*freq*age)*Math.exp(-bw*age)
+     }
+     const body=.42*Math.sin(turn*phase)+formant(0,515)+.57*formant(1,685)+.16*Math.sin(turn*2850*age)*Math.exp(-900*age)
+     return Math.tanh(body)*Math.min(1,u*9,(1-u)*3.9)*(.97-.23*u)
+    })
+    previous=vowel
+    at+=d*(j===1?1.19:.94)+.012
+   })
   }else switch(kind){
    case 'static':air(0,.59,3333,.71,.01,.19);air(.03,.47,1172,.61,.01,.35);break
    case 'brush':air(0,.28,2900,.6,.28);air(.16,.21,1970,.39,.28);break
@@ -176,6 +193,33 @@ const paperSounds=(()=>{
     ring(j*.052,.17,j%2?934:1190,j%2?934:1190,.52)
     ring(j*.052,.12,2514,2514,.26)
    }break
+   case 'spine':knock(0,315);knock(.045,654,.6);air(.018,.085,3570,.41);break
+   case 'switchTick':knock(0,1160,.55);knock(.028,455);break
+   case 'suggest':knock(0,580,.58);sparkle(.012,986,.168,.51);break
+   case 'confirm':sparkle(0,659,.18);sparkle(.061,988,.26);break
+   case 'mapOpen':case 'mapClose':{
+    const notes=kind==='mapOpen'?[392,587,784]:[784,587,392]
+    notes.forEach((n,i)=>{ring(i*.057,.19,n*.92,n,.63);sparkle(i*.057,n,.18,.26)})
+    break
+   }
+   case 'cloth':air(0,.18,374,.82,.13);air(.04,.145,1800,.24,.19);break
+   case 'stoneHit':case 'rubble':
+    knock(0,167*bend);air(0,.14,610,.55)
+    for(let j=0;j<(kind==='rubble'?16:3);j++)knock(.025+j*.025,247+rand()*438,.48/(1+j*.16))
+    break
+   case 'grit':air(0,.16,350,.77)
+    for(let j=0;j<15;j++)air(.12*rand(),.032,1340+rand()*2600,.45);break
+   case 'iceHit':knock(0,584);[1547,2327,3281].forEach((f,i)=>sparkle(.02*i,f*bend,.31,.42));break
+   case 'plasticHit':knock(0,506*bend);ring(.008,.119,853,787,.43);knock(.063,466,.32);break
+   case 'splash':case 'splat':
+    air(0,.2,kind==='splash'?1950:310,.81)
+    for(let i=0;i<8;i++){const f=(kind==='splash'?520:97)*(1+rand());ring(.015*i,.082,f,f*2.6,.39)}break
+   case 'snap':knock(0,197);knock(.036,412);air(.025,.19,1660,.88)
+    for(let i=0;i<6;i++)knock(.08+rand()*.16,329+rand()*480,.27);break
+   case 'tear':for(let i=0;i<22;i++)air(.012*i,.031,845+rand()*2400,.38+rand()*.52);break
+   case 'street':
+    layer(0,2.4,(u,t)=>Math.sin(turn*(114*t-7*t*t))*.18*Math.sin(u*Math.PI)**2)
+    air(0,2.3,530,.65,.46,1.5);air(.45,1.7,1521,.26,.34,2);break
    case 'vend':
     ring(0,.11,1520,1460,.45);ring(.075,.14,2070,2050,.32)
     air(.15,.36,480,.64);knock(.38,148);knock(.475,280,.47);break

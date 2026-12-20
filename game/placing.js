@@ -50,7 +50,7 @@ function settle(){
  const o=endPlacing();if(!o)return
  const [x,y]=usualSpot()
  o.x=x;o.y=y;o.vy=0;burst(x,y);if(airborne(o))o.flight=null
- attempt(o);arrived(o)
+ soundscape.place(o);attempt(o);arrived(o)
 }
 // What letting go here would do. null: it simply lands. An empty list over somebody: not possible.
 function resultAt(item,x,y){
@@ -76,6 +76,7 @@ function dropAt(item,x,y){
  const sure=r?.options.find(v=>v.now)||(r?.options.length===1?r.options[0]:null)
  if(sure)sure.run()
  else if(r?.options.length)menu(item,r.o)
+ else soundscape.place(item)
  if(scene==='school'&&objects.includes(item))attempt(item)
  return was
 }
