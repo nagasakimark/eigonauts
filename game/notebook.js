@@ -22,7 +22,9 @@ function notebook(o=null){
  prepareKeys()
  $('#title').textContent=o?'Add adjectives':'Create an object'
  selected=o;keys={};dest=route=drag=null
- const editing=!!o,d=$('div'),matches=$('#matches'),tabs=$('#tabs')
+ const editing=!!o,d=$('#book>div'),matches=$('#matches'),tabs=$('#tabs')
+ // The guided notebook returns before the normal suggestions render.
+ d.replaceChildren();d.className='';d.scrollTop=0
  $('form').style.display='flex';tabs.hidden=true;matches.hidden=false
  $('#ok').textContent=editing?'Change':'Create'
  $('#subject').textContent=editing?[...keptWords(o).map(spell),nameOf(o)].join(' ')+' · '+[...keptWords(o),o.name].map(w=>japanese[w]).join('・'):''

@@ -57,7 +57,7 @@ function planActors(list){
  for(const o of list)if(o.intent?.kind==='return'&&o.intent.item.fetchable)reserved.add(o.intent.item)
  // Quest actors are first in creation order. Replan from scratch to release stale claims.
  for(const o of list){
-  if(o.ko||o.bout||o.mount||o.owner||o===gear.hand||o.perch||o.escort||o.drop){o.intent=null;continue}
+  if(o.stayForLesson||o.ko||o.bout||o.mount||o.owner||o===gear.hand||o.perch||o.escort||o.drop){o.intent=null;continue}
   if(o.intent?.kind==='return'&&objects.includes(o.intent.item)&&here(o.intent.item)&&
    o.intent.item.fetchable&&o!==drag?.o&&!equipped(o)&&!has(o,'sleepy')){
    reserved.add(o.intent.item);continue
@@ -135,6 +135,8 @@ function planActors(list){
  }
 }
 function act(o,dt){
+ // A guided drag target must not roam or chase other animals between prompts.
+ if(o.stayForLesson){o.roam=o.intent=null;return}
  if(has(o,'frozen')&&o!==player)return
  if(o===drag?.o||equipped(o)||o.arriving||o.mount||o.ko||o.bout||o.shot||o.fall||o.perch||o.escort||o.drop||o.path)return
  if(o!==player){stepShy(o,dt);if(stepWild(o,dt)||bolt(o,dt)||o.intent?.kind!=='flee'&&follow(o,dt))return}

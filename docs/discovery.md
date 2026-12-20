@@ -17,3 +17,5 @@ Completed stars drive game/aftermath.js. Draw scenery at the original request si
 ## Verification
 
 Run node tests/stamp.cjs after editing scripts, then node tests/run.cjs. With Chrome installed run node tests/discovery.cjs, node tests/journey.cjs and node tests/touch.cjs. Discovery checks the elephant mass matrix, resize bounds, world reactions, rescue options and star scenery. Journey and touch exercise the player controls. Also run browser, neighbourhoods, school-projects and dance under tests with Node.
+
+The lesson dog waits for the student's drag. Keep autonomous walking and chasing disabled for this target so it never fights the drop position. The notebook shares a dialog with character selection. Clear the previous controls before handing off to lessonNotebook. Both cases are covered by tests/journey.cjs.

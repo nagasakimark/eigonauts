@@ -8,12 +8,14 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
  const shot=async n=>{if(process.argv[3])await p.screenshot({path:process.argv[3]+'/'+n+'.png'})}
  const click=(x,y)=>p.mouse.click(x,y)
  const wait=cond=>p.waitForFunction(cond)
- await p.addInitScript(()=>{try{localStorage['eigonauts.avatar.1']??='ren'}catch{}});await p.goto(process.argv[2]||require('url').pathToFileURL(require('path').resolve('index.html')).href)
- await wait(()=>scene==='title'&&clock>.2)
+ await p.goto(process.argv[2]||require('url').pathToFileURL(require('path').resolve('index.html')).href)
+ await p.locator('.who').first().click()
+ await wait(()=>scene==='title'&&!dialog.open&&clock>.2)
  assert(await p.evaluate(()=>objects.length===1&&objects[0]===player))
  await shot('Opening')
  await p.keyboard.press('n');await p.fill('form input','giant cat');await p.keyboard.press('Enter');await p.keyboard.press('Enter')
  await wait(()=>objects.at(-1).name==='cat')
+ await click(154,60);await p.locator('.who').first().click();await wait(()=>!dialog.open)
  await click(640,665);await wait(()=>scene==='map');await shot('Map')
  // The map scrolls: the arrow goes on, a drag comes back and opens nothing, and a locked place only says where to start.
  await click(1230,664);await wait(()=>mapX>700&&mapGoal==null);await shot('World')
@@ -28,14 +30,27 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
  await click(383,591);await wait(()=>step===1)
  await click(1212,661);await wait(()=>step===2)
  await click(1010,355);await wait(()=>step===3)
- await click(1212,60);await p.fill('form input','cat');await p.keyboard.press('Enter')
+ // Previous dialog controls must not leak into the lesson notebook.
+ await click(1212,60)
+ assert.equal(await p.locator('#book>div button').count(),0)
+ await p.fill('form input','cat');await p.keyboard.press('Enter')
  assert(await p.evaluate(()=>dialog.open&&step===3))
  await p.fill('form input','dog');await p.keyboard.press('Enter')
  await wait(()=>step===4);await shot('Drag')
  await p.mouse.move(575,550);await p.mouse.down();await p.mouse.move(302,552);await p.mouse.up()
  assert(await p.evaluate(()=>step===4&&puppy.x===575))
  await p.mouse.move(575,550);await p.mouse.down();await p.mouse.move(855,550,{steps:10});await p.mouse.up()
- await wait(()=>step===5);await click(858,548)
+ await wait(()=>step===5)
+ // Force a walk back toward the original spawn to avoid relying on random timing.
+ assert(await p.evaluate(()=>{
+  puppy.roam={home:575,to:575,until:0}
+  for(let i=0;i<180;i++){
+   update(1/60)
+   if(puppy.walk||puppy.x!==858)return false
+  }
+  return true
+ }),'tutorial dog remained at its drop spot')
+ await click(858,548)
  assert.equal(await p.locator('.action').count(),2)
  await p.locator('.Add').click()
  await p.fill('form input','big');await p.keyboard.press('Enter');await wait(()=>step===6&&has(puppy,'big'))
@@ -46,7 +61,10 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
  // A word in Japanese, found in the dictionary. Looking at another word is not enough.
  await click(1107,60);await p.fill('#search','いぬ');await p.locator('[data-entry=dog] .open').click();await p.click('#shut');assert.equal(await p.evaluate(()=>step),7)
  await click(1107,60);await p.fill('#search','ねこ');await p.locator('[data-entry=cat] .open').click();await p.locator('.found').click();await wait(()=>step===8)
- await click(1212,60);await p.fill('form input','cat');await p.keyboard.press('Enter');assert(await p.evaluate(()=>dialog.open&&!taught))
+ // Previous dialog controls must not leak into the lesson notebook.
+ await click(1212,60)
+ assert.equal(await p.locator('#book>div button').count(),0)
+ await p.fill('form input','cat');await p.keyboard.press('Enter');assert(await p.evaluate(()=>dialog.open&&!taught))
  await p.fill('form input','flying pink cat');await p.keyboard.press('Enter')
  await wait(()=>step===9);await click(1210,55);await p.fill('form input','dog');await p.keyboard.press('Enter')
  assert(await p.evaluate(()=>dialog.open&&!taught))

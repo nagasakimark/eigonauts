@@ -141,7 +141,7 @@ function lessonSubmit(){
  dialog.close()
  recordWords(p)
  if(step===12){describe(lessonElephant,p.mods);burst(lessonElephant.x,floor-48);nextStep(13)}
- else if(step===3){puppy=fieldObject('dog',575,[],1);burst(575,530);nextStep(4)}
+ else if(step===3){puppy=fieldObject('dog',575,[],1);puppy.stayForLesson=true;burst(575,530);nextStep(4)}
  else if(step===8){lessonCat=fieldObject('cat',650,p.mods,1);burst(650,520);nextStep(9)}
  else if(step===9){lessonGift=fieldObject(p.name,640,p.mods);beginPlacing(lessonGift);nextStep(10)}
  else{describe(puppy,p.mods);syncGear();burst(puppy.x,puppy.y-90);nextStep(step+1)}
@@ -156,7 +156,7 @@ function lessonUpdate(){
  if(step===4&&!drag&&puppy.grounded&&Math.abs(puppy.x-858)<92){puppy.x=858;burst(858,520);nextStep(5)}
  // Nobody wanders off in the middle of the lesson.
  pupil.x=1010;pupil.dir=-1;pupil.walk=false;pupil.intent=null
- if(puppy&&drag?.o!==puppy){const at=step===4?puppy.x:858;if(step>4&&Math.abs(puppy.x-at)>60)puppy.x+=(at-puppy.x)*.1}
+
  if(step===12||step===13)Object.assign(lessonElephant,{x:player.x+166,y:floor,walk:false,dir:-1,vy:0})
  if(step===lessonDone)for(const o of [pupil,puppy,lessonCat])if(o)o.dance=true
 }
