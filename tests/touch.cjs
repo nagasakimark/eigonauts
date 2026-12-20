@@ -7,8 +7,16 @@ try{
  for(const [device,width,height] of [['phone',740,340],['tablet',1024,690]]){
   const x=await b.newContext({viewport:{width,height},hasTouch:true,isMobile:true,deviceScaleFactor:2}),p=await x.newPage(),errors=[]
   p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(6000)
-  await p.addInitScript(()=>{try{localStorage['eigonauts.avatar.1']??='ren'}catch{}});await p.goto(process.argv[2]||require('url').pathToFileURL(require('path').resolve('index.html')).href)
-  await p.waitForFunction(()=>scene==='title')
+  await p.goto(process.argv[2]||require('url').pathToFileURL(require('path').resolve('index.html')).href)
+  await p.locator('.who').nth(1).tap()
+  await p.waitForFunction(()=>scene==='title'&&!dialog.open&&avatar==='mei')
+  const typeWord=async text=>{
+   for(const ch of text.toUpperCase()){
+    if(ch===' ')await p.locator('#keypad .Space').tap()
+    else await p.locator('#keypad').getByText(ch,{exact:true}).tap()
+   }
+   assert.equal(await p.inputValue('form input'),text)
+  }
   const cdp=await x.newCDPSession(p),held=new Map()
   const send=type=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:[...held].map(([id,[x,y]])=>({id,x,y}))})
   // at: a point laid out for 1280 (edge pieces move out with the edges); with screen, a point already on the screen
@@ -27,17 +35,19 @@ try{
   await tapOn('#matches button');await tapOn('#ok');await p.waitForFunction(()=>step===4&&puppy.grounded)
   await down(1,await at(575,560));for(let i=1;i<7;i++)await move(1,await at(575+i*48,540));await up(1)
   await p.waitForFunction(()=>step===5)
-  for(const n of [6,7]){await tap(858,560);assert(await open(),device+': a wobbly tap is a tap, not a drag');await tapOn('.Add');await tapOn('#matches button');await tapOn('#ok');await p.waitForFunction(n=>step===n,n)}
+  for(const n of [6,7]){await tap(858,560);assert(await open(),device+': a wobbly tap is a tap, not a drag');await tapOn('.Add')
+   if(n===7)await p.locator('#keypad').getByText('Z',{exact:true}).tap()
+   await tapOn('#matches button');await tapOn('#ok');await p.waitForFunction(n=>step===n,n)}
   await tap(1107,60);await tapOn('.coach button');await tapOn('[data-entry=cat] .open');await shot('lesson-book');await p.waitForTimeout(1300);await tapOn('.found');await p.waitForFunction(()=>step===8)
   await tap(1210,60);await tapOn('#matches button');await tapOn('#ok')
-  await p.waitForFunction(()=>step===9);await tap(1210,60);await p.fill('form input','comic book');await tapOn('#ok')
+  await p.waitForFunction(()=>step===9);await tap(1210,60);await shot('reading');await typeWord('comic book');await tapOn('#ok')
   await p.waitForFunction(()=>step===10);await down(1,await at(640,372))
   for(let i=1;i<=6;i++)await move(1,await at(640+i*60,372+i*21))
   await up(1);await p.waitForFunction(()=>step===11);await tap(640,404)
-  await p.waitForFunction(()=>step===12);await tap(550,530);await tapOn('.Add');await tapOn('#matches button');await tapOn('#ok')
+  await p.waitForFunction(()=>step===12);await shot('elephant');await tap(550,530);await tapOn('.Add');await tapOn('#matches button');await tapOn('#ok')
   await p.waitForFunction(()=>step===13);await tap(550,583);await tapOn('.Carry')
   await p.waitForFunction(()=>step===lessonDone);await p.waitForTimeout(900);await tap(640,661)
-  await p.waitForFunction(()=>scene==='crossing');await tap(640,609);await p.fill('form input','frozen');await tapOn('#ok')
+  await p.waitForFunction(()=>scene==='crossing');await tap(640,688);await typeWord('frozen');await tapOn('#ok')
   await p.waitForFunction(()=>rescue.done);await tap(640,661)
   await tap(...await p.evaluate(()=>{const a=mapPlaces.find(a=>a.id==='school');return [a.x-mapX,a.y-40]}),7,true);await p.waitForFunction(()=>scene==='school'&&room===0)
   // Every button on the top bar opens its own window and leaves it open.

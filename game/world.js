@@ -135,7 +135,7 @@ function update(dt){
  for(const o of state.keys())if(!objects.includes(o))state.delete(o)
  if(scene==='school')answerAttempts(state)
  for(const [o,tags] of state)o.dance=tags.has("dancing")||o.done&&goalOf(o)?.self==="dancing"
- if(inLesson())lessonUpdate()
+ if(inLesson())lessonUpdate(dt)
  if(scene==='crossing')stepCrossing(dt)
  for(let o of friends.filter(o=>here(o)||o.met&&stepAway(o))){
  if(o.done)continue

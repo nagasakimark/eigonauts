@@ -77,7 +77,7 @@ function buttonAt(x,y){
  if(scene==='crossing'){
   if(rescue.done)return ()=>{if(y>606&&Math.abs(hx-640)<235)showMap()}
   if(y>617&&Math.abs(hx-919)<114)return startCrossing
-  if(y>592&&y<631&&hx>455&&hx<821)return ()=>notebook(rescue.water)
+  if(y>=582&&hx>455&&hx<821&&!hitAt(x+cam,y))return ()=>notebook(rescue.water)
  }
  if(scene==='title'&&y>613&&Math.abs(hx-640)<194)return showMap
  if(scene==='school'&&newsHit(hx,y))return showMap

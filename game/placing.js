@@ -91,7 +91,7 @@ function slideView(dt){
  if(cam!==before)aimDrop()
 }
 function aimDrop(){
- const r=inLesson()?step===10&&lessonTarget(drag.screenX,drag.screenY)?{o:pupil,options:[{en:"Give",jp:"あげる"}]}:null:resultAt(drag.o,drag.screenX+cam,drag.screenY+camY)
+ const r=inLesson()?step===10&&lessonTarget(drag.screenX-off(),drag.screenY)?{o:pupil,options:[{en:"Give",jp:"あげる"}]}:null:resultAt(drag.o,drag.screenX+cam,drag.screenY+camY)
  preview=r;drag.target=r?.o||null
 }
 // ---------- Pictures
@@ -156,7 +156,7 @@ function drawFrozen(){
   resultSign(clamp(at.x,cam+110,cam+viewWidth()-110),clamp(Math.min(top-112,topOf(item)-112),camY+75,camY+470),best,!r.options.some(v=>v.now)&&r.options.length>1)
  }
  c.restore()
- if(!held){
+ if(!held&&!inLesson()){
   const text=[...item.mods.map(spell),nameOf(item)].join(' '),wide=Math.max(540,text.length*17+70)
   box(SW/2-wide/2,566,wide,78,cream,18,4);label(text,SW/2,600,30);label('ドラッグして、すきなところへ はこぼう！　Enter で おく',SW/2,628,14,'#74503c')
  }

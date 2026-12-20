@@ -3,10 +3,14 @@
 let rescue
 function startCrossing(){
  newField();scene='crossing';sandboxActive=true
- pupil=fieldObject('girl',989);pupil.bag=true
+ pupil=fieldObject('girl',989);pupil.bag=true;pupil.stayForLesson=true
  rescue={water:{name:'water',mods:[],x:640,y:floor,dir:1,phase:0,room:2},start:clock,help:0,done:false}
 }
-function riverHint(){rescue.help=Math.min(3,rescue.help+1);soundscape.cue('page')}
+function riverHintLevel(){
+ const age=clock-rescue.start
+ return Math.max(rescue.help,age>65?3:age>38?2:age>16?1:0)
+}
+function riverHint(){rescue.help=Math.min(3,riverHintLevel()+1);soundscape.cue('page')}
 function crossingPlan(child,water,items){
  const ready=o=>o&&!o.ko&&!['broken','sleepy','frozen'].some(k=>has(o,k))
  if(!ready(child))return
@@ -100,7 +104,7 @@ function riverHUD(){
   star(640,238+7*Math.sin(clock*3),54)
   plaque(640,659,384,70,'地図へ　→',gold,30);return
  }
- const age=clock-rescue.start,n=Math.max(rescue.help,age>65?3:age>38?2:age>16?1:0)
+ const n=riverHintLevel()
  const hints=['正解は ひとつじゃないよ。 ？ でヒント','水の上を 通る？　空を 飛ぶ？','ノートで物を作って 川におこう。女の子や水も タップできるよ。','たとえば bridge を川におくか、女の子に flying をつけてみよう。']
  box(159,19,858,116,cream,19,4)
  label('さいごの チャレンジ　　女の子を 左の岸へ！',588,67,31)

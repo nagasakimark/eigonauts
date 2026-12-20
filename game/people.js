@@ -146,6 +146,8 @@ function human(o,t,dance,layer){
  const grip=item?handleOf(item.name):null,tags=item&&facts(item)
  const z=item?size(item)*(item.small??1)/(size(o)*(looks.size||1)):1,[ix,iy]=item?stretch(item):[1,1]
  const aloft=item&&grip.long&&(tags.has('lift')||tags.has('flame')||tags.has('flower')||tags.has('shade')||tags.has('upright')),long=item&&grip.long&&!aloft
+ // Carry bulky creatures against the shoulder so the face stays visible.
+ const bulky=item&&!grip.long&&tags.has('alive')&&rigHeight(item)*z>90
  const tiny=item&&!grip.long&&grip.wide*z<21&&-grip.top*z<48
  let hand=null,free=0 // hand: x, y of the grip, angle of a long thing.  free: how far the other hand lets go
  if(item){
@@ -171,6 +173,7 @@ function human(o,t,dance,layer){
     kind==='strum'?[9,-71,-.4+.19*stroke]:[28,-64,-.1]
    hand=hand.map((v,j)=>blend(v,pose[j],Math.min(1,effort*1.8)))
   }
+  if(bulky)hand[0]+=32
   if(item.toss)hand[1]-=item.toss
  }
  if(o.chew>0)for(const i of [-1,1])arms[i]=armTo(i*23,-78,18+i*4,-100+3*Math.sin(t*23),1)
@@ -298,6 +301,7 @@ function human(o,t,dance,layer){
   if(worn&&!dress&&up<=110)part(wornAt(worn)[2]||0,-up,0,wearing)
   c.restore()
   }
+  if(!bare&&bulky)holdIt()
   part(0,-88-breath*.9,head+(expression(o)==='confused'?.17:0),()=>{
    const [front,behind]=d.hair?styles[d.hair[0]]||[d.hair[0]]:me?[look.front,look.back]:styles[style]||[style],hairTone=d.hair?d.hair[1]:hair
    hairBacks[behind]?.(hairTone,t)
@@ -335,7 +339,7 @@ function human(o,t,dance,layer){
   })
   if(bare)return
   if(looks.holds&&!item)part(0,0,.1*s+.02*later2,()=>heldThing(looks))
-  if(item)holdIt()
+  if(item&&!bulky)holdIt()
   if(item&&long&&free<.5){const fx=hand[0]+Math.cos(hand[2])*32,fy=hand[1]+Math.sin(hand[2])*32;if(Math.hypot(fx-23,fy+78)<upperArm+foreArm+5)oval(fx,fy,8.5,8,skin,3)}
   if(item&&tiny)oval(hand[0],hand[1]+7,8.5,7,skin,3)
   arm(-1)

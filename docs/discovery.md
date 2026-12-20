@@ -19,3 +19,9 @@ Completed stars drive game/aftermath.js. Draw scenery at the original request si
 Run node tests/stamp.cjs after editing scripts, then node tests/run.cjs. With Chrome installed run node tests/discovery.cjs, node tests/journey.cjs and node tests/touch.cjs. Discovery checks the elephant mass matrix, resize bounds, world reactions, rescue options and star scenery. Journey and touch exercise the player controls. Also run browser, neighbourhoods, school-projects and dance under tests with Node.
 
 The lesson dog waits for the student's drag. Keep autonomous walking and chasing disabled for this target so it never fights the drop position. The notebook shares a dialog with character selection. Clear the previous controls before handing off to lessonNotebook. Both cases are covered by tests/journey.cjs.
+
+## First-visit walkthrough
+
+Start with empty browser storage and choose an avatar. The first noun prompt teaches dog on its own. Add big, then a new adjective. A suggestion after a typo recovers the previous valid description. After finding cat and creating a described cat, try an unreadable item. The first miss reveals book and comic book as tappable hints. Drag the actual gift onto the pupil and choose Give. Practice animals leave to make room for the elephant. Check both tiny and light so the carrier and the pupil remain visible.
+
+At the river, a hint tap advances from the hint currently on screen, including timed hints. Tap open water down to the bottom of the screen to change it. Objects in the water retain their own hit targets. Verify the bridge, flying and frozen routes across tests/journey.cjs and tests/touch.cjs. The latter starts fresh on both phone and tablet and types using the in-game keys.

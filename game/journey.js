@@ -31,7 +31,7 @@ function showMap(){
 }
 function beginLesson(){
  newField();scene='lesson';step=0;lessonElephant=puppy=lessonCat=null;lessonFound=false;lessonStart=clock
- pupil=fieldObject('girl',1010)
+ pupil=fieldObject('girl',1010);pupil.stayForLesson=true
 }
 // scene 'school' means any real area. A visit starts where the student last was in that area.
 function enterArea(area=areas.school){
