@@ -4,9 +4,17 @@ The first key, pointer or touch gesture unlocks Web Audio. This is intentional f
 
 - Effects include the notebook, creation, edits, movement, material impacts, tool actions, instruments and rewards.
 - Character chatter uses a pulse train, breath noise and three resonances. Animals use recorded calls where available and synthesised calls for other supported species. It uses a stable register for each character and varies the vowels and timing. Dialogue strings never enter the synthesizer. Keep TTS out of the app.
-- Music uses a locally composed pattern and a quieter answering phrase. It leaves space for the piano room, conversations and menus.
+- The soundtrack starts after a user gesture. One Web Audio source keeps its place across rooms. It fades under conversation and menus and gives the music room and rewards space. The Settings panel plays the track at the selected level.
 
-Use soundscape.cue for short cues and soundscape.deed for shared verbs. Keep sound out of hypothetical quest evaluation, drawing and dictionary previews. The mixer lives in game/audio.js. The original mono sound recipes live in game/foley.js. The mixer caches at most 64 clips. The 810 WAV audition files are a separate export and never load in class. All sounds are generated locally and gameplay must remain usable with audio disabled or unavailable.
+## Music credit
+
+Music: 'Cotton Toys' by Soundroll on #Uppbeat https://uppbeat.io/c/soundroll/
+
+License code: IAXXRHSIITTIYWFM
+
+This supplied music is separate from the CC0 effects. The offline copy in game/cotton.js embeds a mono 96 kbps MP3. The loop starts 0.619 seconds into the supplied master and runs for 28 bars at 110 BPM (61.091 seconds). The last 55 ms blend into the lead-in. Repeated half-second handles keep the join away from codec padding. The Web Audio loop starts at 0.5 seconds of the encoded file. Run `node tests/music.cjs` to render the join in Chrome and exercise the music controls.
+
+Use soundscape.cue for short cues and soundscape.deed for shared verbs. Keep sound out of hypothetical quest evaluation, drawing and dictionary previews. The mixer lives in game/audio.js. The original mono sound recipes live in game/foley.js. The mixer caches at most 64 clips. The 810 WAV audition files are a separate export and never load in class. All audio plays locally and gameplay must remain usable with audio disabled or unavailable.
 
 Run node tests/audio.cjs with Chrome and Playwright. It checks actual Web Audio samples at the mixer output, channel isolation and saved mute preferences. It does not use a microphone or change the device volume.
 

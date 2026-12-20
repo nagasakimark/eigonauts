@@ -180,7 +180,6 @@ function settings(){
     b.onclick=()=>{
      soundscape.volume(k,n)
      if(k==='voices')soundscape.chatter(player,true)
-     if(k==='music')soundscape.tone(440,440,.55,.15,0,'triangle','music')
      if(k==='effects')soundscape.cue('success')
      home();list.querySelector('[aria-label="'+en+' '+n+'%"]')?.focus()
     }
@@ -188,6 +187,10 @@ function settings(){
    }
    line.append(steps,el('span','level',level+'%'));sound.append(line)
   }
+  const credit=el('small','music-credit')
+  credit.textContent="Music: 'Cotton Toys' by Soundroll on #Uppbeat https://uppbeat.io/c/soundroll/ · License code: IAXXRHSIITTIYWFM"
+  credit.style.cssText='display:block;font-size:12px;line-height:1.35;overflow-wrap:anywhere'
+  sound.append(credit)
   list.append(sound)
   // For the teacher, kept apart at the bottom.
   const teacher=el('section','panel teacher','<header><strong>For teachers</strong><small>先生へ</small></header>'),row=el('div','row3')

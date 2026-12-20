@@ -1,9 +1,9 @@
-// Edited CC0 recordings, original synthesis and live accompaniment.
+// Edited CC0 recordings, original synthesis and a continuous music loop.
 // A single gesture unlocks the mixer. All clocks below use audio seconds.
 const soundscape=(()=>{
  const defaults={effects:75,voices:65,music:35},levels={...defaults},key='eigonauts.mix.1',channels={},last=new Map()
  let runningMotor=null,weatherAt=0
- let ctx,master,noise,beat=0,next=0,location='',panel='',speaker,walkAt=0,ground=true,voiceUntil=0
+ let ctx,master,location='',panel='',speaker,walkAt=0,ground=true,voiceUntil=0
  try{
   const saved=JSON.parse(localStorage[key])
   for(const k in levels)if([0,25,35,50,65,75,100].includes(saved?.[k]))levels[k]=saved[k]
@@ -24,9 +24,6 @@ const soundscape=(()=>{
     for(const k in levels){
      const g=channels[k]=ctx.createGain();g.gain.value=levels[k]/100;g.connect(limiter)
     }
-    noise=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate)
-    const samples=noise.getChannelData(0)
-    for(let i=0;i<samples.length;i++)samples[i]=Math.random()*2-1
     cue('tap')
    }
    if(ctx.state==='suspended'||ctx.state==='interrupted')ctx.resume().catch(()=>{})
@@ -51,17 +48,6 @@ const soundscape=(()=>{
   const s=ctx.createOscillator(),t=ctx.currentTime+delay
   s.type=type;s.frequency.setValueAtTime(f,t);s.frequency.exponentialRampToValueAtTime(end,t+d*.65)
   envelope(s,s,t,d,a,k)
- }
- function rustle(f,d,a,delay=0,k='effects'){
-  const s=ctx.createBufferSource(),b=ctx.createBiquadFilter()
-  s.buffer=noise;s.playbackRate.value=.9+Math.random()*.2
-  b.type='bandpass';b.frequency.value=f;b.Q.value=.75;s.connect(b)
-  envelope(s,b,ctx.currentTime+delay,d,a,k,.009)
- }
- function bell(f,t=0,a=.13,k='effects',d=.48){
-  tone(f*1.008,f,d,a,t,'sine',k)
-  tone(f*2.01,f*2,d*.45,a*.29,t,'sine',k)
-  tone(f*3.98,f*4,d*.18,a*.14,t,'sine',k)
  }
  // Decode each sample on first use and bound the PCM cache across rooms.
  const clips=new Map()
@@ -190,28 +176,33 @@ const soundscape=(()=>{
    phrase.forEach((n,j)=>play(clip,j===1&&beat?.14:.245,j*(beat?.16:clip==='piano'?.108:.245),'effects',0,0,2**(n/12)))
   }else notes.forEach((n,j)=>play(kind,beat?.28:.19,j*(beat?.16:kind==='pluck'?.062:.205),'effects',Math.round(base*2**(n/12))))
  }
- const chords=[[48,55,64,67],[45,52,60,64],[41,48,57,60],[43,50,59,62],[48,55,64,69],[40,47,55,62],[41,48,57,64],[43,50,60,62]]
- const tune=[72,0,76,79,0,76,74,0,69,0,0,72,76,0,0,0,69,72,0,0,76,0,72,0,74,0,67,0,0,0,0,0]
+ // One continuous source. Half a second of repeated audio on each end
+ // keeps MP3 encoder padding outside the 28-bar loop.
+ let loading=false,bedGain,bedLevel
+ async function startTrack(){
+  loading=true
+  try{
+   const data=Uint8Array.from(atob(cottonTrack),ch=>ch.charCodeAt(0))
+   const buffer=await ctx.decodeAudioData(data.buffer)
+   const track=ctx.createBufferSource()
+   track.buffer=buffer
+   track.loop=true
+   track.loopStart=.5
+   track.loopEnd=.5+28*4*60/110
+   bedGain=ctx.createGain()
+   bedGain.gain.value=0
+   track.connect(bedGain);bedGain.connect(channels.music)
+   track.start(0,track.loopStart)
+  }catch(error){console.warn('Music unavailable',error)}
+ }
  function music(t){
-  if(!ready('music')||dialog.open||reward||room===3&&scene==='school'){next=t+.3;return}
-  if(t<next-.09)return
-  const delay=Math.max(0,next-t),i=beat%8,bar=Math.floor(beat/8)%8
-  const title=scene==='title'||scene==='map',chord=chords[bar]
-  // Alternate the full phrase with a sparse reply, leaving room for experiments.
-  const sparse=beat>=64
-  beat=(beat+1)%128
-  next=t+delay+(title?.246:.302)*(i%2?.89:1.11)
-  if(sparse&&(bar>=6||i%2))return
-  const hz=n=>440*2**((n+(title?2:(room%3)*2)-69)/12)
-  if(i===0||i===4)tone(hz(chord[0]),hz(chord[0]),.8,.129,delay,'triangle','music')
-  if(i%2||i===2){
-   const f=hz(chord[[1,2,3,1,2,1,2,3][i]])
-   tone(f*1.004,f,.42,.074,delay,'triangle','music')
-  }
-  if(!sparse&&(i===2||i===6))rustle(3400,.12,.059,delay,'music')
-  const pitch=tune[(bar%4)*8+i]
-  if(!sparse&&pitch&&(title||bar<4))bell(hz(pitch),delay,.091,'music',.56)
-
+  if(!loading&&ready('music'))startTrack()
+  if(!bedGain)return
+  const level=reward||room===3&&scene==='school'&&!(dialog.open&&dialog.className==='settings')?0:
+   dialog.open&&dialog.className!=='settings'?.11:.26
+  if(level===bedLevel)return
+  bedLevel=level
+  bedGain.gain.setTargetAtTime(level,t,.09)
  }
  function menuSound(){
   const menu=dialog.open?dialog.className:''
@@ -226,7 +217,7 @@ const soundscape=(()=>{
   if(place!==location){
    if(location)cue(scene==='map'?'mapOpen':location.startsWith('map')?'mapClose':'door')
    weatherAt=t+1.2
-   location=place;next=t+.38;beat=0;speaker=null;ground=true
+   location=place;speaker=null;ground=true
   }
   menuSound()
   music(t)
