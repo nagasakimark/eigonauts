@@ -37,7 +37,7 @@ function checkActivity(state){
 function rainAt(o){return room===4&&clock<rainEnd}
 function playKey(i){
  noteIndex=i;noteEnd=clock+1.3
- playTone(261.63*2**([0,2,4,5,7,9,11,12][i]/12))
+ soundscape.piano([0,2,4,5,7,9,11,12][i])
 }
 // Short, user-triggered motifs use the room keyboard's local audio context.
 function playInstrument(o){

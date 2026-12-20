@@ -142,7 +142,7 @@ function menu(o,target=null,options=null){
   if(!inLesson())write('Create an object','ものを作る',()=>notebook())
   write('Add adjectives','ことばをつける',()=>notebook(o))
   if(o===player&&!inLesson())write('Choose avatar','キャラクターをえらぶ',chooseAvatar)
-  if(!inLesson()&&loose(o)&&!o.bag&&!o.part)write('Erase','消す',()=>{burst(o.x,o.y-30);discard(o)})
+  if(!inLesson()&&loose(o)&&!o.bag&&!o.part)write('Erase','消す',()=>{soundscape.cue('erase');burst(o.x,o.y-30);discard(o)})
   first=open?book.children[inLesson()?0:o===player?0:1]:null
  }
  const buttons=chosen.map(([en,jp,fn])=>button(list,en,jp,()=>{closeMenu();fn()}))
@@ -170,6 +170,7 @@ function things(o,add){
   o.joy=3;lose(o,'sad');o.dir=player.x<o.x?-1:1;did('Pet',player,null,o);warmTo(o)
  }))
  if(facts(o).has('human')&&!o.ko)add('Say hello','あいさつする',near(()=>{did('Say hello',player,null,o);say(player,'Hello!',1.6);later(1,()=>{if(objects.includes(o)){o.dir=Math.sign(player.x-o.x)||1;o.joy=2;if(facts(o).has('human'))catalog[o.name].hello?sayHello(o):say(o,'Hi!')}})}))
+ if(!inLesson()&&objectSound(o)&&!facts(o).has('instrument')&&!has(o,'broken'))add('Play sound','音をきく',()=>soundscape.listen(o))
  if(facts(o).has('instrument'))add('Play music','演奏する',near(()=>{did('Play music',player,null,o);playInstrument(o)}))
  if(facts(o).has('switchable')&&!has(o,'broken'))add(o.off?'Turn on':'Turn off',o.off?'つける':'とめる',near(()=>{o.off=!o.off;soundscape.switched(o)}))
 }

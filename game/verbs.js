@@ -149,6 +149,7 @@ function catchIt(item,o,by){
  o.x=(by||player).x+(by||player).dir*80;o.y=(by||player).y-60;o.vy=-200;o.flight=null;say(by||player,'I got it!')
 }
 function launch(item,o){
+ soundscape.cue('launch')
  letGoOf(o);o.fall=null;burst(o.x,o.y)
  rockets.push({o,x:o.x,y:o.y,time:0});objects.splice(objects.indexOf(o),1)
 }
@@ -331,6 +332,7 @@ function letGoOf(item){
 }
 const chest=o=>o.spot?[o.x,o.y]:[o.x,o.y-Math.min(110,rigHeight(o)*.55)*size(o)]
 function throwAt(item,o,by){
+ soundscape.cue('throw')
  letGoOf(item)
  const [x,y]=chest(o),x0=by.x+by.dir*30,y0=by.y-85*Math.min(1.4,size(by))
  Object.assign(item,{x:x0,y:y0,vx:0,vy:0,grounded:false,arriving:false,flight:null,intent:null})
@@ -404,7 +406,7 @@ function stepVerbs(list,dt){
  drops=drops.filter(d=>d.life>0)
  for(const r of rockets){
   r.time+=dt;r.y-=dt*(220+700*r.time)
-  if(r.y<150&&!r.done){r.done=true;r.time=0;for(const a of objects)if(here(a)&&facts(a).has('alive')&&a!==player&&loose(a)&&!facts(a).has('dog'))a.joy=2.5}
+  if(r.y<150&&!r.done){soundscape.cue('fireworks0');r.done=true;r.time=0;for(const a of objects)if(here(a)&&facts(a).has('alive')&&a!==player&&loose(a)&&!facts(a).has('dog'))a.joy=2.5}
  }
  rockets=rockets.filter(r=>!r.done||r.time<1.5)
 }

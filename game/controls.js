@@ -139,7 +139,7 @@ canvas.onpointermove=e=>{
  if((!loose(drag.o)&&!airborne(drag.o))||ropeLink(drag.o)?.b||equipped(drag.o)&&drag.o!==gear.hand||drag.o.ko||drag.o.bout||drag.o.shot||drag.o.fall||pinned(drag.o))return
  let [x,y]=pos(e);x=x/lens()+cam;y=y/lens()+camY;let d=drag
  d.screenX=x-cam;d.screenY=y-camY
- if(Math.hypot(x-d.x,y-d.y)>wobble()/lens())d.moved=true
+ if(!d.moved&&Math.hypot(x-d.x,y-d.y)>wobble()/lens()){d.moved=true;soundscape.cue('pickup')}
  if(!d.moved)return
  if(d.o===gear.hand)gear.hand=null
  if(d.o.mount)getOff(d.o)

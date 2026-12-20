@@ -32,7 +32,7 @@ const paperSounds=(()=>{
    ['chirp',/bird|hawk|eagle|sparrow|cricket|penguin/],['buzz',/bee|fly|wasp|mosquito/],
    ['hiss',/snake|cobra|lizard/],['croak',/frog|toad/],['moo',/cow|bull|buffalo/],
    ['bleat',/sheep|lamb|goat/],['neigh',/horse|pony|donkey|zebra/],['howl',/wolf|whale/],
-   ['trumpet',/elephant|mammoth/],['chatter',/monkey|ape|hyena|gorilla/],
+   ['elephantCall',/elephant|mammoth/],['chatter',/monkey|ape|hyena|gorilla/],
    ['squeak',/mouse|rodent|gerbil|hamster|rabbit|dolphin|squirrel/],
    ['grunt',/pig|boar|seal/],['roar',/bear|lion|tiger|dino|dragon|monster|cougar|shark|saur|cthulhu|mythical/]
   ])if(re.test(name))return k
@@ -45,7 +45,7 @@ const paperSounds=(()=>{
   cluck:[.12,422,296,178,740,1330,.24,3],croak:[.26,114,172,83,495,963,.25,2],
   moo:[.91,111,172,122,362,866,.04,1],bleat:[.55,268,331,238,804,1460,.14,1],
   neigh:[.63,530,807,238,1160,1920,.24,1],howl:[1.15,202,483,370,470,915,.02,1],
-  trumpet:[.69,262,652,408,1050,2060,.2,1],chatter:[.15,315,512,323,595,1520,.12,4],
+  elephantCall:[.69,262,652,408,1050,2060,.2,1],chatter:[.15,315,512,323,595,1520,.12,4],
   squeak:[.12,1017,1694,1202,1610,3200,.06,2],grunt:[.19,110,166,86,470,1117,.43,2],
   roar:[.79,66,101,52,380,802,.68,1],coo:[.24,312,397,229,528,1080,.04,2],
   buzz:[.59,181,238,183,710,2030,.09,1]
@@ -97,7 +97,20 @@ const paperSounds=(()=>{
     return Math.tanh(value)*Math.min(1,u*9)*Math.pow(1-u,.72)
    })
   }
-  if(instruments[kind]){
+  if(kind==='pluck'||kind==='bass'||kind==='electric'){
+   // A short pick excitation travels along a lossy string.
+   const f=pitch||196,n=Math.max(3,Math.round(rate/f-.5)),line=new Float32Array(n)
+   for(let j=0;j<n;j++)line[j]=rand()*2-1
+   let i=0,body=0
+   layer(0,1.22,(u,t)=>{
+    const v=line[i],next=(i+1)%n
+    line[i]=(v+line[next])*.497
+    i=next
+    body+=.34*(v-body)
+    return (kind==='electric'?Math.tanh(2*body):body)*Math.exp(-2.6*t)*(1-u)
+   })
+   ring(.003,.29,f,f,.11,3)
+  }else if(instruments[kind]){
    const wind=/flute|reed|bow|brass|organ/.test(kind),f=pitch||330*bend
    const d=wind?.46:kind==='bass'?.58:.88
    instruments[kind].forEach((a,i)=>{
@@ -150,6 +163,44 @@ const paperSounds=(()=>{
    case 'horn':for(const f of [285,352])for(let i=1;i<5;i++)ring(0,.32,f*i*bend,f*i,.57/i,1.1);break
    case 'bowshot':air(0,.19,1880,.6);ring(.015,.25,155,382,.57);knock(.166,385,.58);break
    case 'tick':knock(0,891);knock(.33,593);break
+   case 'printerFeed':
+    for(let j=0;j<3;j++){
+     air(j*.24,.18,1350,.42,.01,1)
+     ring(j*.24,.19,j%2?625:304,j%2?304:625,.21,1)
+    }
+    air(.73,.27,2900,.55);knock(.93,364);break
+   case 'cuckoo':for(const t of [0,.6]){
+    ring(t,.17,801,777,.69,1.3);ring(t+.18,.29,654,621,.74,1.5)
+   }break
+   case 'phoneRing':for(let j=0;j<9;j++){
+    ring(j*.052,.17,j%2?934:1190,j%2?934:1190,.52)
+    ring(j*.052,.12,2514,2514,.26)
+   }break
+   case 'vend':
+    ring(0,.11,1520,1460,.45);ring(.075,.14,2070,2050,.32)
+    air(.15,.36,480,.64);knock(.38,148);knock(.475,280,.47);break
+   case 'arcade':[330,660,494,740,988].forEach((f,i)=>ring(.068*i,.118,f,f,.62,1.4));break
+   case 'projector':
+    air(0,1,390,.54,.1,.45)
+    for(let i=0;i<18;i++)knock(i*.053,740+rand()*64,.23);break
+   case 'fan':
+    for(let i=0;i<9;i++)air(.109*i,.24,270+25*i,.54,.046,2)
+    ring(0,1,54,119,.24,1);break
+   case 'strap':air(0,.15,1880,.55);ring(.06,.134,147,640,.66);knock(.16,940);break
+   case 'squeeze':ring(0,.21,310,149,.64,1);air(.07,.21,627,.51);ring(.219,.09,485,1230,.65);break
+   case 'sprinkler':air(0,.76,4700,.63,.055,.94)
+    for(let i=0;i<17;i++)ring(.041*i,.06,640+rand()*900,2130,.12);break
+   case 'jackhammer':
+    for(let i=0;i<11;i++){knock(i*.068,140+rand()*33);air(i*.068,.055,990,.8);knock(i*.068+.016,710,.31)}break
+   case 'sonar':for(let i=0;i<3;i++)ring(.26*i,.43,1130,1105,.7/(1+i*2),4);break
+   case 'saucer':for(let i=0;i<6;i++)ring(.106*i,.18,284+42*i,914+54*i,.56,1.8);break
+   case 'wake':air(0,1,1920,.7,.24,.93);ring(0,.84,93,370,.52,1.1);break
+   case 'canopy':air(0,.55,480,.87,.09,2);air(.16,.38,2520,.27);knock(.154,114);break
+   case 'bat':knock(0,740);knock(.007,210);air(0,.095,2600,.55);break
+   case 'bowl':ring(0,.32,125,50,.91);air(.01,.55,187,.49);knock(.22,94,.43);break
+   case 'ping':knock(0,1590);ring(0,.085,1100,990,.7);break
+   case 'kick':ring(0,.16,220,62,.97);air(0,.115,1160,.69);break
+   case 'toySqueak':ring(0,.11,617,1470,.7,1);ring(.09,.145,1470,610,.6);break
    case 'tap':knock(0,460*bend);knock(.028,870*bend,.52);break
    case 'pencil':air(0,.056,3300,1,.2);knock(.013,1080*bend,.27);break
    case 'erase':for(let i=0;i<4;i++)air(.061*i,.095,1350+800*rand(),.73,.23);break

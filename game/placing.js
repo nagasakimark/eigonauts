@@ -22,7 +22,7 @@ function endPlacing(){const o=placing?.o;placing=null;return o}
 // When something made has landed. Mark-sensei hands over a present with something in it, never the same twice running.
 let lastGift=null
 function arrived(o){
- if(kindOf(o)==='animal')soundscape.chatter(o,true)
+ soundscape.arrival(o)
  if(scene==='school'&&restless&&o.byStudent){
   // Respond to a new arrival once, without moving quest anchors or changing intent.
   const unusual=airborne(o)||size(o)>1.35||has(o,'glowing')||has(o,'dancing')
