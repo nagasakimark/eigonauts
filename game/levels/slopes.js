@@ -14,11 +14,11 @@ level('slopes',{name:'Cloudberry Slopes',jp:'クラウドベリーの雪山',sta
    cast:{man:{name:'snowman',x:2900,mods:['living'],follows:true},fire:{name:'fire',x:2110,mods:['big'],blocks:'rock',fixed:true}},
    tick:(o,{man,fire})=>{fire.lets??=a=>a!==man||has(man,'cold')||has(man,'frozen')||has(man,'wet')||has(man,'cool')},
    steps:[
-    {says:'He needs summer clothes!',jp:'夏の 服が いるね！',needs:'sparkle',hint:'海へ 行くとき、君は 何を 身につける？',thanks:'So cool! Summer is here!',towards:'shade wearable crossing',keep:['man'],
+    {says:'Find summer clothes for the snowman!',jp:'雪だるまに 夏の服を 用意して！',needs:'sparkle',hint:'海へ 行くとき、君は 何を 身につける？',thanks:'So cool! Summer is here!',towards:'shade wearable crossing',keep:['man'],
      goal:{when:({man},o,state)=>!!man.kit?.hat||nearTo(state,man.x,200,(a,t)=>t.has('wearable')&&any(t,'shade','crossing','refreshing','fancy','fun')&&!any(t,'warming','cozy','warmed')),deed:{do:['Give','Put on'],to:'man'}},finish:(o,p,{man})=>{man.mods=['living','happy']}},
-    {says:'Take him to the station!',jp:'駅まで つれていこう！',needs:'heat',hint:'とちゅうに 大きな たき火が！ 火を どうする？ それとも 雪だるまを どうする？',thanks:'He didn’t melt!',towards:'water cooling',keep:['man'],
+    {says:'Take the snowman to the station!',jp:'雪だるまを 駅まで つれていこう！',needs:'heat',hint:'とちゅうに 大きな たき火が！ 火を どうする？ それとも 雪だるまを どうする？',thanks:'He didn’t melt!',towards:'water cooling',keep:['man'],
      goal:{when:({man})=>(man.mount?man.mount.x:man.x)<720&&!has(man,'melted')},finish:(o,p,{man})=>{man.leader=null;man.mount=null;man.x=420;man.y=groundAt(420)}},
-    {says:'He looks sad. Is he lonely?',jp:'さびしそう。ひとりだから かな？',needs:'sad',hint:'だれと いっしょなら うれしい？ 雪で 作っても いいよ。',keep:['man'],towards:'companion song',
+    {says:'Help the lonely snowman feel better!',jp:'さびしい 雪だるまを 元気にして！',needs:'sad',hint:'だれと いっしょなら うれしい？ 雪で 作っても いいよ。',keep:['man'],towards:'companion song',
      goal:{when:({man},o,state)=>['happy','brave','friendly'].some(m=>has(man,m)&&o.notes.sad)||nearTo(state,man.x,330,(a,t)=>t.has('companion')||a.name==='penguin'||t.has('alive')&&any(t,'friendly','cute','lovely')||a.name==='snow')},
      enter:(o,{man})=>{o.notes.sad=1;man.mods=['living','sad'];o.notes.at=1}}
    ],finish:(o,p,{man})=>{man.offstage=true}},
@@ -28,18 +28,18 @@ level('slopes',{name:'Cloudberry Slopes',jp:'クラウドベリーの雪山',sta
    steps:[
     {says:'She is cold and sad. Help her!',jp:'寒くて 悲しそう。元気づけて！',needs:'chill',hint:'高くて とどかないね。何を とどける？ 音楽なら とどくかな？',thanks:'I feel better! Thank you!',towards:'warming cozy song media',
      goal:{when:({skier},o,state)=>!has(skier,'sad')||['warm','hot','happy','brave','strong'].some(m=>has(skier,m))||nearTo(state,skier.x,420,(a,t)=>any(t,'media','instrument','party'))||[...state].some(([a,t])=>a!==player&&loose(a)&&Math.abs(a.x-skier.x)<190&&a.y<380&&(cosyUp(a,t)||any(t,'edible','drink','song','friendly'))),deed:{do:'Play music',radius:1200}},finish:(o,p,{skier})=>{skier.mods=['warm']}},
-    {says:'The motor is ice!',jp:'モーターが こおっている！',needs:'ice',hint:'氷を とかすには、何が いるかな？',thanks:'The ice is gone!',towards:'flame warming sunlight',
+    {says:'Thaw the frozen motor!',jp:'こおった モーターを とかして！',needs:'ice',hint:'氷を とかすには、何が いるかな？',thanks:'The ice is gone!',towards:'flame warming sunlight',
      goal:{when:({motor})=>!has(motor,'frozen')||['hot','warm','new','fixed'].some(m=>has(motor,m))},finish:(o,p,{motor})=>{motor.mods=['big']}},
-    {says:'It needs power!',jp:'動かす 力が いる！',needs:'no',hint:'電気？ それとも だれかに 回してもらう？',thanks:'It’s moving!',towards:'charges shock strong',
+    {says:'Power the motor!',jp:'モーターに 動く力を あげよう！',needs:'no',hint:'電気？ それとも だれかに 回してもらう？',thanks:'It’s moving!',towards:'charges shock strong',
      goal:{when:({motor},o,state)=>['electric','strong','magic','fast'].some(m=>has(motor,m))||nearTo(state,motor.x,250,(a,t)=>any(t,'charges','shock','electric')||t.has('strong')&&t.has('alive')),test:()=>has(player,'strong')||has(player,'electric')||!!gear.hand&&any(facts(gear.hand),'charges','shock'),near:[],radius:260}},
-    {says:'Too fast! She wants to jump!',jp:'速すぎる！ 飛びおりたいって！',needs:'speed',hint:'そのまま 落ちたら いたいよ。下に 何が あれば いい？ 背中には？',towards:'bouncy restful soft lift',
+    {says:'Help the skier land safely!',jp:'スキーの子が 安全に おりられるようにして！',needs:'speed',hint:'そのまま 落ちたら いたいよ。下に 何が あれば いい？ 背中には？',towards:'bouncy restful soft lift',
      goal:{when:({skier})=>!!skier.landed?.soft||['slow','light','flying'].some(m=>has(skier,m))||skier.kit&&Object.values(skier.kit).some(a=>a&&any(facts(a),'lift','wings'))||!skier.perch&&!skier.drop&&skier.grounded}}
    ],finish:(o,p,{skier})=>{skier.perch=null;skier.x=1700;skier.y=groundAt(1700);skier.mods=['happy']}},
   {id:'frozen-lunch',who:'polar bear',x:1990,room:30,says:'My lunch is ice! I can’t eat it!',jp:'お昼ごはんが カチカチだ！ 食べられない！',thanks:'Yum! It’s hot!',needs:'hungry',hint:'こおった魚を 食べられるように するには？',towards:'flame cooks warming',
    prop:{name:'fish',x:2090,mods:['frozen','big']},goal:{prop:p=>!has(p,'frozen')||['cooked','hot','warm','delicious','fresh'].some(m=>has(p,m)),near:[],test:a=>a!==player&&facts(a).has('seafood')&&!has(a,'frozen')&&!facts(a).has('alive'),radius:230,height:visible},finish:(o,p)=>{p.mods=['cooked','big']}},
-  {id:'hug-yeti',who:'yeti',x:2860,room:30,says:'Everybody runs away from me!',jp:'みんな ぼくから にげちゃう！',thanks:'A hug! I’m so happy!',needs:'friend',hint:'こわがらないのは だれ？ それとも、こわくない 見た目に する？',
+  {id:'hug-yeti',who:'yeti',x:2860,room:30,says:'Help me look friendly!',jp:'みんなが にげちゃう！ やさしそうな 姿にして！',thanks:'A hug! I’m so happy!',needs:'friend',hint:'こわがらないのは だれ？ それとも、こわくない 見た目に する？',
    goal:{selfAny:['cute','friendly','funny','tiny','happy','kind','pretty','beautiful'],near:[],test:a=>a!==player&&loose(a)&&facts(a).has('alive')&&(any(facts(a),'brave','friendly','hero','kind','companion')||any(facts(a),'strong')&&!facts(a).has('villain')),radius:260,height:visible,deed:{do:['Pet','Put on','Give'],to:'me'}}},
-  {id:'snow-targets',who:'hockey player',x:840,room:29,says:'Hit the targets five times!',jp:'まとに ５回 当てよう！',thanks:'Great shot! You’re so good!',needs:'sport',hint:'雪山で 投げるものと いえば？ まとは 動くよ！',within:50,
+  {id:'snow-targets',who:'hockey player',x:840,room:29,says:'Throw at the targets. Get five hits!',jp:'まとを ねらって 投げよう！ 合わせて ５回 当てて！',thanks:'Great shot! You’re so good!',needs:'sport',hint:'雪山で 投げるものと いえば？ まとは 動くよ！',within:50,
    cast:{a:{name:'bucket',x:960,y:440,mods:['red','big'],target:true,path:{kind:'slide',range:70,speed:1.2}},b:{name:'bucket',x:560,y:470,mods:['yellow','big'],target:true,path:{kind:'bob',range:60,speed:1.5}}},
    goal:{deed:{do:'Throw',to:['a','b'],radius:3000},count:5}},
   {id:'fast-husky',who:'tennis player',x:1560,room:30,says:'My dog is too fast! Stop!',jp:'うちの犬、速すぎる！ 止まって！',thanks:'Good dog! Slow down!',needs:'speed',hint:'走って 追いつくのは むずかしい。犬を ゆっくりに するには？ 好きなものは？',
@@ -51,7 +51,7 @@ level('slopes',{name:'Cloudberry Slopes',jp:'クラウドベリーの雪山',sta
    goal:{self:'warmed',selfAny:['warm','hot'],near:[],test:a=>a!==player&&cosyUp(a,facts(a)),radius:250,height:visible}},
   {id:'slide-seal',who:'seal',x:560,room:30,says:'I want to slide! I can’t!',jp:'すべりたいのに、すべれない！',thanks:'Whee! It’s fast!',needs:'speed',hint:'ツルツルに するには？ のって すべるものも あるよ。',towards:'slippery rolls',
    goal:{selfAny:['slippery','fast','wet','round'],near:[],test:a=>a!==player&&(facts(a).has('slippery')||['sled','snowboard','ski','slide','skateboard','water','oil','cardboard box','surfboard'].includes(a.name)),radius:240,height:visible}},
-  {id:'skate-music',who:'figure skater',x:1280,room:30,says:'I can skate, but it’s too quiet!',jp:'すべれるけど、静かすぎるわ！',thanks:'What a beautiful song!',needs:'music',hint:'おどるときに ほしいものは？ 見てくれる人も いいね。',towards:'song media',
+  {id:'skate-music',who:'figure skater',x:1280,room:30,says:'Bring music to the ice!',jp:'スケートを しながら 音楽を 聞きたい！',thanks:'What a beautiful song!',needs:'music',hint:'おどるときに ほしいものは？ 見てくれる人も いいね。',towards:'song media',
    goal:{self:'dancing',near:[],any:['media','song','instrument'],test:a=>a!==player,radius:280,height:visible,deed:{do:'Play music',radius:500}},finish:o=>{o.mods=['dancing']}}
  ],
  scenery:{

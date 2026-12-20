@@ -90,10 +90,11 @@ function drawTip(){
  const want=near||(away?tracked:null)
  const coach=want?.coach
  const feedback=coach&&coach.step===want.step&&coach.until>clock?coach.text:''
- const asks=want?(away?'away':'near')+want.id+(want.step||0)+feedback+(tiredTip?.o===want&&tiredTip.until>clock?tiredTip.word:''):''
+ const start=want&&askGame(want)
+ const asks=want?(away?'away':'near')+(start?'start':'')+want.id+(want.step||0)+feedback+(tiredTip?.o===want&&tiredTip.until>clock?tiredTip.word:''):''
  if(want!==tip.o||want&&asks!==tip.asks){
   if(tip.o&&!tip.gone)tip.gone=clock // the old one goes down first
-  if(!tip.o||clock-tip.gone>.2){tip.o=want;tip.gone=0;tip.from=clock+.35;tip.asks=asks;tip.lines=want?wrapJapanese(asks.endsWith(tiredTip?.word)&&tiredTip.o===want?'「'+spell(tiredTip.word)+'」は、もう '+wearsOutAfter+'回 つかったね。ほかに どんなことばが あるかな？':feedback||(away?want.jp:nowOf(want).hint),21,540):[]}
+  if(!tip.o||clock-tip.gone>.2){tip.o=want;tip.gone=0;tip.from=clock+.35;tip.asks=asks;tip.lines=want?wrapJapanese(asks.endsWith(tiredTip?.word)&&tiredTip.o===want?'「'+spell(tiredTip.word)+'」は、もう '+wearsOutAfter+'回 つかったね。ほかに どんなことばが あるかな？':feedback||(away?want.jp:start?'話しかけて「Start」を おそう！ 制限時間は '+nowOf(want).within+'秒だよ。':nowOf(want).hint),21,540):[]}
  }else if(tip.gone)tip.gone=0
  const o=tip.o;if(!o||clock<tip.from)return
  const u=Math.min(1,(clock-tip.from)/.42),out=tip.gone?clamp((clock-tip.gone)/.18,0,1):0
@@ -107,7 +108,11 @@ function drawTip(){
   line([-268,-34,-266,36],2,'#f2a59a')
   part(-304,0,0,()=>{star(0,0,31,'#d9cfc0');if(!away)label('?',1,11,29,hudInk)})
   part(-206,-46,-.05,()=>{path([-52,-15,50,-16,54,13,-50,14],'#ffc62e',4);label(away?'いま':'ヒント',0,7,20,hudInk)})
-   tip.lines.forEach((text,i)=>{c.textAlign='left';c.font='900 21px Trebuchet MS,sans-serif';c.fillStyle=hudInk;c.fillText(text,-250,(tip.lines.length>1?-3:9)+i*26,574)})
+   const spacing=Math.min(26,66/tip.lines.length)
+   tip.lines.forEach((text,i)=>{
+    c.textAlign='left';c.font='900 '+Math.min(21,spacing-2)+'px Trebuchet MS,sans-serif'
+    c.fillStyle=hudInk;c.fillText(text,-250,8+(i-(tip.lines.length-1)/2)*spacing,574)
+   })
   const score=tally(o),steps=stepsOf(o)
   if(score&&!steps&&score[1]<=8)for(let i=0;i<score[1];i++)star(322-(score[1]-1-i)*(score[1]>5?30:40),-38,score[1]>5?13:17,i<score[0]?gold:'#d9cfc0')
   else if(score)label(score.join(' / '),300,-28,24)

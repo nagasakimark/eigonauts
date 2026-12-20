@@ -105,3 +105,9 @@ A level is two files in `game/levels`: the plan (`arcade.js`) and the pictures (
 - `node tests/run.cjs missions` takes a few seconds and tries every piece.
 - `node tests/run.cjs` also rejects a mission that names an unknown word, verb, picture or cast member, or has English in a hint.
 - `node tests/missions.cjs` plays a whole mission in Chrome with the mouse.
+
+## Student-facing requests
+
+Review the active step, including its actual target, placement radius, item state, counts and whether repeated nouns count. Distinguish showing an item from giving, wearing, using or throwing it. Use short English requests and matching Japanese. Keep the choice of solution open where several approaches work. Timed tasks show the Start action and time limit before play, then the normal hint.
+
+The focused request moves above or beside the player and stays opaque. Keep the tail aimed at the speaker. Run node tests/mission-text.cjs to check English and Japanese text, opacity, wrapping, viewport edges and timed hints in Chrome. Run node tests/star-layout.cjs for the star menu and node tests/run.cjs levels to exercise the individual locations.

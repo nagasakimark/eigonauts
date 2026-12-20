@@ -73,7 +73,40 @@ function hud(){
 function localBalloon(){return objects.some(o=>here(o)&&o.name==='balloon'&&o.x===609&&!has(o,'heavy'))}
 // How wide what somebody asks has to be drawn. A long line gets a longer bubble.
 const speechWide=new Map()
-function speechHalf(en,jp){const key=en+jp;if(!speechWide.has(key)){c.font='900 23px Trebuchet MS,sans-serif';const a=c.measureText(en).width;c.font='900 18px Trebuchet MS,sans-serif';speechWide.set(key,Math.max(184,Math.ceil(Math.max(a,c.measureText(jp).width)/2)+22))}return speechWide.get(key)}
+function speechHalf(en,jp){const key=en+'\n'+jp;if(!speechWide.has(key)){c.font='900 23px Trebuchet MS,sans-serif';const a=c.measureText(en).width;c.font='900 18px Trebuchet MS,sans-serif';speechWide.set(key,Math.max(184,Math.ceil(Math.max(a,c.measureText(jp).width)/2)+22))}return speechWide.get(key)}
+// Keep speech clear of both faces, the top toolbar and the hint ribbon.
+// Coordinates are world units, including the camera offset in tall rooms.
+function requestBox(o,en,jp){
+ const zoom=lens(),left=cam+14,right=cam+viewWidth()-14
+ const half=Math.min(speechHalf(en,jp),(right-left)/2)
+ const ceiling=camY+114/zoom+42,bottom=camY+560/zoom-56
+ const lift=gear.ride?seatHeight(gear.ride):0
+ const head=topOf(player)-lift-18*size(player)
+ const reach=Math.max(55*size(player),widthOf(player)*size(player))+18
+ let x=clamp(o.x,left+half,right-half)
+ let y=clamp(topOf(o)-84,ceiling,bottom)
+ if(Math.abs(player.x-x)<half+reach&&y+56>head&&y-42<player.y-lift){
+  if(head-56>=ceiling)y=head-56
+  else{
+   // At the top of a ledge, use the open side of the screen.
+   const side=player.x<(left+right)/2?1:-1
+   x=clamp(player.x+side*(reach+half),left+half,right-half)
+   if(Math.abs(x-player.x)<half+reach&&player.y-lift+64<=bottom)y=player.y-lift+64
+  }
+ }
+ return {x,y,half}
+}
+function drawRequest(o){
+ const en=o.done?o.thanks:o.msg,jp=o.done?'★':o.jp
+ const {x,y,half}=requestBox(o,en,jp),tail=clamp(o.x-x,24-half,half-24)
+ c.save();c.globalAlpha=1
+ box(x-half,y-42,half*2,82,cream,20,3)
+ const sign=y>topOf(o)?-1:1
+ const point=clamp(o.x-x,tail-18,tail+18)
+ path([x+tail-12,y+37*sign,x+point,y+55*sign,x+tail+14,y+37*sign],cream,0)
+ line([x+tail-12,y+40*sign,x+point,y+55*sign,x+tail+14,y+40*sign])
+ label(en,x,y-4,23);label(jp,x,y+23,18,'#74503c');c.restore()
+}
 // The cut edge moves with the architecture. The lower band leaves quiet space for the hint.
 function drawFoundation(){
  if(lens()===1)return
@@ -284,14 +317,7 @@ function render(){
  else if(!o.mood)moodBubble(nowOf(o).needs,o.x-4,y+34,.96)
  }
  if(focusNPC&&!reward&&!focusNPC.mood&&!(requestTimes[focusNPC.id]&&requestProgress(focusNPC.id))){
- let o=focusNPC,half=speechHalf(o.done?o.thanks:o.msg,o.done?'':o.jp),x=clamp(o.x,cam+half+11,cam+viewWidth()-half-11),y=Math.max(camY+145,marker(o)-31)
- // See-through while it would hide the player.
- const cover=Math.abs(player.x-x)<235&&player.y-75<y+75&&player.y>y-60
- c.save();if(cover)c.globalAlpha=.3
- box(x-half,y-42,half*2,82,cream,20,3)
- path([x-12,y+38,x,y+55,x+14,y+38],cream,0);line([x-12,y+40,x,y+55,x+14,y+40])
- const phrase=o.done?o.thanks:o.msg
- label(phrase,x,y-4,23);label(o.done?'★':o.jp,x,y+23,18,'#74503c');c.restore()
+ drawRequest(focusNPC)
  }
  for(let p of particles)star(p.x,p.y,p.life*13+2)
  c.restore()

@@ -16,7 +16,7 @@ level('caverns',{name:'Glowcap Caverns',jp:'ひかりキノコの洞くつ',star
    steps:[
     {says:'I can’t read my map! It’s too dark!',jp:'地図が 読めない！ 暗すぎる！',needs:'dark',hint:'暗いところで 本を読むとき、何が いる？',thanks:'I see! The treasure is over there!',towards:'glow flame',
      goal:{self:'lit',selfAny:['glowing','shiny'],near:[],test:a=>a!==player&&bright(a,facts(a)),radius:290,height:visible}},
-    {says:'Shh! A troll is sleeping there!',jp:'しーっ！ トロルが ねむっている！',needs:'sleepy',hint:'道を ふさいでいるね。そっと 通る？ 飛びこえる？ それとも、どいてもらう？',thanks:'We did it! Look, a chest!',towards:'lift edible wings',
+    {says:'Get past the sleeping troll!',jp:'ねている トロルの 先へ 進もう！',needs:'sleepy',hint:'道を ふさいでいるね。そっと 通る？ 飛びこえる？ それとも、どいてもらう？',thanks:'We did it! Look, a chest!',towards:'lift edible wings',
      goal:{when:({troll},o,state)=>player.x>3070||!objects.includes(troll)||['small','tiny','happy','kind','hungry','awake','dancing','flying','light'].some(m=>has(troll,m))||nearTo(state,troll.x,260,(a,t)=>a!==troll&&(any(t,'edible','alarm')||a.name==='rooster'))},
      finish:(o,p,{troll})=>{troll.mods=['happy','friendly'];troll.lets=()=>true;troll.blocks=null}},
     {says:'The chest is locked! Open it!',jp:'宝箱に かぎが かかっている！',needs:'no',hint:'かぎが なくても、あける方法は いろいろ。力で？ 道具で？',thanks:'A crown and gold!',towards:'unlocks smashes strong',
@@ -29,11 +29,11 @@ level('caverns',{name:'Glowcap Caverns',jp:'ひかりキノコの洞くつ',star
    steps:[
     {says:'Can you hear me? Make a loud sound!',jp:'聞こえますか？ 大きな音を 出して！',needs:'noise',hint:'遠くまで 聞こえる音は？ 楽器でも、声でも、道具でも いいよ。',thanks:'It can hear us! Oh? The rocks…!',towards:'loud instrument alarm',
      goal:{selfAny:['loud','singing'],near:[],test:a=>a!==player&&!a.part&&any(facts(a),'loud','alarm','instrument','song','media','rings'),radius:330,height:visible,deed:{do:'Play music',radius:900}}},
-    {says:'A big rock! We can’t go that way!',jp:'大きな岩だ！ 先に 進めない！',needs:'no',hint:'岩を こわす？ 動かす？ 小さくする？ あなを ほる？',thanks:'We can go now!',towards:'smashes strong digs',
+    {says:'Clear the big rock from the path!',jp:'大きな 岩が じゃま！ 道を あけよう！',needs:'no',hint:'岩を こわす？ 動かす？ 小さくする？ あなを ほる？',thanks:'We can go now!',towards:'smashes strong digs',
      enter:(o,{rock})=>show(rock,1640),goal:{when:({rock},o,state)=>!objects.includes(rock)||size(rock)<scales.giant||['tiny','small','light','broken','flying','open'].some(m=>has(rock,m))||Math.abs(rock.x-1640)>150||nearTo(state,1640,260,(a,t)=>a!==rock&&(t.has('digs')||t.has('strong')&&t.has('alive')))||player.x>1780},finish:(o,p,{rock})=>{rock.offstage=true}},
-    {says:'A baby mole! It’s scared in the dark.',jp:'モグラの 赤ちゃんだ！ 暗くて こわがっている。',needs:'scared',hint:'こわいとき、君は 何が あると 安心する？',thanks:'It isn’t scared now!',towards:'glow companion edible',keep:['baby'],
+    {says:'Help the baby mole feel safe!',jp:'暗いところで こわがる モグラの赤ちゃんを 安心させて！',needs:'scared',hint:'こわいとき、君は 何が あると 安心する？',thanks:'It isn’t scared now!',towards:'glow companion edible',keep:['baby'],
      goal:{when:({baby},o,state)=>['happy','brave','friendly','glowing'].some(m=>has(baby,m))||nearTo(state,baby.x,230,(a,t)=>a!==baby&&(bright(a,t)||any(t,'edible','companion','toy','song','restful'))),deed:{do:['Pet','Give','Feed'],to:'baby'}},finish:(o,p,{baby})=>{baby.mods=['tiny','happy'];baby.trust=true}},
-    {says:'Where is its mother? Bring it to her!',jp:'お母さんは どこ？ つれていこう！',needs:'friend',hint:'お母さんも さがしているみたい。坂の 下の方かな？ 声を かけてみよう。',keep:['baby','mother'],
+    {says:'Bring the baby mole to its mother!',jp:'モグラの 赤ちゃんを お母さんの そばまで つれていこう！',needs:'friend',hint:'お母さんも さがしているみたい。坂の 下の方かな？ 声を かけてみよう。',keep:['baby','mother'],
      goal:{when:({baby,mother})=>Math.abs(baby.x-mother.x)<190}}
    ],finish:(o,p,{baby,mother})=>{if(gear.hand===baby)detach('hand');baby.leader=null;baby.x=2970;baby.y=groundAt(2970);baby.mods=['tiny','happy'];mother.mods=['big','happy'];mother.x=3050;mother.y=groundAt(3050)}},
   {id:'cave-light',who:'lighthouse keeper',x:330,room:40,says:'It’s so dark here! I want a light!',jp:'ここは まっ暗だ！ 明かりが ほしい！',thanks:'That’s better! I like light!',needs:'dark',hint:'光るものを 思い出そう。電気？ 火？ 光る 生き物も いるよ。',towards:'glow flame',
@@ -42,7 +42,7 @@ level('caverns',{name:'Glowcap Caverns',jp:'ひかりキノコの洞くつ',star
    goal:{near:[],test:a=>a!==player&&(['map','compass','smartphone','cell phone','globe','string','rope','sign','police officer','telephone','telescope','binoculars','dog','flashlight','yarn'].includes(a.name)||facts(a).has('readable')),radius:270,height:visible}},
   {id:'cross-lake',who:'viking',x:1480,room:40,says:'I want to go on the water!',jp:'水の上を 行きたいぞ！',thanks:'Ho, ho! I’m a sailor!',needs:'wet',hint:'水に うくものを 思い出そう。泳げる 動物でも いいね。',towards:'crossing',
    goal:{selfAny:['flying'],near:[],test:a=>a!==player&&facts(a).has('crossing')&&!['table','elephant'].includes(a.name)||a.name==='submarine',radius:280,height:visible}},
-  {id:'crystal-shot',who:'archer',x:1790,room:40,says:'Hit the crystals three times!',jp:'クリスタルに ３回 当てよう！',thanks:'Ding, ding, ding! Beautiful!',needs:'sport',hint:'当たると 音が 鳴るよ。何を 投げる？',within:50,
+  {id:'crystal-shot',who:'archer',x:1790,room:40,says:'Throw at the crystals. Get three hits!',jp:'クリスタルを ねらって 投げよう！ 合わせて ３回 当てて！',thanks:'Ding, ding, ding! Beautiful!',needs:'sport',hint:'当たると 音が 鳴るよ。何を 投げる？',within:50,
    cast:{a:{name:'gem',x:1640,y:330,mods:['giant','blue'],target:true,path:{kind:'float',range:60,speed:1}},b:{name:'gem',x:1980,y:310,mods:['giant','pink'],target:true,path:{kind:'float',range:60,speed:1.4}}},
    goal:{deed:{do:'Throw',to:['a','b'],radius:3000},count:3}},
   {id:'under-ground',who:'druid',x:850,room:41,says:'I’m cooking. What grows under the ground?',jp:'料理中だよ。土の中で 育つものは 何？',thanks:'Mmm! My soup is ready!',needs:'hungry',hint:'土の中で 育つ 野菜を 知ってる？ 引っぱると 出てくるよ。',towards:'root',
@@ -51,7 +51,7 @@ level('caverns',{name:'Glowcap Caverns',jp:'ひかりキノコの洞くつ',star
    goal:{near:[],test:a=>a!==player&&(facts(a).has('gold')||a.name==='treasure'),radius:270,height:visible}},
   {id:'scary-sound',who:'lion tamer',x:2680,room:41,says:'What’s that sound? I’m scared!',jp:'あの音は 何？ こわいよ！',thanks:'Ha ha! It was only water!',needs:'scared',hint:'こわいとき、だれが いると 心強い？ 何を 持っていると 安心？',towards:'companion friendly fights',
    goal:{selfAny:['brave','strong','happy'],near:[],test:a=>a!==player&&!a.part&&(any(facts(a),'companion','friendly','hero','brave','fights','song','hiding')||bright(a,facts(a))),radius:260,height:visible}},
-  {id:'lost-ring',who:'bride',x:3250,room:41,says:'My ring is in the water! Who can get it?',jp:'指輪が 水の中に！ だれか とれる？',thanks:'My ring! Thank you so much!',needs:'sad',hint:'水の中の ものを とるには？ もぐる？ つる？ くっつける？',towards:'fishing catches magnetic',
+  {id:'lost-ring',who:'bride',x:3250,room:41,says:'Help me get my ring out of the water!',jp:'水の中の 指輪を とるものが ほしい！',thanks:'My ring! Thank you so much!',needs:'sad',hint:'水の中の ものを とるには？ もぐる？ つる？ くっつける？',towards:'fishing catches magnetic',
    goal:{near:[],test:a=>a!==player&&(any(facts(a),'fishing','catches','magnetic','scoops')||a.name==='ring'),radius:280,height:visible}}
  ],
  scenery:{
