@@ -156,41 +156,68 @@ function settings(){
   note.textContent='地図にもどると、作ったものは消えます。★とバッジは のこります。'
   const tiles=el('section','tiles')
   const tile=(icon,en,jp,fn,cls='',on)=>{const b=el('button','tile '+cls,iconSVG(icon,on)+words(en,jp));b.onclick=fn;tiles.append(b);return b}
-  if(fullscreenOK()){
+  const full=fullscreenOK()?tile('full','Full screen','全画面に する',()=>{toggleFullscreen();soundscape.cue('success')}):null
+  settings.refresh=()=>{
+   if(!full||page!=='home'||dialog.className!=='settings')return
    const on=isFullscreen()
-   tile('full',on?'Exit full screen':'Full screen',on?'全画面を やめる':'全画面に する',()=>{toggleFullscreen();soundscape.cue('success')},on?'on':'',on).setAttribute('aria-pressed',on)
+   full.classList.toggle('on',on)
+   full.setAttribute('aria-pressed',on)
+   full.innerHTML=iconSVG('full',on)+words(on?'Exit full screen':'Full screen',on?'全画面を やめる':'全画面に する')
   }
+  settings.refresh()
   tile('help','How to play','遊び方',()=>{dialog.close();help()})
   const stars=friends.filter(o=>o.star).length,open=(discovered.size>=5)+(stars>=3)
   tile('prize','Rewards','ごほうび',prizes).append(el('span','pill',open+' / 2'))
   list.append(tiles)
   // Sound: one meter for each kind of sound, right here.
-  const sound=el('section','panel sound'),quiet=Object.values(soundscape.levels).every(v=>v===0)
+  const sound=el('section','panel sound'),meters=[]
   const head=el('header',null,'<strong>Sound</strong><small>音の大きさ</small>')
-  const mute=el('button','mute'+(quiet?' on':''),iconSVG('mute',quiet)+words(quiet?'Restore sound':'Mute all',quiet?'音を もどす':'すべて 消音'))
-  mute.onclick=()=>{if(quiet){for(const [k,v] of Object.entries(soundscape.defaults))soundscape.volume(k,v);soundscape.cue('success')}else for(const k in soundscape.levels)soundscape.volume(k,0);home();list.querySelector('.mute')?.focus()}
+  const mute=el('button','mute')
+  const quiet=()=>Object.values(soundscape.levels).every(v=>v===0)
+  function refreshSound(){
+   const off=quiet()
+   if(!mute.firstChild||off!==mute.classList.contains('on')){
+    mute.classList.toggle('on',off)
+    mute.innerHTML=iconSVG('mute',off)+words(off?'Restore sound':'Mute all',off?'音を もどす':'すべて 消音')
+   }
+   for(const update of meters)update()
+  }
+  mute.onclick=()=>{
+   const restore=quiet()
+   for(const [k,v] of Object.entries(soundscape.defaults))soundscape.volume(k,restore?v:0)
+   if(restore)soundscape.cue('success')
+   refreshSound()
+  }
   head.append(mute);sound.append(head)
   for(const [k,en,jp] of [['effects','Effects','効果音'],['voices','Voices','声'],['music','Music','音楽']]){
-   const level=soundscape.levels[k],line=el('div','meter')
+   const line=el('div','meter'),label=el('span','level')
    line.append(el('span','name',iconSVG(k)+words(en,jp)))
-   const steps=el('span','steps')
-   for(const n of [0,25,50,75,100]){
-    const b=el('button','step'+(n===0?' zero':'')+(n&&level>=n?' lit':'')+(level===n||n===0&&!level?' now':''),n?'<i style="--h:'+(6+n*.22)+'px"></i>':iconSVG('mute',true))
+   const steps=el('span','steps'),values=[0,25,50,75,100]
+   for(const n of values){
+    const b=el('button','step'+(n===0?' zero':''),n?'<i style="--h:'+(6+n*.22)+'px"></i>':iconSVG('mute',true))
     b.setAttribute('aria-label',en+' '+n+'%')
     b.onclick=()=>{
      soundscape.volume(k,n)
      if(k==='voices')soundscape.chatter(player,true)
      if(k==='effects')soundscape.cue('success')
-     home();list.querySelector('[aria-label="'+en+' '+n+'%"]')?.focus()
+     refreshSound()
     }
     steps.append(b)
    }
-   line.append(steps,el('span','level',level+'%'));sound.append(line)
+   meters.push(()=>{
+    const level=soundscape.levels[k]
+    if(label.textContent===level+'%')return
+    label.textContent=level+'%'
+    values.forEach((n,i)=>{
+     const b=steps.children[i]
+     b.classList.toggle('lit',n>0&&level>=n)
+     b.classList.toggle('now',level===n)
+     b.setAttribute('aria-pressed',level===n)
+    })
+   })
+   line.append(steps,label);sound.append(line)
   }
-  const credit=el('small','music-credit')
-  credit.textContent="Music: 'Cotton Toys' by Soundroll on #Uppbeat https://uppbeat.io/c/soundroll/ · License code: IAXXRHSIITTIYWFM"
-  credit.style.cssText='display:block;font-size:12px;line-height:1.35;overflow-wrap:anywhere'
-  sound.append(credit)
+  refreshSound()
   list.append(sound)
   // For the teacher, kept apart at the bottom.
   const teacher=el('section','panel teacher','<header><strong>For teachers</strong><small>先生へ</small></header>'),row=el('div','row3')
@@ -209,7 +236,13 @@ function settings(){
    const on=ready&&styleChoice[key]
    const b=el('button','prize'+(ready?'':' locked')+(on?' on':''),iconSVG(ready?key:'lock')+words(en,jp)+'<span class="pill">'+(ready?on?'ON':'OFF':need)+'</span>')
    b.setAttribute('aria-pressed',on);if(!ready)b.setAttribute('aria-disabled','true')
-   b.onclick=()=>{if(ready){changeStyle(key);soundscape.cue('success');prizes();list.querySelectorAll('.prize')[key==='scarf'?0:1]?.focus()}}
+   b.onclick=()=>{
+    if(!ready)return
+    changeStyle(key);soundscape.cue('success')
+    b.classList.toggle('on',styleChoice[key])
+    b.setAttribute('aria-pressed',styleChoice[key])
+    b.querySelector('.pill').textContent=styleChoice[key]?'ON':'OFF'
+   }
    grid.append(b)
   }
   list.append(grid);back()
@@ -230,8 +263,6 @@ function settings(){
   }).classList.add('danger')
   list.firstChild.focus()
  }
- // Full screen can also change with the keyboard or the browser; the tile follows it.
- settings.refresh=()=>{if(dialog.open&&dialog.className==='settings'&&page==='home'){const f=document.activeElement?.classList?.contains('tile');home();if(f)list.querySelector('.tile')?.focus()}}
  home();dialog.showModal();dialog.scrollTop=0
 }
 if(typeof document!=='undefined'&&document.addEventListener){for(const e of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(e,()=>settings.refresh?.())}

@@ -33,3 +33,9 @@ The title sandbox starts with just the player. Its logo moves out of the way on 
 - Follow the classroom to the right. Music and Garden have paired exits to the classroom. Tap the wall keys to play notes and get three living actors dancing. On the roof, place plants beneath the cloud and tap it for rain. Growing two plants also works with existing water interactions. These activities save their own badges independently of the six friend quests.
 - To add a room, register a paired link, bounds, platforms, artwork and optional activity. Keep existing room numbers stable, because saves remember the last room. The meadow is reserved as room 2.
 - Run node tests/campus.cjs with Playwright and Chrome to check rendered colour coverage, original colour restoration, hovering, taps, school activities and save restoration. Pass the deployed URL as the first argument for a live check.
+
+## Music credit
+
+Music: 'Cotton Toys' by Soundroll on #Uppbeat https://uppbeat.io/c/soundroll/
+
+License code: IAXXRHSIITTIYWFM
