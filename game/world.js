@@ -136,6 +136,7 @@ function update(dt){
  if(scene==='school')answerAttempts(state)
  for(const [o,tags] of state)o.dance=tags.has("dancing")||o.done&&goalOf(o)?.self==="dancing"
  if(inLesson())lessonUpdate()
+ if(scene==='crossing')stepCrossing(dt)
  for(let o of friends.filter(o=>here(o)||o.met&&stepAway(o))){
  if(o.done)continue
  if(!o.met&&closeTo(o,player,170)&&!route&&dest==null&&!focusNPC){

@@ -1,11 +1,23 @@
 // Pose layers share the same ground anchor as the existing drawing rigs.
 function actionPose(o,t){
+ if(o.motion&&!equipped(o)&&!o.owner&&o!==drag?.o){
+  const {at,gesture,side}=o.motion,u=(clock-at)/useTimes[gesture]
+  if(u>=0&&u<1){
+   const wave=Math.sin(Math.PI*u),scrub=gesture==='scrub'?Math.sin(6*Math.PI*u):0
+   c.translate(side*wave*(14+scrub*10),-wave*(gesture==='focus'?55:20))
+   c.rotate(side*wave*(gesture==='pour'?.92:.21+scrub*.34))
+  }
+ }
  const poke=o.poked!=null?(clock-o.poked)/.45:2 // a squash when it is pressed
  if(poke>=0&&poke<1){const q=Math.sin(poke*9.4)*(1-poke)*.2;c.scale(1+q,1-q)}
  if(o.fall){const u=Math.min(1,o.fall.time/o.fall.full);c.rotate((o.dir||1)*o.fall.way*1.5*u*u)}
  if(o.spin)c.translate(0,-rigHeight(o)/2),c.rotate(o.spin*(o.dir||1)),c.translate(0,rigHeight(o)/2)
  if(o.jolt){const u=o.jolt/.4;c.translate(7*Math.sin(t*55)*u,0);c.rotate((o.dir||1)*(o.joltWay||1)*.16*u)}
  if(o.ko&&!o.ko.ran)c.rotate(.22*Math.sin(t*12))
+ if(o.intent?.kind==='gather'&&!o.walk){
+  const sniff=Math.sin(t*13)
+  c.rotate(.065+.03*sniff);c.scale(1+.028*sniff,1-.04*sniff)
+ }
  if(o.chew>0){
   const bite=Math.sin(o.chew*23)
   c.translate(0,-3);c.scale(1+.04*bite,1-.04*bite)

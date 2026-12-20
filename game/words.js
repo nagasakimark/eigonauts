@@ -1,6 +1,6 @@
 const colors={red:'#ff544a',blue:'#549dff',pink:'#ff92c4',green:'#88ce4b',yellow:'#ffd63c',purple:'#ad86ef',orange:'#ff953c',white:'#fffdf2',black:'#49516a',brown:'#a9683f',gray:'#a9adb8',gold:'#f4b92c',silver:'#cfd9e2',colorful:'#ffffff',lightblue:'#93daf7',yellowgreen:'#b9de3a'}
 const has=(o,a)=>o.mods.includes(a)
-const scales={tiny:.4,small:.6,big:1.5,huge:1.88,giant:2.2}
+const scales={microscopic:.21,tiny:.34,small:.6,big:1.5,huge:1.88,giant:2.2,gigantic:2.55,humongous:2.95}
 // Shape words stretch the picture sideways and upward.
 const shapes={long:[1.55,.95],short:[1.04,.62],tall:[.95,1.45],round:[1.34,1.02],flat:[1.26,.36],thin:[.6,1.05],wide:[1.5,1],low:[1.12,.7]}
 const stretch=o=>shapes[o.mods.find(m=>shapes[m])]||[1,1]
@@ -11,7 +11,7 @@ const pace=o=>(has(o,'fast')?1.65:has(o,'slow')?.5:1)*(has(o,'sick')||has(o,'tir
 // English is the only lookup key. Nouns come from game/content. These are the adjectives.
 Object.assign(lexicon,{
  Colours:{red:'赤い',blue:'青い',pink:'ピンクの',green:'緑の',yellow:'黄色い',purple:'むらさきの',orange:'オレンジ色の',white:'白い',black:'黒い',brown:'茶色の',gray:'灰色の',gold:'金色の',silver:'銀色の',colorful:'カラフルな',lightblue:'水色の',yellowgreen:'黄緑の'},
- Size:{tiny:'とても小さい',huge:'とても大きい',big:'大きい',small:'小さい',giant:'巨大な'},
+ Size:{microscopic:'ごく小さい',tiny:'とても小さい',small:'小さい',big:'大きい',huge:'とても大きい',giant:'巨大な',gigantic:'ものすごく大きい',humongous:'とてつもなく大きい'},
  Shape:{long:'長い',short:'短い・背が低い',tall:'背が高い',round:'丸い',flat:'平らな・ぺちゃんこの',thin:'細い・うすい',wide:'はばの広い'},
  Age:{new:'新しい',old:'古い・年をとった',young:'若い'},
  Height:{high:'高いところの',low:'低い'},
@@ -22,7 +22,7 @@ Object.assign(lexicon,{
  Feelings:{happy:'うれしい',sad:'悲しい',angry:'おこった',tired:'つかれた',excited:'わくわくした',surprised:'おどろいた',nervous:'きんちょうした',sleepy:'ねむい',bored:'たいくつな',awake:'目がさめている',hungry:'おなかがすいた',full:'おなかがいっぱいの'},
  Cooking:{cooked:'料理した'},
  Volume:{quiet:'静かな',loud:'うるさい'},
- Weight:{heavy:'重い',light:'軽い'},
+ Weight:{weightless:'重さがない',featherlight:'羽のように軽い',light:'軽い',heavy:'重い',hefty:'ずっしり重い'},
  Needs:{thirsty:'のどがかわいた',sick:'具合が悪い',healthy:'元気な・健康な'},
  Pattern:{striped:'しまもようの',spotted:'水玉もようの'},
  Material:{wooden:'木でできた',metal:'金属でできた'},
@@ -104,7 +104,7 @@ function describe(o,words){
 }
 const adjectiveNames={repaired:'fixed',working:'fixed',repair:'fixed',fix:'fixed',grown:'growing',grow:'growing',sprouting:'growing',little:'small',large:'big',enormous:'giant',quick:'fast',grey:'gray',golden:'gold',colourful:'colorful',pretty:'beautiful',tasty:'delicious',yummy:'delicious',
  scared:'nervous',mad:'angry',clever:'smart',naughty:'bad',mischievous:'bad',elderly:'old',icy:'frozen',soaked:'wet',sing:'singing',dance:'dancing',fly:'flying',jump:'bouncy',jumping:'bouncy',bounce:'bouncy',bouncing:'bouncy',run:'fast',running:'fast',melting:'melted',melt:'melted',freeze:'frozen',burn:'burning',smile:'happy',cry:'sad',crying:'sad',mini:'tiny',muscle:'strong',noisy:'loud',silent:'quiet',bright:'shiny',colour:'colorful',color:'colorful',rainbow:'colorful',
- miniature:'tiny',teeny:'tiny',massive:'giant',gigantic:'giant',lightweight:'light',freezing:'cold',chilly:'cold',boiling:'hot',speedy:'fast',rapid:'fast',sluggish:'slow',winged:'flying',floating:'flying',hopping:'bouncy',springy:'bouncy',
+ miniature:'tiny',teeny:'tiny',massive:'giant',humungous:'humongous',minuscule:'microscopic',teenyweeny:'microscopic',jumbo:'giant',colossal:'humongous',lightweight:'light',ultralight:'featherlight',heavyweight:'hefty',freezing:'cold',chilly:'cold',boiling:'hot',speedy:'fast',rapid:'fast',sluggish:'slow',winged:'flying',floating:'flying',hopping:'bouncy',springy:'bouncy',
  musical:'singing',alive:'living',cheerful:'happy',glad:'happy',joyful:'happy',unhappy:'sad',upset:'sad',grumpy:'angry',cross:'angry',afraid:'nervous',frightened:'nervous',worried:'nervous',shocked:'surprised',sleeping:'sleepy',asleep:'sleepy',exhausted:'tired',
  helpful:'kind',nice:'kind',playful:'active',energetic:'active',silly:'funny',frightening:'scary',spooky:'scary',creepy:'scary',powerful:'strong',hidden:'invisible',muddy:'dirty',messy:'dirty',damp:'wet',dark:'black',ill:'sick',unwell:'sick',well:'healthy',fine:'healthy',better:'healthy',cured:'healthy',healed:'healthy',fit:'healthy',
  stripy:'striped',stripey:'striped',dotted:'spotted',spotty:'spotted',wood:'wooden',metallic:'metal',steel:'metal',glow:'glowing',gooey:'sticky',smooth:'slippery',skinny:'thin',narrow:'thin',fat:'round',gorgeous:'beautiful',lovely:'cute',adorable:'cute',superb:'great',excellent:'great',awesome:'amazing',magnificent:'fantastic'}

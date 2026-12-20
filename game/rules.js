@@ -1,7 +1,7 @@
 // Turns a word and its adjectives into facts. Everything else in the game reads facts, never names.
 const kindOf=o=>catalog[o.name].kind
 const effects={singing:['music'],dancing:['rhythm'],living:['alive'],flying:['airborne','portable'],
- small:['portable'],light:['portable'],tiny:['portable'],giant:['tall'],huge:['tall'],
+ microscopic:['portable','tiny'],weightless:['light','portable','airy'],featherlight:['light','portable','airy'],hefty:['heavy'],gigantic:['giant','tall'],humongous:['giant','tall'],small:['portable'],light:['portable'],tiny:['portable'],giant:['tall'],huge:['tall'],
  kind:['friendly'],gentle:['friendly'],funny:['friendly'],smart:['repair'],angry:['scary'],round:['rolls'],
  delicious:['edible','snack'],shiny:['glow'],burning:['glow','hazard'],high:['airborne'],fun:['friendly'],sunny:['sunlight'],rainy:['rain'],windy:['wind'],glowing:['glow'],electric:['glow','shock']}
 // A material word changes what a thing is made of, so a wooden car burns and a metal apple cannot be eaten.
@@ -69,7 +69,7 @@ function compiled(o){
  if(tags.has('hard'))tags.delete('burns')
  if(tags.has('broken')&&tags.has('rainy'))tags.add('rain')
  // Light enough for the wind to carry.
- if(catalog[o.name].kg<=1&&!tags.has('heavy')&&!tags.has('alive'))tags.add('airy')
+ if(mass(o)<=1&&!tags.has('heavy')&&!tags.has('alive'))tags.add('airy')
  if(tags.has('burning')&&!tags.has('alive'))tags.add('flame')
  // A big hunter frightens people. A cat or a spider does not.
  if(tags.has('predator')&&mass(o)>=30)tags.add('fierce')
@@ -97,7 +97,13 @@ const music=o=>facts(o).has('music')
 const material=o=>materials[madeNow(o)||catalog[o.name].made]
 function mass(o){
  const kg=catalog[o.name].kg
- return (has(o,'heavy')?Math.max(60,kg*8):has(o,'light')?Math.min(5,kg*.1):kg)*size(o)**3*(has(o,'soft')?.7:has(o,'hard')?1.4:1)*(has(o,'wet')?1.1:1)
+ // Volume sets mass. Below small, toy-like miniatures are also less dense.
+ // Apply weight words to the base material first so every size stays distinct.
+ const k=size(o),volume=k**3*Math.min(1,(k/.6)**5)
+ const base=has(o,'hefty')?Math.max(240,kg*24):has(o,'heavy')?Math.max(60,kg*8):
+  has(o,'weightless')?kg*.00001:has(o,'featherlight')?kg*.0005:
+  has(o,'light')?Math.min(5,kg*.1):kg
+ return base*volume*(has(o,'soft')?.7:has(o,'hard')?1.4:1)*(has(o,'wet')?1.1:1)
 }
 function capacity(o){
  const w=catalog[o.name]

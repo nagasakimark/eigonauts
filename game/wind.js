@@ -5,8 +5,8 @@
 const breeze={}
 function blowStrength(o){
  const t=facts(o)
- if(has(o,'heavy')||t.has('surface')&&mass(o)>2)return 0
- if(has(o,'light')||t.has('lift'))return 1
+ if(facts(o).has('heavy')||t.has('surface')&&mass(o)>2)return 0
+ if(facts(o).has('light')||t.has('lift'))return 1
  if(has(o,'wet'))return 0 // a wet thing is too heavy for the wind, unless it is light as well
  if(t.has('airy')&&mass(o)<2)return 1
  return mass(o)<1?.6:0

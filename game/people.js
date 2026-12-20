@@ -51,7 +51,21 @@ function handleOf(name){
 }
 // ---------- Using something: wind up, strike, recover. It is meant to be too much.
 //   slam  swing a tool from behind the head      throw  lean back on one leg and whip      reach  hop forward with both hands
-const useTimes={slam:.72,throw:.6,reach:.56}
+const useTimes={slam:.72,throw:.6,reach:.56,pour:.92,scrub:.9,focus:.78,tend:.72,strum:1.12}
+const gestures={Water:'pour',Wash:'scrub',Splash:'pour','Put out':'pour',Fill:'pour',Empty:'pour',Repair:'scrub',Brush:'scrub',Paint:'scrub','Sweep up':'scrub','Take a photo':'focus',Help:'tend',Pet:'tend',Feed:'tend',Give:'tend',Carry:'tend','Play music':'strum'}
+function actOut(d){
+ const gesture=gestures[d.do],actor=d.by,tool=d.item
+ if(!gesture||!actor?.mods||!d.on?.mods||!catalog[d.on.name])return
+ const dx=d.on.x-actor.x
+ if(Math.abs(dx)<235*size(actor)&&Math.abs(actor.y-d.on.y)<216&&!actor.mount){
+  if(Math.abs(dx)>8)actor.dir=Math.sign(dx)
+  if(actor.use?.kind!==gesture||usingNow(actor)==null)perform(actor,gesture)
+  actor.use.targetY=d.on.y-rigHeight(d.on)*size(d.on)*.52
+ }
+ if(tool?.mods&&catalog[tool.name]&&!tool.owner&&!equipped(tool)&&!facts(tool).has('alive')&&tool!==d.on&&Math.abs(tool.x-d.on.x)<220){
+  tool.motion={at:clock,gesture,side:tool.x>d.on.x?-1:1}
+ }
+}
 const usingNow=o=>{const u=o.use?(clock-o.use.at)/useTimes[o.use.kind]:2;return u>=0&&u<1?u:null}
 function perform(o,kind){o.use={at:clock,kind}}
 const strikeAt=kind=>useTimes[kind]*.5
@@ -121,6 +135,13 @@ function human(o,t,dance,layer){
   trunk=root*.45;head=-root*.5
   if(!astride&&!sitting){legs[1]=[keyed(strikeLegs,u),keyed([[0,0],[.36,.9],[.54,.2],[1,0]],u)];legs[-1]=[keyed([[0,0],[.34,.1],[.52,.72],[.8,.5],[1,0]],u),keyed([[0,0],[.5,.35],[1,0]],u)]}
  }
+ const gesture=u!=null&&['pour','scrub','focus','tend','strum'].includes(kind)&&!riding&&!sitting&&!air
+ const effort=gesture?Math.sin(Math.PI*u):0,stroke=gesture?Math.sin(u*6*Math.PI):0
+ if(gesture){
+  root=(kind==='focus'?.025:kind==='strum'?-.04:.145)*effort
+  trunk=.055*effort;head=(kind==='focus'?-.18:.09)*effort
+  hop=-effort*(kind==='scrub'?6+3*stroke:4)
+ }
  // ---------- What is held, in the space of the body
  const grip=item?handleOf(item.name):null,tags=item&&facts(item)
  const z=item?size(item)*(item.small??1)/(size(o)*(looks.size||1)):1,[ix,iy]=item?stretch(item):[1,1]
@@ -144,6 +165,12 @@ function human(o,t,dance,layer){
    if(air)hand=[8+deep*.3,-100,.1*Math.sin(t*9)]
    if(u!=null)hand=[keyed([[0,6+deep*.62],[.36,-4],[.5,22+deep*.5],[.76,20+deep*.5],[1,6+deep*.62]],u),keyed([[0,-40],[.36,-104],[.5,-54],[.76,-48],[1,-40]],u),keyed([[0,0],[.36,-.35],[.5,.35],[1,0]],u)]
   }
+  if(gesture){
+   const pose=kind==='pour'?[30,-77,1.03]:kind==='focus'?[27,-104,0]:
+    kind==='scrub'?[26+11*stroke,-58+8*stroke,.44+.33*stroke]:
+    kind==='strum'?[9,-71,-.4+.19*stroke]:[28,-64,-.1]
+   hand=hand.map((v,j)=>blend(v,pose[j],Math.min(1,effort*1.8)))
+  }
   if(item.toss)hand[1]-=item.toss
  }
  if(o.chew>0)for(const i of [-1,1])arms[i]=armTo(i*23,-78,18+i*4,-100+3*Math.sin(t*23),1)
@@ -157,6 +184,14 @@ function human(o,t,dance,layer){
  else if(astride)for(const i of [-1,1])arms[i]=[-1.15+i*.12+.1*(o.walk?Math.sin(t*9):0),-.35]
  else if(seated)for(const i of [-1,1])arms[i]=[-1.3+i*.1+(o.walk?.05*Math.sin(t*11):0),-.3]
  else if(how==='stand')for(const i of [-1,1])arms[i]=[i*.85+.08*Math.sin(t*2+i),-.25]
+ if(gesture&&!hand){
+  const targetY=o.use.targetY
+  const y=kind==='focus'?-102:kind==='strum'?-71:Number.isFinite(targetY)?clamp((targetY-o.y)/size(o),-102,-44):-64
+  for(const i of [-1,1]){
+   const x=kind==='strum'?12+28*i:33+7*i+stroke*(kind==='scrub'?11:0)
+   arms[i]=armTo(23*i,-78,blend(24*i,x,effort),blend(-35,y+stroke*(kind==='strum'?i*14:3),effort),1)
+  }
+ }
  if(o.inShower&&!hand&&!riding&&!dance&&!asleep&&!worn&&!u&&!o.ko){
   arms[1]=armTo(23,-78,39,-118,1);head+=.13;trunk+=.07
  }
@@ -189,12 +224,12 @@ function human(o,t,dance,layer){
   const [w,h]=stretch(o),scale=size(o)*(me?1:looks.size||1),dx=w*scale*(o.dir||1),dy=h*scale
   const onHill=hills[room]&&!o.on&&Math.abs(o.y-groundAt(o.x))<.1
   const grade=onHill?clamp((groundAt(o.x+12)-groundAt(o.x-12))/24,-.85,.85):0
-  const swing=stepping?Math.max(0,i*beat)**2:Math.max(0,-i*co)
-  const x=stepping?i*(13+9*swing):-i*s*23-2
+  const swing=gesture?0:stepping?Math.max(0,i*beat)**2:Math.max(0,-i*co)
+  const x=gesture?i*12:stepping?i*(13+9*swing):-i*s*23-2
   const tilt=Math.atan(grade*dx/dy)+swing*(stepping?-.27*i:.42)
   const ground=onHill?clamp((groundAt(o.x+x*dx)-o.y)/dy,-17,17):0
   // Work in foot space, undoing the torso lean. Connect hip to ankle.
-  const y=ground-(stepping?12:15)*swing,hip=i*(stepping?11:4)
+  const y=ground-(stepping?12:15)*swing,hip=i*(stepping||gesture?11:4)
   c.save();c.rotate(-root);c.translate(0,hop)
   const hx=hip*Math.cos(root)+44*Math.sin(root),hy=hip*Math.sin(root)-44*Math.cos(root)-hop
   const ax=x+20*Math.sin(tilt),ay=y-20*Math.cos(tilt)
@@ -205,7 +240,7 @@ function human(o,t,dance,layer){
  // ---------- Drawing, from back to front
  function leg(i){
   if(looks.legs==='none')return
-  if(running||stepping)return stride(i)
+  if(running||stepping||gesture)return stride(i)
   part(i*12*(1-.8*amp),-44,legs[i][0],()=>{
    box(-9,-4,18,35,pants,4,3)
    part(0,23,legs[i][1],boot)

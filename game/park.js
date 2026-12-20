@@ -192,10 +192,21 @@ function pondRoom(){
  door(130,565,'PARK');door(1180,565,'WOODS')
  treetop(58,560,.42,'#83b45c');treetop(1262,562,.34,'#83b45c')
 }
+function frozenPond(){
+ return room===16&&objects.some(o=>here(o)&&!o.arriving&&!has(o,'melted')&&!equipped(o)&&o!==drag?.o&&!o.owner&&
+  (o.name==='ice'||o.name==='snow'||has(o,'frozen')&&catalog[o.name].made==='liquid'))
+}
 function pondEffects(stars){
  for(let i=0;i<9;i++){const x=300+(i*211)%900,y=492+(i*23)%56;if(x>680&&x<1000&&y<540)continue;line([x+6*Math.sin(clock+i),y,x+34+6*Math.sin(clock+i),y],2.4);c.strokeStyle='#ffffffbb';c.stroke()}
  for(const [x,y,f] of [[330,512,'#ff9ac4'],[404,540,null],[1046,524,cream],[560,500,null]])part(x,y+1.5*Math.sin(clock*2+x),0,()=>{cut('M-24 0Q-22 -9 0 -9Q24 -9 24 0Q20 9 0 9Q-10 9 -14 6L0 0L-20 5Q-24 3 -24 0Z','#75b55a',2.6);if(f)for(let j=0;j<5;j++)part(0,-5,-1.1+j*.55,()=>oval(0,-9,4.4,9,f,1.8))})
  for(let i=0;i<3;i++){const u=(clock*.05+i*.36)%1,x=1066-u*646;if(x>670&&x<1010)continue;part(x,532-i*11,0,()=>{c.globalAlpha*=.75;cut('M-20 0Q-4 -9 14 -2L24 -8L22 0L24 8L14 3Q-4 9 -20 0Z',['#ff8a4d',cream,'#ff8a4d'][i],2)})}
+ if(frozenPond()){
+  path([61,544,118,502,321,494,585,489,680,501,703,528,984,530,1004,500,1148,503,1216,542,1068,551,774,547,345,559],'#baf5ff',3)
+  for(let i=0;i<11;i++){
+   const x=125+i*93,y=538-(i*19%24)
+   line([x,y,x+18,y-12,x+31,y-9,x+45,y-20],3,'#faffff')
+  }
+ }
  const trees=[{x:300,y:470,k:.52},{x:1040,y:466,k:.5},{x:520,y:462,k:.46}]
  trees.forEach((t,i)=>bloomTree(t,stars>=(i+1)*4,i))
 }

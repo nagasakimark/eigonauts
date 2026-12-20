@@ -34,7 +34,11 @@ try{
   await p.waitForFunction(()=>step===10);await down(1,await at(640,372))
   for(let i=1;i<=6;i++)await move(1,await at(640+i*60,372+i*21))
   await up(1);await p.waitForFunction(()=>step===11);await tap(640,404)
+  await p.waitForFunction(()=>step===12);await tap(550,530);await tapOn('.Add');await tapOn('#matches button');await tapOn('#ok')
+  await p.waitForFunction(()=>step===13);await tap(550,583);await tapOn('.Carry')
   await p.waitForFunction(()=>step===lessonDone);await p.waitForTimeout(900);await tap(640,661)
+  await p.waitForFunction(()=>scene==='crossing');await tap(640,609);await p.fill('form input','frozen');await tapOn('#ok')
+  await p.waitForFunction(()=>rescue.done);await tap(640,661)
   await tap(...await p.evaluate(()=>{const a=mapPlaces.find(a=>a.id==='school');return [a.x-mapX,a.y-40]}),7,true);await p.waitForFunction(()=>scene==='school'&&room===0)
   // Every button on the top bar opens its own window and leaves it open.
   for(const [x,n] of [[145,'stars'],[902,'Settings'],[252,'avatar'],[1210,'Create an object']]){

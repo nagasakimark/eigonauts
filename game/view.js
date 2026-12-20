@@ -272,6 +272,7 @@ function render(){
  drawSpots();drawScenery();drawTrails()
  let local=objects.filter(a=>here(a)&&a!==placing?.o&&!hidden(a)&&!knocked(a))
  for(let o of local)if(!equipped(o)&&!o.mount)part(o.x,(o.grounded&&o.y<groundAt(o.x)-30&&!o.perch?o.y:groundAt(o.x))+2,o.y<groundAt(o.x)-30?0:slopeAt(o.x),()=>oval(0,0,42*size(o),7,'#28243736',0))
+ starScenery();drawPlumes(local)
  drawSceneActors(local);requestFront()
  roomLooks[room]?.front?.()
  drawGloom();drawCompany(local);drawSceneName()

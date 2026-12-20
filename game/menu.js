@@ -120,6 +120,11 @@ function menu(o,target=null,options=null){
  list.replaceChildren()
  $('#caption').textContent=[...o.mods.map(spell),nameOf(o)].join(' ')+(target?'  +  '+(target===player?'me':nameOf(target)):'')
  $('#meaning').textContent=[...o.mods,o.name].map(w=>japanese[w]).join(' · ')+(target?'  ＋  '+(target===player?'自分':japanese[target.name]):'')
+ if(!target&&o.mods.some(m=>['Size','Weight'].includes(axes.get(m)))){
+  const kg=mass(o),unit=kg>=1000?'t':kg>=1?'kg':'g'
+  const value=kg>=1000?kg/1000:kg>=1?kg:kg*1000
+  $('#meaning').textContent+='　⚖ '+(value<.01?'< 0.01':Number(value.toPrecision(3)))+' '+unit
+ }
  portrait(o);o.poked=clock
  function button(parent,en,jp,fn,kind=''){
   const b=document.createElement('button'),title=document.createElement('strong'),gloss=document.createElement('small')

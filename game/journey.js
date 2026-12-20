@@ -9,7 +9,7 @@ function resetInput(){
  keys={};selected=dest=route=drag=focusNPC=null;particles=[];hint=stamp=0
 }
 function newField(){
- resetInput()
+ rescue=null;resetInput()
  for(const k in gear)gear[k]=null
  objects=[player];room=2;camY=0;cam=(W-SW)/2;thinkIn=0;placing=null;clearActions()
  Object.assign(player,{flight:null,x:175,y:floor,dir:1,mods:[],room,vy:0,vx:0,grounded:true,walk:false,dance:false,chew:0,joy:0,afraid:false,warmth:0,growth:0,intent:null,speech:null,swing:0,on:null})
@@ -30,7 +30,7 @@ function showMap(){
  revealPlaces()
 }
 function beginLesson(){
- newField();scene='lesson';step=0;puppy=lessonCat=null;lessonFound=false;lessonStart=clock
+ newField();scene='lesson';step=0;lessonElephant=puppy=lessonCat=null;lessonFound=false;lessonStart=clock
  pupil=fieldObject('girl',1010)
 }
 // scene 'school' means any real area. A visit starts where the student last was in that area.
@@ -56,6 +56,14 @@ function journeyKeys(key){
   return true
  }
  if(inLesson()){lessonKey(key);return true}
+ if(scene==='crossing'){
+  if(rescue.done){if(key==='Enter')showMap();return true}
+  if(key==='h'){riverHint();return true}
+  if(key==='r'){startCrossing();return true}
+  if(key==='m'||key==='Escape'){if(taught)showMap();return true}
+  if(rescue.plan)return true
+  if(key==='e'){notebook(pupil);return true}
+ }
  if(key==='m'||scene==='title'&&key==='Enter'){showMap();return true}
  return scene==='title'&&key==='e'
 }
@@ -70,16 +78,20 @@ function fieldScene(){
   oval(1080,129,48,48,'#fff4bd',3)
   oval(1066,113,10,8,'#ecd39b',0);oval(1096,147,6,7,'#ecd39b',0)
  }
- const local=objects.filter(a=>a!==placing?.o)
+ const local=objects.filter(a=>a!==placing?.o&&!(scene==='crossing'&&rescue.plan?.mode==='bridge'&&rescue.plan.item===a))
  for(const o of local)if(!equipped(o)&&!o.mount)oval(o.x,floor+2,42*size(o),7,'#28243736',0)
+ if(scene==='crossing')riverArt()
+ if(scene==='title')drawPlumes(local)
  drawSceneActors(local);drawCompany(local)
  for(const p of particles)star(p.x,p.y,p.life*13+2)
  c.restore()
  if(flash>0){c.fillStyle='rgba(255,255,255,'+Math.min(.9,flash*2)+')';c.fillRect(0,0,SW,H)}
  if(frozen())drawFrozen()
  inFrame(()=>{
+  if(scene==='crossing'&&rescue.done)return riverHUD()
   hud()
-  if(inLesson())lessonOverlay()
+  if(scene==='crossing'){if(!frozen())riverHUD()}
+  else if(inLesson())lessonOverlay()
   else{if(!sandboxActive&&!frozen())titleArt();if(!frozen())startTab()}
  })
 }

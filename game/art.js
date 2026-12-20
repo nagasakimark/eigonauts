@@ -124,7 +124,7 @@ function drawEntity(o,layer){
  if(has(o,'fast')||has(o,'slow'))label(has(o,'fast')?'»':'›',30,y-15,25)
  if(!live&&(has(o,'hot')||has(o,'cold')))label(has(o,'hot')?'♨':'❄',-39,y,31,has(o,'hot')?'#d53626':'#085aab')
  if(music(o)&&!o.plain)label('♫',39,y+8*Math.sin(t*6),35)
- if(has(o,'heavy')||has(o,'light'))label(has(o,'heavy')?'↓':'↑',0,y,23)
+ if(facts(o).has('heavy')||facts(o).has('light'))label(facts(o).has('heavy')?'↓':'↑',0,y,23)
  c.restore()
  if(!o.stagePortrait)moodArt(o)
 }

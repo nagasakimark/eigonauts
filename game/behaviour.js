@@ -52,6 +52,7 @@ function closest(o,list,test,radius){
  return best
 }
 function planActors(list){
+ const guests=new Map()
  const reserved=new Set(list.filter(o=>o.intent?.kind==='steal').map(o=>o.intent.item))
  for(const o of list)if(o.intent?.kind==='return'&&o.intent.item.fetchable)reserved.add(o.intent.item)
  // Quest actors are first in creation order. Replan from scratch to release stale claims.
@@ -71,6 +72,10 @@ function planActors(list){
   if(o.id!=null&&(!o.met||o.done||goalOf(o).action!=='eat'))continue
   const need=want(o)||(o.shy&&!o.trust?'hungry':null)
   if(has(o,'sleepy')&&!need)continue
+  // Never stop to eat while fleeing a nearby threat.
+  if(o.afraid&&o.threat&&loose(o)&&!o.bag&&!has(o,'brave')&&!has(o,'scary')){
+   o.intent={kind:'flee',item:o.threat};continue
+  }
   if(need){
    const item=closest(o,list,a=>!reserved.has(a)&&accepts(o,a,need)&&!(o.id!=null&&tired(o,a)),460)
    if(item){reserved.add(item);o.intent={kind:need,item};continue}
@@ -106,6 +111,17 @@ function planActors(list){
    const toy=closest(o,list,a=>a.fetchable&&!reserved.has(a)&&facts(a).has('toy')&&!facts(a).has('alive'),650)
    if(toy){reserved.add(toy);o.intent={kind:'fetch',item:toy};continue}
   }
+  // An oversized favourite draws a crowd. Give each visitor its own place
+  // around the food, and leave the food alone unless somebody is hungry.
+  if(kindOf(o)==='animal'&&!o.leader&&!o.dance&&!(o.sated>clock)){
+   const feast=closest(o,list,a=>size(a)>1&&facts(a).has('edible')&&accepts(o,a,'hungry')&&
+    (likes?.some(k=>facts(a).has(k))||catalog[o.name].fond?.some(k=>isA(a,k))),920)
+   if(feast){
+    const seat=guests.get(feast)||0;guests.set(feast,seat+1)
+    const offset=(seat%2?-1:1)*(halfWidth(feast)+halfWidth(o)+Math.floor(seat/2)*42)
+    o.intent={kind:'gather',item:feast,offset};continue
+   }
+  }
   if(o.sated>clock&&o.sated<clock+10)continue
   if(likes?.length){
    const item=closest(o,list,a=>likes.some(k=>k!=='prey'&&facts(a).has(k)),555)
@@ -125,8 +141,14 @@ function act(o,dt){
  if(o.intent){
   o.roam=null
   const {kind,item}=o.intent
-  if(!facts(o).has('alive')||!objects.includes(item)||!here(item)||item===drag?.o||equipped(item)||Math.abs(o.x-item.x)>=660||(!airborne(o)&&!airborne(item)&&kind!=='rescue'&&!closeTo(o,item,660))||has(item,'invisible')){
+  if(!facts(o).has('alive')||!objects.includes(item)||!here(item)||item===drag?.o||equipped(item)||kind!=='gather'&&Math.abs(o.x-item.x)>=660||(!airborne(o)&&!airborne(item)&&kind!=='gather'&&kind!=='rescue'&&!closeTo(o,item,660))||has(item,'invisible')){
    o.intent=null;return
+  }
+  if(kind==='gather'){
+   const x=clamp(item.x+o.intent.offset,55,widths[room]-55)
+   if(Math.abs(o.x-x)>7)walkTo(o,x,dt)
+   else{o.dir=Math.sign(item.x-o.x)||1;o.joy=.42}
+   return
   }
   if(kind==='rescue'){
    if(Math.abs(o.x-item.x)>70){walkTo(o,item.x,dt,1.5);return}
@@ -173,8 +195,10 @@ function act(o,dt){
    if(!item.bout)startBout(o,item);return
   }
   if(kind==='work'&&Math.abs(o.x-item.x)<110){
-   o.intent=null;o.busy=clock+5;o.dir=Math.sign(item.x-o.x)||1;item.snapped=clock+25;perform(o,'slam')
-   later(strikeAt('slam'),()=>{if(!objects.includes(o)||!objects.includes(item))return;const row=rowsFor(o.kit?.hand,item,o).find(r=>o.kit?.hand&&r.kind);row?.run(o.kit.hand,item,o)});return
+   o.intent=null;o.busy=clock+5;o.dir=Math.sign(item.x-o.x)||1;item.snapped=clock+25
+   const action=gestures[rowsFor(o.kit?.hand,item,o).find(r=>r.kind)?.en]||'slam'
+   perform(o,action)
+   later(strikeAt(action),()=>{if(!objects.includes(o)||!objects.includes(item))return;const row=rowsFor(o.kit?.hand,item,o).find(r=>o.kit?.hand&&r.kind);row?.run(o.kit.hand,item,o)});return
   }
   if(kind==='follow'&&Math.abs(o.x-item.x)<68&&!(o.sated>clock)){o.sated=clock+14;warmTo(o)} // stays a while, then looks around
   const feeding=kind==='hungry'||kind==='thirsty'
@@ -184,6 +208,7 @@ function act(o,dt){
   if(kind==='fetch'&&item.fetchable)o.intent={kind:'return',item}
   if(feeding&&(want(o)===kind||o.shy&&!o.trust))consume(o,item,kind)
   if(kind==='comfort'){
+   o.dir=Math.sign(item.x-o.x)||1;perform(o,'reach');item.joy=1.4
    item.mods=item.mods.filter(m=>m!=='sad'&&(m!=='sick'||!facts(o).has('helper')))
    item.joy=o.joy=2;o.intent=null
   }

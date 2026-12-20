@@ -10,10 +10,19 @@ function rewardHop(){return Math.sin(Math.PI*spinProgress())*62}
 function drawReward(){
  if(!reward)return
  const {source,time:t}=reward
+ // Paper petals spread from the person the student helped.
+ const progress=clamp((t-.12)/1.92,0,1)
  const x0=clamp((source.x-cam)*lens(),45,SW-45),y0=Math.max(110,(topOf(source)-27-camY)*lens())
  const x1=(player.x-cam)*lens(),y1=Math.max(100,(player.y-camY-113*size(player))*lens())
  const k=clamp((t-.24)/.72,0,1),p=k*k*(3-2*k)
  c.fillStyle='rgba(38,26,60,'+(.19*Math.min(1,t*6,(2.12-t)*5))+')';c.fillRect(0,0,SW,H)
+ if(progress>0&&progress<1)for(let j=0;j<26;j++){
+  const a=j*2.4,k=progress*(138+j%7*29)
+  part(x0+k*Math.cos(a),y0+k*Math.sin(a)-260*progress+354*progress**2,j+t*(3+j%4),()=>{
+   c.globalAlpha*=1-progress**3
+   path([-4,-8,5,-6,4,8,-4,6],['#f36b57','#49dabb',gold,cream][j%4],1.5)
+  })
+ }
  function point(u){return [x0+(x1-x0)*u,y0+(y1-y0)*u-Math.sin(u*Math.PI)*130]}
  if(t<1.04){
  for(let j=6;j>=1;j--)if(p>j*.036)star(...point(p-j*.036),13-j*1.5,cream)

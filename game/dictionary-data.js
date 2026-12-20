@@ -2,6 +2,8 @@
 // A new word needs a page here, and a reading if its meaning has kanji. tests/check.js says which ones are missing.
 // readings are in hiragana. They are for searching and for the あいうえお order.
 const readings={
+ microscopic:'ごくちいさい',gigantic:'ものすごくおおきい',humongous:'とてつもなくおおきい',
+ weightless:'おもさがない',featherlight:'はねのようにかるい',hefty:'ずっしりおもい',
  healthy:'げんきな・けんこうな','kiwi bird':'きーうぃ（とり）',letter:'もじ・あるふぁべっと','flower bulb':'きゅうこん',
  innkeeper:'やどの ひと',bird:'とり',horse:'うま',cow:'うし',phoenix:'ほうおう・ふぇにっくす',dinosaur:'きょうりゅう',mosquito:'か',ladybug:'てんとうむし',goldfish:'きんぎょ',seaweed:'かいそう・わかめ',swan:'はくちょう',turkey:'しちめんちょう',
  caterpillar:'いもむし・けむし',bull:'おすうし',seashell:'かいがら',plesiosaurus:'ぷれしおさうるす（くびながりゅう）',archaeopteryx:'しそちょう',hydra:'ひどら（あたまがたくさんあるりゅう）',cerberus:'けるべろす（あたまがみっつのいぬ）',

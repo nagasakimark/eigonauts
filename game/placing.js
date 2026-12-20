@@ -5,6 +5,7 @@ let placing=null,preview=null
 const frozen=()=>inLesson()?!!placing:(!!placing||!!drag?.moved&&!linksOn(drag.o).length)
 // Where a new thing goes if the student just presses Enter: beside the person being talked to.
 function usualSpot(){
+ if(scene==='crossing')return [652,floor]
  let x=clamp(player.x+player.dir*119,60,widths[room]-60)
  if(focusNPC&&!focusNPC.done&&Math.abs(focusNPC.x-player.x)<270){
   const side=Math.sign(focusNPC.x-player.x)||1

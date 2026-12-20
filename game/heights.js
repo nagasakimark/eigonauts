@@ -30,7 +30,7 @@ function bringDown(o,by){
 }
 function landed(o,on){
  const {from,kind}=o.drop;o.drop=null
- const high=o.y-from,soft=high<110||kind!=='fall'||spongy(on)||spongy(o)||has(o,'light')||has(o,'strong')||facts(o).has('wings')
+ const high=o.y-from,soft=high<110||kind!=='fall'||spongy(on)||spongy(o)||facts(o).has('light')||has(o,'strong')||facts(o).has('wings')
  o.landed={soft,at:clock};did('Land',null,null,o,{soft})
  if(facts(o).has('alive')){
   if(soft)o.joy=1.6

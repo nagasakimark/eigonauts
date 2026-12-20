@@ -5,6 +5,7 @@ function floorAt(o,previous,list){
  stoodOn=null
  if(o.vy<0)return ground
  if(o===player){
+  if(room===16&&o.x>80&&o.x<1200&&previous<=536&&!(o.sink>clock)&&frozenPond())ground=Math.min(ground,535)
   for(const [x1,x2,y] of platforms[room]||[]){
    if(!(o.sink>clock)&&o.x>x1&&o.x<x2&&previous<=y)ground=Math.min(ground,y)
   }
@@ -48,7 +49,7 @@ function physics(list,dt){
   const prev=o.y
   if(breeze[room])blow(o,dt)
   if(underwater[room]&&o!==player)swim(o,dt)
-  else{o.vy+=dt*1610*(pull[room]||1);o.y+=o.vy*dt;o.grounded=false}
+  else{o.vy+=dt*1610*(pull[room]||1);if(has(o,'weightless')||has(o,'featherlight'))o.vy=Math.min(o.vy,has(o,'weightless')?48:138);o.y+=o.vy*dt;o.grounded=false}
   let ground=floorAt(o,prev,list)
   // Walking down a slope: the feet stay on it.
   if(o.snap&&hills[room]&&o.vy>=0&&o.vy<60&&ground>o.y&&ground-o.y<34){o.y=ground;o.vy=0}

@@ -1,0 +1,19 @@
+# Discovery and graduation
+
+## Size and weight
+
+Size and weight each occupy one adjective slot. The last word in each group wins. Removing one group leaves the other intact. Size goes from microscopic through tiny, small, ordinary, big, huge, giant and gigantic to humongous. Resize uses the same progression. Cutting stops at tiny.
+
+Mass starts with the noun's kilograms. Weightless, featherlight, light, heavy and hefty adjust this starting value. Multiply by the cube of the rendered scale including growth. Below small, multiply again by (scale / 0.6)^5 to make toy animals carryable. This is a gameplay curve. Weightless retains a little mass for physics. Soft, hard and wet apply afterward. Keep the entire curve increasing under each weight adjective. Avoid final caps that make two sizes identical.
+
+## Learning and play
+
+The guided lesson groups controls into chapters. Watch the demonstrations, try the real controls and make an elephant carryable. The final river asks the child to apply what they learned without supplying a word first. Hints become more specific with time or on request. The pupil must reach the far bank. Try changing the pupil, freezing the water, supplying a crossing or using equipment. Old tutorial completions remain valid.
+
+Nearby actors turn toward their task and use a gesture selected by the deed in game/people.js. World reactions include gathering at separate spots, fleeing a frightening creature, waking to loud music, dancing together, deflected smoke and a solid frozen pond. Check interactions with unrelated nouns that share the same traits.
+
+Completed stars drive game/aftermath.js. Draw scenery at the original request site and keep it out of the simulation so it cannot complete other quests. Sites without a custom scene use a pennant. No extra save fields or saved sandbox items are needed.
+
+## Verification
+
+Run node tests/stamp.cjs after editing scripts, then node tests/run.cjs. With Chrome installed run node tests/discovery.cjs, node tests/journey.cjs and node tests/touch.cjs. Discovery checks the elephant mass matrix, resize bounds, world reactions, rescue options and star scenery. Journey and touch exercise the player controls. Also run browser, neighbourhoods, school-projects and dance under tests with Node.

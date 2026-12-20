@@ -54,7 +54,7 @@ level('museum',{name:'Little Big Museum',jp:'小さな大博物館',start:27,x:1
   {id:'new-things',who:'caveman',x:2060,room:27,says:'What’s this? Show me something new!',jp:'これは 何？ 新しいものを 見せて！',thanks:'Wow! It’s magic!',needs:'surprised',hint:'大むかしに なかったものは 何だろう？',
    goal:{near:[],test:a=>a!==player&&(has(a,'new')||any(facts(a),'switchable','media','photographs')&&!facts(a).has('instrument')||rideable(a)&&facts(a).has('metal')||a.name==='robot'),radius:270,height:visible}},
   {id:'something-tiny',who:'writer',x:860,room:27,says:'It’s too big! Show me something tiny!',jp:'大きすぎる！ とても小さいものを 見せて！',thanks:'So tiny! So cute!',needs:'eye',hint:'とても小さい、を 英語で 何と言う？ 小さい 虫でも いいよ。',
-   goal:{near:[],test:a=>a!==player&&(has(a,'tiny')||mass(a)<.02&&facts(a).has('alive')),radius:270,height:visible}},
+   goal:{near:[],test:a=>a!==player&&(size(a)<=scales.tiny||mass(a)<.02&&facts(a).has('alive')),radius:270,height:visible}},
   {id:'my-portrait',who:'nobleman',x:2660,room:27,says:'I want a picture of me!',jp:'わたしの 絵が ほしいのだ！',thanks:'How handsome! Look at that!',needs:'camera',hint:'かく？ とる？ 道具は いろいろ あるよ。',towards:'paints photographs',
    goal:{near:[],test:a=>a!==player&&(any(facts(a),'paints','photographs')||['picture','artist','mirror','easel','cartoonist','photographer'].includes(a.name)),radius:250,height:visible,deed:{do:'Take a photo',to:'me'}}}
  ],

@@ -5,7 +5,7 @@
 //   now    the obvious thing to do, so it wins over a menu   uses   the held thing is used up
 //   kind   a helpful thing that characters do by themselves with a tool they were given
 // Rows name abilities from game/registry.js, never a word.
-const sizeSteps=['tiny','small',null,'big','huge','giant']
+const sizeSteps=['microscopic','tiny','small',null,'big','huge','giant','gigantic','humongous']
 const sizeOf=o=>o.mods.find(m=>scales[m])||null
 function resize(o,by){
  const next=sizeSteps[sizeSteps.indexOf(sizeOf(o))+by]
@@ -106,7 +106,7 @@ function smash(item,o){
  if(roomy(o))spill(o)
  const stuff=madeNow(o)||catalog[o.name].made
  if((stuff==='stone'||stuff==='ice')&&kindOf(o)==='thing'){
-  const tiny=sizeOf(o)==='tiny'||!resize(o,-1)
+  const tiny=facts(o).has('tiny')||!resize(o,-1)
   if(tiny)return discard(o)
   produce(o.name,o.x+40,o.y-20,o.mods,110);return
  }
@@ -190,7 +190,7 @@ const verbs=[
  {en:'Unlock',jp:'かぎを開ける',tool:'unlocks',on:'locked',now:true,when:(i,o)=>!o.unlocked,run:(i,o)=>{o.unlocked=true;burst(o.x,o.y-40);if(roomy(o))spill(o)}},
  {en:'Pop',jp:'わる',tool:'pokes cuts',on:'pops',now:true,when:(i,o)=>movable(o),run:pop},
  {en:'Chop',jp:'切る',tool:'chops',on:'woody',not:'alive instrument',when:(i,o)=>movable(o)&&!o.fall,run:chop},
- {en:'Cut',jp:'切る',tool:'cuts chops',not:'alive woody metal brittle drink pops water',when:(i,o)=>movable(o)&&o!==player&&(facts(o).has('edible')||facts(o).has('burns')||facts(o).has('plant')||facts(o).has('soaks'))&&sizeOf(o)!=='tiny'&&!facts(o).has('ties'),run:halve},
+ {en:'Cut',jp:'切る',tool:'cuts chops',not:'alive woody metal brittle drink pops water',when:(i,o)=>movable(o)&&o!==player&&(facts(o).has('edible')||facts(o).has('burns')||facts(o).has('plant')||facts(o).has('soaks'))&&!facts(o).has('tiny')&&!facts(o).has('ties'),run:halve},
  {en:'Break',jp:'こわす',tool:'smashes',not:'broken alive edible plant',when:(i,o)=>movable(o)&&(facts(o).has('brittle')||facts(o).has('mendable')),run:smash},
  {en:'Light',jp:'火をつける',tool:'flame',on:'launches',now:true,when:(i,o)=>movable(o),run:launch},
  {en:'Light',jp:'火をつける',tool:'flame',on:'burns',not:'alive wet waterproof flame launches',when:(i,o)=>movable(o),run:(i,o)=>outcomes.burn(o)},
@@ -287,7 +287,7 @@ function touchOptions(o,add){
  const item=gear.hand
  if(o===player)return
  if(item&&item!==o){
-  for(const v of rowsFor(item,o))if(!v.hands)add(v.en,v.jp,()=>go(o,v.near||reachTo(o),()=>{if(gear.hand===item&&objects.includes(o))v.run(item,o,player)}))
+  for(const v of rowsFor(item,o))if(!v.hands)add(v.en,v.jp,()=>go(o,v.near||reachTo(o),()=>{if(gear.hand===item&&objects.includes(o))v.run(item,o,player)},false,gestures[v.en]||'slam'))
   if(facts(o).has('alive')){
    const need=wantsNow(o,item)
    if(need)add(need==='thirsty'?'Give a drink':'Feed','あげる',()=>go(o,reachTo(o),()=>{if(gear.hand===item)consume(o,item,need)},false,'reach'))

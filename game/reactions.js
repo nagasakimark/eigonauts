@@ -33,7 +33,7 @@ const reactionTable=[
  {does:'douse',on:'flame',near:'rain',within:185},
  {does:'rest',on:'alive sleepy',near:'restful',within:touching},
  {does:'rest',on:'alive tired',near:'restful',within:touching},
- {does:'rouse',on:'alive sleepy',near:'rings loud',within:236},
+ {does:'rouse',on:'alive sleepy',near:'rings loud',unless:'quiet broken',within:236},
  {does:'scare',on:'alive shy',not:'brave',near:'alive',unless:'friendly invisible',within:150},
  {does:'blow',on:'airy',not:'surface',near:'wind',within:300},
  {does:'zap',on:'alive',not:'surprised electric brave',near:'shock',within:touching},
@@ -92,6 +92,7 @@ const halfWidth=o=>widthOf(o)*size(o)
 // Sound, rain and heat reach the ground below anything in the air.
 function reaches(source,o,within){
  if(source.everywhere||within==='room')return true
+ if(typeof within==='number'&&within===236&&has(source,'loud')&&!has(source,'quiet'))within=530
  const gap=Math.abs(o.x-source.x),drop=Math.abs(o.y-source.y)
  if(within===touching)return gap<Math.max(87,halfWidth(o)+halfWidth(source))&&drop<95
  return gap<within&&(airborne(source)||drop<175)
@@ -134,6 +135,10 @@ function environment(list){
  const sources=list.filter(o=>o!==drag?.o),results=[]
  const fixtures=rainAt(player)?[{name:'rain',mods:[],x:0,y:0,everywhere:true}]:[]
  const causesAll=[...sources,...fixtures]
+ // An actual performance carries farther than a nearby, idle instrument.
+ for(const a of sources)if(a.sounded!=null&&clock-a.sounded<1.4&&!has(a,'quiet')&&!has(a,'broken')){
+  for(const o of sources)if(o!==a&&loose(o)&&!o.bag&&has(o,'sleepy')&&reaches(a,o,has(a,'loud')?530:198))results.push([o,'rouse',a])
+ }
  for(const o of sources){
   const self=facts(o),done=new Set()
   for(const r of changes){

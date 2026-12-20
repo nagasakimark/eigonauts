@@ -6,8 +6,8 @@
 const underwater={}
 function buoyancy(o){
  const t=facts(o),made=madeNow(o)||catalog[o.name]?.made
- if(has(o,'heavy'))return -1
- if(has(o,'light')||t.has('lift')||t.has('sky'))return 1
+ if(facts(o).has('heavy'))return -1
+ if(facts(o).has('light')||t.has('lift')||t.has('sky'))return 1
  if(t.has('alive'))return 0
  if(t.has('metal')||['stone','glass','metal'].includes(made))return -1
  if(['wood','plastic','rubber','fabric','cloud','paper'].includes(made)&&mass(o)<400)return 1

@@ -14,6 +14,7 @@ function hudIcons(){return iconsHere().map(([n,x,f])=>[n,x<640?leftEdge(x):right
 function iconsHere(){
  if(inLesson()&&step===9)return [['dictionary',1107,dictionary],['notebook',1210,notebook]]
  if(inLesson())return step===3||step===8?[['notebook',1210,()=>notebook()]]:step===7?[['dictionary',1107,lessonBook]]:[]
+ if(scene==='crossing')return [['riverTip',56,riverHint],['dictionary',1107,dictionary],['notebook',1210,()=>notebook()]]
  if(scene==='title')return [['help',56,help],['avatar',154,chooseAvatar],['settings',1004,settings],['dictionary',1107,dictionary],['notebook',1210,()=>notebook()]]
  if(scene!=='school')return []
  return [['help',56,()=>help(gear.hand?'hold':gear.ride?'ride':tracked?'stages':tip.o?'help':guideAt)],['stars',154,starBook],['avatar',252,chooseAvatar],['settings',902,settings],['map',1004,showMap],['dictionary',1107,dictionary],['notebook',1210,()=>notebook()]]
@@ -21,6 +22,7 @@ function iconsHere(){
 const iconAt=(x,y)=>y<112?hudIcons().find(i=>Math.abs(i[1]-x)<48):null
 // Thick brown lines, two tones each, a little crooked.
 const hudArt={
+ riverTip(){oval(0,0,40,39,gold,4);oval(-1,-3,34,33,cream,2);label('?',0,15,48,ink)},
  help(){
   cut('M-14 -34Q-15 -48 0 -48Q16 -48 15 -33',null,11,hudInk);cut('M-14 -34Q-15 -48 0 -48Q16 -48 15 -33',null,4,'#8fd9d2')
   cut('M24 -20Q44 -8 40 24Q38 34 26 33Z','#2f8d9a',4.6,hudInk)

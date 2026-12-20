@@ -74,6 +74,11 @@ const stopRunning=()=>{dest=null;player.walk=false;if(piloting())hover(player,pl
 function buttonAt(x,y){
  const hx=x-off()
  if(inLesson())return (step===4||step===10)&&!(hx<160&&y<76)?null:()=>lessonPoint(null,hx,y)
+ if(scene==='crossing'){
+  if(rescue.done)return ()=>{if(y>606&&Math.abs(hx-640)<235)showMap()}
+  if(y>617&&Math.abs(hx-919)<114)return startCrossing
+  if(y>592&&y<631&&hx>455&&hx<821)return ()=>notebook(rescue.water)
+ }
  if(scene==='title'&&y>613&&Math.abs(hx-640)<194)return showMap
  if(scene==='school'&&newsHit(hx,y))return showMap
  const icon=iconAt(hx,y);if(icon)return icon[2]
@@ -93,8 +98,9 @@ canvas.onpointerdown=e=>{
  if(e.button>0||reward||wrath)return
  fingers=e.pointerType!=='mouse'
  let [x,y]=pos(e)
+ if(scene==='crossing'&&rescue.plan&&!rescue.done)return
  // A second finger may jump or climb while the first one is walking.
- if(climbing==null&&['school','title'].includes(scene)&&y>(fingers?595:615)&&x-(SW-W)>(fingers?1135:1160))return holdJump(e)
+ if(climbing==null&&['school','title','crossing'].includes(scene)&&y>(fingers?595:615)&&x-(SW-W)>(fingers?1135:1160))return holdJump(e)
  if(drag||e.isPrimary===false)return
  hint=0
  if(placing&&!inLesson()){
@@ -114,6 +120,7 @@ canvas.onpointerdown=e=>{
  x=x/lens()+cam;y=y/lens()+camY
  const exit=portalNear(x,70),o=exit?hitAt(x,y):pick(x,y)
  if((!o||o!==player&&!loose(o))&&exit&&y-doorLow(exit)>225&&y-doorLow(exit)<580)return approach(exit)
+ if(scene==='crossing'&&o===pupil)return notebook(pupil)
  if(!o&&touchFixture(x,y))return
  if(!o&&scene==='school'&&!gear.ride){const s=spotAt(x,y,gear.hand);if(s&&useSpot(s,gear.hand))return;if(y<618&&touchScenery(x,y)&&y<groundAt(x)-44)return}
  if(!o||o===player){
