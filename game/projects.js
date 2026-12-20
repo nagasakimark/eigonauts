@@ -80,7 +80,7 @@ function performRequest(o,state,dt,valid){
    once('snap',.56,()=>{
     if(!p.subject.photo)photo(null,p.subject,o)
     else flash=.27
-    soundscape.cue('tap');p.committed=true
+    soundscape.cue('camera');p.committed=true
    })
    return u===1&&p.snap
   case 'birthday':

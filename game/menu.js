@@ -171,7 +171,7 @@ function things(o,add){
  }))
  if(facts(o).has('human')&&!o.ko)add('Say hello','あいさつする',near(()=>{did('Say hello',player,null,o);say(player,'Hello!',1.6);later(1,()=>{if(objects.includes(o)){o.dir=Math.sign(player.x-o.x)||1;o.joy=2;if(facts(o).has('human'))catalog[o.name].hello?sayHello(o):say(o,'Hi!')}})}))
  if(facts(o).has('instrument'))add('Play music','演奏する',near(()=>{did('Play music',player,null,o);playInstrument(o)}))
- if(facts(o).has('switchable')&&!has(o,'broken'))add(o.off?'Turn on':'Turn off',o.off?'つける':'とめる',near(()=>{o.off=!o.off}))
+ if(facts(o).has('switchable')&&!has(o,'broken'))add(o.off?'Turn on':'Turn off',o.off?'つける':'とめる',near(()=>{o.off=!o.off;soundscape.switched(o)}))
 }
 $('#dismiss').onclick=()=>dialog.close()
 dialog.onkeydown=e=>{

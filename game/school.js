@@ -43,10 +43,7 @@ function playKey(i){
 function playInstrument(o){
  o.sounded=clock
  o.off=false
- const sound=catalog[o.name].sound,drum=sound==='drum',wind=sound==='wind',plucked=sound==='pluck'
- const pitch=drum?140:plucked?196:wind?220:330
- const notes=drum?[0,0,7,0]:wind?[0,4,7,12]:[0,7,12,16]
- notes.forEach((step,j)=>playTone(pitch*2**(step/12),j*.16,wind?'sawtooth':plucked?'triangle':'sine',drum))
+ soundscape.instrument(o)
  burst(o.x,topOf(o))
 }
 function touchFixture(x,y){
