@@ -20,7 +20,8 @@ function prepareKeys(){
   input.focus({preventScroll:true})
  }
 }
-function buildKeys(pad){
+function buildKeys(pad,inputField=input){
+ const input=inputField
 
  function type(text){
   const start=input.selectionStart,end=input.selectionEnd

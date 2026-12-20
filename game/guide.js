@@ -45,7 +45,22 @@ const guidePages=[
  {id:'walk',en:'Walk & jump',jp:'歩く・ジャンプ',loop:6.4,steps:[['行きたいところを タップ。そこまで 歩くよ。','Tap a place to go there.',['←','→']],['おしたままにすると 走りつづける。はなすと 止まるよ。','Hold to keep running. Let go to stop.'],['右下の ↑ で ジャンプ！','Jump with the arrow button.',['Space']]],
   draw(t){const x=190+430*during(t,.7,2.5),j=t>3.9&&t<4.7?Math.sin((t-3.9)/.8*Math.PI)*105:0;if(t<2.5&&t>.5)oval(620,sheetSize.floor+2,24,7,gold,3);actor(x,sheetSize.floor-j,{walk:t>.7&&t<2.5,grounded:!j,vy:t<4.3?-500:400});part(812,246,0,()=>{const k=t>3.8&&t<4.1?.86:1;c.scale(k,k);oval(0,0,40,40,'#fffbea',4.4);path([-24,2,-1,-27,25,1,10,3,11,23,-9,24,-9,3],'#79bb34',4.4)});if(t<1.4)finger(620,sheetSize.floor,t>.4&&t<.8);else if(t>3.2&&t<4.6)finger(812,246,t>3.8&&t<4.1)}},
  {id:'make',en:'Make things',jp:'ものを作る',loop:5.6,steps:[['緑のノートを ひらく。','Open the green notebook.',['N']],['作りたいものを 英語で書いて Create！','Write it in English and press Create.'],['出てきたものを、すきなところへ ドラッグ。','Drag it anywhere you like.']],
-  draw(t){const u=during(t,2.1,2.5),m=during(t,3.1,4.4);actor(170);paper('rabbit',450,62,430,t-.4);if(u)prop('rabbit',[],450+250*m,sheetSize.floor-120*(1-m)-30*Math.sin(m*3.14),u);puff(450,130,(t-2.1)/.8);if(t>2.8)finger(450+250*m,sheetSize.floor-130*(1-m)-40,t>3&&t<4.4)}},
+  draw(t){
+   const u=during(t,2.6,2.95),m=during(t,3.25,4.45)
+   actor(170)
+   if(t<.95){
+    part(817,64,0,hudArt.notebook);finger(819,72,t>.55)
+   }else if(t<2.6){
+    paper('ball',415,85,392,t-1.05)
+    tile('Create','作る',706,85,mint)
+    if(t>1.72)finger(730,92,t>2.17)
+   }else{
+    if(t<4.45){dimWorld();part(816,64,0,()=>{c.translate(-rightEdge(1210),-62);drawBin()})}
+    const x=450+220*m,y=170+106*m-35*Math.sin(m*Math.PI)
+    prop('ball',[],x,y,u);puff(450,145,(t-2.6)/.72)
+    if(t>2.98&&t<4.65)finger(x,y-30,t>3.2&&t<4.45)
+   }
+  }},
  {id:'words',en:'Adjectives',jp:'ようすを かえる',loop:8,steps:[['Adjective は「大きい」「青い」のような ようすの ことば。','Adjectives say what something is like.'],['名前の 前に 書こう。 big rabbit　いくつでも OK！','Write them in front: big blue rabbit'],['もう あるものは、タップ → Add adjectives。','Or tap a thing and add them.']],
   draw(t){const i=Math.min(3,Math.floor(t/2)),mods=[[],['big'],['big','blue'],['big','blue','flying']][i],k=1+.14*Math.sin(clamp((t%2)/.4,0,1)*Math.PI)
    let x=40;const put=(a,jp,f)=>{c.font='900 27px Trebuchet MS,sans-serif';const w=Math.max(c.measureText(a).width+34,96);tile(a,jp,x+w/2,64,f);x+=w+12};[['big','大きい',gold],['blue','青い','#9bd8f2'],['flying','空を とぶ','#ffb3cf']].slice(0,i).forEach(b=>put(...b));if(i){label('+',x+9,75,34);x+=32}put('rabbit','うさぎ',cream)
@@ -68,7 +83,7 @@ const guidePages=[
    if(n===3)star(735,65,43)
   }},
  {id:'move',en:'Move & erase',jp:'動かす・消す',loop:6,steps:[['ものを おしたまま 動かして、はなす。','Hold a thing, move it and let go.'],['人や ほかのものの 上で はなすと、何かが おこるかも。','Drop it on somebody or something.'],['右上の ごみ箱に 入れると 消えるよ。','Drop it in the bin to erase it.']],
-  draw(t){const a=during(t,.6,2),b=during(t,3,4.1),x=220+300*a+250*b,y=sheetSize.floor-95*Math.sin(a*3.14)-150*b,gone=t>4.2;part(786,92,0,()=>{c.translate(-1210,-62);drawBin()});box(440,sheetSize.floor-4,170,16,'#b97140',5,3);if(!gone)prop('ball',['red'],x,y-(t>2&&t<3?4:0),1-.25*b);else puff(780,90,(t-4.2)/.7);if(t<5)finger(x,y-30,t>.5&&t<2.1||t>2.8&&t<4.2)}},
+  draw(t){const a=during(t,.6,2),b=during(t,3,4.1),x=220+300*a+250*b,y=sheetSize.floor-95*Math.sin(a*3.14)-150*b,gone=t>4.2;part(786,92,0,()=>{c.translate(-rightEdge(1210),-62);drawBin()});box(440,sheetSize.floor-4,170,16,'#b97140',5,3);if(!gone)prop('ball',['red'],x,y-(t>2&&t<3?4:0),1-.25*b);else puff(780,90,(t-4.2)/.7);if(t<5)finger(x,y-30,t>.5&&t<2.1||t>2.8&&t<4.2)}},
  {id:'hold',en:'Carry, give, throw',jp:'持つ・あげる・投げる',loop:6.4,steps:[['ものを タップ → Carry で 持つ。','Tap a thing and choose Carry.'],['持ったまま 人を タップすると、あげられるよ。','Tap somebody to give it.'],['Throw で 投げる。Drop で はなす。','Throw it or drop it.',['T','X']]],
   draw(t){const take=during(t,.5,1),walk=during(t,1.1,2.2),give=during(t,2.6,3),thrown=during(t,4.4,5.3),x=200+250*walk;prop('farmer',[],640,sheetSize.floor,1,{dir:-1,joy:t>3&&t<4.2?1:0});actor(x,sheetSize.floor,{walk:t>1.1&&t<2.2,use:null});const hx=x+52,hy=sheetSize.floor-62
    if(t<4)prop('apple',[],t<1?270+(252-270)*take:hx+(590-hx)*give,t<1?sheetSize.floor-(62)*take:hy-30*Math.sin(give*3.14),.9);if(t>4)prop('ball',['red'],hx+320*thrown,hy-150*Math.sin(thrown*3.14)+62*thrown,.8);if(t>2.2&&t<3.2)finger(640,170,t>2.4&&t<2.8)}},
@@ -135,6 +150,10 @@ function miniPicture(d){
  const text=d.ok?'✓ できた！':clock<d.retry?'もう一度！':task[0]
  box(259,7,382,47,cream,14,3);label(text,450,39,22)
 }
+function guidePrompt(text){
+ const w=Math.max(220,text.length*25+44)
+ box(450-w/2,10,w,54,cream,14,3);label(text,450,46,24)
+}
 function paintDrill(){
  const d=drill
  if(miniTasks[d.page])return miniPicture(d)
@@ -153,39 +172,87 @@ function paintDrill(){
  if(d.writing){
   actor(170)
   if(d.ok)prop('ball',d.mods,520,268)
-  label(d.ok?'✓ できた！':d.words?'ball の 前に ようすを つけよう':'英語で ボールを 作ろう',450,63,28)
+  guidePrompt(d.ok?'✓ できた！':d.words?'ball の 前に red と スペースを 入れよう':'ball と 書いて「作る」を タップ！')
   if(d.ok)star(675,108,32)
   return
  }
- ring(684,275);actor(d.walk?d.x:128)
+ if(d.walk){
+  const dt=clamp(clock-d.since,0,.06);d.since=clock
+  const dx=(d.dest??d.x)-d.x
+  d.x+=clamp(dx,-dt*410,dt*410)
+  if(Math.abs(d.x-684)<68)d.reached=true
+  const u=d.jump?clamp((clock-d.jump)/.76,0,1):0
+  if(u===1){d.jump=null;d.ok=!!d.reached}
+  if(!d.reached)ring(684,275)
+  actor(d.x,276-400*u*(1-u),{walk:Math.abs(dx)>1,dir:dx<0?-1:1,grounded:!d.jump,vy:500*(2*u-1)})
+  if(!d.ok){
+   oval(812,246,46,46,d.reached?gold:cream,4)
+   path([788,248,811,219,837,247,822,249,823,269,803,270,803,249],'#79bb34',4)
+  }
+  guidePrompt(d.ok?'✓ できた！':d.reached?'右下の ↑ を タップして ジャンプ！':'黄色い丸を タップして 歩こう！')
+  return
+ }
+ if(d.give||!d.ok)ring(684,275)
+ actor(128)
+ if(d.page==='move'&&d.id!=null){
+  dimWorld()
+  part(808,73,0,()=>{c.translate(-rightEdge(1210),-62);drawBin()})
+ }
  if(d.give)prop('girl',[],684,276,1,{dir:-1,joy:d.ok?1:0})
- if(!d.walk)prop('ball',[],d.ok&&d.give?640:d.x,d.ok&&d.give?220:d.y)
- label(d.ok?'✓ できた！':d.walk?'黄色い丸を タップしよう':d.give?'女の子に ボールを わたそう':'ボールを 黄色い丸まで 運ぼう',450,58,29)
- if(d.ok)star(684,97,35)
+ if(!d.erased)prop('ball',[],d.ok&&d.give?640:d.x,d.ok&&d.give?220:d.y)
+ if(d.give&&d.ready)tile('Give','あげる',540,142)
+ guidePrompt(d.ok?(d.page==='move'&&!d.erased?'✓ つぎは ボールを 右上の ごみ箱へ！':'✓ できた！'):d.ready?'Give を タップ！':d.give?'ボールを 女の子に 重ねて はなそう':'ボールを 黄色い丸まで 運ぼう')
+ if(d.ok&&d.id==null)star(684,103,35)
 }
 function practicePage(id,head){
  const sheet=$('#demo')
  drill=null;sheet.onpointerdown=sheet.onpointermove=sheet.onpointerup=sheet.onpointercancel=null
  sheet.style.touchAction=''
+ $('#practiceKeys')?.remove()
+ sheet.setAttribute('aria-label',guidePages.find(p=>p.id===id).jp)
 
  const play=node('button','rehearse','やってみる')
  head.append(play)
  play.onclick=()=>{
+  $('#leaf').scrollTop=0
   if(id==='make'||id==='words'){
    drill={writing:true,words:id==='words'}
    const field=node('input','trial'),check=node('button','rehearse','作る')
-   field.placeholder='English';field.setAttribute('aria-label','練習 English')
+   field.maxLength=input.maxLength>0?input.maxLength:64
+   field.placeholder='ball';field.setAttribute('aria-label','練習 English')
    if(drill.words)field.value='ball'
    check.onclick=()=>{
     const p=parse(field.value)
     drill.ok=p?.name==='ball'&&(!drill.words||p.mods.length>0)
     drill.mods=p?.mods||[]
     check.textContent=drill.ok?'✓ できた！':'もう一度'
+    if(drill.ok){
+     $('#practiceKeys')?.remove()
+     soundscape.cue('make')
+    }else{
+     soundscape.cue('oops')
+     const tip=$('#practiceKeys strong')
+     if(tip)tip.textContent=drill.words?'れい：red ball　ことばの 間に スペース！':'ボールは ball と 書こう！'
+    }
    }
    field.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();check.click()}}
-   play.replaceWith(field,check);field.focus();field.setSelectionRange(0,0);return
+   play.replaceWith(field,check)
+   if(preferPaperKeys&&matchMedia('(any-pointer: coarse)').matches){
+    field.inputMode='none'
+    const openPad=()=>{
+     if($('#practiceKeys'))return
+     const pad=node('div');pad.id='practiceKeys'
+     const prompt=node('strong','',drill.words?'ball の 前に red と スペースを 入れよう！':'ball と 書いて「作る」を タップ！')
+     pad.append(prompt)
+     buildKeys(pad,field)
+     $('#leaf').append(pad)
+    }
+    field.onclick=openPad;openPad()
+   }
+   field.oninput=()=>{drill.ok=false;check.textContent='作る'}
+   field.focus({preventScroll:true});field.setSelectionRange(0,0);return
   }
-  drill={page:id,index:0,since:clock,retry:0,give:id==='hold',walk:id==='walk',x:id==='walk'?128:335,y:276}
+  drill={page:id,index:0,since:performance.now()/1000,retry:0,give:id==='hold',walk:id==='walk',x:id==='walk'?128:335,y:276}
   if(id==='join'||id==='combine'){drill.x=350;drill.y=227}
   play.textContent='もう一度'
   sheet.style.touchAction='none'
@@ -194,13 +261,19 @@ function practicePage(id,head){
    return [(e.clientX-r.left)*900/r.width,(e.clientY-r.top)*330/r.height]
   }
   sheet.onpointerdown=e=>{
-   if(!e.isPrimary||drill.ok)return
+   if(!e.isPrimary||drill.ok&&(id!=='move'||drill.erased))return
    const [x,y]=point(e)
    if(miniTasks[id]){
     const tasks=miniTasks[id],[,tx,ty]=tasks[drill.index]
     if(Math.hypot(x-tx,y-ty)<(id==='ride'?89:72)){
      drill.since=performance.now()/1000;drill.retry=0;drill.ok=++drill.index===tasks.length
     }else drill.retry=performance.now()/1000+.65
+    return
+   }
+   if(drill.give&&drill.ready){
+    if(Math.abs(x-540)<99&&Math.abs(y-142)<48){
+     drill.ok=true;drill.ready=false;soundscape.cue('pop')
+    }
     return
    }
    if(drill.ready){
@@ -213,31 +286,70 @@ function practicePage(id,head){
     if(Math.hypot(x-drill.x,y-drill.y)<75){sheet.setPointerCapture(e.pointerId);drill.id=e.pointerId}
     return
    }
-   if(drill.walk){drill.x=x;drill.ok=Math.hypot(x-684,y-275)<75;return}
+   if(drill.walk){
+    if(x>752&&y>180){
+     if(!drill.jump){drill.jump=performance.now()/1000;soundscape.cue('jump')}
+    }else{
+     drill.dest=clamp(x,54,744);drill.id=e.pointerId;drill.pressed=performance.now();sheet.setPointerCapture(e.pointerId)
+    }
+    return
+   }
    if(Math.hypot(x-drill.x,y-drill.y+30)<72){sheet.setPointerCapture(e.pointerId);drill.id=e.pointerId}
   }
   sheet.onpointermove=e=>{
    if(e.pointerId!==drill.id)return
-   const [x,y]=point(e);drill.x=x;drill.y=y+(id==='join'||id==='combine'?0:30)
+   const [x,y]=point(e)
+   if(drill.walk){drill.dest=clamp(x,54,744);return}
+   drill.x=x;drill.y=y+(id==='join'||id==='combine'?0:30)
   }
   sheet.onpointerup=sheet.onpointercancel=e=>{
    if(e.pointerId!==drill.id)return
    const [x,y]=point(e)
+   if(drill.walk){
+    if(e.type==='pointercancel'||performance.now()-drill.pressed>300)drill.dest=drill.x
+    drill.id=null;return
+   }
    if(id==='join'||id==='combine'){
     const rope=id==='join',hit=e.type==='pointerup'&&Math.abs(x-665)<95&&y>(rope?82:170)&&y<303
     drill.x=hit?665:350;drill.y=hit&&rope?200:227;drill.id=null
     drill.ok=hit&&rope;drill.ready=hit&&!rope;drill.since=performance.now()/1000;return
    }
+   if(id==='move'&&e.type==='pointerup'&&x>735&&y<140){
+    drill.erased=drill.ok=true;drill.id=null;soundscape.cue('erase');return
+   }
    drill.ok=e.type==='pointerup'&&(drill.give?Math.abs(x-684)<78&&y>96&&y<295:Math.hypot(x-684,y-260)<87)
    drill.x=drill.ok?684:335;drill.y=276;drill.id=null
+   if(drill.give&&drill.ok){drill.ok=false;drill.ready=true}
   }
  }
 }
 let guideAt='walk',guideFrom=0
+// Reuse the title set and its animated windmill, with the grass at the demo floor.
 function guideSky(){
- const g=c.createLinearGradient(0,0,0,sheetSize.h);g.addColorStop(0,'#8fd5ef');g.addColorStop(.85,'#eef6cf');c.fillStyle=g;c.fillRect(0,0,sheetSize.w,sheetSize.h)
- for(const [x,y,k] of [[120,52,1],[700,40,1.2],[880,110,.7]]){c.save();c.translate((x+clock*6)%1000-40,y);c.scale(k,k);cut('M-46 12Q-52 -4 -32 -6Q-24 -26 -2 -18Q18 -30 30 -8Q50 -8 46 12Z','#ffffffc9',0);c.restore()}
- path([0,250,120,196,290,230,470,186,660,226,800,190,900,214,900,330,0,330],'#b9d978',0);path([0,262,900,256,900,330,0,330],'#8fc653',0);path([0,sheetSize.floor+22,900,sheetSize.floor+20,900,330,0,330],'#c58a55',0);line([0,sheetSize.floor+22,900,sheetSize.floor+20],3.4)
+ c.save()
+ c.translate(450,sheetSize.floor);c.scale(.55,.47);c.translate(-640,-floor)
+ meadow()
+ c.restore()
+ c.fillStyle='#fff6d133';c.fillRect(0,0,900,330)
+}
+function topicPicture(id){
+ const icon=node('canvas')
+ icon.width=icon.height=100;icon.setAttribute('aria-hidden','true')
+ const world=c
+ try{
+  c=icon.getContext('2d');c.lineCap=c.lineJoin='round';c.translate(50,50)
+  const hud={make:'notebook',book:'dictionary',places:'map',me:'avatar'}[id]
+  const object={words:'rabbit',move:'ball',hold:'apple',tool:'watering can',join:'balloon',combine:'bread',ride:'horse'}[id]
+  if(hud)hudArt[hud]()
+  else if(object){
+   const a={name:object,mods:[]},h=rigHeight(a),k=86/Math.max(h,widthOf(a)*2)
+   prop(object,id==='words'?['blue']:[],0,h*k/2,k)
+  }else if(id==='walk'){path([-34,6,0,-38,36,5,16,5,17,33,-14,33,-14,6],'#91d644',6)}
+  else if(id==='stages'){for(let i=-1;i<=1;i++)star(i*27,-i*17,20)}
+  else if(id==='limits'){star(-13,5,30);star(18,-8,26,cream)}
+  else star(0,0,38)
+ }finally{c=world}
+ return icon
 }
 function guideFrame(now){
  const sheet=$('#demo'),page=guidePages.find(p=>p.id===guideAt),world=c,paused=clock;if(!sheet||!page)return
@@ -252,11 +364,26 @@ function help(at){
  function show(id){
   guideAt=id;guideFrom=0
   const page=guidePages.find(p=>p.id===id),list=node('ol')
-  for(const b of side.children)b.classList.toggle('active',b.dataset.page===id)
+  for(const b of side.querySelectorAll('button')){
+   b.classList.toggle('active',b.dataset.page===id)
+   b.setAttribute('aria-current',String(b.dataset.page===id))
+  }
+  const pages=[...side.querySelectorAll('button')],index=pages.findIndex(b=>b.dataset.page===id)
+  const turn=amount=>{
+   const b=pages[index+amount];b.click();b.scrollIntoView({block:'nearest'})
+  }
+  for(const [key,amount] of [['prevTopic',-1],['nextTopic',1]]){
+   const b=$('#'+key);b.disabled=!pages[index+amount];b.onclick=()=>turn(amount)
+  }
+  $('#topicCount').textContent=(index+1)+' / '+pages.length
   page.steps.forEach(([jp,en,press])=>{const li=node('li');li.append(node('strong','',jp),node('small','',en));if(press){const k=node('span','caps');for(const key of press)k.append(node('kbd','',key));li.append(k)}list.append(li)})
   const head=node('header');head.append(node('h2','',page.jp),node('span','',page.en))
+  const watch=node('button','watch','↻ お手本')
+  watch.onclick=()=>show(id)
+  head.append(watch)
   practicePage(id,head)
-  $('#advice').replaceChildren(head,list);leaf.scrollTop=0;guideFrame(performance.now())
+  $('#guideTools').replaceChildren(head)
+  $('#advice').replaceChildren(list);leaf.scrollTop=0;guideFrame(performance.now())
  }
  side.replaceChildren()
  for(const [title,...ids] of [
@@ -268,7 +395,7 @@ function help(at){
   side.append(node('h3','chapter',title))
   for(const id of ids){
    const p=guidePages.find(page=>page.id===id),b=node('button')
-   b.dataset.page=id;b.append(node('b','',String(side.querySelectorAll('button').length+1)),node('strong','',p.jp),node('small','',p.en))
+   b.dataset.page=id;b.append(topicPicture(id),node('strong','',p.jp),node('small','',p.en))
    b.onclick=()=>show(id);side.append(b)
   }
  }

@@ -37,3 +37,7 @@ Name the next tap in Japanese, matching the English action on the button. Use th
 ## Opening meadow
 
 Use only game/logo.webp for the title. Wait for the graphic and avatar selection, then lower it on two cords behind the HUD. First play input lifts it without delaying interaction. Returning to the meadow replays the entrance.
+
+## How to play
+
+The guide uses the meadow layers and HUD artwork inside a local practice canvas. Keep the entire 900 × 330 picture visible so pointer targets match on short screens. The watch button restarts the example. Practice runs separately from inventory and saves. Touch typing uses the notebook key builder with its own input. Run node tests/how-to.cjs, node tests/guide-camera.cjs and node tests/classroom.cjs.
