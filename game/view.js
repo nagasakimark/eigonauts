@@ -312,7 +312,7 @@ function frame(now){
  if(!dialog.open){update(dt);render();speedFrame((now-last)/1000)}
  // The world waits behind the menu, but everybody in it keeps breathing.
  else if(dialog.className==='picking'){clock+=dt;render();if(now>previewAt){previewAt=now+50;portrait(selected)}}
- else if(dialog.className==='avatars'||dialog.className==='stars'){clock+=dt;if(now>previewAt){previewAt=now+33;dialog.className==='stars'?starFrame():avatarFrame()}}
+ else if(dialog.className==='avatars'||dialog.className==='wardrobe'||dialog.className==='stars'){clock+=dt;if(now>previewAt){previewAt=now+33;dialog.className==='stars'?starFrame():avatarFrame()}}
  else if(dialog.className==='guide'&&now>previewAt){previewAt=now+33;guideFrame(now)}
  else if(dialog.className==='dictionary'&&now>previewAt){previewAt=now+50;dictionaryFrame(now)}
  if(now>saveAt&&!drag&&!reward){saveWorld();saveAt=now+5000}

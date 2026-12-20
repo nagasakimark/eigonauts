@@ -166,7 +166,7 @@ function settings(){
   }
   settings.refresh()
   tile('help','How to play','遊び方',()=>{dialog.close();help()})
-  const stars=friends.filter(o=>o.star).length,open=(discovered.size>=5)+(stars>=3)
+  const stars=friends.filter(o=>o.star).length,open=1+(stars>=3)
   tile('prize','Rewards','ごほうび',prizes).append(el('span','pill',open+' / 2'))
   list.append(tiles)
   // Sound: one meter for each kind of sound, right here.
@@ -232,7 +232,7 @@ function settings(){
   const stars=friends.filter(o=>o.star).length
   note.textContent='見つけたことば '+discovered.size+'　★ '+stars+'　　タップで ON / OFF'
   const grid=el('section','prizes')
-  for(const [key,en,jp,ready,need] of [['scarf','Sunset scarf','夕やけマフラー',discovered.size>=5,'ことば 5つで ひらく'],['dusk','Twilight','夕方の広場',stars>=3,'★ 3つで ひらく']]){
+  for(const [key,en,jp,ready,need] of [['scarf','Sunset scarf','夕やけマフラー',true,''],['dusk','Twilight','夕方の広場',stars>=3,'★ 3つで ひらく']]){
    const on=ready&&styleChoice[key]
    const b=el('button','prize'+(ready?'':' locked')+(on?' on':''),iconSVG(ready?key:'lock')+words(en,jp)+'<span class="pill">'+(ready?on?'ON':'OFF':need)+'</span>')
    b.setAttribute('aria-pressed',on);if(!ready)b.setAttribute('aria-disabled','true')
@@ -255,7 +255,7 @@ function settings(){
    resetting=true
    try{
     localStorage.removeItem(styleKey)
-    if(all){localStorage.removeItem(tutorialKey);localStorage.removeItem(saveKey);localStorage.removeItem(favouriteKey);localStorage.removeItem(avatarKey);localStorage.removeItem(missedKey)}
+    if(all){localStorage.removeItem(tutorialKey);localStorage.removeItem(saveKey);localStorage.removeItem(favouriteKey);localStorage.removeItem(avatarKey);localStorage.removeItem(wardrobeKey);localStorage.removeItem(missedKey)}
     else localStorage[saveKey]=JSON.stringify({version:3,room:0,stars:[],badges:[],words:[...discovered]})
     localStorage.removeItem('eigoSchool');localStorage.removeItem(toldKey)
    }catch{resetting=false;note.textContent='保存できませんでした。';return}

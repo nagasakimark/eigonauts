@@ -15,6 +15,12 @@ The six original request IDs still earn the same stars. Students can make use of
 
 Keep side effects out of hypothetical word checks. Live performances run in projectComplete. The animation timer restarts if materials change. The star book stores alternate sets of credited words separately from the original answer so repeated play does not exhaust vocabulary. Responses with identical credited words count as one idea. The artwork stores three palette names. No live actor references enter the save.
 
-The dictionary's Favourites page includes star words and discoveries. Settings offers a scarf after five discoveries and a twilight title backdrop after three stars. Preferences are local to the save profile. Both reset options clear the cosmetic choices.
+The dictionary's Favourites page includes star words and discoveries. The sunset scarf is available immediately. Twilight is a title backdrop earned after three stars. Both progress resets clear these two settings.
+
+## Character customisation
+
+Open the portrait and choose Customise. Each of the six starters has a local outfit shared across visits in this browser. All appearance options are unlocked. Save applies the preview, closing discards the draft and Reset previews the starter defaults. Picking a scarf colour replaces the sunset override on save. Reset everything clears outfits. Reset stars and badges leaves them intact.
+
+Keep option indices in game/customise.js stable when adding choices. Run node tests/customise.cjs and node tests/first.cjs for touch, persistence and starter selection.
 
 Run node tests/run.cjs for game rules, artwork, solutions and saves. Use node tests/school-projects.cjs for a separate browser profile covering replay, rewards and reload. Run the journey, browser, classroom and guide-camera scripts to check the route from the opening screen. Check captures in each room at the current camera distance.

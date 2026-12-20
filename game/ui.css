@@ -396,3 +396,37 @@ dialog.writing:has(#keypad:not([hidden])){
 @media (max-height:620px){.tile,.prize{min-height:80px;padding:5px 8px}.tile svg,.prize svg{width:38px;height:38px}.settings #book .meter{padding:2px 0}.step{height:36px}.settings #book p{margin:6px 0 6px}.settings #book>div{gap:8px}.panel header{min-height:30px}.small{min-height:44px}}
 @media(prefers-reduced-motion:no-preference){.settings .tile,.settings .panel{animation:deal .3s calc(80ms + var(--i,0)*40ms) cubic-bezier(.2,1.6,.5,1) backwards}}
 @media (max-height:430px){.settings .tile{flex-direction:row;gap:10px;min-height:56px;padding:5px 10px}.settings .tile .t{display:flex;flex-direction:column;align-items:flex-start}.settings .tile svg{width:34px;height:34px}.settings .tile strong{font-size:17px}.settings .tile .pill{position:static;margin-left:auto}}
+
+.avatars .customise{grid-column:1/-1;justify-self:center;background:#a9eb58;padding:8px 24px}
+dialog.wardrobe[open]{display:flex;flex-direction:column;width:min(890px,99vw)}
+.wardrobe #book{background:#ffd459}
+.wardrobe #book p{display:none}
+.wardrobe #book>div{display:grid;grid-template-columns:34% 1fr;gap:12px;height:min(550px,74dvh);overflow:hidden;padding:4px}
+.wardrobe aside{background:radial-gradient(#fffbee,#ffe68b);display:flex;flex-direction:column;align-items:center;justify-content:center;border:3px solid var(--ink);border-radius:18px;min-height:0;gap:10px;padding:10px 5px}
+.wardrobe aside canvas{width:100%;min-height:0;object-fit:contain}
+.wardrobe footer{display:flex;gap:6px}
+.wardrobe aside button{font-size:clamp(12px,1.8vw,18px);padding:4px 7px;background:#ffab36}
+.wardrobe aside>button{width:94%;background:#a4e94c;white-space:nowrap;padding-inline:1px}
+.wardrobe #book>div>section{overflow-y:auto;touch-action:pan-y;min-height:0;padding-right:4px}
+.wardrobe section>section:has(>strong){display:grid;grid-template-columns:25% 1fr;align-items:center;padding:9px 6px 12px;background:#fff6d8;border:2px solid #82562b;border-radius:12px;margin-bottom:6px;font-size:15px}
+.wardrobe strong+section{display:flex;gap:7px;flex-wrap:wrap}
+.wardrobe strong+section button{font-size:15px;padding:4px 8px;min-height:39px;background:#ffe299}
+.wardrobe button.paint{width:40px;border-radius:50%}
+.wardrobe button[aria-pressed=true]{background-color:#acec61;outline:3px solid #079e9c;outline-offset:0}
+.wardrobe .paint[aria-pressed=true]::after{content:'✓';color:white;text-shadow:1px 2px 2px #24132a,-1px -1px 2px #24132a;font-size:20px}
+@media(max-height:480px){
+ dialog.wardrobe{padding:12px}
+ .wardrobe #book{padding:10px}
+ .wardrobe aside{gap:6px;padding-bottom:7px}
+ .wardrobe aside button{min-height:35px}
+ .wardrobe #book>div{grid-template-columns:29% 1fr}
+}
+@media(max-width:560px){
+ .wardrobe #book>div{grid-template-columns:1fr;grid-template-rows:32% 1fr;height:77dvh}
+ .wardrobe aside{display:grid;grid-template-columns:46% 1fr;grid-template-rows:1fr 1fr;gap:5px}
+ .wardrobe aside canvas{grid-row:span 2;height:100%}
+ .wardrobe footer{align-self:end}
+ .wardrobe aside>button{align-self:start}
+ .wardrobe section>section:has(>strong){grid-template-columns:30% 1fr;font-size:13px}
+ .wardrobe #subject{display:none}
+}

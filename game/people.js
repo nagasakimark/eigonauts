@@ -89,7 +89,7 @@ try{wearAvatar(localStorage[avatarKey])}catch{}
 const isPlayer=o=>o===player||!!o.self
 // ---------- The rig
 function human(o,t,dance,layer){
- const me=isPlayer(o),real=o===player||o.real===true,look=me?avatars[o.avatar||avatar]:null,looks=me?{}:catalog[o.name].looks||{}
+ const me=isPlayer(o),real=o===player||o.real===true,look=me?o.previewLook||avatars[o.avatar||avatar]:null,looks=me?{}:catalog[o.name].looks||{}
  const skin=me?look.skin:looks.skin||skinTone,[style,hair]=me?[look.front,look.hair]:looks.hair
  const item=real?gear.hand:me?null:o.kit?.hand,worn=real?gear.hat:me?null:o.kit?.hat,dress=worn?dressOf(worn):null,d=dress||{},up=worn&&!dress?wornAt(worn)[0]:0
  const hides=part=>!!d.hide?.includes(part),paint=v=>v==='skin'?skin:v
@@ -288,7 +288,7 @@ function human(o,t,dance,layer){
    if(skirt)path([-21,-52,22,-50,35+3*s,-22,4,-18,-32+3*s,-20],skirt,3)
    // The scarf trails behind and answers every move.
    const w=3*Math.sin(t*(o.walk?16:3)),drag=amp*9
-   if(!hides('scarf'))path([-21,-91,-63-drag,-99+w-drag*.5,-55-drag,-86+w*.6-drag*.3,-67-drag,-80-w-drag*.4,-18,-79,13,-70,24,-89],styleChoice.scarf?'#ff694e':look.scarf,3)
+   if(!hides('scarf'))path([-21,-91,-63-drag,-99+w-drag*.5,-55-drag,-86+w*.6-drag*.3,-67-drag,-80-w-drag*.4,-18,-79,13,-70,24,-89],o.previewScarf||(styleChoice.scarf?'#ff694e':look.scarf),3)
    if(!o.plain||me)star(10,-60,7,gold)
   }else{
    if(skirt)path([-21,-52,22,-50,36,-19,-34,-17],skirt,3)

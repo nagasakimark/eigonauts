@@ -129,7 +129,9 @@ function chooseAvatar(){
  $('#title').textContent='Choose your avatar'
  $('#subject').textContent='キャラクターを えらぼう！'
  $('form').style.display='none';$('#tabs').hidden=$('#matches').hidden=true;$('p').textContent=''
- const list=$('div');list.replaceChildren();avatarCards=[]
+ const list=$('div');list.replaceChildren();list.className='';avatarCards=[]
+ const edit=document.createElement('button')
+ edit.className='customise';edit.textContent='✎ Customise  ·  きせかえ';edit.onclick=customise;list.append(edit)
  Object.entries(avatars).forEach(([id,a],i)=>{
   const b=document.createElement('button'),sheet=document.createElement('canvas'),name=document.createElement('strong'),jp=document.createElement('small')
   sheet.width=240;sheet.height=250;name.textContent=id[0].toUpperCase()+id.slice(1);jp.textContent=a.jp
@@ -154,7 +156,7 @@ function avatarFrame(){
    c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,240,250);c.lineJoin=c.lineCap='round';c.translate(122,232);c.scale(1.12,1.12)
    oval(0,1,48,7,'#7a4a1a33',0)
    const jump=t<.5?Math.sin(t*6.28)*-46:0
-   draw({...player,self:true,avatar:k.id,x:0,y:Math.min(0,jump),dir:1,mods:[],kit:null,mount:null,phase:k.id.length+k.id.charCodeAt(0)*.3,grounded:jump>=0,vy:t<.25?-600:300,walk:k.over||document.activeElement===k.b,intent:null,on:null,speech:null,mood:null,afraid:false,chew:0,joy:t<.6?1:0,use:null,plain:true,flight:null})
+   draw({...player,self:true,avatar:k.id,previewLook:k.look,previewScarf:k.previewScarf,x:0,y:Math.min(0,jump),dir:1,mods:[],kit:null,mount:null,phase:k.id.length+k.id.charCodeAt(0)*.3,grounded:jump>=0,vy:t<.25?-600:300,walk:k.over||document.activeElement===k.b,intent:null,on:null,speech:null,mood:null,afraid:false,chew:0,joy:t<.6?1:0,use:null,plain:true,flight:null})
   }finally{c=world}
  }
 }
