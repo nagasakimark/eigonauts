@@ -84,7 +84,7 @@ function drawEntity(o,layer){
  const word=catalog[o.name],n=o.name,s=size(o),t=clock+o.phase,f=word.color
  const p=word.kind==='person',a=word.kind==='animal',body=facts(o).has('alive')&&!p&&!a&&n!=='robot'
  const live=facts(o).has('alive'),dance=has(o,'dancing')||o.dance
- const bob=dance?Math.abs(Math.sin(t*8))*17:0
+ const bob=dance&&!p?Math.abs(Math.sin(t*8))*17:0
  c.save();c.translate(o.x,o.y-(o===player?rewardHop():0));c.scale(s*(o.dir||1),s)
  actionPose(o,t)
  if(o.inShower&&word.kind==='plant')c.rotate(.064*Math.sin(t*5))

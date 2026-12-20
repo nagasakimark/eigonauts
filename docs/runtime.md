@@ -80,3 +80,7 @@ Pending work includes school Chromebook profiling, more complex terrain navigati
 
 On coarse-pointer devices, object creation and adjective editing share the game keyboard, including the guided lesson. Set inputMode before the modal opens. Keep suggestion selection, spelling correction and validation in the existing notebook handlers. The blue key switches between game and device input for the current session. Dictionary search still supports Japanese input. Run node tests/keypad.cjs with Chrome to check phone, tablet and physical keyboard entry.
 The game keyboard uses original uppercase Stamp lettering in game/stamp.ttf. Keep the input, keys and English suggestions uppercase visually. The parser still receives normal English text. The bottom green check submits the same form as desktop Enter.
+
+### Dance contact
+
+The human rig shares the running shoe placement calculation for dancing. Keep the whole-sprite bounce off people. The supporting sole follows the surface while the torso dips and the other foot lifts. Run `node tests/dance.cjs` in Chrome to measure actual boot transforms for a player and a larger dance partner on flat ground and a slope. Pass an optional PNG path to capture six poses.

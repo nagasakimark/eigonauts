@@ -175,20 +175,26 @@ function human(o,t,dance,layer){
  if(o===player&&reward)for(const i of [-1,1])arms[i]=[i*armSpin(),-.1]
  // The upper body can bob, but the supporting shoe stays on the surface.
  const running=o===player&&o.walk&&o.grounded&&!ride&&!clinging&&!goingUp&&!dance&&!air&&u==null&&!reward&&!o.ko
+ const stepping=dance&&!ride&&!sitting&&!air&&!asleep&&!o.ko&&u==null&&
+  (o!==player||!clinging&&!goingUp&&!reward)
+ const beat=stepping?Math.sin(t*10):0
+ // Bend on the downbeat and transfer weight over the planted leg.
+ if(stepping){hop=-6+5*beat*beat;root=-.105*beat}
  if(running){hop=3*Math.cos(2*p);root*=.55}
  function boot(){
   path([-10,0,9,0,10,7,20,11,19,20,-11,20],shoe,3)
   box(-10,15,30,5,cream,1,2)
  }
  function stride(i){
-  const [w,h]=stretch(o),scale=size(o),dx=w*scale*o.dir,dy=h*scale
+  const [w,h]=stretch(o),scale=size(o)*(me?1:looks.size||1),dx=w*scale*(o.dir||1),dy=h*scale
   const onHill=hills[room]&&!o.on&&Math.abs(o.y-groundAt(o.x))<.1
   const grade=onHill?clamp((groundAt(o.x+12)-groundAt(o.x-12))/24,-.85,.85):0
-  const swing=Math.max(0,-i*co),x=-i*s*23-2
-  const tilt=Math.atan(grade*dx/dy)+swing*.42
+  const swing=stepping?Math.max(0,i*beat)**2:Math.max(0,-i*co)
+  const x=stepping?i*(13+9*swing):-i*s*23-2
+  const tilt=Math.atan(grade*dx/dy)+swing*(stepping?-.27*i:.42)
   const ground=onHill?clamp((groundAt(o.x+x*dx)-o.y)/dy,-17,17):0
   // Work in foot space, undoing the torso lean. Connect hip to ankle.
-  const y=ground-15*swing,hip=i*4
+  const y=ground-(stepping?12:15)*swing,hip=i*(stepping?11:4)
   c.save();c.rotate(-root);c.translate(0,hop)
   const hx=hip*Math.cos(root)+44*Math.sin(root),hy=hip*Math.sin(root)-44*Math.cos(root)-hop
   const ax=x+20*Math.sin(tilt),ay=y-20*Math.cos(tilt)
@@ -198,8 +204,8 @@ function human(o,t,dance,layer){
  }
  // ---------- Drawing, from back to front
  function leg(i){
-  if(running)return stride(i)
   if(looks.legs==='none')return
+  if(running||stepping)return stride(i)
   part(i*12*(1-.8*amp),-44,legs[i][0],()=>{
    box(-9,-4,18,35,pants,4,3)
    part(0,23,legs[i][1],boot)
