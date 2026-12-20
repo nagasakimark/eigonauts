@@ -39,16 +39,42 @@ words('Things','thing',{
   box(-39,-62,78,60,f,9);box(-32,-55,64,46,'#ffffff42',8,2)
   for(let j=0;j<3;j++)part(0,-32,j*Math.PI/3,()=>line([-15,0,15,0],3))
  }},
- bicycle:{jp:'自転車',write:'bike',aka:['tandem bike','velocipede','quadracycle','bmx','bike'],made:'metal',fits:['fun','sport','speedy'],is:['red'],kg:12,does:['rolls'],carries:150,seat:35,
-  color:'#f26759',height:86,width:60,moves:true,draw(o,t,f,dance){
-  for(const i of [-1,1]){
-   const x=i*35
-   oval(x,-24,23,23,null,5)
-   for(let j=0;j<4;j++)part(x,-24,(o.walk?o.x/23:0)+j*Math.PI/4,()=>line([-20,0,20,0],1))
+ bicycle:{jp:'自転車',write:'bike',aka:['tandem bike','velocipede','quadracycle','bmx','bike'],made:'metal',fits:['fun','sport','speedy'],is:['red'],kg:12,does:['rolls'],carries:150,seat:49,
+  color:'#eb4943',height:97,width:67,moves:true,draw(o,t,f,dance){
+  const rubber='#353541',steel='#91b5c3'
+  // Keep the wheel reflector in place when the rider stops.
+  for(const x of [-42,42]){
+   part(x,-24,o.x/24*(o.dir||1),()=>{
+    for(let j=0;j<4;j++)part(0,0,j*Math.PI/4,()=>line([-19,0,19,0],2.4,steel))
+    hoop(0,0,19,19,3,cream)
+    hoop(0,0,20,20,8)
+    hoop(0,0,20,20,3.6,rubber)
+    box(-2,-17,4,7,'#ffbe37',1,1.4)
+   })
   }
-  line([-17,-68,0,-24,35,-24,19,-77,32,-81],5)
-  path([-35,-24,-12,-56,24,-56,0,-24,-35,-24],f,3)
-  box(-29,-72,26,7,ink,3);oval(0,-24,7,7,cream,3);line([0,-24,7,-13,14,-13],3)
+  const tube=(pts,w,color)=>{
+   line(pts,w+4);line(pts,w,color)
+  }
+  tube([-42,-24,-3,-54,10,-29,-42,-24],4,steel)
+  tube([42,-24,30,-67,37,-87,45,-88],6,steel)
+  line([40,-32,32,-66,37,-85],1.6,cream)
+  tube([10,-29,-4,-62],6,f)
+  tube([10,-29,23,-44,31,-62,-2,-53],8,f)
+  line([11,-31,21,-45,28,-59,-1,-51],2,'#952d42')
+  line([0,-56,28,-64],2,cream)
+  path([-16,-68,-11,-70,0,-67,10,-67,13,-64,10,-60,-8,-59,-15,-62],rubber,2.8)
+  line([-13,-67,-9,-68,0,-65,8,-65],2,cream)
+  tube([14,-89,25,-86,37,-87,53,-84],5,rubber)
+  oval(17,-89,3.5,3.5,'#ffbd31',2)
+  for(const x of [-42,42])oval(x,-24,4,4,steel,2.5)
+  path([-43,-28,9,-37,15,-35,18,-29,15,-23,10,-21,-43,-20,-46,-24],rubber,2)
+  line([-38,-26,6,-33],1.5,steel)
+  oval(10,-29,7,7,steel,2.5)
+  const q=o.walk?clock*11:0
+  part(10,-29,q,()=>{
+   tube([0,0,7,-3],3,cream)
+   part(7,-3,-q,()=>box(-6,-2,13,5,'#ffb52e',2,2))
+  })
  }},
  ladder:{jp:'はしご',aka:['a-frame ladder','bridge ladder','combination ladder','stepladder','utility ladder'],made:'wood',fits:['reach','walkhelp','space','crossing'],is:['brown'],kg:10,does:['climbable'],
   color:'#f2ad53',height:182,width:52,draw(o,t,f,dance){

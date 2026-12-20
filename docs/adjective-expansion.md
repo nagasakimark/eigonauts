@@ -1,6 +1,6 @@
 # Describing words
 
-The expansion brings the dictionary to 500 core adjectives. Another 636 synonyms and spelling variants feed the parser and dictionary search. An alias maps to an entry, so it does not get an extra dictionary card, quest solution or reward. The catalogue is original to Eigonauts. It is not intended to reproduce another game's word list.
+The expansion brings the dictionary to 497 core adjectives. Another 632 synonyms and spelling variants feed the parser and dictionary search. An alias maps to an entry, so it does not get an extra dictionary card, quest solution or reward. The catalogue is original to Eigonauts. It is not intended to reproduce another game's word list.
 
 ## Classroom examples
 
@@ -16,7 +16,6 @@ The expansion brings the dictionary to 500 core adjectives. Another 636 synonyms
 | checkered blue dog | A pattern and a colour can coexist. |
 | fireproof paper | Bring a flame near the paper, then remove fireproof. |
 | teleporting ball | Tap Teleport to bring the ball next to you. |
-| explosive box | Tap Pop to send nearby loose things into the air. |
 | regenerating broken robot | Wait for the robot to repair itself. |
 
 The last word on an axis wins. Removing a student's description with the notebook restores covered base words. Consequences in the world, such as a meal being eaten or a container being emptied, are not undone. Normal safety, equipment, room and mission restrictions still apply.

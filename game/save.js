@@ -54,7 +54,7 @@ function restoreKept(kept){
   if(!keeps[n]||!Array.isArray(list))continue
   list.slice(-keeps[n]).forEach((e,i)=>{
    if(!e||!catalog[e.name]||!Number.isFinite(e.x)||!Number.isFinite(e.y))return
-   const mods=names(Array.isArray(e.mods)?e.mods:[])
+   const mods=names(Array.isArray(e.mods)?e.mods:[]).filter(m=>!['explosive','romantic','smoking'].includes(m))
    const o=add(e.name,clamp(e.x,40,(widths[n]||W)-40),e.y,mods);Object.assign(o,{room:+n,byStudent:true,madeAt:-1000+i,written:[...mods],dir:e.dir===-1?-1:1,grounded:false})
   })
  }

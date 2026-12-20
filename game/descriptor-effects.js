@@ -85,19 +85,11 @@ function preferenceIntent(o,list){
 }
 // Only loose creations can be moved by these powers. Never delete or teleport quest actors.
 function specialActions(o,add){
- if(!has(o,'teleporting')&&!has(o,'explosive')||!loose(o)||o.bag||o.part||equipped(o)||o.mount||o.rider||linksOn(o).length)return
- if(has(o,'teleporting'))add('Teleport','ワープする',()=>{
+ if(!has(o,'teleporting')||!loose(o)||o.bag||o.part||equipped(o)||o.mount||o.rider||linksOn(o).length)return
+ add('Teleport','ワープする',()=>{
   burst(o.x,topOf(o))
   o.x=clamp(player.x+player.dir*110,60,widths[room]-60);o.y=groundAt(o.x)
   o.vx=o.vy=0;o.flight=o.intent=null
   burst(o.x,topOf(o));soundscape.cue('make')
- })
- if(has(o,'explosive'))add('Pop','はじける',()=>{
-  burst(o.x,o.y-40);soundscape.cue('pop')
-  for(const a of objects){
-   if(!here(a)||a===o||!loose(a)||a.part||a.bag||a.owner||equipped(a)||linksOn(a).length||Math.hypot(a.x-o.x,a.y-o.y)>235)continue
-   a.vx=Math.sign(a.x-o.x||1)*320;a.vy=-520;a.grounded=false
-  }
-  discard(o)
  })
 }

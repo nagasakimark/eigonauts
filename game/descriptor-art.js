@@ -143,11 +143,10 @@ function descriptorArt(o,t){
     else path([x-7,b,x+4*Math.sin(t+i),b-(word==='spiky'?21:14),x+8,b+2],word==='spiky'?cream:'#945b36',2)
    }
   }
-  if(word==='dripping'||word==='sobbing'||word==='smoking'||word==='snoring'){
+  if(word==='dripping'||word==='sobbing'||word==='snoring'){
    for(let j=0;j<3;j++){
     const u=(t*.85+j/3)%1,x=w*.77+Math.sin(j+t*3)*6
-    if(word==='smoking')oval(x,y-u*45,6+u*7,6+u*8,'#aaaabd80',0)
-    else if(word==='snoring')label('z',x,y-u*38,13+12*u)
+    if(word==='snoring')label('z',x,y-u*38,13+12*u)
     else oval(x,-h*.64*(1-u),3,6,'#53bdff',1)
    }
   }

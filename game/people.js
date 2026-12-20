@@ -124,7 +124,7 @@ function human(o,t,dance,layer){
  }
  if(sitting)for(const i of [-1,1])legs[i]=[-1.25+i*.08+.05*later1*i,1.2+.08*later2*i]
  // On a bike the feet go round with the pedals.
- if(seated&&fit?.pedal&&o.walk)for(const i of [-1,1]){const q=t*11+(i>0?0:Math.PI);legs[i]=[-1.05+.32*Math.sin(q),1.05+.4*Math.cos(q)]}
+ if(seated&&fit?.pedal&&o.walk)for(const i of [-1,1]){const q=clock*11+(i<0?0:Math.PI);legs[i]=[-1.05+.32*Math.sin(q),1.05+.4*Math.cos(q)]}
  // On a board: knees bent a little, feet apart, leaning into it when it moves.
  if(how==='stand'){root=.04+(o.walk?.07:0)+.02*sway;for(const i of [-1,1])legs[i]=[i*.3,-.06*i+.12]}
  if(astride)for(const i of [-1,1])legs[i]=[-.83+i*Math.sin(t*9)*(o.walk?.2:0),.92]

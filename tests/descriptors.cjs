@@ -67,7 +67,8 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
    const toy=create('teleporting ball',900)
    const run=(o,name)=>{let fn;things(o,(en,jp,go)=>{if(en===name)fn=go});check(fn,name);fn()}
    run(toy,'Teleport');check(Math.abs(toy.x-player.x)<145,'warp')
-   const popper=create('explosive box');run(popper,'Pop');check(!objects.includes(popper),'pop')
+   for(const word of ['explosive','romantic','smoking','exploding','affectionate','smoky','steaming'])
+    check(!pageOf.has(word)&&!parse(word+' dog'),word+' removed')
    showTitle();liftLogo()
    return {core:adjectives.length,aliases:Object.keys(adjectiveNames).length,rejected}
   })

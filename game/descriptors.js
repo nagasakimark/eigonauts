@@ -243,7 +243,6 @@ sporty スポーツずきな sport,1.47 athletic
 tuneful おんがくずきな music,1.17 music-loving
 adventurous ぼうけんずきの inspect,1.52 daring bold
 sneaky こっそりうごく away,.7 stealthy sly
-romantic ロマンチックな flower,.95 affectionate
 @Motion Motion
 rotating くるくるまわる spin,3.1 twirling spinning
 rolling ころがる spin,1.45 rollable
@@ -267,7 +266,6 @@ hovering ちゅうにうかぶ bob,1.5 levitating
 flashing ぴかぴかする blink,3.8 blinking flickering
 vanishing きえたりあらわれたりする blink,1.8 fading disappearing
 dripping しずくがおちる drip,2.2 leaky leaking
-smoking けむりがでる smoke,1.5 smoky steaming
 shivering さむくてふるえる shake,15 shuddering
 gliding すべるようにとぶ swim,1.9 soaring
 prancing はねてすすむ hop,6 skipping
@@ -406,7 +404,6 @@ lunar つきの glow,space,adbaf2 moonlit
 @Wonders +
 invincible むてきの invincible,shield unbeatable indestructible
 teleporting しゅんかんいどうする teleporting,star warping teleportable
-explosive ばくはつする explosive,balloon exploding
 regenerating じぶんでなおる regenerating,heart regenerative self-healing
 shrinking ちいさくなる shrinking,ant dwindling
 expanding おおきくなる expanding,elephant enlarging

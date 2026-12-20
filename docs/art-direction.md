@@ -18,3 +18,6 @@ Check shoe contact in both directions on the beach and snowy slopes. The support
 Keep the strongest silhouettes at hand and head height. Use cooler, lighter ink for the distant town and larger connected shapes for canopies, ground and shadow. A light should have a source, a warm pool and something nearby that catches the colour. The section below the walkable surface belongs to the place too. Reserve masonry for buildings.
 
 Compare the same camera position before and after, with the HUD on. Check bare and completed states separately. Capture the middle of an action as well as the win. Can a child point to the item being used, who is using it, and what changed? A star appearing cannot answer these questions. See [the neighbourhood review](neighbourhoods.md).
+
+## Bicycle
+Keep the frame open, with the saddle under the rider and both grips behind the hands. The rider and crank share the game clock because each sprite has its own idle phase. Check the parked silhouette and mounted pose with node tests/bike.cjs and opposite pedal positions with node tests/bike.cjs --moving. The previews are written one directory above the checkout.
