@@ -11,6 +11,7 @@ const describingPages=[
  ['looks','Looks','見た目・ようす','Looks Age Condition Price Sign','bicycle'],['touch','Touch and heat','手ざわり・温度','Touch Temperature Water State Material Cooking','fish'],
  ['taste','Taste','味','Taste','cake'],['sky','Weather','天気','Weather','dog'],['moves','Actions and sound','動き・音','Actions Speed Volume Power','rabbit']
 ]
+for(const [group,en,jp,example] of descriptorPages)describingPages.push(['extra-'+group,en,jp,group,example])
 const bookGroups=[...pages.map(([id,en,jp,...list])=>({id,en,jp,pages:list.map(([id,en,jp,words])=>({id,en,jp,words:words.split('|')}))})),
  {id:'describing',en:'Describing words',jp:'ようすのことば',pages:describingPages.map(([id,en,jp,groups,example])=>({id,en,jp,example,words:groups.split(' ').flatMap(g=>Object.keys(lexicon[g]))}))}]
 const pageOf=new Map(bookGroups.flatMap(g=>g.pages.flatMap(p=>p.words.map(w=>[w,p]))))
@@ -70,7 +71,7 @@ const node=(tag,className,text)=>{const e=document.createElement(tag);if(classNa
 const exampleOf=word=>catalog[word]?{name:word,mods:[]}:{name:pageOf.get(word).example,mods:[word]}
 // Draw one word in the middle of a small canvas.
 function paintWord(sheet,word,time=0,quiet=true){
- const o={...exampleOf(word),x:0,y:0,dir:1,phase:0,vy:0,grounded:true,plain:quiet}
+ const o={...exampleOf(word),x:0,y:0,dir:1,phase:0,vy:0,grounded:true,plain:quiet&&!descriptions[word]}
  const world=c,paused=clock,[w,h]=[sheet.width,sheet.height]
  c=sheet.getContext('2d');clock=time
  try{
@@ -121,6 +122,7 @@ function dictionary(){
   const head=node('header');head.append(node('h2','',written(word)),starButton(word))
   page.append(back,picture,head,node('p','meaning',japanese[word]))
   if(readings[word])page.append(node('p','reading',readings[word]))
+  if(place.example)page.append(node('p','example',spell(word)+' '+written(place.example)))
   page.append(node('p','place',place.en+'  '+place.jp))
   const names=(otherNames[word]||[]).filter(n=>!isPlural(n,[spell(word),...otherNames[word]])).slice(0,8)
   if(names.length){page.append(node('h3','','These words make it too  これでも 出てくるよ'),node('p','names',names.join(', ')))}

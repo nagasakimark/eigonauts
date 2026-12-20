@@ -49,7 +49,7 @@ function enter(w,o){notebook(o);input.value=whichWord(w)&&!o?[...parse(w).mods.m
 for(const w of nouns){assert(baseFacts.has(w));assert.equal(parse(w).name,w);assert(japanese[w])}
 for(const w of adjectives){assert(japanese[w]);assert.equal(parse(w+' cat').mods[0],w)}
 assert.equal(complete('a big ice c',false)[0],'ice cream')
-assert.deepEqual(complete('dan',true),['dancing'])
+assert.deepEqual(complete('dan',true),['dancing','dangerous'])
 assert.deepEqual(complete('おどる',true),[])
 assert.deepEqual(complete('ねこ',false),[])
 assert.equal(nouns.length,new Set(nouns).size)

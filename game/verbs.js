@@ -8,7 +8,9 @@
 const sizeSteps=['microscopic','tiny','small',null,'big','huge','giant','gigantic','humongous']
 const sizeOf=o=>o.mods.find(m=>scales[m])||null
 function resize(o,by){
- const next=sizeSteps[sizeSteps.indexOf(sizeOf(o))+by]
+ const current=sizeOf(o)
+ const next=sizeSteps.includes(current)?sizeSteps[sizeSteps.indexOf(current)+by]:
+  (by>0?sizeSteps:[...sizeSteps].reverse()).find(k=>((scales[k]||1)-scales[current])*by>0)
  if(next===undefined)return false
  o.mods=o.mods.filter(m=>!scales[m]);if(next)o.mods.push(next)
  return true
@@ -25,11 +27,15 @@ function produce(name,x,y,mods=[],kick=0){
  return o
 }
 // ---------- Things inside things. They are only made when somebody looks.
-const roomy=o=>!!catalog[o.name].stores||!!o.holds // holds: what a mission put inside
+// Empty masks the original contents without destroying them. A newly roomy prop
+// keeps anything put inside it accessible even after its extra space is removed.
+const roomy=o=>!!catalog[o.name].stores||!!o.holds||has(o,'roomy')||has(o,'crowded')||!!o.inside?.length
+const hasSpace=o=>!has(o,'empty')&&insideOf(o).length<(has(o,'roomy')?8:has(o,'crowded')?1:4)
 function insideOf(o){
- return o.inside??=(o.holds||catalog[o.name].stores).map(name=>({name,x:o.x,y:o.y,mods:[],phase:Math.random()*6,vy:0}))
+ return o.inside??=(o.holds||catalog[o.name].stores||[]).map(name=>({name,x:o.x,y:o.y,mods:[],phase:Math.random()*6,vy:0}))
 }
 function spill(o){
+ if(has(o,'empty'))return 0
  const list=roomy(o)?insideOf(o):[]
  o.inside=[];o.opened=true
  list.forEach((a,i)=>{
@@ -41,7 +47,7 @@ function spill(o){
  if(list.length)burst(o.x,topOf(o))
  return list.length
 }
-const fitsIn=(item,o)=>roomy(o)&&movable(o)&&movable(item)&&!ropeLink(item)&&!item.kit?.hand&&insideOf(o).length<4&&item!==o&&!item.inside?.length&&!has(o,'broken')&&
+const fitsIn=(item,o)=>roomy(o)&&movable(o)&&movable(item)&&!ropeLink(item)&&!item.kit?.hand&&hasSpace(o)&&item!==o&&!item.inside?.length&&!has(o,'broken')&&
  (widthOf(item)*size(item)<=widthOf(o)*size(o)*1.12&&mass(item)<=Math.max(30,capacity(o)))&&!airborne(item)
 function putIn(item,o){
  if(facts(item).has('flame')&&facts(o).has('burns'))return outcomes.burn(o)
@@ -102,6 +108,7 @@ function halve(item,o){
  burst(o.x,topOf(o))
 }
 function smash(item,o){
+ if(has(o,'unbreakable')||has(o,'invincible'))return
  strike(o);burst(o.x,o.y-40);burst(o.x,o.y-20)
  if(roomy(o))spill(o)
  const stuff=madeNow(o)||catalog[o.name].made
@@ -145,7 +152,7 @@ function photo(item,o,by){
 }
 function catchIt(item,o,by){
  o.intent=null
- if(roomy(item)&&insideOf(item).length<4){putIn(o,item);say(by||player,'I got it!');return}
+ if(roomy(item)&&hasSpace(item)){putIn(o,item);say(by||player,'I got it!');return}
  o.x=(by||player).x+(by||player).dir*80;o.y=(by||player).y-60;o.vy=-200;o.flight=null;say(by||player,'I got it!')
 }
 function launch(item,o){
@@ -194,7 +201,7 @@ const verbs=[
  {en:'Break',jp:'こわす',tool:'smashes',not:'broken alive edible plant',when:(i,o)=>movable(o)&&(facts(o).has('brittle')||facts(o).has('mendable')),run:smash},
  {en:'Light',jp:'火をつける',tool:'flame',on:'launches',now:true,when:(i,o)=>movable(o),run:launch},
  {en:'Light',jp:'火をつける',tool:'flame',on:'burns',not:'alive wet waterproof flame launches',when:(i,o)=>movable(o),run:(i,o)=>outcomes.burn(o)},
- {en:'Catch',jp:'つかまえる',tool:'catches',on:'alive',not:'human',when:(i,o)=>movable(o)&&!o.rider&&mass(o)<=30&&(!roomy(i)||insideOf(i).length<4),run:catchIt},
+ {en:'Catch',jp:'つかまえる',tool:'catches',on:'alive',not:'human',when:(i,o)=>movable(o)&&!o.rider&&mass(o)<=30&&(!roomy(i)||hasSpace(i)),run:catchIt},
  {en:'Fight',jp:'たたかう',tool:'fights',on:'alive',now:true,when:(i,o,by)=>by===player&&!o.ko&&(facts(o).has('villain')||has(o,'scary')&&!facts(o).has('kid'))&&!facts(o).has('friendly'),run:swing},
  {en:'Take a photo',jp:'写真をとる',tool:'photographs',kind:true,when:(i,o)=>!i.off&&!has(i,'broken'),run:photo},
  {en:'Paint together',jp:'いっしょにぬる',tool:'any',now:true,
@@ -219,11 +226,11 @@ const verbs=[
   run:(i,o)=>{o.serving=i.name;did('Fill',player,i,o);letGoOf(i);discard(i);burst(o.x,topOf(o))}},
  {en:'Mix',jp:'合わせる',now:true,tool:'any',when:(i,o)=>!!recipeFor(i,o),run:mix},
  // With empty hands
- {en:'Open',jp:'開ける',hands:true,when:(i,o)=>roomy(o)&&!o.opened&&!!(o.holds||catalog[o.name].stores).length&&movable(o),run:(i,o,by)=>{
+ {en:'Open',jp:'開ける',hands:true,when:(i,o)=>roomy(o)&&!has(o,'empty')&&!o.opened&&!!(o.holds||catalog[o.name].stores)?.length&&movable(o),run:(i,o,by)=>{
   if(facts(o).has('locked')&&!o.unlocked){strike(o);say(by,'It’s locked!');return}
   strike(o,.4);spill(o)}},
- {en:'Empty',jp:'中身を出す',hands:true,when:(i,o)=>roomy(o)&&!!o.opened&&o.inside?.length>0&&movable(o),run:(i,o)=>{strike(o,.4);spill(o)}},
- {en:'Climb',jp:'登る',hands:true,on:'climbable',not:'broken alive',when:(i,o)=>o.grounded&&size(o)>=1&&!equipped(o),near:12,run:(i,o)=>{goingUp=o}}
+ {en:'Empty',jp:'中身を出す',hands:true,when:(i,o)=>roomy(o)&&!has(o,'empty')&&!!o.opened&&o.inside?.length>0&&movable(o),run:(i,o)=>{strike(o,.4);spill(o)}},
+ {en:'Climb',jp:'登る',hands:true,on:'climbable',not:'broken',when:(i,o)=>(!facts(o).has('alive')||has(o,'climbable'))&&o.grounded&&size(o)>=1&&!equipped(o),near:12,run:(i,o)=>{goingUp=o}}
 ]
 // What comes out of cows, apple trees and printers is written beside each word in game/content/jobs.js.
 function yieldRow(o,item){
@@ -367,7 +374,7 @@ function impact(item,o,by,way){
  if((it.has('pokes')||it.has('cuts'))&&tags.has('pops')&&movable(o))return void(pop(item,o),bounceOff(item,way))
  if(it.has('flame')&&tags.has('burns')&&!alive&&movable(o)){bounceOff(item,way);return outcomes.burn(o)}
  if(it.has('flame')&&tags.has('launches'))return launch(item,o)
- if(fitsIn(item,o)&&insideOf(o).length<4&&facts(o).has('shows'))return putIn(item,o)
+ if(fitsIn(item,o)&&facts(o).has('shows'))return putIn(item,o)
  strike(o,way);burst(item.x,item.y)
  if(alive){
   const free=canHold(o,item)&&!o.kit?.hand&&!has(o,'sleepy')&&!has(o,'frozen')

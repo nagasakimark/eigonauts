@@ -3,11 +3,14 @@ const has=(o,a)=>o.mods.includes(a)
 const scales={microscopic:.21,tiny:.34,small:.6,big:1.5,huge:1.88,giant:2.2,gigantic:2.55,humongous:2.95}
 // Shape words stretch the picture sideways and upward.
 const shapes={long:[1.55,.95],short:[1.04,.62],tall:[.95,1.45],round:[1.34,1.02],flat:[1.26,.36],thin:[.6,1.05],wide:[1.5,1],low:[1.12,.7]}
-const stretch=o=>shapes[o.mods.find(m=>shapes[m])]||[1,1]
+function stretch(o){
+ const base=shapes[o.mods.find(m=>shapes[m])]||[1,1]
+ return has(o,'air-filled')?[base[0]*1.16,base[1]*1.12]:base
+}
 const widthOf=o=>catalog[o.name].width*stretch(o)[0]
-const size=o=>(scales[o.mods.find(m=>scales[m])]||1)*(1+.5*(o.growth||0))
+const size=o=>(has(o,'shrinking')?.47:has(o,'expanding')?1.78:1)*(scales[o.mods.find(m=>scales[m])]||1)*(1+.5*(o.growth||0))
 // How quick the adjectives make it. gait in behaviour.js adds what the animal is like by nature.
-const pace=o=>(has(o,'fast')?1.65:has(o,'slow')?.5:1)*(has(o,'sick')||has(o,'tired')?.6:1)*(has(o,'active')||has(o,'excited')?1.35:1)*(has(o,'old')?.8:1)
+const pace=o=>descriptorPace(o)*(has(o,'fast')?1.65:has(o,'slow')?.5:1)*(has(o,'sick')||has(o,'tired')?.6:1)*(has(o,'active')||has(o,'excited')?1.35:1)*(has(o,'old')?.8:1)
 // English is the only lookup key. Nouns come from game/content. These are the adjectives.
 Object.assign(lexicon,{
  Colours:{red:'赤い',blue:'青い',pink:'ピンクの',green:'緑の',yellow:'黄色い',purple:'むらさきの',orange:'オレンジ色の',white:'白い',black:'黒い',brown:'茶色の',gray:'灰色の',gold:'金色の',silver:'銀色の',colorful:'カラフルな',lightblue:'水色の',yellowgreen:'黄緑の'},
@@ -39,6 +42,7 @@ Object.assign(lexicon,{
  Actions:{growing:'育っている',flying:'飛んでいる',singing:'歌っている',dancing:'おどっている',living:'生きている',bouncy:'よくはずむ'}
 })
 
+registerDescriptors()
 const nounGroups=Object.keys(lexicon).indexOf('Colours')
 const nouns=Object.values(lexicon).slice(0,nounGroups).flatMap(Object.keys).sort((a,b)=>b.length-a.length)
 const japanese=Object.assign({},...Object.values(lexicon))
@@ -46,6 +50,7 @@ const adjectives=Object.values(lexicon).slice(nounGroups).flatMap(Object.keys)
 const axes=new Map()
 for(const [group,entries] of Object.entries(lexicon).slice(nounGroups)){
  for(const word of Object.keys(entries)){
+  if(descriptions[word]){axes.set(word,descriptions[word].axis);continue}
   axes.set(word,word==='awake'?'sleepy':word==='healthy'?'sick':word==='weak'?'strong':word==='hungry'||word==='full'?'appetite':['Actions','Needs','Traits','Character'].includes(group)||['sleepy','shiny','sticky','slippery','glowing','electric'].includes(word)?word:
    group==='Condition'?(['dirty','clean'].includes(word)?'dirt':'repair'):group)
  }
@@ -77,7 +82,14 @@ const twoWordColour=(pattern,second)=>new RegExp('\\b'+pattern+'[ -]'+second+'\\
 const yellowGreen=twoWordColour('yellow','green'),lightBlue=twoWordColour('(?:light|sky)','blue')
 const normalize=text=>text.toLowerCase().replace(/[’]/g,"'").replace(/[,.!\s]+/g,' ').trimStart().replace(/^(?:an?|the) /,'')
  .replace(lightBlue,'lightblue').replace(yellowGreen,'yellowgreen')
-const nounForm=s=>forms.find(n=>s===n||s.endsWith(' '+n))
+// Try longest whole noun first, then each suffix. Avoid scanning thousands of aliases on every keystroke.
+function nounForm(s){
+ for(;;){
+  if(Object.hasOwn(catalog,s)||Object.hasOwn(aliases,s))return s
+  const space=s.indexOf(' ');if(space<0)return
+  s=s.slice(space+1)
+ }
+}
 // The word a student must choose a meaning for, if what they wrote has more than one.
 const whichWord=text=>asksWhich[nounForm(normalize(text).trim())]
 // How to write a word so that it means only this one.
@@ -108,6 +120,7 @@ const adjectiveNames={repaired:'fixed',working:'fixed',repair:'fixed',fix:'fixed
  musical:'singing',alive:'living',cheerful:'happy',glad:'happy',joyful:'happy',unhappy:'sad',upset:'sad',grumpy:'angry',cross:'angry',afraid:'nervous',frightened:'nervous',worried:'nervous',shocked:'surprised',sleeping:'sleepy',asleep:'sleepy',exhausted:'tired',
  helpful:'kind',nice:'kind',playful:'active',energetic:'active',silly:'funny',frightening:'scary',spooky:'scary',creepy:'scary',powerful:'strong',hidden:'invisible',muddy:'dirty',messy:'dirty',damp:'wet',dark:'black',ill:'sick',unwell:'sick',well:'healthy',fine:'healthy',better:'healthy',cured:'healthy',healed:'healthy',fit:'healthy',
  stripy:'striped',stripey:'striped',dotted:'spotted',spotty:'spotted',wood:'wooden',metallic:'metal',steel:'metal',glow:'glowing',gooey:'sticky',smooth:'slippery',skinny:'thin',narrow:'thin',fat:'round',gorgeous:'beautiful',lovely:'cute',adorable:'cute',superb:'great',excellent:'great',awesome:'amazing',magnificent:'fantastic'}
+Object.assign(adjectiveNames,extraNames)
 function parse(text){
  const s=normalize(text).trim(),last=s.split(' ').at(-1),form=selected&&(axes.has(last)||adjectiveNames[last])?null:nounForm(s)
  const name=form?(aliases[form]||form):selected?.name
@@ -130,7 +143,7 @@ function complete(text,editing){
   if(!editing)for(const form of nearest)if(form.startsWith(prefix)&&(catalog[form]||prefix.length>2))found.add(aliases[form]||form)
   for(const a of adjectives)if(spell(a).startsWith(prefix))found.add(a)
   if(prefix.length>2)for(const [form,a] of Object.entries(adjectiveNames))if(form.startsWith(prefix))found.add(a)
-  if(words.length===1||!axes.has(words[0]))break
+  if(words.length===1||!axes.has(words[0])&&!adjectiveNames[words[0]])break
   words.shift()
  }
  // A word typed in full always comes first.
@@ -172,7 +185,7 @@ function corrections(raw,editing){
  for(let i=0;i<tokens.length;i++){
   const prefix=tokens.slice(0,i)
   if(!editing)consider(tokens.slice(i).join(' '),nearest,prefix,[]) // textbook words first when two are equally close
-  if(!axes.has(tokens[i])){
+  if(!axes.has(tokens[i])&&!adjectiveNames[tokens[i]]){
    consider(tokens[i],adjectives,prefix,tokens.slice(i+1))
    break
   }

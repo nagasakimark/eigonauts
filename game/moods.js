@@ -87,6 +87,8 @@ function moodsOf(o){
  if(o.afraid)return ['scared']
  if(o.joy>0||has(o,'friendly'))return ['love']
  const out=feelingWords.filter(m=>has(o,m))
+ const feeling=descriptorOf(o,'Mood')
+ if(feeling&&moods[feeling.a])out.push(feeling.a)
  if(facts(o).has('alive')&&o!==player){
   if(has(o,'hot'))out.push('heat')
   if(has(o,'cold')||has(o,'frozen'))out.push('chill')
@@ -107,6 +109,7 @@ const popSize=m=>Math.min(1,(m.full-m.time)*7,m.time*7)
 function expression(o){
  if(o.stagePortrait&&!o.self)return 'angry'
  if(o.plain)return 'calm'
+ const mood=descriptorOf(o,'Mood');if(mood)return mood.a==='nervous'?'scared':mood.a==='shy'?'confused':mood.a
  const m=o.mood?.kind
  if(m==='confused'||m==='no')return 'confused'
  if(o.afraid||has(o,'nervous'))return 'scared'

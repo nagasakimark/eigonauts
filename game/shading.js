@@ -66,9 +66,10 @@ const shaders={
   for(const [a,b] of [[0,16],[24,6]]){c.beginPath();c.moveTo(x+a,10);c.lineTo(x+a+b,10);c.lineTo(x+a+b+h*.42,-h-30);c.lineTo(x+a+h*.42,-h-30);c.closePath();c.fill()}
  }
 }
+registerFinishes()
 const shaderOrder=Object.keys(shaders)
 function shadersOf(o){
- const list=shaderOrder.filter(s=>has(o,s))
+ const list=o.mods.filter(w=>Object.hasOwn(shaders,w)).sort((a,b)=>shaderOrder.indexOf(a)-shaderOrder.indexOf(b))
  if(o.afraid&&!list.includes('nervous'))list.push('nervous')
  return facts(o).has('alive')?list.filter(s=>s!=='burning'):list.filter(s=>s!=='angry'&&s!=='nervous')
 }

@@ -56,6 +56,7 @@ function seatHeight(o){
  const how=rideStyle(o)
  if(how==='cabin')return cabinSeat(o)
  if(how==='seat')return saddleSeat(o)
+ if(has(o,'rideable')&&!w.seat)return size(o)*Math.max(18,rigHeight(o)*.7)
  return size(o)*(w.seat??(w.kind==='animal'?w.height*.5:rigHeight(o)-38))
 }
 function syncGear(){

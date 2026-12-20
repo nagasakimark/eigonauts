@@ -204,6 +204,7 @@ function greet(o,list){
 // ---------- Monsters and heroes. A fight is a cloud of dust and stars. The stronger one wins, and words change who that is.
 let bouts=[]
 function power(o,tool){
+ if(has(o,'invincible'))return Infinity
  const hand=tool||(o===player?gear.hand:o.kit?.hand),worn=o===player?gear.hat:o.kit?.hat
  const arms=a=>a&&!has(a,'broken')?(facts(a).has('fights')?1.75*(has(a,'strong')||has(a,'big')||has(a,'huge')?1.3:1):1)*(facts(a).has('guards')?1.35:1):1
  return Math.max(20,mass(o))**.35*(facts(o).has('hero')||o===player?1.7:1)*(has(o,'strong')?2:has(o,'weak')?.45:1)*(has(o,'brave')?1.35:1)*(['sick','tired','sleepy','hungry'].some(m=>has(o,m))?.6:1)*arms(hand)*arms(worn)
@@ -252,7 +253,7 @@ function stepBouts(dt){
 }
 // Dizzy, then off as fast as it can, and gone. Whatever it was holding stays behind.
 function knockOut(o,by){
- if(o.ko||o===player)return
+ if(o.ko||o===player||has(o,'invincible'))return
  did('Win',by||null,null,o)
  dropAll(o);for(const l of linksOn(o))untie(l)
  o.intent=null;o.flight=null;o.hits=0;o.afraid=false;o.mood=null

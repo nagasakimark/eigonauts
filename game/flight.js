@@ -1,7 +1,8 @@
 // Hover is a persistent world point. Bobbing is a visual offset only.
 // The player flies when flying, when riding something that flies, or when wearing something that lifts (wings, a jetpack).
 const liftsWearer=a=>!!a&&facts(a).has('lift')&&!['broken','heavy','sleepy'].some(m=>has(a,m))
-function piloting(){return has(player,'flying')||!!gear.ride&&has(gear.ride,'flying')||liftsWearer(gear.hat)}
+const freeFlight=o=>has(o,'flying')||!has(o,'wingless')&&['hovering','gliding','ghostly','extraterrestrial','angelic','fairylike','dragonlike'].some(w=>has(o,w))
+function piloting(){return freeFlight(player)||!!gear.ride&&freeFlight(gear.ride)||!has(player,'wingless')&&liftsWearer(gear.hat)}
 function airborne(o){return o===player?piloting():facts(o).has('airborne')}
 function ceiling(o){
  const seat=o===player&&gear.ride?seatHeight(gear.ride):0

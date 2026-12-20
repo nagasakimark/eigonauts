@@ -23,6 +23,7 @@ function floorAt(o,previous,list){
 // A ball or a frog bounces lower each time. A trampoline throws up whatever lands on it.
 function bounceOf(o,speed,ground,list){
  if(has(o,'bouncy'))return 755
+ if(has(o,'rubbery')&&speed>90)return Math.min(840,speed*.84)
  const spring=ground<groundAt(o.x)-1&&list.find(a=>a!==o&&a.grounded&&!equipped(a)&&facts(a).has('bouncy')&&facts(a).has('surface')&&
   Math.abs(standOn(a)-ground)<3&&Math.abs(o.x-a.x)<Math.max(50,catalog[a.name].width)*size(a))
  if(spring&&speed>90)return Math.max(690,Math.min(900,speed))

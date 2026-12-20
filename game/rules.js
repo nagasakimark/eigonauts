@@ -38,7 +38,7 @@ function heatOf(o,tags){
  return own&&(o.off||tags.has('broken')&&(tags.has('switchable')||own>0))?0:own
 }
 // Compare contents too, so external edits to a modifier array cannot stale the cache.
-const cacheFacts=new WeakMap(),holdsWater=o=>!!o.inside?.some(a=>a.name==='water'||a.name==='mineral water')
+const cacheFacts=new WeakMap(),holdsWater=o=>!has(o,'empty')&&!!o.inside?.some(a=>a.name==='water'||a.name==='mineral water')
 function compiled(o){
  const old=cacheFacts.get(o)
  const water=holdsWater(o)
@@ -57,6 +57,7 @@ function compiled(o){
   tags.add(m)
   for(const effect of effects[m]||[])tags.add(effect)
  }
+ applyDescriptions(o,tags)
  if(tags.has('broken'))for(const key of breaks)tags.delete(key)
  // A melted thing is a puddle: it can be drunk but not eaten or stood on. A frozen one is neither.
  if(tags.has('melted')&&!tags.has('alive')){
@@ -70,7 +71,7 @@ function compiled(o){
  if(tags.has('broken')&&tags.has('rainy'))tags.add('rain')
  // Light enough for the wind to carry.
  if(mass(o)<=1&&!tags.has('heavy')&&!tags.has('alive'))tags.add('airy')
- if(tags.has('burning')&&!tags.has('alive'))tags.add('flame')
+ if(tags.has('burning')&&!tags.has('alive')&&!tags.has('fireproof')&&!has(o,'harmless'))tags.add('flame')
  // A big hunter frightens people. A cat or a spider does not.
  if(tags.has('predator')&&mass(o)>=30)tags.add('fierce')
  if(water)tags.add('irrigate') // a bucket of water waters, washes and soaks
@@ -103,17 +104,18 @@ function mass(o){
  const base=has(o,'hefty')?Math.max(240,kg*24):has(o,'heavy')?Math.max(60,kg*8):
   has(o,'weightless')?kg*.00001:has(o,'featherlight')?kg*.0005:
   has(o,'light')?Math.min(5,kg*.1):kg
- return base*volume*(has(o,'soft')?.7:has(o,'hard')?1.4:1)*(has(o,'wet')?1.1:1)
+ return descriptorMass(o)*base*volume*(has(o,'soft')?.7:has(o,'hard')?1.4:1)*(has(o,'wet')?1.1:1)
 }
 function capacity(o){
  const w=catalog[o.name]
- const base=w.carries??(w.kind==='animal'?w.kg:facts(o).has('surface')?Math.max(60,w.kg):20)
+ const base=has(o,'rideable')?Math.max(200,w.carries||0):w.carries??(w.kind==='animal'?w.kg:facts(o).has('surface')?Math.max(60,w.kg):20)
  return base*size(o)**3*(has(o,'strong')?25:has(o,'weak')?.04:1)
 }
 // Could it carry this for somebody? Vehicles, big animals and anyone strong.
 const canCarry=(a,item)=>!has(a,'broken')&&!has(a,'sleepy')&&(rideable(a)||facts(a).has('strong')&&facts(a).has('alive'))&&
  capacity(a)*(has(a,'strong')||!facts(a).has('strong')?1:25)>=mass(item)
 function rideable(o){
+ if(has(o,'rideable'))return true
  return facts(o).has('surface')?has(o,'flying'):!!catalog[o.name].carries||kindOf(o)==='animal'&&catalog[o.name].kg*size(o)**3>=75
 }
 function supportAt(actor,list){

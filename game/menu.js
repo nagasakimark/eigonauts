@@ -80,6 +80,7 @@ Object.assign(icons,{
  'Wait here':'<circle cx="18" cy="18" r="14" fill="#ff6153"/><path fill="#fff" d="M11 10h5v16h-5zM20 10h5v16h-5z"/>',
  Pick:icons.Pet,'Put down':icons.Drop,
  'Put on a branch':'<path d="M3 30Q16 24 33 25" stroke="#8a5a30" stroke-width="5"/><path fill="#8bda4f" d="M27 24q-1-9 7-10 1 8-7 10Z"/><path fill="#ff6153" d="M13 3h8v7h5l-9 10-9-10h5z"/>',
+ Teleport:icons.Cast,Pop:icons.Wish,
  Start:'<path fill="#8bda4f" d="M8 4 31 18 8 32z"/>'
 })
 const iconFor=en=>icons[en]||icons[en.split(' ')[0]]||icons.Go
@@ -169,6 +170,7 @@ function things(o,add){
  if(o.id!=null&&askGame(o))add('Start','スタート',()=>{approach(o);startGame(o)})
  if(o.id!=null&&!o.ko)add('Talk','話す',()=>approach(o))
  else if(catalog[o.name]?.hello&&!o.ko)add('Talk','話す',()=>go(o,reachTo(o),()=>sayHello(o)))
+ specialActions(o,add)
  contextual(o,add)
  // Somebody's belongings can be petted and switched, but not erased.
  if(!loose(o))return

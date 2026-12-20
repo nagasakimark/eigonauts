@@ -39,9 +39,9 @@ function notebook(o=null){
  // Students think of the words. The only help is the short row of suggestions.
  let options=[],cursor=-1,meanings=0
  function choose(word,text){
-  const raw=normalize(input.value).trim(),form=editing||axes.has(raw)?null:nounForm(raw)
+  const raw=normalize(input.value).trim(),form=editing||axes.has(raw)||adjectiveNames[raw]&&word!==(aliases[raw]||raw)?null:nounForm(raw)
   let name=form?form.includes('(')||asksWhich[form]?form:written(aliases[form]||form):''
-  let attrs=(form?raw.slice(0,-form.length):raw).split(' ').filter(a=>axes.has(a))
+  let attrs=(form?raw.slice(0,-form.length):raw).split(' ').map(a=>adjectiveNames[a]||a).filter(a=>axes.has(a))
   if(nouns.includes(word))name=text||written(word)
   else attrs=combine(twoWords[word]?attrs.filter(a=>a!==twoWords[word].split(' ')[0]):attrs,word)
   input.value=[...attrs.map(spell),name].filter(Boolean).join(' ')

@@ -86,6 +86,7 @@ function drawEntity(o,layer){
  const live=facts(o).has('alive'),dance=has(o,'dancing')||o.dance
  const bob=dance&&!p?Math.abs(Math.sin(t*8))*17:0
  c.save();c.translate(o.x,o.y-(o===player?rewardHop():0));c.scale(s*(o.dir||1),s)
+ if(o.mods.length)descriptorPose(o,t)
  actionPose(o,t)
  if(o.inShower&&word.kind==='plant')c.rotate(.064*Math.sin(t*5))
  c.translate(0,-bob-flightBob(o)/s);c.rotate(dance&&!p?Math.sin(t*8)*.18:0)
@@ -117,6 +118,7 @@ function drawEntity(o,layer){
  })
  pigment=null
  conditionArt(o,t)
+ if(o.mods.length&&!o.plain)descriptorArt(o,t)
  if(o.dir===-1)c.scale(-1,1)
  if(o.turned>0)turnedSign(o,s)
  let y=-rigHeight(o)-8

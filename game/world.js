@@ -92,6 +92,12 @@ function update(dt){
  stepErrand(dt)
  stepVerbs(local,dt)
  local=objects.filter(here)
+ for(const o of local){
+  if(has(o,'regenerating')&&!o.part&&(has(o,'broken')||has(o,'sick')||o.hits)){
+   o.recoverTime=(o.recoverTime||0)+dt
+   if(o.recoverTime>2){lose(o,'broken','sick');o.hits=0;o.recoverTime=0;burst(o.x,topOf(o))}
+  }else if(o.recoverTime)o.recoverTime=0
+ }
  stepHeights(local,dt)
  stepTrains(dt)
  physics(local,dt)

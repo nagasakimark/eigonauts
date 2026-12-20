@@ -82,6 +82,7 @@ function planActors(list){
    if(o.id!=null)continue
   }
   if(!loose(o))continue
+  if(preferenceIntent(o,list))continue
   const stuck=stuckNear(o,list)
   if(stuck){o.intent={kind:'rescue',item:stuck};o.leader=null;continue}
   const rival=closestFoe(o,list)
@@ -136,7 +137,7 @@ function planActors(list){
 }
 function act(o,dt){
  // A guided drag target must not roam or chase other animals between prompts.
- if(o.stayForLesson){o.roam=o.intent=null;return}
+ if(o.stayForLesson||o===clinging||o===goingUp){o.roam=o.intent=null;return}
  if(has(o,'frozen')&&o!==player)return
  if(o===drag?.o||equipped(o)||o.arriving||o.mount||o.ko||o.bout||o.shot||o.fall||o.perch||o.escort||o.drop||o.path)return
  if(o!==player){stepShy(o,dt);if(stepWild(o,dt)||bolt(o,dt)||o.intent?.kind!=='flee'&&follow(o,dt))return}
@@ -223,7 +224,7 @@ function act(o,dt){
 let restless=true
 function stroll(o,dt){
  const asks=o.id!=null
- if(!restless||o===player||o.bag||!facts(o).has('alive')&&!o.rider||o.ko||airborne(o)||asks&&(goalOf(o).action==='kite'||!o.grounded&&o.y<groundAt(o.x)||o===focusNPC||route===o||o.trying)||
+ if(!restless||o===player||o.bag||has(o,'snoring')||has(o,'lazy')||o===clinging||o===goingUp||!facts(o).has('alive')&&!o.rider||o.ko||airborne(o)||asks&&(goalOf(o).action==='kite'||!o.grounded&&o.y<groundAt(o.x)||o===focusNPC||route===o||o.trying)||
   !asks&&!o.grounded||['sleepy','frozen','broken'].some(m=>has(o,m))||o.chew>0||o.dance||o.afraid){o.roam=null;return}
  if(o.curious){
   const {item,until,space}=o.curious
