@@ -24,7 +24,7 @@ level('railway',{name:'Picnic Railway',jp:'ピクニック鉄道',start:61,x:160
       nearBy3(girl.x,240,(a,t)=>picnicFood(a,t)&&(['cold','frozen'].some(m=>has(a,m))||any(t,'cooling','refreshing'))),
       nearBy3(boy.x,240,(a,t)=>picnicFood(a,t)&&(has(a,'round')||t.has('round'))),
       nearBy3(granny.x,240,(a,t)=>picnicFood(a,t)&&(has(a,'sweet')||t.has('sweet')||/cake|candy|cookie|honey|jam|chocolate|ice cream|donut|pudding/.test(a.name)))].filter(Boolean).length}},
-    {says:'Move the cow off the bridge!',jp:'橋の 牛を どかして 電車を 通そう！',needs:'confused',hint:'ウシを どかすには？ 草？ ふうせん？',thanks:'Moo! The line is clear!',towards:'plant lift',
+    {target:'cow',says:'Move the cow off the bridge!',jp:'橋の 牛を どかして 電車を 通そう！',needs:'confused',hint:'ウシを どかすには？ 草？ ふうせん？',thanks:'Moo! The line is clear!',towards:'plant lift',
      enter:(o,{cow})=>{if(cow.offstage)show(cow,2400,lineY-10)},
      goal:{when:({cow})=>!objects.includes(cow)||cow.offstage||Math.abs(cow.y-lineY)>60||cow.x<2180||cow.x>2620||['flying','tiny','small'].some(m=>has(cow,m))||nearBy3(cow.x,240,(a,t)=>a!==cow&&!t.has('alive')&&(t.has('plant')||t.has('lift')))},
      finish:(o,p,{cow})=>{if(cow&&!cow.offstage&&Math.abs(cow.y-lineY)<60){cow.x=2700;cow.y=groundAt(2700,61)}}}

@@ -29,7 +29,7 @@ level('library',{name:'The Wish Library',jp:'ねがいの 図書館',start:65,x:
      goal:{when:()=>objects.some(a=>here(a)&&a.byStudent&&Math.abs(a.x-standAt)<220)},finish:()=>makeHero()},
     {says:'Page two. Cross the river!',jp:'２ページ目だよ。川の 向こうに わたろう！',needs:'wet',hint:'川を わたるには？',towards:'crossing',at:'frog',
      goal:{when:()=>player.room===66&&player.x>riverAt[1]+60}},
-    {says:'Page three. Help the hungry dragon!',jp:'３ページ目だよ。おなかが すいた ドラゴンを 助けて！',needs:'hungry',hint:'たたかう？ 食べさせる？ ともだちに なる？',towards:'edible friendly',at:'dragon',
+    {target:'dragon',says:'Page three. Help the hungry dragon!',jp:'３ページ目だよ。おなかが すいた ドラゴンを 助けて！',needs:'hungry',hint:'たたかう？ 食べさせる？ ともだちに なる？',towards:'edible friendly',at:'dragon',
      goal:{when:({dragon})=>!objects.includes(dragon)||dragon.ko||['full','happy','friendly','sleepy','tiny'].some(m=>has(dragon,m))||nearBy5(dragon.x,300,(a,t)=>a!==dragon&&!t.has('alive')&&t.has('edible'))}},
     {says:'Make one more thing on the last page!',jp:'さいごのページに もう１つ 何かを 作ろう！',needs:'sparkle',hint:'すきなものを ひとつ。それで おしまい！',towards:'any',at:'end',
      goal:{when:({end})=>objects.some(a=>a.room===68&&a.byStudent&&!a.hero&&Math.abs(a.x-end.x)<500)}}
@@ -37,11 +37,11 @@ level('library',{name:'The Wish Library',jp:'ねがいの 図書館',start:65,x:
   {id:'loose-characters',who:'librarian',x:1600,room:65,says:'The characters got out of their books! A wolf in the library! A giant on the stairs!',jp:'本の 中の キャラクターが 出てきちゃった！ オオカミが 図書館に！ 大男が かいだんに！',thanks:'Everybody is back in their book!',
    cast:{pumpkin:{name:'pumpkin',x:200,mods:['big'],free:true},giant:{name:'troll',x:2230,mods:['giant']},wolf:{name:'wolf',x:2680,mods:['sad']}},
    steps:[
-    {says:'The pumpkin belongs in its book. Bring it back here!',jp:'カボチャを 本に もどして！ ここまで もってきて！',needs:'closer',hint:'おもい カボチャを はこぶには？ ころがす？ 小さく する？',thanks:'Back in its story!',towards:'carries tiny',
+    {target:'pumpkin',says:'The pumpkin belongs in its book. Bring it back here!',jp:'カボチャを 本に もどして！ ここまで もってきて！',needs:'closer',hint:'おもい カボチャを はこぶには？ ころがす？ 小さく する？',thanks:'Back in its story!',towards:'carries tiny',
      goal:{when:({pumpkin},o)=>!objects.includes(pumpkin)||Math.abs(pumpkin.x-o.x)<180}},
-    {says:'Make the giant small enough for the book!',jp:'大男を 本に 入る 大きさにして！',needs:'closer',hint:'大男を 本に 入るように するには？',thanks:'He fits! Goodbye, giant!',towards:'tiny',
+    {target:'giant',says:'Make the giant small enough for the book!',jp:'大男を 本に 入る 大きさにして！',needs:'closer',hint:'大男を 本に 入るように するには？',thanks:'He fits! Goodbye, giant!',towards:'tiny',
      goal:{when:({giant})=>['tiny','small'].some(m=>has(giant,m))},finish:(o,p,{giant})=>hide(giant)},
-    {says:'Help the lonely wolf feel loved!',jp:'ひとりぼっちの オオカミを 元気にして！',needs:'sad',hint:'オオカミの おはなしを かえてあげよう。ともだち？ しごと？ ごはん？',towards:'friendly edible',
+    {target:'wolf',says:'Help the lonely wolf feel loved!',jp:'ひとりぼっちの オオカミを 元気にして！',needs:'sad',hint:'オオカミの おはなしを かえてあげよう。ともだち？ しごと？ ごはん？',towards:'friendly edible',
      goal:{when:({wolf})=>['happy','friendly','kind','excited'].some(m=>has(wolf,m))||nearBy5(wolf.x,260,(a,t)=>a!==wolf&&(t.has('edible')||t.has('alive')&&!t.has('predator')||any(t,'toy','party')))},finish:(o,p,{wolf})=>{wolf.mods=['happy']}}
    ]},
   {id:'word-worm',who:'earthworm',x:520,room:65,says:'Show me something sweet or delicious!',jp:'あまいものか おいしいものを 見せて！',thanks:'Yum! The best word I ever ate!',needs:'hungry',hint:'ようすを あらわす ことばを 足してみよう。',towards:'delicious',

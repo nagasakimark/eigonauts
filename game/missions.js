@@ -18,12 +18,39 @@ function begin(o,live=true){
  if(q.steps){o.msg=s.says||q.says;o.jp=s.jp||q.jp}
  s.enter?.(o,castOf(o),live)
 }
+// Replay the same handoff on load. Store only the reveal point, never a live object.
+function finishStep(o,s,replay=false){
+ const cast=castOf(o)
+ if(s.reveal){
+  const {from,to,replace=false}=s.reveal,source=cast[from],next=cast[to]
+  const key='revealX'+(o.step||0),limit=widths[next.room||0]
+  const x=Number.isFinite(o.notes[key])?o.notes[key]:replay?next.x:source.x
+  o.notes[key]=clamp(x,55,limit-55)
+  if(replace)hide(source)
+  show(next,o.notes[key])
+ }
+ s.finish?.(o,propOf(o),cast)
+}
+// Guidance is independent of acceptance. A landmark stays fixed, a cast member can move.
+function missionDirection(o){
+ const s=nowOf(o),key=s.target??s.at
+ if(key==null)return ''
+ const a=typeof key==='number'?{x:key,room:o.room}:key==='me'?o:castOf(o)[key]
+ if(!a||a.offstage||a.away||(typeof key==='string'&&!objects.includes(a)))return '★'
+ const dest=here(a)?a:exits.find(e=>e.from===room&&e.to===(a.room||0))
+ if(!dest)return '★'
+ const dx=dest.x-player.x
+ if(Math.abs(dx)>=130)return dx<0?'←':'→'
+ const dy=(dest.y??(groundAt(dest.x)-(dest.up||0)))-player.y
+ if(Math.abs(dy)>175)return dy<0?'↑':'↓'
+ return '◎'
+}
 // A request was answered. Returns true when it was the last part, so the star is on its way.
 function advance(o){
  const q=questBy[o.id],steps=q.steps
  if(!steps){solve(o);return true}
  credit(o)
- steps[o.step||0].finish?.(o,propOf(o),castOf(o))
+ finishStep(o,steps[o.step||0])
  const thanks=steps[o.step||0].thanks
  let n=(o.step||0)+1
  while(n<steps.length&&steps[n].skip?.(castOf(o),o))n++
@@ -39,8 +66,9 @@ function restoreMission(o,saved){
  const q=questBy[o.id],steps=q.steps
  o.notes=plainNotes(saved?.notes);o.words=Array.isArray(saved?.words)?names(saved.words):[]
  const reached=!steps?0:o.star?steps.length:Math.min(saved?.step||0,steps.length-1)
- for(let i=0;i<reached;i++){o.step=i;steps[i].finish?.(o,propOf(o),castOf(o))}
+ for(let i=0;i<reached;i++){o.step=i;finishStep(o,steps[i],true)}
  if(steps)o.step=Math.min(reached,steps.length-1)
+ if(reached>0)o.met=true
  if(o.star){o.since=clock;q.finish?.(o,propOf(o),castOf(o))}else begin(o,false)
 }
 const missionsNow=()=>Object.fromEntries(friends.filter(o=>!o.star&&(o.step>0||Object.keys(o.notes||{}).length)).map(o=>[o.id,{step:o.step||0,notes:plainNotes(o.notes),words:o.words||[]}]))

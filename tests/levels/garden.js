@@ -30,3 +30,11 @@
   assert(has(now('sapling'),'giant'));assert(has(now('ice cream'),'melted'));assert.deepEqual(now('coin').mods,[]);assert(has(now('book'),'old')&&!has(now('book'),'new'));assert(has(now('cat'),'old'))
   agePast();assert.equal(objects.filter(o=>o.echo&&o.name==='sapling').length,1,'made once, not every visit');for(const o of made)discard(o);agePast()}
  L.finish('garden')}
+
+{
+ const [o]=L.open('time-box')
+ L.go(1750)
+ assert.equal(missionDirection(o),'←','walk to the gate before looking for the box')
+ L.go(1500);goDoor(exits.find(e=>e.from===room&&e.to===64))
+ assert.equal(missionDirection(o),'→')
+}

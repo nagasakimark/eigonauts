@@ -22,3 +22,13 @@
  ways('dark-cave',{flashlight:()=>{hold('flashlight');go(1280)},candle:()=>{go(1100);put('candle',1330)},glowing:()=>{player.mods=['glowing'];go(1300)}});wrong('dark-cave',{'walking in the dark':()=>go(1330)})
  ways('sad-mermaid',{flower:()=>put('flower'),necklace:()=>put('necklace'),beautiful:o=>word(o,'beautiful'),comb:()=>put('comb')});wrong('sad-mermaid',{rock:()=>put('rock')})
  L.finish('beach')}
+
+{
+ const [o,{octo,map}]=L.open('half-a-map')
+ L.word(octo,'sleepy')
+ assert(L.until(()=>o.step===1))
+ assert(Math.abs(map.x-octo.x)<30)
+ L.put('tape',map.x+20)
+ assert(L.until(()=>o.step===2))
+ assert.equal(missionDirection(o),'→')
+}

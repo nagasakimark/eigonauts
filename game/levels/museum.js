@@ -14,23 +14,23 @@ level('museum',{name:'Little Big Museum',jp:'小さな大博物館',start:27,x:1
    tick:(o,{dino,wall},dt,list)=>{wall.lets??=a=>a!==dino||size(dino)<1||!has(wall,'big');if(!has(wall,'big'))for(const a of list)if(a.name==='wall'&&a!==wall)a.lets??=()=>true},
    cast:{dino:{name:'dinosaur',x:2760,mods:['hungry','friendly'],follows:true},wall:{name:'wall',x:640,mods:['big'],free:true,blocks:'rock'}},
    steps:[
-    {says:'Follow the tracks. Find the dinosaur!',jp:'足あとを たどって きょうりゅうを 見つけて！',needs:'surprised',hint:'大きな 足あとを たどってみよう。森の中は 暗いね。',thanks:'You found it!',trail:{from:520,to:2600,mark:'giant',color:'#8a6a52'},towards:'glow flame',
+    {target:'dino',says:'Follow the tracks. Find the dinosaur!',jp:'足あとを たどって きょうりゅうを 見つけて！',needs:'surprised',hint:'大きな 足あとを たどってみよう。森の中は 暗いね。',thanks:'You found it!',trail:{from:520,to:2600,mark:'giant',color:'#8a6a52'},towards:'glow flame',
      goal:{deed:{do:'Find',to:'dino',radius:9000}}},
-    {says:'Feed the hungry dinosaur!',jp:'おなかを すかせた きょうりゅうに 食べものを！',needs:'hungry',hint:'草や 木を 食べる きょうりゅうだよ。',thanks:'Munch, munch!',towards:'edible plant',
+    {target:'dino',says:'Feed the hungry dinosaur!',jp:'おなかを すかせた きょうりゅうに 食べものを！',needs:'hungry',hint:'草や 木を 食べる きょうりゅうだよ。',thanks:'Munch, munch!',towards:'edible plant',
      goal:{when:({dino},o,state)=>!has(dino,'hungry')||['full','happy'].some(m=>has(dino,m))||nearTo(state,dino.x,230,(a,t)=>t.has('edible')||t.has('plant')||t.has('leaf')),deed:{do:['Feed','Give'],to:'dino'}},finish:(o,p,{dino})=>{dino.mods=['happy','friendly'];dino.joy=2}},
-    {says:'Bring the dinosaur back here!',jp:'きょうりゅうを ここへ つれてきて！',needs:'sizes',hint:'かべの あなが 小さすぎる。どちらを 変える？',thanks:'Welcome home!',towards:'smashes',
+    {target:'me',says:'Bring the dinosaur back here!',jp:'きょうりゅうを ここへ つれてきて！',needs:'sizes',hint:'かべの あなが 小さすぎる。どちらを 変える？',thanks:'Welcome home!',towards:'smashes',
      goal:{when:({dino})=>dino.x<560&&!dino.drop},finish:(o,p,{dino,wall})=>{dino.leader=null;dino.x=240;dino.y=groundAt(240);wall.offstage=true}},
-    {says:'Help the dinosaur sleep!',jp:'きょうりゅうを ねかせて！',needs:'sleepy',hint:'君は どんなとき よく ねむれる？',towards:'restful muffle song',
+    {target:'dino',says:'Help the dinosaur sleep!',jp:'きょうりゅうを ねかせて！',needs:'sleepy',hint:'君は どんなとき よく ねむれる？',towards:'restful muffle song',
      goal:{when:({dino},o,state)=>['sleepy','tired','quiet'].some(m=>has(dino,m))||nearTo(state,dino.x,330,(a,t)=>any(t,'restful','muffle','song','media')||has(a,'sleepy')),deed:{do:['Play music','Pet'],radius:420}}}
    ],finish:(o,p,{dino})=>{dino.mods=['sleepy'];dino.x=240;dino.y=groundAt(240)}},
   {id:'pink-statue',who:'detective',x:1180,room:27,says:'Somebody painted the statue pink!',jp:'だれかが 像を ピンクに ぬった！',thanks:'Case closed! What a great artist!',
    cast:{statue:{name:'statue',x:1400,mods:['pink','dirty']},monkey:{name:'monkey',x:2500,y:320,mods:['pink'],level:320}},
    steps:[
-    {says:'Who did it? Find a clue!',jp:'だれの しわざ？ 手がかりを さがそう！',needs:'confused',hint:'床に ピンクの あとが あるよ。たんていは 何を 使う？',thanks:'Pink hands… The monkey!',trail:{from:1480,to:2260,mark:'drip',color:'#ff8fc0'},towards:'photographs',
+    {target:'statue',says:'Who did it? Find a clue!',jp:'だれの しわざ？ 手がかりを さがそう！',needs:'confused',hint:'床に ピンクの あとが あるよ。たんていは 何を 使う？',thanks:'Pink hands… The monkey!',trail:{from:1480,to:2260,mark:'drip',color:'#ff8fc0'},towards:'photographs',
      goal:{near:[],test:a=>a!==player&&(['magnifying glass','camera','flashlight','notebook','binoculars'].includes(a.name)||facts(a).has('dog')||a.name==='dog'||a.name==='police officer'),radius:330,height:visible,when:()=>player.y<400&&player.x>2230,deed:{do:'Take a photo',radius:3000}}},
-    {says:'Get the brush back from the monkey!',jp:'サルから 筆を 返してもらおう！',needs:'no',hint:'サルは バルコニーの 上。大好きなものと こうかんしよう。',thanks:'Good trade!',towards:'toy fruit',
+    {target:'monkey',says:'Get the brush back from the monkey!',jp:'サルから 筆を 返してもらおう！',needs:'no',hint:'サルは バルコニーの 上。大好きなものと こうかんしよう。',thanks:'Good trade!',towards:'toy fruit',
      goal:{when:({monkey},o,state)=>['happy','friendly','kind','good','sleepy'].some(m=>has(monkey,m))||[...state.keys()].some(a=>loose(a)&&!a.part&&Math.abs(a.x-monkey.x)<240&&a.y<400&&any(facts(a),'fruit','toy','snack','wearable','fun')),deed:{do:['Give','Feed','Throw','Put on','Tickle'],to:'monkey'}},finish:(o,p,{monkey})=>{monkey.mods=['happy']}},
-    {says:'Make the statue clean!',jp:'像を きれいに しよう！',needs:'dirty',hint:'ピンクの ペンキを おとす？ それとも べつの色に する？',thanks:'It shines!',towards:'water cleans irrigate',
+    {target:'statue',says:'Make the statue clean!',jp:'像を きれいに しよう！',needs:'dirty',hint:'ピンクの ペンキを おとす？ それとも べつの色に する？',thanks:'It shines!',towards:'water cleans irrigate',
      goal:{when:({statue})=>!has(statue,'dirty')||!has(statue,'pink')||['clean','new','shiny','beautiful'].some(m=>has(statue,m))},finish:(o,p,{statue})=>{statue.mods=['shiny']}},
     {says:'Find a place for the monkey to paint!',jp:'サルが 絵を かけるものを 用意して！',needs:'palette',hint:'像じゃなくて、どこに かけば いいかな？',towards:'paints',
      goal:{near:[],test:a=>a!==player&&['easel','whiteboard','paper','notebook','canvas','wall','blackboard','textbook','picture','bulletin board','origami','sketchbook','newspaper'].includes(a.name)||facts(a).has('paints'),radius:1600,height:visible}}
@@ -42,9 +42,9 @@ level('museum',{name:'Little Big Museum',jp:'小さな大博物館',start:27,x:1
   {id:'dig-fossil',who:'archaeologist',x:1120,room:28,says:'There is something here!',jp:'ここに 何か うまっている！',thanks:'It’s a fossil! It’s so old!',
    cast:{fossil:{name:'fossil',x:1240,mods:['dirty'],offstage:true}},
    steps:[
-    {says:'Dig up the fossil!',jp:'土の中の 化石を ほり出そう！',needs:'dirty',hint:'土を ほるのが 得意なのは だれ？ どんな道具？',thanks:'Look at that!',towards:'digs',
+    {target:1240,says:'Dig up the fossil!',jp:'土の中の 化石を ほり出そう！',needs:'dirty',hint:'土を ほるのが 得意なのは だれ？ どんな道具？',thanks:'Look at that!',towards:'digs',
      goal:{when:(c,o,state)=>nearTo(state,1240,230,(a,t)=>t.has('digs')&&(t.has('alive')||rideable(a))),deed:{do:'Dig',radius:400}},finish:(o,p,{fossil})=>{show(fossil,1240)}},
-    {says:'Clean the fossil carefully!',jp:'化石の よごれを そっと おとして！',needs:'sparkle',hint:'こわれやすいよ。やさしく よごれを おとすには？',towards:'cleans paints sweeps grooms',
+    {target:'fossil',says:'Clean the fossil carefully!',jp:'化石の よごれを そっと おとして！',needs:'sparkle',hint:'こわれやすいよ。やさしく よごれを おとすには？',towards:'cleans paints sweeps grooms',
      goal:{when:({fossil},o,state)=>!has(fossil,'dirty')||['clean','shiny','new'].some(m=>has(fossil,m))||nearTo(state,1240,150,(a,t)=>any(t,'cleans','sweeps','grooms','tickles')||a.name==='brush')}}
    ]},
   {id:'same-weight',who:'geologist',x:1520,room:28,says:'Balance the scale. Aim for 100 kg!',jp:'はかりに のせて 100キロに 近づけて！',thanks:'Perfect! It’s even!',needs:'weight',hint:'75〜130キロなら 合格！ いくつか 合わせても いいよ。',

@@ -13,13 +13,13 @@ level('canyon',{name:'Sandglass Canyon',jp:'すなどけいの谷',start:42,x:15
   {id:'dry-river',who:'sultan',x:2180,room:42,says:'Where did the river go?',jp:'川は どこへ 行ってしまったんだ？',thanks:'A green oasis! Everybody, come and drink!',
    cast:{dam:{name:'stump',x:2690,mods:['giant'],free:true},beaver:{name:'beaver',x:2850,mods:['happy']}},
    steps:[
-    {says:'Where did the river go? Look up there!',jp:'川は どこへ？ 上の方を 見てきて！',needs:'eye',hint:'水は 高いところから 流れてくるよ。のぼってみる？ 遠くを 見る道具を 使う？',thanks:'Look! Something is there!',towards:'wings lift',
+    {target:'dam',says:'Where did the river go? Look up there!',jp:'川は どこへ？ 上の方を 見てきて！',needs:'eye',hint:'水は 高いところから 流れてくるよ。のぼってみる？ 遠くを 見る道具を 使う？',thanks:'Look! Something is there!',towards:'wings lift',
      goal:{when:()=>player.x>2600,near:[],test:a=>a!==player&&(['binoculars','telescope','drone','airplane','helicopter'].includes(a.name)||facts(a).has('alive')&&facts(a).has('wings')),radius:330,height:visible}},
-    {says:'Open a path for the water at the beaver dam!',jp:'ビーバーの ダムで 水が 流れるようにして！',needs:'no',hint:'木のかべを どかす？ 小さくする？ ビーバーの 新しい家を 作る？',thanks:'The water is coming!',towards:'cuts chops strong',
+    {target:'dam',says:'Open a path for the water at the beaver dam!',jp:'ビーバーの ダムで 水が 流れるようにして！',needs:'no',hint:'木のかべを どかす？ 小さくする？ ビーバーの 新しい家を 作る？',thanks:'The water is coming!',towards:'cuts chops strong',
      goal:{when:({dam},o,state)=>!objects.includes(dam)||size(dam)<scales.giant||['broken','small','tiny','open','burning','flying','light'].some(m=>has(dam,m))||Math.abs(dam.x-2690)>150||nearTo(state,dam.x,260,(a,t)=>a!==dam&&!a.part&&(t.has('strong')&&t.has('alive')||a.name==='lumberjack'||/house|tent|igloo|cabin|castle/.test(a.name)))},finish:(o,p,{dam,beaver})=>{dam.offstage=true;beaver.x=2960;beaver.y=groundAt(2960)}},
     {says:'It’s only a little. More water!',jp:'ちょっとだけだ。もっと 水を！',needs:'wet',hint:'水は どこから 来る？ 空から？ こおりから？ 道具から？',thanks:'Splash! Look at that river!',towards:'rain water irrigate cooling',
      goal:{near:[],test:a=>a!==player&&!a.part&&(any(facts(a),'rain','water','irrigate')||/^(ice|snow|snowman|iceberg|rain|storm)/.test(a.name)||has(a,'wet')),radius:900}},
-    {says:'Plant three different kinds of plants here!',jp:'ここに ちがう 植物を ３種類 そろえて！',needs:'three',hint:'花や 木、葉っぱのあるものを 近くに 置いてみよう。',towards:'plant flower leaf',
+    {target:'me',says:'Plant three different kinds of plants here!',jp:'ここに ちがう 植物を ３種類 そろえて！',needs:'three',hint:'花や 木、葉っぱのあるものを 近くに 置いてみよう。',towards:'plant flower leaf',
      goal:{count:3,score:(c,o)=>new Set(objects.filter(a=>here(a)&&loose(a)&&!a.part&&a!==player&&any(facts(a),'plant','flower','leaf')&&Math.abs(a.x-o.x)<700).map(a=>a.name)).size}}
    ]},
   {id:'stone-riddles',who:'pharaoh',x:860,room:43,says:'This stone cat asks riddles!',jp:'この 石のネコは なぞなぞを 出すのだ！',thanks:'The gold door is open! You’re so smart!',

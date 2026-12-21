@@ -16,12 +16,12 @@ level('caverns',{name:'Glowcap Caverns',jp:'ひかりキノコの洞くつ',star
    steps:[
     {says:'I can’t read my map! It’s too dark!',jp:'地図が 読めない！ 暗すぎる！',needs:'dark',hint:'暗いところで 本を読むとき、何が いる？',thanks:'I see! The treasure is over there!',towards:'glow flame',
      goal:{self:'lit',selfAny:['glowing','shiny'],near:[],test:a=>a!==player&&bright(a,facts(a)),radius:290,height:visible}},
-    {says:'Get past the sleeping troll!',jp:'ねている トロルの 先へ 進もう！',needs:'sleepy',hint:'道を ふさいでいるね。そっと 通る？ 飛びこえる？ それとも、どいてもらう？',thanks:'We did it! Look, a chest!',towards:'lift edible wings',
+    {target:'troll',says:'Get past the sleeping troll!',jp:'ねている トロルの 先へ 進もう！',needs:'sleepy',hint:'道を ふさいでいるね。そっと 通る？ 飛びこえる？ それとも、どいてもらう？',thanks:'We did it! Look, a chest!',towards:'lift edible wings',
      goal:{when:({troll},o,state)=>player.x>3070||!objects.includes(troll)||['small','tiny','happy','kind','hungry','awake','dancing','flying','light'].some(m=>has(troll,m))||nearTo(state,troll.x,260,(a,t)=>a!==troll&&(any(t,'edible','alarm')||a.name==='rooster'))},
      finish:(o,p,{troll})=>{troll.mods=['happy','friendly'];troll.lets=()=>true;troll.blocks=null}},
-    {says:'The chest is locked! Open it!',jp:'宝箱に かぎが かかっている！',needs:'no',hint:'かぎが なくても、あける方法は いろいろ。力で？ 道具で？',thanks:'A crown and gold!',towards:'unlocks smashes strong',
+    {target:'chest',says:'The chest is locked! Open it!',jp:'宝箱に かぎが かかっている！',needs:'no',hint:'かぎが なくても、あける方法は いろいろ。力で？ 道具で？',thanks:'A crown and gold!',towards:'unlocks smashes strong',
      goal:{when:({chest},o,state)=>!objects.includes(chest)||chest.unlocked||['open','broken','tiny'].some(m=>has(chest,m))||nearTo(state,chest.x,210,(a,t)=>a!==chest&&a.part!=='sleeping-troll'&&(t.has('unlocks')||t.has('strong')&&t.has('alive')||t.has('magic')))||has(player,'strong')&&Math.abs(player.x-chest.x)<180,deed:{do:['Break','Unlock','Open','Cut'],to:'chest'}},finish:(o,p,{chest})=>{chest.mods=['big','open'];chest.unlocked=true}},
-    {says:'This is the troll’s home. Give him something!',jp:'ここは トロルの家なんだ。何か あげよう！',needs:'friend',hint:'おうちに 行くとき、何を 持っていく？ トロルの 好きそうなものは？',towards:'fancy edible shiny',
+    {target:'troll',says:'This is the troll’s home. Give him something!',jp:'ここは トロルの家なんだ。何か あげよう！',needs:'friend',hint:'おうちに 行くとき、何を 持っていく？ トロルの 好きそうなものは？',towards:'fancy edible shiny',
      goal:{when:({troll},o,state)=>nearTo(state,troll.x,240,(a,t)=>a!==troll&&a.name!=='treasure'&&(any(t,'edible','fancy','shiny','lovely','toy','flower','party','wearable','gives','restful'))),deed:{do:['Give','Feed','Put on'],to:'troll'}}}
    ],finish:(o,p,{troll})=>{troll.mods=['happy','friendly']}},
   {id:'lost-voice',who:'voice actor',x:500,room:41,says:'Hello? Listen! Somebody is calling!',jp:'もしもし？ 聞いて！ だれかが よんでいる！',thanks:'They are together again! I’m so happy!',glooms:[{left:1830,right:2230}],
@@ -29,11 +29,11 @@ level('caverns',{name:'Glowcap Caverns',jp:'ひかりキノコの洞くつ',star
    steps:[
     {says:'Can you hear me? Make a loud sound!',jp:'聞こえますか？ 大きな音を 出して！',needs:'noise',hint:'遠くまで 聞こえる音は？ 楽器でも、声でも、道具でも いいよ。',thanks:'It can hear us! Oh? The rocks…!',towards:'loud instrument alarm',
      goal:{selfAny:['loud','singing'],near:[],test:a=>a!==player&&!a.part&&any(facts(a),'loud','alarm','instrument','song','media','rings'),radius:330,height:visible,deed:{do:'Play music',radius:900}}},
-    {says:'Clear the big rock from the path!',jp:'大きな 岩が じゃま！ 道を あけよう！',needs:'no',hint:'岩を こわす？ 動かす？ 小さくする？ あなを ほる？',thanks:'We can go now!',towards:'smashes strong digs',
+    {target:'rock',says:'Clear the big rock from the path!',jp:'大きな 岩が じゃま！ 道を あけよう！',needs:'no',hint:'岩を こわす？ 動かす？ 小さくする？ あなを ほる？',thanks:'We can go now!',towards:'smashes strong digs',
      enter:(o,{rock})=>show(rock,1640),goal:{when:({rock},o,state)=>!objects.includes(rock)||size(rock)<scales.giant||['tiny','small','light','broken','flying','open'].some(m=>has(rock,m))||Math.abs(rock.x-1640)>150||nearTo(state,1640,260,(a,t)=>a!==rock&&(t.has('digs')||t.has('strong')&&t.has('alive')))||player.x>1780},finish:(o,p,{rock})=>{rock.offstage=true}},
-    {says:'Help the baby mole feel safe!',jp:'暗いところで こわがる モグラの赤ちゃんを 安心させて！',needs:'scared',hint:'こわいとき、君は 何が あると 安心する？',thanks:'It isn’t scared now!',towards:'glow companion edible',keep:['baby'],
+    {target:'baby',says:'Help the baby mole feel safe!',jp:'暗いところで こわがる モグラの赤ちゃんを 安心させて！',needs:'scared',hint:'こわいとき、君は 何が あると 安心する？',thanks:'It isn’t scared now!',towards:'glow companion edible',keep:['baby'],
      goal:{when:({baby},o,state)=>['happy','brave','friendly','glowing'].some(m=>has(baby,m))||nearTo(state,baby.x,230,(a,t)=>a!==baby&&(bright(a,t)||any(t,'edible','companion','toy','song','restful'))),deed:{do:['Pet','Give','Feed'],to:'baby'}},finish:(o,p,{baby})=>{baby.mods=['tiny','happy'];baby.trust=true}},
-    {says:'Bring the baby mole to its mother!',jp:'モグラの 赤ちゃんを お母さんの そばまで つれていこう！',needs:'friend',hint:'お母さんも さがしているみたい。坂の 下の方かな？ 声を かけてみよう。',keep:['baby','mother'],
+    {target:'mother',says:'Bring the baby mole to its mother!',jp:'モグラの 赤ちゃんを お母さんの そばまで つれていこう！',needs:'friend',hint:'お母さんも さがしているみたい。坂の 下の方かな？ 声を かけてみよう。',keep:['baby','mother'],
      goal:{when:({baby,mother})=>Math.abs(baby.x-mother.x)<190}}
    ],finish:(o,p,{baby,mother})=>{if(gear.hand===baby)detach('hand');baby.leader=null;baby.x=2970;baby.y=groundAt(2970);baby.mods=['tiny','happy'];mother.mods=['big','happy'];mother.x=3050;mother.y=groundAt(3050)}},
   {id:'cave-light',who:'lighthouse keeper',x:330,room:40,says:'It’s so dark here! I want a light!',jp:'ここは まっ暗だ！ 明かりが ほしい！',thanks:'That’s better! I like light!',needs:'dark',hint:'光るものを 思い出そう。電気？ 火？ 光る 生き物も いるよ。',towards:'glow flame',

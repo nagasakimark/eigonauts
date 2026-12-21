@@ -30,7 +30,7 @@ level('garden',{name:'Yesterday Garden',jp:'きのうの 庭',start:63,x:200,
      goal:{when:()=>player.room===64}},
     {says:'Make something by the box in the past!',jp:'むかしの 箱の そばに 何かを 作ろう！',needs:'friend',hint:'100年たつと、食べものは どうなる？ 金や 石は？',at:'box2',towards:'any',thanks:'Now close it and wait a hundred years!',
      goal:{when:({box2})=>objects.some(a=>a.room===64&&a.byStudent&&!a.away&&Math.abs(a.x-box2.x)<160)}},
-    {says:'Come back to the present and check the box!',jp:'今の庭に もどって 箱のそばを 見よう！',needs:'stars',hint:'いまの 庭へ もどろう。',towards:'any',
+    {target:'box',says:'Come back to the present and check the box!',jp:'今の庭に もどって 箱のそばを 見よう！',needs:'stars',hint:'いまの 庭へ もどろう。',towards:'any',
      goal:{when:({box})=>echoNear(box.x,200,()=>true)}}
    ]},
   {id:'dry-well',who:'farmer',x:420,room:63,says:'The old well is dry now. My flowers are thirsty!',jp:'古い いどが いまは からっぽ。花が のどかわいてる！',thanks:'Water! My flowers say thank you!',needs:'thirsty',hint:'水を 出すものは？',towards:'water rain',

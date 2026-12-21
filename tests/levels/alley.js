@@ -8,3 +8,25 @@
  ways('wet-firework',{umbrella:(o,{fire})=>put('umbrella',fire.x),tent:(o,{fire})=>put('tent',fire.x),waterproof:(o,{fire})=>word(fire,'waterproof')},2);wrong('wet-firework',{apple:(o,{fire})=>put('apple',fire.x-90)},2)
  ways('wet-firework',{'throw a torch':(o,{fire})=>{go(2960);throwAt(hold('torch'),fire,player)},dragon:(o,{fire})=>put('dragon',fire.x-200),'burning bird':(o,{fire})=>put('burning bird',fire.x-120)},3);wrong('wet-firework',{apple:(o,{fire})=>put('apple',fire.x-90)},3)
  L.finish('alley')}
+
+{
+ const [o,{crate,thief}]=L.open('noodle-thief',1)
+ assert.equal(missionDirection(o),'→')
+ L.go(crate.x);L.hold(crate);L.go(o.x);syncGear()
+ const x=crate.x
+ assert(Math.abs(x-o.x)<180)
+ spill(crate)
+ assert(L.until(()=>o.step===2))
+ assert(crate.offstage&&!equipped(crate))
+ assert(Math.abs(thief.x-x)<20)
+ assert.equal(missionDirection(o),'◎')
+ const saved=JSON.parse(JSON.stringify(snapshotWorld())).missions[o.id]
+ const [again,cast]=L.open(o.id,saved.step,saved.notes)
+ assert.equal(cast.thief.x,x)
+ L.go(1200);assert.equal(missionDirection(again),'←')
+ L.word(cast.thief,'happy')
+ assert(L.until(()=>again.step===3))
+ assert.equal(missionDirection(again),'←')
+ L.put('ramen',again.x+80)
+ assert(L.until(()=>again.done))
+}

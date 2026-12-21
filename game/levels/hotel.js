@@ -13,19 +13,19 @@ level('hotel',{name:'The Sleepy Hotel',jp:'おやすみホテル',start:31,x:150
   {id:'noise-upstairs',who:'opera singer',x:1250,room:32,says:'I can’t sleep! What’s that noise?',jp:'ねむれない！ あの音は 何？',thanks:'What a nice concert! Good night!',glooms:[{left:2110,right:3200}],
    cast:{ghost:{name:'ghost',x:2800},drum:{name:'drum',x:2690,mods:['big']}},
    steps:[
-    {says:'Find the ghost in the dark tower!',jp:'暗い塔で 音を 出している おばけを 見つけて！',needs:'noise',hint:'音は 右の 暗い塔から 聞こえるよ。暗い場所では 何が いる？',thanks:'A ghost!',towards:'glow flame',
+    {target:'ghost',says:'Find the ghost in the dark tower!',jp:'暗い塔で 音を 出している おばけを 見つけて！',needs:'noise',hint:'音は 右の 暗い塔から 聞こえるよ。暗い場所では 何が いる？',thanks:'A ghost!',towards:'glow flame',
      goal:{deed:{do:'Find',to:'ghost',radius:9000}}},
-    {says:'Quiet the ghost’s drum!',jp:'おばけの 太鼓を 静かにして！',needs:'noise',hint:'音を 小さく するには？ 静かな 楽器は 何かな？',thanks:'It’s quiet now!',towards:'muffle soft',
+    {target:'ghost',says:'Quiet the ghost’s drum!',jp:'おばけの 太鼓を 静かにして！',needs:'noise',hint:'音を 小さく するには？ 静かな 楽器は 何かな？',thanks:'It’s quiet now!',towards:'muffle soft',
      goal:{when:({ghost,drum},o,state)=>!objects.includes(drum)||drum.off||!!drum.owner||['quiet','soft','small','tiny','broken'].some(m=>has(drum,m))||['sleepy','quiet','happy','tired','friendly'].some(m=>has(ghost,m))||nearTo(state,drum.x,230,(a,t)=>t.has('muffle')||['flute','harp','violin','music box','jewelry box','piano','ukulele','cello','harmonica'].includes(a.name)),deed:{do:['Pet','Give'],to:'ghost'}},
      finish:(o,p,{drum})=>{drum.mods=['small'];drum.off=false}},
-    {says:'Bring three listeners to the ghost!',jp:'おばけの 近くに お客さんを ３人 集めて！ 動物でも いいよ！',needs:'three',hint:'おばけの コンサートだよ。人でも 動物でも いいね。',towards:'friendly',
+    {target:'ghost',says:'Bring three listeners to the ghost!',jp:'おばけの 近くに お客さんを ３人 集めて！ 動物でも いいよ！',needs:'three',hint:'おばけの コンサートだよ。人でも 動物でも いいね。',towards:'friendly',
      goal:{count:3,score:({ghost})=>objects.filter(a=>a!==ghost&&here(a)&&listener(a)&&Math.abs(a.x-ghost.x)<460).length}}
    ],finish:(o,p,{ghost})=>{ghost.mods=['happy','singing']}},
   {id:'far-guest',who:'vampire',x:1480,room:31,says:'The sun! I don’t like the sun!',jp:'太陽だ！ 太陽は 苦手なんだ！',thanks:'Thank you! Good night… I mean, good day!',
    steps:[
     {says:'The sun! I don’t like the sun!',jp:'太陽だ！ 太陽は 苦手なんだ！',needs:'heat',hint:'日ざしを よけるには、何を 使う？ かくれる 場所でも いいね。',thanks:'Ahh, nice and dark!',towards:'shade hiding',
      goal:{selfAny:['invisible','dark','waterproof'],near:[],any:['shade','hiding'],test:a=>a!==player,radius:260,height:visible,deed:{do:['Put on','Give'],to:'me',test:d=>any(facts(d.with||d.on),'shade','hiding')}}},
-    {says:'Bring me red food or a red drink!',jp:'赤い 食べものか 飲みものが ほしい！',needs:'hungry',hint:'赤い 食べものや 飲みものを 思い出そう。色を つけても いいよ。においが 強いものは きらいだって。',thanks:'Red and yummy!',
+    {target:'me',says:'Bring me red food or a red drink!',jp:'赤い 食べものか 飲みものが ほしい！',needs:'hungry',hint:'赤い 食べものや 飲みものを 思い出そう。色を つけても いいよ。においが 強いものは きらいだって。',thanks:'Red and yummy!',
      goal:{near:[],test:a=>a!==player&&yummyRed(a),radius:260,height:visible,deed:{do:['Give','Feed'],to:'me',test:d=>{const a=d.with;return !!a&&yummyRed(a)}}}},
     {says:'Help me look less scary!',jp:'みんなが こわがらない 姿に して！',needs:'friend',hint:'どんな 見た目なら こわくない？ どんなものを 持っていれば いい？',thanks:'They like me!',towards:'fancy fun flower',
      goal:{selfAny:['cute','funny','friendly','kind','colorful','beautiful','tiny','happy','nice'],near:[],any:['flower','fun','friendly','companion'],test:a=>a!==player,radius:210,height:visible,deed:{do:['Put on','Give'],to:'me'}}},

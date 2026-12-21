@@ -42,3 +42,9 @@ const L={}
  L.seen=new Set();const ways=L.ways;L.ways=(id,list,step,s)=>{L.seen.add(id);assert(Object.keys(list).length>=3,id+' needs three ways');ways(id,list,step,s)}
  L.finish=id=>{const l=levels.find(l=>l.id===id);for(const n of Object.keys(l.rooms))L.walk(+n);for(const q of l.quests)assert(L.seen.has(q.id),q.id+' has no test');console.log('Passed '+l.name+': '+l.quests.length+' requests, '+l.quests.filter(q=>q.steps).length+' missions')}
 }
+
+for(const q of quests)for(const s of q.steps||[]){
+ const valid=k=>assert(q.cast?.[k],q.id+' unknown cast member '+k)
+ if(typeof s.target==='string'&&s.target!=='me')valid(s.target)
+ if(s.reveal){valid(s.reveal.from);valid(s.reveal.to);assert(q.cast[s.reveal.to].offstage)}
+}

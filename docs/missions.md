@@ -111,3 +111,11 @@ A level is two files in `game/levels`: the plan (`arcade.js`) and the pictures (
 Review the active step, including its actual target, placement radius, item state, counts and whether repeated nouns count. Distinguish showing an item from giving, wearing, using or throwing it. Use short English requests and matching Japanese. Keep the choice of solution open where several approaches work. Timed tasks show the Start action and time limit before play, then the normal hint.
 
 The focused request moves above or beside the player and stays opaque. Keep the tail aimed at the speaker. Run node tests/mission-text.cjs to check English and Japanese text, opacity, wrapping, viewport edges and timed hints in Chrome. Run node tests/star-layout.cjs for the star menu and node tests/run.cjs levels to exercise the individual locations.
+
+## Where to go next
+
+Set `target` on a step with a clear destination. Use a cast key for a moving participant, `'me'` for a return to the requester, or an x coordinate for a fixed landmark in the requester's room. The guide follows the live position, points to a direct connecting door when needed, and shows ◎ when nearby. Without a clear destination, leave it out. A step with `at` already guides students to that participant. Only `at` changes which rooms can accept an answer.
+
+When one thing comes out of another, put `reveal: {from:'crate', to:'thief', replace:true}` on the step that opens it. Start the new cast member offstage in the same room. Omit `replace` if the source stays. The engine releases and hides a replaced source, then places the new participant on the ground at the source's current x before running the step's finish function. Keep fixed scenery such as a buried chest at its landmark.
+
+The reveal position is stored in mission notes. Older saves use the revealed participant's authored position. Test moving the source, solving the next step at the new position, and reloading between steps. Check whether any default contents of the source accidentally solve the next step.

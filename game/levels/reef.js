@@ -16,7 +16,7 @@ level('reef',{name:'Moonpool Reef',jp:'月のプール礁',start:57,x:150,
    steps:[
     {says:'Bring the table, chair and cake back down!',jp:'テーブル、いす、ケーキを ぜんぶ 下ろして！',needs:'weight',hint:'ういているものを しずめるには？',thanks:'Everything stays down!',towards:'heavy metal',
      goal:{count:3,score:({table,chair,cake})=>[table,chair,cake].filter(nearFloor).length}},
-    {says:'Bring the octopus three different instruments!',jp:'タコの 近くに 楽器を ３種類 そろえて！',needs:'music',hint:'がっきを いろいろ あげてみよう。',thanks:'Eight arms, three instruments! What a band!',towards:'instrument',
+    {target:'octopus',says:'Bring the octopus three different instruments!',jp:'タコの 近くに 楽器を ３種類 そろえて！',needs:'music',hint:'がっきを いろいろ あげてみよう。',thanks:'Eight arms, three instruments! What a band!',towards:'instrument',
      goal:{count:3,score:({octopus})=>new Set(objects.filter(a=>here(a)&&a!==player&&!a.part&&Math.abs(a.x-octopus.x)<300&&facts(a).has('instrument')).map(a=>a.name)).size}},
     {says:'It’s so dark down here! We need lights for the party!',jp:'ここは くらいね！ パーティーの あかりが ほしい！',needs:'dark',hint:'水の中でも 光るものは？',towards:'glow',
      goal:{when:(c,o)=>besideAny(o.x,450,(a,t)=>a!==o&&any(t,'glow','flame')&&!t.has('human'))}}
@@ -27,9 +27,9 @@ level('reef',{name:'Moonpool Reef',jp:'月のプール礁',start:57,x:150,
    steps:[
     {says:'First, the fish need a new home.',jp:'まず、魚たちに あたらしい 家を あげて。',needs:'friend',hint:'魚が すめるところは？ 家でも、はこでも、コップでも。',thanks:'The fish love their new home!',towards:'hiding restful',
      goal:{when:({fish,ship})=>besideAny(fish.x,280,(a,t)=>a!==ship&&!t.has('alive')&&(any(t,'hiding','restful')||roomy(a)))}},
-    {says:'Lift my ship to the surface!',jp:'船を 水面まで 浮かせて！',needs:'wing',hint:'おもいの はんたいは？ うかせる ものでも いいよ。',thanks:'Up, up, up!',towards:'light lift',
+    {target:'ship',says:'Lift my ship to the surface!',jp:'船を 水面まで 浮かせて！',needs:'wing',hint:'おもいの はんたいは？ うかせる ものでも いいよ。',thanks:'Up, up, up!',towards:'light lift',
      goal:{when:({ship})=>ship.y<surfaceOf(reefRoom)+360||['light','flying'].some(m=>has(ship,m))||besideAny(ship.x,260,(a,t)=>a!==ship&&(any(t,'lift')||t.has('alive')&&t.has('strong')&&t.has('big')))}},
-    {says:'Find a captain for the ship!',jp:'船の 近くに 船長を つれてきて！',needs:'friend',hint:'だれでも いいよ。',
+    {target:'ship',says:'Find a captain for the ship!',jp:'船の 近くに 船長を つれてきて！',needs:'friend',hint:'だれでも いいよ。',
      goal:{when:({ship})=>besideAny(ship.x,320,(a,t)=>t.has('alive')&&(t.has('human')||t.has('clever')))}}
    ],
    finish:(o,p,{ship})=>{ship.mods=['light'];ship.y=Math.min(ship.y,surfaceOf(reefRoom)+200)}},

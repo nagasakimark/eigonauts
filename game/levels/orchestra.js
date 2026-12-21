@@ -28,9 +28,9 @@ level('orchestra',{name:'Wind Orchestra',jp:'風の オーケストラ',start:59
   {id:'traveling-seed',who:'dandelion',x:300,room:60,says:'My sisters are on the far island. I am too small to walk!',jp:'おねえさんたちは とおくの しまに いるの。わたしは 小さくて 歩けない！',thanks:'Hello, sisters! I’m home!',
    cast:{seed:{name:'seed',x:380,mods:['wet'],free:true},crow:{name:'crow',x:1760,mods:['hungry']}},
    steps:[
-    {says:'Help the wind carry my wet, heavy seed!',jp:'ぬれて 重いたねを 風に のせて 運ぼう！',needs:'wet',hint:'ぬれたの はんたいは？ 風に のるには かるくないと。',thanks:'Whee! Across the sky!',towards:'drying light',
+    {target:'seed',says:'Help the wind carry my wet, heavy seed!',jp:'ぬれて 重いたねを 風に のせて 運ぼう！',needs:'wet',hint:'ぬれたの はんたいは？ 風に のるには かるくないと。',thanks:'Whee! Across the sky!',towards:'drying light',
      goal:{when:({seed})=>seed.room===60&&seed.x>1440||['flying'].some(m=>has(seed,m))}},
-    {says:'Keep the crow from eating my seed!',jp:'たねを カラスから 守って！',needs:'scared',hint:'カラスに 何か ほかの ものを あげたら？',thanks:'The crow is our friend now!',towards:'edible friendly',
+    {target:'seed',says:'Keep the crow from eating my seed!',jp:'たねを カラスから 守って！',needs:'scared',hint:'カラスに 何か ほかの ものを あげたら？',thanks:'The crow is our friend now!',towards:'edible friendly',
      goal:{when:({crow,seed})=>['full','friendly','happy','sleepy','tiny'].some(m=>has(crow,m))||nearBy2(crow.x,260,(a,t)=>a!==seed&&(t.has('edible')||accepts(crow,a,'hungry')))}},
     {says:'Find a place to plant my seed!',jp:'たねの そばに 植えられるものを 用意して！',needs:'sprout',hint:'たねが そだつ ものは？ 土、はちうえ、ぼうしでも？',towards:'cultivate roomy',
      goal:{when:({seed})=>nearBy2(seed.x,220,(a,t)=>a!==seed&&!t.has('alive')&&(t.has('cultivate')||/pot|hat|boot|bucket|box|cup|vase|planter|basket/.test(a.name)))}}

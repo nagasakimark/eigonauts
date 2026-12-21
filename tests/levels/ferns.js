@@ -20,3 +20,11 @@
  ways('sore-feet',say('shoes, boots, ice, bandage'));wrong('sore-feet',say('fire'))
  ways('dino-pins',{ball:toss('ball',2560),'bowling ball':toss('bowling ball',2560),apple:toss('apple',2560)},null,4)
  L.finish('ferns')}
+
+{
+ const [o,{egg,baby}]=L.open('whose-egg')
+ egg.x=640;egg.y=groundAt(640)
+ L.word(egg,'warm')
+ assert(L.until(()=>o.step===1))
+ assert(egg.offstage&&Math.abs(baby.x-640)<30)
+}

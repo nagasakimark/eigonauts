@@ -88,13 +88,14 @@ function drawTip(){
  if(near&&stepsOf(near)&&(focusNPC===near||!tracked))trackRequest(near)
  const away=!near&&tracked&&scene==='school'&&!reward&&!frozen()&&!dialog.open&&!piloting()
  const want=near||(away?tracked:null)
+ const objective=away||want&&stepsOf(want)&&clock-want.stepAt<6
  const coach=want?.coach
  const feedback=coach&&coach.step===want.step&&coach.until>clock?coach.text:''
  const start=want&&askGame(want)
- const asks=want?(away?'away':'near')+(start?'start':'')+want.id+(want.step||0)+feedback+(tiredTip?.o===want&&tiredTip.until>clock?tiredTip.word:''):''
+ const asks=want?(away?'away':'near')+(objective?'goal':'')+(start?'start':'')+want.id+(want.step||0)+feedback+(tiredTip?.o===want&&tiredTip.until>clock?tiredTip.word:''):''
  if(want!==tip.o||want&&asks!==tip.asks){
   if(tip.o&&!tip.gone)tip.gone=clock // the old one goes down first
-  if(!tip.o||clock-tip.gone>.2){tip.o=want;tip.gone=0;tip.from=clock+.35;tip.asks=asks;tip.lines=want?wrapJapanese(asks.endsWith(tiredTip?.word)&&tiredTip.o===want?'「'+spell(tiredTip.word)+'」は、もう '+wearsOutAfter+'回 つかったね。ほかに どんなことばが あるかな？':feedback||(away?want.jp:start?'話しかけて「Start」を おそう！ 制限時間は '+nowOf(want).within+'秒だよ。':nowOf(want).hint),21,540):[]}
+  if(!tip.o||clock-tip.gone>.2){tip.o=want;tip.gone=0;tip.from=clock+.35;tip.asks=asks;tip.lines=want?wrapJapanese(asks.endsWith(tiredTip?.word)&&tiredTip.o===want?'「'+spell(tiredTip.word)+'」は、もう '+wearsOutAfter+'回 つかったね。ほかに どんなことばが あるかな？':feedback||(objective?want.jp:start?'話しかけて「Start」を おそう！ 制限時間は '+nowOf(want).within+'秒だよ。':nowOf(want).hint),21,540):[]}
  }else if(tip.gone)tip.gone=0
  const o=tip.o;if(!o||clock<tip.from)return
  const u=Math.min(1,(clock-tip.from)/.42),out=tip.gone?clamp((clock-tip.gone)/.18,0,1):0
@@ -106,8 +107,8 @@ function drawTip(){
   cut('M-352 -35L-310 -41 -120 -38 90 -42 300 -38 351 -34 346 4 352 40 200 37 20 41 -200 38 -349 42 -344 2Z','#fffbe6',4.6,hudInk)
   for(const a of [-16,8,32])line([-262,a+3,334,a],1.4,'#cfe3ec')
   line([-268,-34,-266,36],2,'#f2a59a')
-  part(-304,0,0,()=>{star(0,0,31,'#d9cfc0');if(!away)label('?',1,11,29,hudInk)})
-  part(-206,-46,-.05,()=>{path([-52,-15,50,-16,54,13,-50,14],'#ffc62e',4);label(away?'いま':'ヒント',0,7,20,hudInk)})
+  part(-304,0,0,()=>{star(0,0,31,'#d9cfc0');label(stepsOf(o)&&missionDirection(o)||(away?'★':'?'),1,11,29,hudInk)})
+  part(-206,-46,-.05,()=>{path([-52,-15,50,-16,54,13,-50,14],'#ffc62e',4);label(objective?'いま':'ヒント',0,7,20,hudInk)})
    const spacing=Math.min(26,66/tip.lines.length)
    tip.lines.forEach((text,i)=>{
     c.textAlign='left';c.font='900 '+Math.min(21,spacing-2)+'px Trebuchet MS,sans-serif'
@@ -120,7 +121,6 @@ function drawTip(){
   if(steps){
    const n=(o.step||0)+1
    box(-144,-63,102,34,gold,9,3);label(n+' / '+steps.length,-93,-39,22)
-   if(away)label(!here(o)?'★':o.x<player.x?'←':'→',-304,10,28)
   }
   if(steps)steps.forEach((s,i)=>{const x=-18+i*34;if(i)line([x-24,-46,x-10,-46],4,i<=(o.step||0)?gold:'#b9ab98');oval(x,-46,i===(o.step||0)?12:9,i===(o.step||0)?12:9,i<(o.step||0)?gold:i===(o.step||0)?'#fffbe6':'#d9cfc0',3.4);if(i<(o.step||0))line([x-4,-46,x-1,-42,x+5,-50],2.6);else if(i===(o.step||0))oval(x,-46,6,6,'#43b5b8',0)})
  })
